@@ -56,7 +56,7 @@
     raiz.setAttribute('aria-label', aula.titulo);
     var topo = el('div', 'ap-topo');
     topo.appendChild(el('span', 'ap-icone', esc(aula.icone || '♟️')));
-    topo.appendChild(el('div', 'ap-tit', '<small>' + esc((op.serie || '') + (aula.semana ? ' · Semana ' + aula.semana : '')) + '</small><b>' + esc(aula.titulo) + '</b>'));
+    topo.appendChild(el('div', 'ap-tit', '<small>' + esc((op.serie || '') + (aula.semana ? ' · Aula ' + aula.semana : '')) + '</small><b>' + esc(aula.titulo) + '</b>'));
     var etapas = el('div', 'ap-etapas');
     var NOMES = [['capa', 'Início'], ['teoria', 'Teoria'], ['exercicios', 'Exercícios'], ['desafio', 'Desafio']], botoesEtapa = {}, feitas = {};
     NOMES.forEach(function (n) {
@@ -164,7 +164,7 @@
       corpo.innerHTML = '';
       var c = el('div', 'ap-capa');
       c.appendChild(el('div', 'grande', esc(aula.icone || '♟️')));
-      c.appendChild(el('div', 'sem', esc((op.serie || '') + (aula.semana ? ' · Semana ' + aula.semana : '') + (aula.bimestre ? ' · ' + aula.bimestre + 'º bimestre' : ''))));
+      c.appendChild(el('div', 'sem', esc((op.serie || '') + (aula.semana ? ' · Aula ' + aula.semana : '') + (aula.bimestre ? ' · ' + aula.bimestre + 'º bimestre' : ''))));
       c.appendChild(el('h1', '', esc(aula.titulo)));
       var prof = professor(); c.appendChild(prof.el);
       prof.fala(aula.abertura || 'Vamos começar?', 'apresentando');
