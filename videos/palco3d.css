@@ -210,3 +210,14 @@
 /* visual "nítido": casa do último lance bem visível */
 .palco3d.nitido:not(.reel-avatar) .nota{top:1392px}
 .palco3d.nitido:not(.reel-avatar) .sombra-topo{height:470px}
+/* o tabuleiro 2D do visual "nítido" (as mesmas cores do 3D; as peças desenhadas do site) */
+#tab2d{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2;pointer-events:none;background:#0b0624}
+#tab2d .t2{position:absolute;left:90px;top:505px;width:840px;height:840px;border-radius:14px;overflow:hidden;
+  box-shadow:0 0 0 16px #2a1f7a,0 34px 70px rgba(0,0,0,.6)}
+#tab2d .c2,#tab2d .m2,#tab2d .x2{position:absolute;width:105px;height:105px}
+#tab2d .c2.b{background:#f6f3ff} #tab2d .c2.e{background:#a596f7}
+#tab2d .x2{border-radius:50%;background:radial-gradient(circle,#fff6c9,rgba(255,181,61,.7) 40%,rgba(255,181,61,0) 70%)}
+#tab2d .n2{position:absolute;font:700 22px "Chakra Petch",sans-serif;line-height:1}
+#tab2d .n2.b{color:#a596f7} #tab2d .n2.e{color:#f6f3ff}
+#tab2d .p2{position:absolute;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+#tab2d .s2{position:absolute;left:0;top:0;width:840px;height:840px}

@@ -133,7 +133,7 @@ function malha(g, geo, mat, y) {
 const CONTORNO = {};
 function fazPeca(tipo, cor) {
   const g = new THREE.Group(), mat = MAT[cor], det = cor === 'w' ? MAT.detW : MAT.detB;
-  if (R && R.visual === 'nitido') contornoAtual = CONTORNO[cor] = CONTORNO[cor] || matContorno(cor === 'w' ? 0x140c3a : 0xfff1c4, 0.028);
+  if (R && R.visual === 'nitido') contornoAtual = CONTORNO[cor] = CONTORNO[cor] || matContorno(cor === 'w' ? 0x140c3a : 0x0b0724, 0.024);
   try { return fazPeca2(g, tipo, cor, mat, det); } finally { contornoAtual = null; }
 }
 function fazPeca2(g, tipo, cor, mat, det) {
@@ -197,6 +197,7 @@ function pecaDaFila(p, k) {
   const f = filas[p] = filas[p] || [];
   if (!f[k]) {
     const ext = new THREE.Group(), dentro = modelo(p).clone();
+    if (R && R.visual === 'nitido') dentro.scale.y = 1.2;      // peças mais altas: a silhueta diz qual é
     ext.add(dentro); f[k] = ext; cena.add(ext);
   }
   return f[k];
@@ -416,7 +417,7 @@ function enquadra(casas, t, k) {
     const sobra = Math.max(0, 4.6 - larg / 2);
     cx = Math.max(-sobra, Math.min(sobra, cx)); cz = Math.max(-sobra - 0.3, Math.min(sobra + 0.3, cz));
     const giro = [0, 0.06, -0.05, 0.04, -0.06, 0.05][k % 6];
-    return { t, cx, cz, larg, prof, az: (R.pretasEmbaixo ? Math.PI : 0) + giro, el: 1.02 + 0.12 * (Math.max(larg, prof) - 6.4) / 2.8 };
+    return { t, cx, cz, larg, prof, az: (R.pretasEmbaixo ? Math.PI : 0) + giro, el: 0.9 + 0.1 * (Math.max(larg, prof) - 6.4) / 2.8 };
   }
   const larg = Math.min(9.2, Math.max(show ? 4.8 : 6, x1 - x0 + (show ? 2 : 2.6))), prof = Math.min(9.2, Math.max(show ? 3.8 : 4.6, z1 - z0 + (show ? 1.9 : 2.4)));
   let cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
@@ -429,7 +430,7 @@ function planejaCamera() {
   const ocupadas = tab => tab.map((p, i) => p ? i : -1).filter(i => i >= 0);
   tomadas = [];
   const inicio = enquadra(ocupadas(R.inicial), -10, 0) || enquadra([0, 63], -10, 0);
-  const elCheio = R.visual === 'nitido' ? 1.2 : 1.05;
+  const elCheio = R.visual === 'nitido' ? 0.98 : 1.05;
   inicio.larg = 8.4; inicio.prof = 9.2; inicio.el = elCheio; inicio.cx = inicio.cz = 0; tomadas.push(inicio);
   let perto = false;
   R.eventos.forEach(ev => {
@@ -451,7 +452,7 @@ function planejaCamera() {
       // perto, o que importa é a casa de chegada (e o rei em xeque): a saída pode ficar fora
       const foco = enquadra([ev.para].concat(ev.xeque != null ? [ev.xeque] : []), ev.t, tomadas.length);
       if (foco) { nova.cx = foco.cx; nova.cz = foco.cz; }
-      if (R.visual === 'nitido') { nova.larg = Math.min(nova.larg, 4.6); nova.prof = Math.min(nova.prof, 4.0); nova.el = 0.78; nova.az += 0.14; }
+      if (R.visual === 'nitido') { nova.larg = Math.min(nova.larg, 4.6); nova.prof = Math.min(nova.prof, 4.0); nova.el = 0.62; nova.az += 0.14; }
       else { nova.larg = Math.min(nova.larg, 3.6); nova.prof = Math.min(nova.prof, 3.0); nova.el = 0.5; nova.az += 0.28; }
       perto = false; }
     // se o novo enquadramento é quase o mesmo, a câmera fica onde está
@@ -928,8 +929,12 @@ async function prepara(roteiro) {
   if (R.visual === 'nitido') {
     // casas mais claras e peças pretas mais escuras: mais contraste peça × casa
     mClara.color.setHex(0xf6f3ff); mEscura.color.setHex(0xa596f7);
-    MAT.b.color.setHex(0x1b1450); MAT.b.roughness = 0.38;
+    MAT.b.color.setHex(0x413c78); MAT.b.roughness = 0.3; MAT.b.metalness = 0.12;
     document.getElementById('palco').classList.add('nitido');
+    // abre no 2D; vai para o 3D no primeiro [visao 3d] ou, sem ele, no primeiro lance
+    const lista = (R.visoes || []).slice();
+    if (!lista.some(v => v.estilo === '3d')) { const l1 = R.eventos.find(ev => ev.tipo === 'lance'); if (l1) lista.push({ t: Math.max(0, l1.t - FUSAO), estilo: '3d' }); }
+    R.trocas = { comeca: '2d', lista: lista.sort((a, b) => a.t - b.t) };
   }
   elLegenda.hidden = !R.legenda;
   await document.fonts.load('700 84px "Chakra Petch"');
@@ -946,7 +951,7 @@ async function prepara(roteiro) {
 }
 // O 3D só é redesenhado quando algo do 3D muda: a palavra da legenda trocando, por exemplo,
 // não custa um desenho novo do tabuleiro. Com o cartaz cobrindo tudo, o 3D fica parado.
-let ultima3d = null, ultimaHtml = null;
+let ultima3d = null, ultimaHtml = null, ultima2d = null;
 // A faixa ([texto], XEQUE!) não pode tampar o que está em destaque: entre o meio, o alto e o pé
 // da área do tabuleiro, fica no lugar mais longe das casas do lance, do xeque, das marcas e setas.
 const ALTURAS_FAIXA = [0.5, 0.16, 0.84];
@@ -989,14 +994,93 @@ function quadro(t) {
   if (e.faixa) e.faixa.y = lugarDaFaixa(e);
   const a3d = JSON.stringify([e.cam, e.pecas, e.veio, e.foi, e.marcas, e.setas, e.brilho, e.expl, e.mao, e.etq]);
   if ((R.edicao === 'show' || R.avatar === 'reel') && t < DUR_CAPA) e.capa = { o: n3(Math.min(1, (DUR_CAPA - t) / 0.18)) };
-  const aHtml = JSON.stringify([e.leg, e.faixa, e.cartaz, e.man, e.nota, e.flash, e.treme, e.tela, e.capa]);
-  const muda3d = a3d !== ultima3d && !(e.cartaz && e.cartaz.o >= 1) && !(e.tela && e.tela.o >= 1);
-  if (!muda3d && aHtml === ultimaHtml) return false;
+  const aHtml = JSON.stringify([e.leg, e.faixa, e.cartaz, e.man, e.nota, e.flash, e.treme, e.tela, e.capa, e.ct]);
+  const o2 = quanto2d(t), a2d = o2 > 0.001 ? JSON.stringify([o2, e.pecas, e.veio, e.foi, e.marcas, e.setas, e.brilho, e.expl && n3(e.expl.p)]) : '0';
+  const muda2d = a2d !== ultima2d;
+  if (muda2d) { ultima2d = a2d; desenha2d(e, o2); }
+  // com o 2D cobrindo tudo, o 3D fica parado
+  const muda3d = a3d !== ultima3d && !(e.cartaz && e.cartaz.o >= 1) && !(e.tela && e.tela.o >= 1) && o2 < 0.999;
+  if (!muda3d && !muda2d && aHtml === ultimaHtml) return false;
   if (muda3d) { ultima3d = a3d; desenha3d(e); }
   if (aHtml !== ultimaHtml) { ultimaHtml = aHtml; desenhaHtml(e); if (R.edicao === 'show') desenhaShow(e);
     else if (R.avatar === 'reel') { const c = document.getElementById('capa'); c.hidden = !e.capa; if (e.capa) c.style.opacity = e.capa.o; } }
   // espera o navegador pôr o quadro novo na tela antes da foto
   return new Promise(r => requestAnimationFrame(() => r(true)));
 }
+// ---------------------------------------------------------------- o tabuleiro 2D dentro do palco 3D
+// No visual "nítido", o vídeo abre com o tabuleiro 2D (visto de cima, com as peças desenhadas do
+// site: fácil de reconhecer) e passa para o 3D no primeiro [visao 3d] (ou no primeiro lance).
+// [visao 2d] volta para o 2D. A troca é uma fusão de 0,35 s.
+const FUSAO = 0.35;
+function quanto2d(t) {
+  if (!R.trocas) return 0;
+  let atual = R.trocas.comeca, desde = -9, antes = atual;
+  R.trocas.lista.forEach(v => { if (v.t <= t && v.estilo !== atual) { antes = atual; atual = v.estilo; desde = v.t; } });
+  const p = Math.min(1, (t - desde) / FUSAO), alvo = atual === '2d' ? 1 : 0, de = antes === '2d' ? 1 : 0;
+  return n3(de + (alvo - de) * suave(p));
+}
+const COR2D = { amarela: 'rgba(255,181,61,.62)', verde: 'rgba(88,226,58,.6)', vermelha: 'rgba(255,79,120,.62)', azul: 'rgba(46,230,255,.55)' };
+const SETA2D = { amarela: '#ffb53d', verde: '#58e23a', vermelha: '#ff4f78', azul: '#2ee6ff' };
+let el2d = null;
+function desenha2d(e, o) {
+  if (!el2d) {
+    el2d = document.createElement('div'); el2d.id = 'tab2d';
+    document.getElementById('palco').insertBefore(el2d, document.querySelector('.sombra-topo'));
+  }
+  el2d.hidden = o <= 0.001; el2d.style.opacity = o;
+  if (o <= 0.001) return;
+  const L = 105, vira = R.pretasEmbaixo, X = c => (vira ? 7 - c : c) * L, Yp = l => (vira ? 7 - l : l) * L;
+  let h = '';
+  for (let i = 0; i < 64; i++) {
+    const c = col(i), l = lin(i), escura = (c + l) % 2 === 1;
+    h += '<i class="c2 ' + (escura ? 'e' : 'b') + '" style="left:' + X(c) + 'px;top:' + Yp(l) + 'px"></i>';
+  }
+  const placa = (casa, cor, op) => { h += '<i class="m2" style="left:' + X(col(casa)) + 'px;top:' + Yp(lin(casa)) + 'px;background:' + cor + ';opacity:' + op + '"></i>'; };
+  if (e.veio >= 0) placa(e.veio, 'rgba(255,211,107,.55)', 1);
+  if (e.foi >= 0) placa(e.foi, 'rgba(255,211,107,.7)', 1);
+  e.marcas.forEach(m => placa(m.casa, COR2D[m.cor], m.o));
+  if (e.brilho) placa(e.brilho.casa, e.brilho.mate ? 'rgba(255,181,61,.95)' : 'rgba(255,60,90,.9)', e.brilho.o);
+  // letras e números dentro das casas da beira, como nos sites (na cor oposta à da casa)
+  for (let k = 0; k < 8; k++) {
+    const cBaixo = vira ? 7 - k : k, lBaixo = vira ? 0 : 7;          // casa da fileira de baixo, na coluna k da tela
+    const cEsq = vira ? 7 : 0, lEsq = vira ? 7 - k : k;              // casa da coluna da esquerda, na linha k da tela
+    h += '<b class="n2 ' + ((cBaixo + lBaixo) % 2 ? 'e' : 'b') + '" style="left:' + (k * L + L - 22) + 'px;top:' + (8 * L - 28) + 'px">' + 'abcdefgh'[cBaixo] + '</b>';
+    h += '<b class="n2 ' + ((cEsq + lEsq) % 2 ? 'e' : 'b') + '" style="left:6px;top:' + (k * L + 5) + 'px">' + (8 - lEsq) + '</b>';
+  }
+  e.pecas.forEach(q => {
+    const tam = L * (0.9 + 0.25 * q.h) * q.e;
+    h += '<img class="p2" src="' + imagemDaPeca(q.p) + '" style="left:' + n3(X(q.c) + (L - tam) / 2) + 'px;top:' + n3(Yp(q.l) + (L - tam) / 2 - 10 * q.h) + 'px;width:' + n3(tam) + 'px;height:' + n3(tam) + 'px">';
+  });
+  if (e.expl && e.expl.p < 0.5) {
+    const k = e.expl.p / 0.5;
+    h += '<i class="x2" style="left:' + X(col(e.expl.casa)) + 'px;top:' + Yp(lin(e.expl.casa)) + 'px;opacity:' + n3(1 - k) + ';transform:scale(' + n3(0.6 + 1.4 * k) + ')"></i>';
+  }
+  if (e.setas.length) {
+    const cen = i => [X(col(i)) + L / 2, Yp(lin(i)) + L / 2];
+    h += '<svg class="s2" viewBox="0 0 840 840">';
+    e.setas.forEach(st => {
+      let [x1, y1] = cen(st.de), [x2, y2] = cen(st.para);
+      const dc = Math.abs(col(st.para) - col(st.de)), dl = Math.abs(lin(st.para) - lin(st.de));
+      let pts = [[x1, y1]];
+      if (dc * dl === 2) { const quina = dl === 2 ? [x1, y2] : [x2, y1]; pts.push(quina); }   // o L do cavalo
+      pts.push([x2, y2]);
+      // a seta cresce com st.p
+      let tot = 0; for (let k = 1; k < pts.length; k++) tot += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
+      let resto = tot * st.p - 30; const out = [pts[0]];
+      for (let k = 1; k < pts.length && resto > 0; k++) {
+        const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]), u = Math.min(1, resto / d);
+        out.push([pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * u, pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * u]); resto -= d;
+      }
+      if (out.length < 2) return;
+      const [ax, ay] = out[out.length - 2], [bx, by] = out[out.length - 1], ang = Math.atan2(by - ay, bx - ax), cor = SETA2D[st.cor] || SETA2D.amarela;
+      h += '<polyline points="' + out.map(q => q.map(n3).join(',')).join(' ') + '" fill="none" stroke="' + cor + '" stroke-width="20" stroke-linejoin="round" opacity=".9"/>';
+      const pa = [[bx + Math.cos(ang) * 34, by + Math.sin(ang) * 34], [bx + Math.cos(ang + 2.3) * 30, by + Math.sin(ang + 2.3) * 30], [bx + Math.cos(ang - 2.3) * 30, by + Math.sin(ang - 2.3) * 30]];
+      h += '<polygon points="' + pa.map(q => q.map(n3).join(',')).join(' ') + '" fill="' + cor + '" opacity=".95"/>';
+    });
+    h += '</svg>';
+  }
+  el2d.innerHTML = '<div class="t2">' + h + '</div>';
+}
+
 window.XEV = { prepara, quadro };
 window.XEV_PRONTO = true;

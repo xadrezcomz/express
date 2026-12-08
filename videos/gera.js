@@ -189,7 +189,9 @@ async function geraVideo(arquivoLicao, op) {
   // é filmado nos dois estilos e emendado; numa foto, vale o estilo daquele segundo.
   const base = roteiro.estilo === '3d' ? '3d' : '2d';
   const trechos = [];
-  if (!op.estilo) {
+  // no visual "nítido" da edição show, o próprio palco 3D desenha o 2D (as trocas ficam no roteiro)
+  const trocaNoPalco = roteiro.visual === 'nitido' && roteiro.edicao === 'show' && base === '3d';
+  if (!op.estilo && !trocaNoPalco) {
     let atual = base, desde = 0;
     roteiro.visoes.forEach(v => {
       if (v.estilo === atual) return;
