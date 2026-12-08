@@ -83,7 +83,7 @@ Cabeçalho (tudo opcional):
 | `voz: CODIGO` | a voz da ElevenLabs para esta lição |
 | `estilo: 3d` | tabuleiro e peças em 3D, com a câmera acompanhando os lances (sem esta linha, sai o 2D) |
 | `velocidade: 1.3` | a voz gravada sai 1,3× mais rápida, sem mudar o tom (rubberband do ffmpeg); a gravação original fica ao lado como `NOME.cru.mp3` |
-| `visual: nitido` | 3D de leitura fácil: casas mais claras, peças pretas mais escuras, contorno em todas as peças, câmera mais alta e o tabuleiro **inteiro** sempre à vista (só o `[zoom]` chega perto). Feito para puzzles e armadilhas |
+| `visual: nitido` | 3D de leitura fácil: casas mais claras, peças pretas mais escuras, contorno em todas as peças, peças mais altas, câmera de lado e o tabuleiro **inteiro** sempre à vista (só o `[zoom]` chega perto). Na edição show, o vídeo **abre no tabuleiro 2D** (desenhado pelo próprio palco 3D, com as ordens e os efeitos do show por cima) e passa para o 3D no primeiro `[visao 3d]` ou, sem ele, no primeiro lance; `[visao 2d]` volta. Feito para puzzles e armadilhas |
 
 Depois do `---` vem a fala. Cada ordem entre colchetes acontece **quando começa a palavra
 que vem logo depois dela**:
