@@ -200,3 +200,13 @@
 .palco3d.reel-avatar .legenda3d{top:1128px;height:206px;font-size:50px}
 .palco3d.reel-avatar .legenda3d::before{top:80px}
 .palco3d.reel-avatar .nota{top:1190px}
+
+/* [contagem 5 | Ache o mate!]: relógio pequeno no alto, no lugar do texto animado; o tabuleiro fica à vista */
+.contagem{position:absolute;left:80px;right:140px;top:300px;height:150px;z-index:10;display:flex;align-items:center;gap:26px}
+.contagem svg{width:150px;height:150px;flex-shrink:0}
+.contagem .c-num{position:absolute;left:0;width:150px;text-align:center;font-family:var(--titulo);font-size:76px;color:#fff;line-height:150px}
+.contagem .c-txt{font-family:var(--titulo);font-weight:700;font-size:64px;text-transform:uppercase;color:var(--ouro);line-height:1;
+  text-shadow:0 4px 18px rgba(0,0,0,.6)}
+/* visual "nítido": casa do último lance bem visível */
+.palco3d.nitido:not(.reel-avatar) .nota{top:1392px}
+.palco3d.nitido:not(.reel-avatar) .sombra-topo{height:470px}

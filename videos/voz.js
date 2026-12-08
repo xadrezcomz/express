@@ -70,7 +70,18 @@ async function grava(texto, arquivoMp3, cfg) {
     atual.p += ch;
     atual.fim = a.character_end_times_seconds[i];
   });
-  return { fonte: 'elevenlabs', palavras: palavras };
+  // "velocidade": 1.3 -> acelera o áudio sem mudar o tom (rubberband; sem ele, atempo) e os tempos das palavras
+  const v = +cfg.velocidade || 1;
+  if (Math.abs(v - 1) > 0.01) {
+    const cru = arquivoMp3.replace(/\.mp3$/, '') + '.cru.mp3';
+    fs.renameSync(arquivoMp3, cru);
+    const { spawnSync } = require('child_process');
+    const vai = f => spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', cru, '-af', f, '-c:a', 'libmp3lame', '-b:a', '160k', arquivoMp3]).status === 0;
+    if (!vai('rubberband=tempo=' + v + ':pitch=1:formant=preserved:transients=smooth') && !vai('atempo=' + v))
+      throw new Error('ffmpeg não conseguiu acelerar o áudio');
+    palavras.forEach(p => { p.ini /= v; p.fim /= v; });
+  }
+  return { fonte: 'elevenlabs', velocidade: v, palavras: palavras };
 }
 
 module.exports = { config, vozes, grava, falada };

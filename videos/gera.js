@@ -104,6 +104,39 @@ async function abrePalco(estilo) {
   return pagina;
 }
 
+function aplicaPausas(licao, tempos, audio, nome) {
+  const n = tempos.length, cortes = [];
+  let total = 0;
+  licao.ordens.forEach((a, k) => {
+    if (a.tipo !== 'pausa') return;
+    const i = a.antesDe;
+    const corte = i >= n ? tempos[n - 1].fim + 0.1 : i > 0 ? (tempos[i - 1].fim + tempos[i].ini) / 2 : 0;
+    licao.ordens.forEach((o, j) => { if (j < k && o.antesDe === i && o.aos == null) o.aos = corte; });
+    cortes.push({ orig: corte - total, seg: a.seg });
+    total += a.seg;
+    for (let w = i; w < n; w++) { tempos[w].ini += a.seg; tempos[w].fim += a.seg; }
+  });
+  if (!cortes.length) return null;
+  if (!audio) return { total };
+  // o áudio com os silêncios, e as palavras dele ao lado (a boca do avatar usa)
+  const info = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate,channels', '-of', 'csv=p=0', audio]).stdout.toString().trim().split(',');
+  const sr = +info[0] || 44100, cl = (+info[1] || 1) > 1 ? 'stereo' : 'mono';
+  let f = '', partes = '', de = 0;
+  cortes.forEach((c, k) => {
+    f += '[0:a]atrim=' + de.toFixed(3) + ':' + c.orig.toFixed(3) + ',asetpts=PTS-STARTPTS[a' + k + '];anullsrc=r=' + sr + ':cl=' + cl + ',atrim=0:' + c.seg + '[z' + k + '];';
+    partes += '[a' + k + '][z' + k + ']'; de = c.orig;
+  });
+  f += '[0:a]atrim=' + de.toFixed(3) + ',asetpts=PTS-STARTPTS[fim];' + partes + '[fim]concat=n=' + (cortes.length * 2 + 1) + ':v=0:a=1[s]';
+  fs.mkdirSync(PASTA.cache, { recursive: true });
+  const saida = path.join(PASTA.cache, nome + '.pausado.mp3');
+  roda('ffmpeg', ['-v', 'error', '-y', '-i', audio, '-filter_complex', f, '-map', '[s]', '-c:a', 'libmp3lame', '-b:a', '160k', saida]);
+  const ouvido = ouve(audio);
+  const desloca = t => t + cortes.filter(c => c.orig <= t).reduce((s, c) => s + c.seg, 0);
+  fs.writeFileSync(saida.replace(/\.mp3$/, '.palavras.json'), JSON.stringify(Object.assign({}, ouvido,
+    { palavras: ouvido.palavras.map(p => Object.assign({}, p, { ini: desloca(p.ini), fim: desloca(p.fim) })) })));
+  return { audio: saida, total };
+}
+
 async function geraVideo(arquivoLicao, op) {
   const nome = path.basename(arquivoLicao).replace(/\.txt$/, '');
   const licao = L.le(fs.readFileSync(arquivoLicao, 'utf8'), nome);
@@ -119,7 +152,7 @@ async function geraVideo(arquivoLicao, op) {
     console.log('  gravando a fala na ElevenLabs...');
     fs.mkdirSync(PASTA.audios, { recursive: true });
     audio = path.join(PASTA.audios, nome + '.mp3');
-    const gravado = await voz.grava(licao.fala, audio, Object.assign({}, voz.config(BASE), licao.voz ? { voz: licao.voz } : {}));
+    const gravado = await voz.grava(licao.fala, audio, Object.assign({}, voz.config(BASE), licao.voz ? { voz: licao.voz } : {}, licao.velocidade ? { velocidade: licao.velocidade } : {}));
     fs.writeFileSync(audio.replace(/\.mp3$/, '.palavras.json'), JSON.stringify(gravado));
   }
   if (op.lote && !op.refaz && audio && fs.existsSync(saida)) {
@@ -142,6 +175,10 @@ async function geraVideo(arquivoLicao, op) {
   } else {
     tempos = L.temposEstimados(licao.palavras, 0.3);
   }
+  // [pausa 5]: abre um silêncio no áudio antes da palavra seguinte (as ordens anteriores a ela
+  // na mesma palavra acontecem no começo do silêncio, como a contagem de um desafio)
+  const pausado = aplicaPausas(licao, tempos, audio, nome);
+  if (pausado) { audio = pausado.audio || audio; durAudio += pausado.total; }
   const roteiro = L.roteiro(licao, tempos, durAudio);
   if (op.estilo) roteiro.estilo = op.estilo;
   if (roteiro.avatar === 'reel') poeChamadaFinal(roteiro, nome);

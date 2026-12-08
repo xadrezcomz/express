@@ -116,12 +116,27 @@ const GEO = {
   faixa: torno([[0, 80], [22, 80], [22, 72], [0, 72]]),
   corpoBaixo: torno([[0, 72], [19, 72], [15, 58], [0, 58]])
 };
+// visual "nítido": cada parte da peça ganha um contorno (a mesma forma, inflada e vista por dentro),
+// escuro nas brancas e claro nas pretas, para a peça se destacar de qualquer casa
+function matContorno(cor, w) {
+  return new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { cor: { value: new THREE.Color(cor) }, w: { value: w } },
+    vertexShader: 'uniform float w; void main(){ vec3 p = position + normal * w; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }',
+    fragmentShader: 'uniform vec3 cor; void main(){ gl_FragColor = vec4(cor, 1.0); }' });
+}
+let contornoAtual = null;
 function malha(g, geo, mat, y) {
   const m = new THREE.Mesh(geo, mat); if (y != null) m.position.y = y;
-  m.castShadow = true; m.receiveShadow = true; g.add(m); return m;
+  m.castShadow = true; m.receiveShadow = true; g.add(m);
+  if (contornoAtual) { const c = new THREE.Mesh(geo, contornoAtual); c.castShadow = false; c.renderOrder = -1; m.add(c); }
+  return m;
 }
+const CONTORNO = {};
 function fazPeca(tipo, cor) {
   const g = new THREE.Group(), mat = MAT[cor], det = cor === 'w' ? MAT.detW : MAT.detB;
+  if (R && R.visual === 'nitido') contornoAtual = CONTORNO[cor] = CONTORNO[cor] || matContorno(cor === 'w' ? 0x140c3a : 0xfff1c4, 0.028);
+  try { return fazPeca2(g, tipo, cor, mat, det); } finally { contornoAtual = null; }
+}
+function fazPeca2(g, tipo, cor, mat, det) {
   malha(g, GEO.base, mat); malha(g, GEO.faixa, MAT.ouro);
   if (tipo === 'p') {
     malha(g, torno([[0, 72], [18, 72], [9, 42], [0, 42]]), mat);
@@ -393,6 +408,16 @@ function enquadra(casas, t, k) {
   casas.forEach(i => { const x = mundoX(col(i)), z = mundoZ(lin(i)); x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); });
   // na edição "show" a câmera chega mais perto e mais baixa, para um ar mais dramático
   const show = R.edicao === 'show';
+  if (R.visual === 'nitido') {
+    // visual "nítido": a câmera fica mais alta (as peças não se escondem umas atrás das outras) e
+    // nunca chega tão perto que corte o lance da tela; quase sem girar
+    const larg = Math.min(9.2, Math.max(6.4, x1 - x0 + 3)), prof = Math.min(9.2, Math.max(5.4, z1 - z0 + 2.8));
+    let cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    const sobra = Math.max(0, 4.6 - larg / 2);
+    cx = Math.max(-sobra, Math.min(sobra, cx)); cz = Math.max(-sobra - 0.3, Math.min(sobra + 0.3, cz));
+    const giro = [0, 0.06, -0.05, 0.04, -0.06, 0.05][k % 6];
+    return { t, cx, cz, larg, prof, az: (R.pretasEmbaixo ? Math.PI : 0) + giro, el: 1.02 + 0.12 * (Math.max(larg, prof) - 6.4) / 2.8 };
+  }
   const larg = Math.min(9.2, Math.max(show ? 4.8 : 6, x1 - x0 + (show ? 2 : 2.6))), prof = Math.min(9.2, Math.max(show ? 3.8 : 4.6, z1 - z0 + (show ? 1.9 : 2.4)));
   let cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   const sobra = Math.max(0, 4.6 - larg / 2);
@@ -404,7 +429,8 @@ function planejaCamera() {
   const ocupadas = tab => tab.map((p, i) => p ? i : -1).filter(i => i >= 0);
   tomadas = [];
   const inicio = enquadra(ocupadas(R.inicial), -10, 0) || enquadra([0, 63], -10, 0);
-  inicio.larg = 8.4; inicio.prof = 9.2; inicio.el = 1.05; inicio.cx = inicio.cz = 0; tomadas.push(inicio);
+  const elCheio = R.visual === 'nitido' ? 1.2 : 1.05;
+  inicio.larg = 8.4; inicio.prof = 9.2; inicio.el = elCheio; inicio.cx = inicio.cz = 0; tomadas.push(inicio);
   let perto = false;
   R.eventos.forEach(ev => {
     let casas = null;
@@ -418,13 +444,16 @@ function planejaCamera() {
     if (!casas) return;
     const nova = enquadra(casas, ev.t, tomadas.length), ult = tomadas[tomadas.length - 1];
     if (!nova) return;
-    if (ev.tipo === 'posicao') { nova.larg = 8.4; nova.prof = 9.2; nova.el = 1.05; nova.cx = nova.cz = 0; }
+    // visual "nítido": o tabuleiro inteiro sempre à vista (o público precisa ver tudo); só o [zoom] chega perto
+    if (ev.tipo === 'posicao' || (R.visual === 'nitido' && !(perto && ev.tipo === 'lance'))) { nova.larg = 8.4; nova.prof = 9.2; nova.el = elCheio; nova.cx = nova.cz = 0; nova.az = R.pretasEmbaixo ? Math.PI : 0; }
     // [zoom]: o próximo lance é visto bem de perto e mais de lado, para o golpe ficar dramático
     if (perto && ev.tipo === 'lance') {
       // perto, o que importa é a casa de chegada (e o rei em xeque): a saída pode ficar fora
       const foco = enquadra([ev.para].concat(ev.xeque != null ? [ev.xeque] : []), ev.t, tomadas.length);
       if (foco) { nova.cx = foco.cx; nova.cz = foco.cz; }
-      nova.larg = Math.min(nova.larg, 3.6); nova.prof = Math.min(nova.prof, 3.0); nova.el = 0.5; nova.az += 0.28; perto = false; }
+      if (R.visual === 'nitido') { nova.larg = Math.min(nova.larg, 4.6); nova.prof = Math.min(nova.prof, 4.0); nova.el = 0.78; nova.az += 0.14; }
+      else { nova.larg = Math.min(nova.larg, 3.6); nova.prof = Math.min(nova.prof, 3.0); nova.el = 0.5; nova.az += 0.28; }
+      perto = false; }
     // se o novo enquadramento é quase o mesmo, a câmera fica onde está
     if (Math.hypot(nova.cx - ult.cx, nova.cz - ult.cz) < 0.7 && Math.abs(nova.larg - ult.larg) < 0.9 && Math.abs(nova.prof - ult.prof) < 0.9) return;
     // uma tomada nova logo depois de outra espera a anterior terminar
@@ -443,8 +472,9 @@ function cameraEm(t) {
 // A faixa da tela onde o tabuleiro deve caber: entre a legenda e o rodapé.
 // (dentro da zona segura dos Reels: x 80–940, y 250–1480; na edição "show", acima do lance escrito)
 const QUADRO = { x0: 80, x1: 940, y0: 590, y1: 1410 };
-const quadroY1 = () => R && R.avatar === 'reel' ? 1110 : R && R.edicao === 'show' ? 1310 : QUADRO.y1;
-const quadroY0 = () => R && R.avatar === 'reel' ? 420 : QUADRO.y0;   // nos Reels com o avatar, o tabuleiro sobe
+// visual "nítido" sem o avatar: o tabuleiro ocupa mais altura (logo abaixo do texto animado até o lance escrito)
+const quadroY1 = () => R && R.avatar === 'reel' ? 1110 : R && R.visual === 'nitido' && R.edicao === 'show' ? 1395 : R && R.edicao === 'show' ? 1310 : QUADRO.y1;
+const quadroY0 = () => R && R.avatar === 'reel' ? 420 : R && R.visual === 'nitido' && R.edicao === 'show' ? 455 : QUADRO.y0;   // nos Reels com o avatar, o tabuleiro sobe
 function poeCamera(c) {
   const alvo = new THREE.Vector3(c.cx, TOPO, c.cz);
   const dir = new THREE.Vector3(Math.sin(c.az) * Math.cos(c.el), Math.sin(c.el), Math.cos(c.az) * Math.cos(c.el));
@@ -477,7 +507,7 @@ function poeCamera(c) {
 function estado(t) {
   let tab = R.inicial, veio = -1, foi = -1, setas = [], marcas = [], andando = null, novas = null;
   let xeque = null, captura = null, faixa = null, cartaz = null, cartazSai = null, mao = null;
-  let nota = null, nNota = 0, etiquetas = [], flash = null, treme = null, tela = null, telaSai = null;
+  let contagem = null, nota = null, nNota = 0, etiquetas = [], flash = null, treme = null, tela = null, telaSai = null;
   const show = R.edicao === 'show';
   const fechaTela = q => { if (tela) { telaSai = { tl: tela, t0: q }; tela = null; } };
   const maoSai = (q) => { if (mao && mao.sai == null) mao.sai = q; };
@@ -504,6 +534,7 @@ function estado(t) {
     else if (ev.tipo === 'etiqueta') etiquetas.push({ casa: ev.casa, texto: ev.texto, cor: ev.cor, t0: ev.t });
     else if (ev.tipo === 'flash') flash = { cor: ev.cor, t0: ev.t, forte: 0.7 };
     else if (ev.tipo === 'treme') treme = { t0: ev.t, forca: 1 };
+    else if (ev.tipo === 'contagem') contagem = { total: +ev.partes[0] || 5, texto: ev.partes[1] || '', t0: ev.t };
     else if (ev.tipo === 'tela') { fechaTela(ev.t); tela = { modelo: ev.modelo, partes: ev.partes, t0: ev.t }; }
     else if (ev.tipo === 'mao') mao = { casa: ev.casa, t0: ev.t, peca: ev.tabuleiro[ev.casa] || '' };
     else if (ev.tipo === 'limpa') { setas = []; marcas = []; etiquetas = []; fechaTela(ev.t); maoSai(ev.t); if (cartaz) { cartazSai = { c: cartaz, t0: ev.t }; cartaz = null; } }
@@ -603,8 +634,15 @@ function estado(t) {
       d2: tela.modelo === 'cronometro' ? n3(Math.min(30, Math.floor((t - tela.t0) * 10) / 10)) : tela.modelo === 'versus' ? n3(Math.min(2.6, t - tela.t0)) : 0 };
     else if (telaSai && t - telaSai.t0 < 0.22) tl = { modelo: telaSai.tl.modelo, partes: telaSai.tl.partes, t0: telaSai.tl.t0, d: 2.4, o: n3(1 - (t - telaSai.t0) / 0.22), sai: 1 };
   }
+  // [contagem 5 | Ache o mate!]: o relógio pequeno no alto (o tabuleiro continua à vista)
+  let ct = null;
+  if (contagem && t >= contagem.t0 && t - contagem.t0 < contagem.total + 0.7) {
+    const d = t - contagem.t0, falta = Math.max(0, contagem.total - Math.floor(d * 10) / 10);
+    ct = { texto: contagem.texto, total: contagem.total, falta: n3(falta), o: n3(Math.min(1, d / 0.2, (contagem.total + 0.7 - d) / 0.25)) };
+  }
+  if (ct) man = null;
   return {
-    man, nota: nt, etq, flash: fl, treme: tr, tela: tl,
+    ct, man, nota: nt, etq, flash: fl, treme: tr, tela: tl,
     cam: cameraEm(t), pecas, veio, foi, expl, brilho, faixa: fx, cartaz: cz, leg, mao: maoAgora,
     setas: setas.map(s => ({ de: s.de, para: s.para, cor: s.cor, p: n3(suave(Math.min(1, (t - s.t0) / DUR_SETA))) })),
     marcas: marcas.map(m => ({ casa: m.casa, cor: m.cor, o: n3(Math.min(1, (t - m.t0) / DUR_MARCA)) }))
@@ -848,6 +886,16 @@ function desenhaShow(e) {
   elFlash.hidden = !e.flash;
   if (e.flash) elFlash.style.background = 'radial-gradient(circle at 50% 55%,rgba(' + COR_FLASH[e.flash.cor] + ',' + e.flash.o + '),rgba(' + COR_FLASH[e.flash.cor] + ',' + n3(e.flash.o * 0.45) + ') 70%)';
   document.getElementById('cena3d').style.transform = e.treme ? 'translate(' + e.treme.x + 'px,' + e.treme.y + 'px)' : '';
+  const elCt = document.getElementById('contagem');
+  elCt.hidden = !e.ct;
+  if (e.ct) {
+    elCt.style.opacity = e.ct.o;
+    elCt.querySelector('.c-num').textContent = e.ct.falta > 0 ? Math.ceil(e.ct.falta) : '!';
+    elCt.querySelector('.c-txt').textContent = e.ct.texto;
+    const anel = elCt.querySelector('.c-anel');
+    anel.setAttribute('stroke-dasharray', n3(100 * e.ct.falta / e.ct.total) + ' 100');
+    anel.setAttribute('stroke', e.ct.falta < 1.5 ? '#ff4f78' : '#ffd36b');
+  }
   elTela.hidden = !e.tela;
   if (e.tela) {
     const chaveTela = e.tela.t0 + e.tela.modelo;
@@ -876,6 +924,12 @@ async function prepara(roteiro) {
     const ct = document.getElementById('capaTitulo');
     ct.textContent = R.gancho || R.titulo;
     ct.classList.toggle('longa', (R.gancho || R.titulo).length > 22);
+  }
+  if (R.visual === 'nitido') {
+    // casas mais claras e peças pretas mais escuras: mais contraste peça × casa
+    mClara.color.setHex(0xf6f3ff); mEscura.color.setHex(0xa596f7);
+    MAT.b.color.setHex(0x1b1450); MAT.b.roughness = 0.38;
+    document.getElementById('palco').classList.add('nitido');
   }
   elLegenda.hidden = !R.legenda;
   await document.fonts.load('700 84px "Chakra Petch"');

@@ -82,6 +82,8 @@ Cabeçalho (tudo opcional):
 | `legenda: nao` | tira a legenda |
 | `voz: CODIGO` | a voz da ElevenLabs para esta lição |
 | `estilo: 3d` | tabuleiro e peças em 3D, com a câmera acompanhando os lances (sem esta linha, sai o 2D) |
+| `velocidade: 1.3` | a voz gravada sai 1,3× mais rápida, sem mudar o tom (rubberband do ffmpeg); a gravação original fica ao lado como `NOME.cru.mp3` |
+| `visual: nitido` | 3D de leitura fácil: casas mais claras, peças pretas mais escuras, contorno em todas as peças, câmera mais alta e o tabuleiro **inteiro** sempre à vista (só o `[zoom]` chega perto). Feito para puzzles e armadilhas |
 
 Depois do `---` vem a fala. Cada ordem entre colchetes acontece **quando começa a palavra
 que vem logo depois dela**:
@@ -157,7 +159,9 @@ E estas ordens (só no 3D):
 | `[tela lista Item ✓ \| Item ✗ \| Item ?]` | lista que entra item por item |
 | `[tela frase linha pequena \| LINHA GRANDE]` | uma frase de impacto em tela cheia |
 
-| `[tela cronometro 5 \| Ache o lance!]` | contagem regressiva (para desafios) |
+| `[tela cronometro 5 \| Ache o lance!]` | contagem regressiva (para desafios), em tela cheia |
+| `[contagem 5 \| Ache o mate!]` | contagem pequena no alto, **com o tabuleiro à vista** (para puzzles) |
+| `[pausa 5]` | abre 5 s de silêncio na voz antes da palavra seguinte (as ordens antes dela, na mesma palavra, acontecem no começo do silêncio): `[contagem 5 \| Ache o mate!] [pausa 5] Tempo!` |
 | `[tela icone trofeu \| Título \| subtítulo]` | uma ilustração de `videos/icones/` (relogio, trofeu, celular, apito, livro, lampada, alvo) |
 | `[tela versus FEN lance \| Iniciante \| FEN lance \| Mestre]` | dois tabuleirinhos lado a lado: o lance errado (vermelho) e o certo (verde) |
 | `[tela celular pasta/gravacao \| 4]` | um celular grande na tela, tocando uma gravação de tela (mp4 vertical) a partir do segundo 4; o caminho é relativo à pasta das lições. Fica até o próximo lance, `[esconde]`, `[limpa]`, posição ou tela |

@@ -136,6 +136,13 @@ function leOrdem(texto, onde) {
     const modelo = chave(partes[1] || '');
     if (!/^(numero|alerta|carimbo|medidor|lista|frase|cronometro|icone|versus|celular)$/.test(modelo)) throw new Error(onde + ': as telas são numero, alerta, carimbo, medidor, lista, frase, cronometro, icone, versus e celular');
     acoes.push({ tipo: 'tela', modelo: modelo, partes: resto2 });
+  } else if (nome === 'pausa') {                        // [pausa 5]: silêncio de 5 s na voz antes da palavra seguinte
+    const seg = parseFloat(String(resto[0] || '').replace(',', '.'));
+    if (!(seg > 0 && seg <= 15)) throw new Error(onde + ': diga quantos segundos de pausa (ex.: [pausa 5])');
+    acoes.push({ tipo: 'pausa', seg: seg });
+  } else if (nome === 'contagem') {                     // [contagem 5 | Ache o mate!]: contagem no alto, com o tabuleiro à vista
+    const pp = partes.slice(1).join(' ').split('|').map(x => x.trim());
+    acoes.push({ tipo: 'contagem', partes: [String(parseInt(pp[0]) || 5), pp[1] || ''] });
   } else if (nome === 'avatar') {                       // [avatar surpreso]: a pose do professor no canto
     if (!resto.length) throw new Error(onde + ': diga a pose do avatar (ex.: [avatar surpreso])');
     acoes.push({ tipo: 'avatar', pose: chave(resto[0]) });
@@ -143,7 +150,7 @@ function leOrdem(texto, onde) {
     semCor.forEach(p => { if (!ehCasa(p)) throw new Error(onde + ': "' + p + '" não é uma casa'); });
     acoes.push({ tipo: 'tira', casas: semCor.map(indice) });
   } else {
-    throw new Error(onde + ': não conheço a ordem [' + texto + ']. As ordens são: lance, seta, marca, limpa, posicao, poe, tira, mostra, esconde, texto, visao, mao, nota, etiqueta, flash, treme, tela, zoom, avatar.');
+    throw new Error(onde + ': não conheço a ordem [' + texto + ']. As ordens são: lance, seta, marca, limpa, posicao, poe, tira, mostra, esconde, texto, visao, mao, nota, etiqueta, flash, treme, tela, contagem, pausa, zoom, avatar.');
   }
   acoes.forEach(a => { a.aos = aos; });
   return acoes;
@@ -159,7 +166,7 @@ function le(texto, nomeArquivo) {
     if (l === '' && !Object.keys(cab).length) continue;
     if (/^-{3,}$/.test(l)) { i++; break; }
     const m = l.match(/^([A-Za-zÀ-ÿ]+)\s*:\s*(.*)$/);
-    if (!m || !/^(licao|titulo|posicao|pecas|lado|legenda|voz|estilo|edicao|musica|serie|avatar|gancho)$/.test(chave(m[1]))) break;
+    if (!m || !/^(licao|titulo|posicao|pecas|lado|legenda|voz|estilo|edicao|musica|serie|avatar|gancho|velocidade|visual)$/.test(chave(m[1]))) break;
     cab[chave(m[1])] = m[2].trim();
   }
   const onde = nomeArquivo || 'lição';
@@ -201,6 +208,8 @@ function le(texto, nomeArquivo) {
     legenda: !/^(nao|n|off|0)$/.test(chave(cab.legenda || 'sim')),
     edicao: chave(cab.edicao || ''), musica: chave(cab.musica || ''), serie: cab.serie || '', gancho: cab.gancho || '',
     avatar: chave(cab.avatar || '') === 'reel' ? 'reel' : (!!cab.avatar && !/^(nao|n|off|0)$/.test(chave(cab.avatar))),
+    // velocidade: 1.3 -> a voz gravada é acelerada (sem mudar o tom); visual: nitido -> tabuleiro de leitura fácil
+    velocidade: parseFloat(String(cab.velocidade || '').replace(',', '.')) || 0, visual: chave(cab.visual || ''),
     casas: casas, palavras: palavras, ordens: ordens,
     fala: palavras.map(p => p.voz || p.texto).join(' ')
   };
@@ -325,7 +334,7 @@ function roteiro(licao, tempos, duracao) {
     else if (a.tipo === 'seta') { ev.setas = a.setas; ev.cor = a.cor; ultimo = ev.t; }
     else if (a.tipo === 'marca') { ev.casas = a.casas; ev.cor = a.cor; ultimo = ev.t; }
     else if (a.tipo === 'mao') { ev.casa = a.casa; ultimo = ev.t; }
-    else if (/^(nota|etiqueta|flash|treme|tela|avatar)$/.test(a.tipo)) {
+    else if (/^(nota|etiqueta|flash|treme|tela|avatar|contagem)$/.test(a.tipo)) {
       ['texto', 'casa', 'cor', 'modelo', 'partes', 'pose'].forEach(k => { if (a[k] != null) ev[k] = a[k]; });
       ultimo = ev.t;
     }
@@ -365,7 +374,7 @@ function roteiro(licao, tempos, duracao) {
   const fim = Math.max(fimDaFala, ultimo, efeitos, duracao || 0);
   return {
     numero: licao.numero, titulo: licao.titulo, pretasEmbaixo: licao.pretasEmbaixo, estilo: licao.estilo,
-    legenda: licao.legenda, edicao: licao.edicao, musica: licao.musica, serie: licao.serie, gancho: licao.gancho, avatar: licao.avatar, inicial: inicial, eventos: eventos, legendas: legendas,
+    legenda: licao.legenda, edicao: licao.edicao, musica: licao.musica, serie: licao.serie, gancho: licao.gancho, avatar: licao.avatar, visual: licao.visual, inicial: inicial, eventos: eventos, legendas: legendas,
     durLance: DUR_LANCE, duracao: fim, visoes: visoes
   };
 }
