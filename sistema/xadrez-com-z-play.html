@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xadrez com Z Play 2.0 — Sistema de Gestão</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!-- Plano de aulas: a pasta aulas/ fica ao lado deste arquivo (distribua a pasta sistema/ inteira) -->
+<link rel="stylesheet" href="aulas/aulas.css">
+<script src="aulas/motor/xadrez.js"></script>
+<script src="aulas/motor/tabuleiro.js"></script>
+<script src="aulas/player.js"></script>
+<script src="aulas/serie-1.js"></script>
 <style>
 :root {
   --bg0: #0d1117;
@@ -43,7 +49,7 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg0);color:var
 .s-foot{padding:14px;border-top:1px solid var(--bdr);display:flex;flex-direction:column;gap:8px;flex-shrink:0}
 
 /* MAIN */
-#content{flex:1;margin-left:230px;min-height:100vh}
+#content{flex:1;min-width:0;margin-left:230px;min-height:100vh}
 .view{padding:28px 32px;max-width:1300px}
 .hidden{display:none!important}
 
@@ -92,7 +98,7 @@ tr.hover-row:hover td{background:var(--bg4)}
 .result-bye td{background:rgba(240,165,0,.06)!important}
 
 /* CARDS */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .tcard{background:var(--bg1);border:1px solid var(--bdr);border-radius:10px;padding:18px;cursor:pointer;transition:.2s;position:relative}
 .tcard:hover{border-color:var(--accent);background:var(--bg3);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .tcard-name{font-size:16px;font-weight:700;margin-bottom:8px;padding-right:50px}
@@ -248,7 +254,7 @@ tr.hover-row:hover td{background:var(--bg4)}
 .profile-meta{font-size:13px;color:var(--txt2)}
 
 /* STAT CARDS */
-.stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;margin-bottom:20px}
 .stat-card{background:var(--bg1);border:1px solid var(--bdr);border-radius:10px;padding:16px;text-align:center}
 .stat-card .val{font-size:28px;font-weight:700;color:var(--accent)}
 .stat-card .lbl{font-size:12px;color:var(--txt2);margin-top:4px}
@@ -557,7 +563,7 @@ tr.hover-row:hover td{background:var(--bg4)}
 /* PROFESSOR */
 .prof-card { background:var(--bg1); border:1px solid var(--bdr); border-radius:12px; padding:20px; margin-bottom:18px; }
 .prof-card h3 { margin:0 0 14px; font-size:15px; color:var(--txt1); }
-.prof-stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+.prof-stat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr)); gap:10px; }
 .prof-stat { background:var(--bg0); border:1px solid var(--bdr); border-radius:8px; padding:12px; text-align:center; }
 .prof-stat .val { font-size:28px; font-weight:800; color:var(--accent); }
 .prof-stat .lbl { font-size:11px; color:var(--txt2); margin-top:2px; }
@@ -605,7 +611,7 @@ tr.hover-row:hover td{background:var(--bg4)}
 .medal-name { font-size:14px; font-weight:700; color:#fff; margin-bottom:3px; }
 .medal-sub { font-size:11px; color:rgba(255,255,255,.75); }
 .medal-badge { display:inline-block; background:rgba(0,0,0,.25); color:rgba(255,255,255,.8); font-size:9px; border-radius:10px; padding:2px 7px; margin-top:5px; }
-.medal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:10px; }
+.medal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr)); gap:12px; margin-top:10px; }
 
 /* PAIRING TABLE */
 .pair-name { font-size:1.05em; font-weight:600; }
@@ -664,7 +670,7 @@ tr.hover-row:hover td{background:var(--bg4)}
   .s-foot{padding:8px 4px;gap:6px}
   .s-foot .btn{padding:6px 4px;font-size:0}
   .s-foot .btn::first-letter{font-size:16px}
-  .cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 }
 @media(max-width:640px){
   .mobile-header{display:flex;position:fixed;top:0;left:0;right:0;height:48px;background:var(--bg1);border-bottom:1px solid var(--bdr);align-items:center;padding:0 16px;z-index:150;font-size:15px;font-weight:700;color:var(--accent)}
@@ -710,8 +716,70 @@ tr.hover-row:hover td{background:var(--bg4)}
   .view{padding:12px 10px}
 }
 
+
+/* ===== RESPONSIVO (celular e tablet, em pé e deitado) ===== */
+.tbox{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.n-item .lbl-s{display:none}
+.prof-2col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:18px}
+.prof-2col>*,.prof-card{min-width:0}
+.rk .nm,.pod .nm,.pc-name,.plan-title,h1,h2,h3{overflow-wrap:anywhere}
+.rk>*{min-width:0}
+.plan-tools .btn{white-space:normal;text-align:left}
+@media(max-width:860px){
+  .n-item .lbl{display:none!important}
+  .n-item .lbl-s{display:block;font-size:10px;line-height:1.15;text-align:center;white-space:nowrap}
+}
+@media(max-width:640px){
+  .n-item{min-width:0;padding:7px 2px}
+  .n-item .lbl-s{font-size:9.5px}
+  .s-nav{overflow-x:visible}
+  .plan-tools,.plan-tools .finp,.plan-tools .btn{width:100%}
+  .t-hdr{flex-wrap:wrap}
+  .tabs{flex-wrap:wrap!important;overflow-x:visible!important}
+  .tab{flex-shrink:1!important}
+  .t-hdr-title,.t-hdr-title h1{min-width:0}
+}
+/* celular deitado: pouca altura — o trilho lateral rola e os modais usam a tela toda */
+@media(max-height:500px) and (orientation:landscape){
+  #sidebar{overflow-y:auto}
+  .s-logo,.s-foot{display:none!important}
+  .n-item{padding:3px 2px;min-height:0;gap:1px}
+  .n-item .ic{font-size:17px}
+  .m-box{max-height:96vh}
+}
+body.projector .pair-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,780px),1fr))}
+
+/* PLANO DE AULAS */
+.plan-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.plan-chips{display:flex;flex-wrap:wrap;gap:6px}
+.plan-chip{border:1px solid var(--bdr);background:var(--bg2);color:var(--txt1);border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.plan-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.plan-chip.off{opacity:.45;cursor:default}
+.plan-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan-tools .finp{width:auto;min-width:0;max-width:100%}
+.plan-sum{background:var(--bg1);border:1px solid var(--bdr);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.plan-sum small{display:block;color:var(--txt2);margin-top:6px}
+.plan-bar{height:8px;border-radius:99px;background:var(--bg3);overflow:hidden;margin-top:8px}
+.plan-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));border-radius:99px}
+.plan-bim{margin-bottom:20px}
+.plan-bim h3{font-size:16px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan-bim h3 span{background:var(--accent);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.plan-card{display:flex;flex-direction:column;gap:6px;background:var(--bg1);border:1px solid var(--bdr);border-radius:10px;padding:12px 14px;min-width:0}
+.plan-card.done{border-color:color-mix(in srgb,var(--ok) 60%,var(--bdr))}
+.plan-card.next{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.plan-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-ic{font-size:24px;line-height:1}
+.plan-wk{font-size:12px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:.05em}
+.plan-ok{margin-left:auto;font-size:11px;font-weight:700;color:var(--ok)}
+.plan-nx{margin-left:auto;font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase}
+.plan-title{font-weight:800;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.plan-obj{font-size:12.5px;color:var(--txt2);line-height:1.35;flex:1}
+.plan-act{display:flex;gap:6px;flex-wrap:wrap}
+.plan-act .btn{flex:1 1 auto;justify-content:center}
+
 /* AULAS E TURMAS */
-.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .lesson-card{background:var(--bg1);border:1px solid var(--bdr);border-radius:10px;padding:16px;position:relative}
 .lesson-card h3{font-size:15px;margin-bottom:6px;padding-right:70px}
 .lesson-card .meta{font-size:12px;color:var(--txt2);margin-top:5px}
@@ -793,48 +861,72 @@ td{font-size:.95em}th{font-size:.8em;color:var(--txt2)}
 .r-btn.done{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
 .round-head{display:flex;align-items:baseline;gap:14px;margin:4px 0 12px;flex-wrap:wrap}
 .round-head h2{font-size:1.6em;font-weight:800}
-.pair-list{display:flex;flex-direction:column;gap:10px}
-.pair-card{display:grid;grid-template-columns:78px 1fr auto 1fr;align-items:stretch;background:var(--bg1);border:2px solid var(--bdr);border-radius:var(--radius);overflow:hidden}
+.pair-list{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:1700px){.pair-list{grid-template-columns:1fr 1fr}}
+.pair-card{display:grid;grid-template-columns:54px minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;background:var(--bg1);border:2px solid var(--bdr);border-radius:10px;overflow:hidden;min-height:56px}
 .pair-card.pending{border-color:color-mix(in srgb,var(--warn) 55%,var(--bdr))}
 .pair-card.has-result{border-color:color-mix(in srgb,var(--ok) 55%,var(--bdr))}
 .pair-card.withdrawn{opacity:.6}
-.pair-card.is-bye{grid-template-columns:78px 1fr auto 1fr;opacity:.92}
-.pc-table{background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.8em;color:var(--txt2);font-weight:700;line-height:1.1;border-right:1px solid var(--bdr)}
-.pc-table b{font-size:2em;color:var(--txt1)}
-.pc-side{display:flex;align-items:center;gap:12px;padding:12px 16px;min-width:0}
+.pair-card.is-bye{opacity:.92}
+.pc-table{background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.62em;color:var(--txt2);font-weight:800;letter-spacing:1px;line-height:1;border-right:1px solid var(--bdr)}
+.pc-table b{font-size:2.6em;color:var(--txt1);letter-spacing:0;margin-top:2px}
+.pc-side{display:flex;align-items:center;gap:10px;padding:5px 12px;min-width:0}
 .pc-black{flex-direction:row-reverse;text-align:right}
-.pc-color{flex-shrink:0;width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1;font-family:'Segoe UI Symbol','Noto Sans Symbols 2',serif}
-.pc-color.white{background:var(--white-chip);color:var(--white-chip-ink);border:3px solid #111}
-.pc-color.black{background:var(--black-chip);color:var(--black-chip-ink);border:3px solid #fff;box-shadow:0 0 0 2px #111}
-.pc-label{font-size:.72em;font-weight:800;letter-spacing:1.5px;color:var(--txt2)}
-.pc-name{font-size:1.3em;font-weight:800;line-height:1.2;word-break:break-word}
-.pc-sub{display:block;font-size:.85em;color:var(--txt2);font-weight:600}
-.pc-delta{display:inline-block;font-weight:800;font-size:.9em;margin-top:2px}
+.pc-who{min-width:0;flex:1}
+.pc-chip{flex-shrink:0;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;font-family:'Segoe UI Symbol','Noto Sans Symbols 2',serif}
+.pc-chip.white{background:var(--white-chip);color:var(--white-chip-ink);border:2.5px solid #111}
+.pc-chip.black{background:var(--black-chip);color:var(--black-chip-ink);border:2.5px solid #fff;box-shadow:0 0 0 2px #111}
+.pc-chip.bye{background:var(--accent-soft);border:2px solid var(--accent);font-size:22px}
+.pc-tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:.8em;font-weight:900;letter-spacing:1px;line-height:1.3;vertical-align:middle}
+.pc-tag.white{background:var(--white-chip);color:var(--white-chip-ink);border:1.5px solid #111}
+.pc-tag.black{background:var(--black-chip);color:var(--black-chip-ink);border:1.5px solid var(--bdr2)}
+.pc-tag.bye{background:var(--accent-soft);color:var(--txt1);border:1.5px solid var(--accent)}
+.pc-name{font-size:1.2em;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.pc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:1px}
+.pc-black .pc-top{justify-content:flex-end}
+.pc-sub{font-size:.8em;color:var(--txt2);font-weight:600;white-space:nowrap}
+.pc-delta{font-weight:800;margin-left:6px}
 .pc-delta.up{color:var(--ok)}.pc-delta.dn{color:var(--err)}
-.pc-side.win{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.pc-side.win{background:color-mix(in srgb,var(--ok) 15%,transparent)}
 .pc-side.win .pc-name::after{content:' 🏆';font-size:.8em}
-.pc-side.lose{opacity:.7}
+.pc-side.lose .pc-name,.pc-side.lose .pc-sub{opacity:.6}
 .pc-side.draw{background:color-mix(in srgb,var(--info) 10%,transparent)}
-.pc-result{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 12px;border-left:1px solid var(--bdr);border-right:1px solid var(--bdr);background:var(--bg2);min-width:220px}
-.res-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.res-btn{min-width:62px;min-height:46px;padding:6px 10px;border-radius:10px;border:2px solid var(--bdr2);background:var(--bg1);color:var(--txt1);font-size:1.1em;font-weight:800;cursor:pointer;font-family:inherit}
+.pc-result{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;border-left:1px solid var(--bdr);border-right:1px solid var(--bdr);background:var(--bg2)}
+.res-btns{display:flex;gap:4px;align-items:center;justify-content:center}
+.res-btn{min-width:50px;min-height:40px;padding:4px 8px;border-radius:8px;border:2px solid var(--bdr2);background:var(--bg1);color:var(--txt1);font-size:1.05em;font-weight:800;cursor:pointer;font-family:inherit}
 .res-btn:hover{border-color:var(--accent)}
 .res-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.res-more{min-height:36px;border-radius:8px;border:1.5px solid var(--bdr2);background:var(--bg1);color:var(--txt2);font-family:inherit;font-weight:700;font-size:.85em;padding:4px 6px;cursor:pointer}
+.res-more{width:62px;min-height:40px;border-radius:8px;border:1.5px solid var(--bdr2);background:var(--bg1);color:var(--txt2);font-family:inherit;font-weight:700;font-size:.8em;padding:2px 4px;cursor:pointer}
 .res-more.on{border-color:var(--accent);color:var(--txt1);background:var(--accent-soft)}
+.pc-res-txt{display:none;min-width:96px;text-align:center;font-size:1.35em;font-weight:900;white-space:nowrap}
+.pc-res-txt.wait{color:var(--txt3,var(--txt2));font-size:1.1em}
+.pair-list:not(.editable) .pc-res-txt{display:block}
+.pair-list:not(.editable) .res-btns{display:none}
+.pc-bye-note{font-weight:800;font-size:1em;white-space:nowrap}
 @media(max-width:900px){
-  .pair-card,.pair-card.is-bye{grid-template-columns:56px 1fr}
-  .pc-result{grid-column:1/-1;order:3;border:none;border-top:1px solid var(--bdr);min-width:0}
+  .pair-card{grid-template-columns:46px minmax(0,1fr)}
+  .pc-result{grid-column:1/-1;order:3;border:none;border-top:1px solid var(--bdr)}
   .pc-black{grid-column:2;flex-direction:row;text-align:left}
   .pc-table{grid-row:span 2}
 }
-/* modo projetor: tela cheia, letras enormes */
 body.projector #sidebar,body.projector .mobile-header,body.projector .tabs,body.projector .t-hdr-right,body.projector .alert{display:none!important}
 body.projector #content{margin-left:0}
-body.projector .view{max-width:none;padding:18px 26px}
-body.projector{--fs:22px}
-body.projector .pc-color{width:64px;height:64px;font-size:44px}
-body.projector .pc-name{font-size:1.45em}
+body.projector .view{max-width:none;padding:12px 20px}
+body.projector{--fs:20px}
+body.projector .pair-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,780px),1fr));gap:6px 14px}
+body.projector .pair-list .pc-res-txt{display:block}
+body.projector .pair-list .res-btns,body.projector .btn-cancel-game{display:none}
+body.projector .pc-tag{font-size:.85em}
+body.projector .pc-chip{width:42px;height:42px;font-size:32px}
+body.projector .pc-name{font-size:1.3em}
+body.projector .pc-sub{font-size:.7em}
+body.projector .pc-res-txt{min-width:80px}
+body.projector .pc-side{padding:4px 10px;gap:8px}
+body.projector .pair-card{min-height:60px}
+body.projector .pair-toolbar{margin-bottom:6px}
+body.projector .round-head{margin:0 0 6px}
+body.projector .t-hdr .badge,body.projector .btn-outline-err{display:none}
+body.projector .round-head h2{font-size:1.3em}
 
 /* ---------- CLASSIFICAÇÃO ---------- */
 table.standings .pts-cell,table.cross .pts-cell{font-size:1.25em;font-weight:800;color:var(--accent)}
@@ -867,7 +959,7 @@ table.cross .x-cell{font-weight:700}
 .pod .nm{font-size:1.15em;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.25);line-height:1.2}
 .pod .sub{font-size:.8em;opacity:.95;margin-top:2px}
 .pod .rt{display:inline-block;margin-top:8px;background:rgba(0,0,0,.28);border-radius:999px;padding:4px 14px;font-size:1.35em;font-weight:900}
-.rank-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:18px}
+.rank-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-bottom:18px}
 .hl{background:var(--bg1);border:2px solid var(--bdr);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer}
 .hl .ic{font-size:30px}.hl .t{font-size:.75em;font-weight:800;letter-spacing:.6px;color:var(--txt2);text-transform:uppercase}
 .hl .v{font-weight:800;font-size:1.05em}
@@ -886,8 +978,8 @@ table.cross .x-cell{font-weight:700}
 @media(max-width:700px){.podium{grid-template-columns:1fr;}.pod-1{order:-1}.rk{grid-template-columns:40px 42px 1fr auto}.rk .stats{display:none}}
 
 /* ---------- CONQUISTAS: cards quadrados, menores, ícone grande ---------- */
-.ach-grid{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:12px}
-.ach-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important}
+.ach-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,122px),1fr))!important;gap:12px}
+.ach-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr))!important}
 .ach-card{aspect-ratio:1/1;min-height:0;padding:18px 8px 10px;border-radius:16px;justify-content:center;gap:3px;border-width:2px;border-style:solid}
 .ach-card.achievement-unlocked{padding-bottom:24px}
 .ach-card>*{flex-shrink:0}
@@ -918,7 +1010,7 @@ html[data-theme="claro"] .next-ach-card .nac-title,html[data-theme="claro"] .nex
 .swatches{display:flex;gap:10px;flex-wrap:wrap}
 .swatch{width:46px;height:46px;border-radius:12px;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .swatch.on{border-color:var(--txt1)}
-.opt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.opt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
 .opt-card{border:2px solid var(--bdr);border-radius:12px;padding:12px;cursor:pointer;background:var(--bg2)}
 .opt-card.on{border-color:var(--accent);background:var(--accent-soft)}
 .opt-card .ttl{font-weight:800}.opt-card .dsc{font-size:.82em;color:var(--txt2)}
@@ -2429,22 +2521,22 @@ function navigate(view, arg, tab) {
 function renderSidebar() {
   const pendingCount = (ST.pendingGames || []).length;
   const navItems = [
-    { id: 'nav-players',     view: 'players',     icon: '👥', label: 'Jogadores' },
+    { id: 'nav-players',     view: 'players',     icon: '👥', label: 'Jogadores', short: 'Alunos' },
     { id: 'nav-tournaments', view: 'tournaments',  icon: '🏆', label: 'Torneios' },
     { id: 'nav-ranking',     view: 'ranking',      icon: '🏅', label: 'Ranking' },
     { id: 'nav-casual',      view: 'casual',       icon: '♟️', label: 'Partidas',
       badge: pendingCount > 0 ? `<span class="badge b-warn" style="margin-left:4px;font-size:11px">${pendingCount}</span>` : '' },
     { id: 'nav-lessons',     view: 'lessons',      icon: '📚', label: 'Aulas' },
     { id: 'nav-classes',     view: 'classes',      icon: '🏫', label: 'Turmas' },
-    { id: 'nav-professor',   view: 'professor',    icon: '🎓', label: 'Professor' },
-    { id: 'nav-settings',    view: 'settings',     icon: '⚙️', label: 'Configurações' },
+    { id: 'nav-professor',   view: 'professor',    icon: '🎓', label: 'Professor', short: 'Painel' },
+    { id: 'nav-settings',    view: 'settings',     icon: '⚙️', label: 'Configurações', short: 'Ajustes' },
   ];
   const activeView = ST.view === 'tournament' ? 'tournaments' : ST.view === 'profile' ? 'players' : ST.view;
   const nav = document.getElementById('s-nav-container');
   if (nav) {
     nav.innerHTML = navItems.map(item =>
       `<div class="n-item ${activeView === item.view ? 'active' : ''}" id="${item.id}" onclick="navigate('${item.view}')">
-        <span class="ic">${item.icon}</span>${esc(item.label)}${item.badge || ''}
+        <span class="ic">${item.icon}</span><span class="lbl">${esc(item.label)}</span><span class="lbl-s">${esc(item.short || item.label)}</span>${item.badge || ''}
        </div>`
     ).join('');
   }
@@ -3644,7 +3736,7 @@ function renderProfessorView() {
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
+    <div class="prof-2col">
       <div class="prof-card" style="margin-bottom:0">
         <h3>🏆 Top ${Math.min(topWinsLimit, byWinsAll.length)} — Mais Vitórias <span style="font-size:12px;font-weight:400;color:var(--txt3)">(${esc(topSchoolLabel)})</span></h3>
         ${rankList(byWins, 0, p => calcPlayerStats(p).w + ' vitória' + (calcPlayerStats(p).w !== 1 ? 's' : ''))}
@@ -3657,7 +3749,7 @@ function renderProfessorView() {
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
+    <div class="prof-2col">
       <div class="prof-card" style="margin-bottom:0">
         <h3>🎮 Top ${Math.min(topPlayedLimit, byPlayedAll.length)} — Mais Partidas Jogadas <span style="font-size:12px;font-weight:400;color:var(--txt3)">(${esc(topSchoolLabel)})</span></h3>
         ${rankList(byPlayed, 0, p => p.totalGames + ' partida' + (p.totalGames !== 1 ? 's' : ''))}
@@ -5505,13 +5597,13 @@ function renderPairingTab(t) {
         const bTp = isByeRow(p) ? null : t.players.find(tp => tp.id === p.blackId);
         const nameOf = tp => !tp ? '?' : (tp.globalPlayerId
           ? `<span class="nome-clicavel" onclick="navigate('profile','${tp.globalPlayerId}')">${esc(tp.name)}</span>` : esc(tp.name));
-        const sub = tp => tp ? `<span class="pc-sub">${fmtPts(ptsBefore[tp.id] || 0)} pts · ${effRating(tp, t)}${tp.class ? ' · ' + esc(tp.class) : ''}</span>` : '';
+        const sub = (tp, extra = '') => tp ? `<span class="pc-sub">${fmtPts(ptsBefore[tp.id] || 0)} pts · ${effRating(tp, t)}${extra}</span>` : '';
         if (isByeRow(p)) {
           const isFolga = p.result === 'FOLGA';
           return `<div class="pair-card is-bye">
-            <div class="pc-table">${isFolga ? 'FOLGA' : 'BYE'}</div>
-            <div class="pc-side pc-white"><span class="pc-color">${isFolga ? '😴' : '⭐'}</span><div><div class="pc-name">${nameOf(wTp)}</div>${sub(wTp)}</div></div>
-            <div class="pc-result"><span class="badge b-gold" style="font-size:15px">${isFolga ? 'Sem adversário · 0 pt' : 'Bye · +' + fmtPts(byePoints(t)) + ' pt'}</span></div>
+            <div class="pc-table">${isFolga ? 'FOLGA' : 'BYE'}<b>–</b></div>
+            <div class="pc-side pc-white"><span class="pc-chip bye">${isFolga ? '😴' : '⭐'}</span><div class="pc-who"><div class="pc-top"><span class="pc-tag bye">${isFolga ? 'FOLGA' : 'BYE'}</span>${sub(wTp)}</div><div class="pc-name">${nameOf(wTp)}</div></div></div>
+            <div class="pc-result"><span class="pc-bye-note">${isFolga ? 'sem jogo · 0 pt' : '+' + fmtPts(byePoints(t)) + ' pt'}</span></div>
             <div class="pc-side pc-black"></div>
           </div>`;
         }
@@ -5521,27 +5613,28 @@ function renderPairingTab(t) {
         const btns = editable ? `<div class="res-btns">
             ${RESULT_BTNS.map(b => `<button class="res-btn ${p.result === b.v ? 'on' : ''}" title="${b.title}" onclick="setResult('${t.id}',${round.number},${idx},'${p.result === b.v ? '' : b.v}')">${b.label}</button>`).join('')}
             <select class="res-more ${isForfeit(p.result) ? 'on' : ''}" title="W.O. (ausência)" onchange="setResult('${t.id}',${round.number},${idx},this.value)">
-              <option value="" ${!isForfeit(p.result) ? 'selected' : ''}>W.O.…</option>
+              <option value="" ${!isForfeit(p.result) ? 'selected' : ''}>W.O.</option>
               <option value="WO-W" ${p.result === 'WO-W' ? 'selected' : ''}>Brancas vencem por W.O.</option>
               <option value="WO-B" ${p.result === 'WO-B' ? 'selected' : ''}>Pretas vencem por W.O.</option>
               <option value="WO-0" ${p.result === 'WO-0' ? 'selected' : ''}>Os dois faltaram (0–0)</option>
             </select>
-          </div>` : `<span class="badge ${p.result ? 'b-gold' : 'b-done'}" style="font-size:16px">${p.result ? resultLabel(p.result) : 'Sem resultado'}</span>`;
+          </div>` : '';
         let cancelBtn = '';
         if (p.result && editable && p.resultSetAt && isCancelable(p.resultSetAt)) {
           cancelBtn = `<button class="btn-cancel-game" title="Anular resultado" onclick="showCancelGameModal(null,'tournament','${t.id}',${round.number},${idx})">🚫</button>`;
         }
         const winSide = p.result === '1-0' || p.result === 'WO-W' ? 'W' : p.result === '0-1' || p.result === 'WO-B' ? 'B' : p.result === '½-½' ? 'D' : '';
+        const resTxt = p.result ? `<span class="pc-res-txt">${resultLabel(p.result)}</span>` : `<span class="pc-res-txt wait">⏳</span>`;
         return `<div class="pair-card ${p.result ? 'has-result' : 'pending'} ${withdrawn ? 'withdrawn' : ''}">
-          <div class="pc-table">Mesa<br><b>${p.table}</b></div>
+          <div class="pc-table">MESA<b>${p.table}</b></div>
           <div class="pc-side pc-white ${winSide === 'W' ? 'win' : winSide === 'B' ? 'lose' : winSide === 'D' ? 'draw' : ''}">
-            <span class="pc-color white" title="Brancas">♔</span>
-            <div><div class="pc-label">BRANCAS</div><div class="pc-name">${nameOf(wTp)}</div>${sub(wTp)}${delta(dW)}</div>
+            <span class="pc-chip white" title="Brancas">♔</span>
+            <div class="pc-who"><div class="pc-top"><span class="pc-tag white">BRANCAS</span>${sub(wTp, delta(dW))}</div><div class="pc-name">${nameOf(wTp)}</div></div>
           </div>
-          <div class="pc-result">${btns}${cancelBtn}${withdrawn && !p.result ? '<div class="txt-d" style="font-size:12px">jogador retirado</div>' : ''}</div>
+          <div class="pc-result">${btns}${resTxt}${cancelBtn}${withdrawn && !p.result ? '<div class="txt-d" style="font-size:11px">retirado</div>' : ''}</div>
           <div class="pc-side pc-black ${winSide === 'B' ? 'win' : winSide === 'W' ? 'lose' : winSide === 'D' ? 'draw' : ''}">
-            <span class="pc-color black" title="Pretas">♚</span>
-            <div><div class="pc-label">PRETAS</div><div class="pc-name">${nameOf(bTp)}</div>${sub(bTp)}${delta(dB)}</div>
+            <span class="pc-chip black" title="Pretas">♚</span>
+            <div class="pc-who"><div class="pc-top">${sub(bTp, delta(dB))}<span class="pc-tag black">PRETAS</span></div><div class="pc-name">${nameOf(bTp)}</div></div>
           </div>
         </div>`;
       }).join('');
@@ -5552,7 +5645,7 @@ function renderPairingTab(t) {
         <h2>Rodada ${round.number}</h2>
         <span class="${missing ? 'txt-warn' : 'txt-ok'}" style="font-weight:700">${missing ? `⏳ ${missing} resultado(s) faltando` : '✓ Rodada completa'}</span>
       </div>
-      <div class="pair-list" id="pair-list">${cards}</div>`;
+      <div class="pair-list ${editable ? 'editable' : ''}" id="pair-list">${cards}</div>`;
   }
 
   const prog = tournamentProgress(t);
@@ -7941,166 +8034,184 @@ function importBackup(input) {
 /* ================================================================
    EMITIR RELATÓRIO
    ================================================================ */
-function printStandings(tid) {
-  const t = getTournament(tid);
-  if (!t) return;
-  const standings = calcStandings(t);
-  if (standings.length === 0) { toast('Nenhum resultado para imprimir.', 'warn'); return; }
+/* ================================================================
+   IMPRESSÃO A4 — base comum a todos os relatórios
+   fit: 'one'  → reduz o conteúdo até caber em 1 folha (emparceiramento)
+        'auto' → se passar só um pouco de 1 folha, reduz; se for longo, quebra em páginas
+================================================================ */
+const PRINT_BASE_CSS = `
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#e9e9e9}
+  body{font-family:'Segoe UI',Roboto,Arial,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{width:194mm;margin:12px auto;background:#fff;padding:0;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .sheet.land{width:281mm}
+  .pg{padding:0}
+  .ph{display:flex;align-items:center;gap:10px;border-bottom:2.5px solid #111;padding-bottom:5px;margin-bottom:7px}
+  .ph .lg{font-weight:900;font-size:10pt;color:#8a6500;white-space:nowrap}
+  .ph .tt{flex:1;text-align:center;line-height:1.15}
+  .ph .tt b{display:block;font-size:17pt;font-weight:900}
+  .ph .tt span{font-size:10.5pt;color:#333;font-weight:600}
+  .ph .dt{font-size:8.5pt;color:#555;text-align:right;white-space:nowrap}
+  table{width:100%;border-collapse:collapse}
+  th{background:#222;color:#fff;font-weight:800;font-size:9pt;padding:4px 6px;text-align:left;letter-spacing:.3px}
+  td{padding:4px 6px;border-bottom:1px solid #ccc;font-size:10.5pt;vertical-align:middle}
+  tbody tr:nth-child(even) td{background:#f3f3f3}
+  .c{text-align:center}.r{text-align:right}.b{font-weight:800}.m{color:#555;font-size:.85em}
+  .ft{margin-top:6px;font-size:7.5pt;color:#666;display:flex;justify-content:space-between;gap:10px}
+  .legend{margin-top:5px;font-size:8pt;color:#333}
+  .tb{position:fixed;top:0;left:0;right:0;background:#1f2430;color:#fff;padding:8px 14px;display:flex;gap:14px;align-items:center;font-size:13px;z-index:9;flex-wrap:wrap}
+  .tb button{background:#e0a800;color:#111;border:none;border-radius:6px;padding:7px 16px;font-weight:800;font-size:14px;cursor:pointer}
+  .tb label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .tb .hint{opacity:.75;font-size:12px}
+  body{padding-top:48px}
+  .pbreak{break-before:page;page-break-before:always}
+  .hide{display:none!important}
+  @media print{
+    html,body{background:#fff;padding:0}
+    .tb{display:none!important}
+    .sheet{margin:0;box-shadow:none;overflow:hidden;width:194mm!important}
+    .sheet.land{width:281mm!important}
+    @page{size:A4 portrait;margin:8mm}
+    tr{break-inside:avoid}
+    thead{display:table-header-group}
+  }`;
 
-  const today = new Date().toLocaleDateString('pt-BR');
-  const sysLabel = (SYSTEM_LABELS[t.system] || '').replace(/^\S+\s/, '');
-  const roundsPlayed = t.rounds.filter(r => r.pairings.some(p => p.result && p.result !== 'FOLGA' && p.result !== 'BYE')).length;
-  const tbs = tournamentTiebreaks(t);
-  const medalEmoji = pos => pos===1?'🥇':pos===2?'🥈':pos===3?'🥉':'';
-  const thead = `<tr><th style="text-align:center;width:50px">Pos.</th><th>Nome</th><th>Turma</th><th style="text-align:center">Pts</th>${tbs.map(c => `<th style="text-align:center" title="${esc(TB_DEFS[c].label)}">${TB_DEFS[c].short}</th>`).join('')}<th style="text-align:center">V/E/D</th><th style="text-align:center">Rating</th></tr>`;
-  const rows = standings.map(s => {
-    const pos = s.rank;
-    const posCell = (medalEmoji(pos) || pos) + (s.sharedRank ? '=' : '');
-    const topStyle = pos <= 3 ? 'font-weight:700;' : '';
-    const bgStyle = pos === 1 ? 'background:#fffde7;' : pos === 2 ? 'background:#f5f5f5;' : pos === 3 ? 'background:#fdf3e7;' : '';
-    return `<tr style="${bgStyle}">
-      <td style="text-align:center;font-size:16px;${topStyle}">${posCell}</td>
-      <td style="${topStyle}">${esc(s.tp.name)}</td>
-      <td>${esc(s.tp.class)}</td>
-      <td style="text-align:center;font-size:15px;font-weight:700;color:#b8860b">${fmtPts(s.pts)}</td>
-      ${tbs.map(c => `<td style="text-align:center">${fmtTb(c, s.tb[c])}</td>`).join('')}
-      <td style="text-align:center">${s.wins}/${s.draws}/${s.losses}</td>
-      <td style="text-align:center">${s.currentRating}</td>
-    </tr>`;
-  }).join('');
-  const legend = `<div style="font-size:9pt;color:#666;margin-top:10px">Desempates: ${tbs.map((c,i) => `${i+1}º ${TB_DEFS[c].short} = ${TB_DEFS[c].label}`).join(' · ')}</div>`;
-
-  const html = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<title>${esc(t.name)} — Classificação</title>
-<style>
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Segoe UI',sans-serif; color:#111; background:#fff; padding:15mm 12mm; font-size:12pt; }
-  .rpt-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
-  .logo { font-size:16px; font-weight:800; color:#b8860b; }
-  .tourney-name { font-size:22pt; font-weight:800; text-align:center; margin:8px 0 4px; }
-  .sub-label { text-align:center; font-size:13pt; color:#555; margin-bottom:12px; }
-  .divider { border:none; border-top:2px solid #b8860b; margin:10px 0; }
-  table { width:100%; border-collapse:collapse; }
-  th { background:#f0f0f0; font-weight:700; padding:8px 10px; text-align:left; border-bottom:2px solid #ddd; font-size:11pt; }
-  td { padding:9px 10px; border-bottom:1px solid #eee; vertical-align:middle; font-size:12pt; }
-  tr:last-child td { border-bottom:none; }
-  .footer { text-align:center; font-size:9pt; color:#aaa; margin-top:16px; border-top:1px solid #eee; padding-top:8px; }
-  @media print {
-    body { padding:8mm 8mm; }
-    .no-print { display:none !important; }
-    @page { size:A4 portrait; margin:8mm; }
-    tr { break-inside:avoid; page-break-inside:avoid; }
+function openPrintWindow(title, bodyHtml, opts = {}) {
+  const land = !!opts.landscape;
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+<style>${PRINT_BASE_CSS}${land ? '@media print{@page{size:A4 landscape;margin:8mm}}' : ''}${opts.css || ''}</style></head><body>
+<div class="tb"><button onclick="window.print()">🖨️ Imprimir</button>${opts.toolbar || ''}<span class="hint">Folha A4 ${land ? 'deitada' : 'em pé'}${opts.fit === 'one' ? ' · ajustado para caber em 1 folha' : ''}</span></div>
+<div class="sheet ${land ? 'land' : ''}" id="sheet">${bodyHtml}</div>
+<script>
+var FIT=${JSON.stringify(opts.fit || '')}, LAND=${land};
+function mm(v){return v*96/25.4}
+function fitOne(pg,W,H){
+  function at(z){ pg.style.width=(W/z)+'px'; pg.style.zoom=z; return pg.getBoundingClientRect().height; }
+  var z=1;
+  if(at(1)>H){
+    var lo=0.45, hi=1;
+    for(var i=0;i<12;i++){ var mid=(lo+hi)/2; if(at(mid)>H) hi=mid; else lo=mid; }
+    z=lo; if(FIT==='auto' && z<0.72) z=1;
   }
-</style>
-</head>
-<body>
-  <button class="no-print" onclick="window.print()" style="position:fixed;top:10px;right:10px;padding:8px 16px;background:#b8860b;color:#fff;border:none;border-radius:6px;font-size:14px;cursor:pointer">🖨️ Imprimir</button>
-  <div class="rpt-header">
-    <div class="logo">♟ Xadrez com Z Play</div>
-    <div style="font-size:9pt;color:#888">${today}</div>
-  </div>
-  <div class="tourney-name">${esc(t.name)}</div>
-  <div class="sub-label">Classificação — ${sysLabel} · ${roundsPlayed} rodada(s)</div>
-  ${ST.settings.professorName ? `<div style="text-align:center;font-size:10pt;color:#777;margin-top:-8px;margin-bottom:6px">Professor: ${esc(ST.settings.professorName)}</div>` : ''}
-  <hr class="divider">
-  <table>
-    <thead>${thead}</thead>
-    <tbody>${rows}</tbody>
-  </table>
-  ${legend}
-  <div class="footer">Xadrez com Z Play — ${esc(t.name)} — Classificação</div>
-</body>
-</html>`;
-
+  at(z);
+}
+function fit(){
+  if(!FIT) return;
+  var W=mm(LAND?281:194), H=mm(LAND?194:281)-4;
+  var pgs=document.querySelectorAll('#sheet .pg'); for(var i=0;i<pgs.length;i++) if(!pgs[i].classList.contains('hide')) fitOne(pgs[i],W,H);
+}
+window.addEventListener('load',fit); window.addEventListener('beforeprint',fit);
+document.addEventListener('change',function(){setTimeout(fit,0)});
+<\/script></body></html>`;
   const win = window.open('', '_blank');
-  if (win) { win.document.write(html); win.document.close(); }
-  else { toast('Popup bloqueado. Permita popups para este site.', 'warn'); }
+  if (!win) { toast('Popup bloqueado. Permita popups para este site.', 'warn'); return null; }
+  win.document.write(html); win.document.close();
+  return win;
+}
+
+function printHeader(main, sub, extraRight = '') {
+  const prof = ST.settings.professorName ? `Prof. ${esc(ST.settings.professorName)}` : '';
+  return `<div class="ph"><div class="lg">♟ Xadrez com Z</div><div class="tt"><b>${main}</b>${sub ? `<span>${sub}</span>` : ''}</div>
+    <div class="dt">${new Date().toLocaleDateString('pt-BR')}${prof ? '<br>' + prof : ''}${extraRight ? '<br>' + extraRight : ''}</div></div>`;
 }
 
 function printPairingRound(tid, roundNum) {
   const t = getTournament(tid);
   if (!t) return;
   const round = t.rounds.find(r => r.number === roundNum);
-  if (!round) { toast('Rodada não encontrada.','err'); return; }
+  if (!round) { toast('Rodada não encontrada.', 'err'); return; }
+  const stand = calcStandings(t, roundNum);
+  const ptsBefore = {}; stand.forEach(s => { ptsBefore[s.tp.id] = s.pts; });
+  const tpOf = id => t.players.find(tp => tp.id === id);
+  const games = round.pairings.filter(p => !isByeRow(p) && p.blackId).sort((a, b) => (Number(a.table) || 0) - (Number(b.table) || 0));
+  const byes = round.pairings.filter(p => isByeRow(p) || !p.blackId);
+  const n = games.length;
+  // mesmo modelo da folha antiga: Mesa | Brancas | Rating | resultado (um quadrinho para cada lado) | Rating | Pretas
+  const fs = n <= 10 ? 14 : n <= 18 ? 12.5 : n <= 28 ? 11 : 10;
+  const pad = n <= 10 ? 9 : n <= 18 ? 6 : n <= 28 ? 4 : 3;
+  const res = (p, side) => {
+    if (!p.result) return '<span class="box"></span>';
+    const r = resultLabel(p.result).split(/[-–]/);
+    return `<span class="box on">${side === 'W' ? r[0] : (r[1] || '').replace(/\s*W\.O\./, '')}</span>`;
+  };
+  const nm = tp => tp ? `<b>${esc(tp.name)}</b>` : '?';
+  const ptsOf = tp => tp ? fmtPts(ptsBefore[tp.id] || 0) : '';
+  const rows = games.map(p => {
+    const w = tpOf(p.whiteId), k = tpOf(p.blackId);
+    return `<tr><td class="c mesa">${p.table}</td><td class="nm">${nm(w)}</td><td class="c m">${w ? effRating(w, t) : ''}</td><td class="c m">${ptsOf(w)}</td>
+      <td class="c rc">${res(p, 'W')}<span class="x">×</span>${res(p, 'B')}</td>
+      <td class="c m">${ptsOf(k)}</td><td class="c m">${k ? effRating(k, t) : ''}</td><td class="nm">${nm(k)}</td></tr>`;
+  }).join('');
+  const tables = `<table class="pt"><thead><tr><th class="c">Mesa</th><th>♔ Brancas</th><th class="c">Rating</th><th class="c">Pts</th><th class="c">Resultado</th><th class="c">Pts</th><th class="c">Rating</th><th>♚ Pretas</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const byeLine = byes.length ? `<div class="byes">${byes.map(p => { const tp = tpOf(p.whiteId); return `<b>${p.result === 'FOLGA' ? 'Folga' : 'Bye (+' + fmtPts(byePoints(t)) + ' pt)'}:</b> ${tp ? esc(tp.name) : '?'}`; }).join(' &nbsp;·&nbsp; ')}</div>` : '';
 
-  const today = new Date().toLocaleDateString('pt-BR');
+  // página 2: lista alfabética "onde eu jogo?"
+  const where = [];
+  games.forEach(p => { [['W', p.whiteId], ['B', p.blackId]].forEach(([c, id]) => { const tp = tpOf(id); if (tp) where.push({ name: tp.name, table: p.table, c }); }); });
+  byes.forEach(p => { const tp = tpOf(p.whiteId); if (tp) where.push({ name: tp.name, table: p.result === 'FOLGA' ? 'Folga' : 'Bye', c: '' }); });
+  where.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+  const cols = where.length > 60 ? 3 : 2, per = Math.ceil(where.length / cols);
+  const whereTables = Array.from({ length: cols }, (_, i) => where.slice(i * per, (i + 1) * per)).map(l => `<table class="wt"><thead><tr><th>Nome</th><th class="c">Mesa</th><th class="c">Cor</th></tr></thead><tbody>${l.map(w => `<tr><td>${esc(w.name)}</td><td class="c b">${w.table}</td><td class="c">${w.c === 'W' ? '<span class="chip w">BRANCAS</span>' : w.c === 'B' ? '<span class="chip k">PRETAS</span>' : '—'}</td></tr>`).join('')}</tbody></table>`).join('');
 
-  const rows = round.pairings.map(p => {
-    const wTp = t.players.find(tp => tp.id === p.whiteId);
-    const bTp = p.blackId && p.blackId !== 'bye' ? t.players.find(tp => tp.id === p.blackId) : null;
+  const sub = `${(SYSTEM_LABELS[t.system] || '').replace(/^\S+\s/, '')} · ${n} mesa(s)`;
+  const body = `<div class="pg">${printHeader(`${esc(t.name)} — Rodada ${roundNum}`, sub)}${tables}${byeLine}
+      <div class="ft"><span>Pts = pontos antes da rodada. Escreva 1, ½ ou 0 no quadrinho de cada jogador.</span><span>Xadrez com Z Play</span></div></div>
+    <div class="pg pbreak ${'hide'}" id="alfa">${printHeader(`${esc(t.name)} — Rodada ${roundNum}`, 'Onde eu jogo? (lista alfabética)')}<div class="wcols" style="grid-template-columns:repeat(${cols},1fr)">${whereTables}</div></div>`;
+  const css = `
+    .pt td{font-size:${fs}pt;padding:${pad}px 6px}
+    .pt th{font-size:${Math.max(8.5, fs - 2)}pt}
+    .pt .mesa{font-size:${fs + 3}pt;font-weight:900;background:#e6e6e6!important;width:7%}
+    .pt .nm{width:27%}
+    .pt .m{color:#444;font-size:.85em;white-space:nowrap}
+    .rc{white-space:nowrap;width:16%}
+    .box{display:inline-block;width:2.1em;height:1.45em;border:1.6px solid #111;border-radius:3px;vertical-align:middle;background:#fff;font-weight:900;line-height:1.35em}
+    .box.on{background:#f2f2f2}
+    .x{display:inline-block;margin:0 .3em;font-weight:800;vertical-align:middle}
+    .byes{margin-top:6px;font-size:10.5pt;padding:5px 8px;border:1.5px dashed #888;border-radius:4px}
+    .wcols{display:grid;gap:8px}
+    .wt td{font-size:10.5pt;padding:3px 6px;white-space:nowrap}
+    .chip{display:inline-block;padding:1px 6px;border-radius:4px;font-weight:900;font-size:8pt;border:1.5px solid #111}
+    .chip.w{background:#fff;color:#111}.chip.k{background:#111;color:#fff}`;
+  openPrintWindow(`${t.name} — Rodada ${roundNum}`, body, {
+    fit: 'one', css,
+    toolbar: `<label><input type="checkbox" onchange="document.getElementById('alfa').classList.toggle('hide',!this.checked)"> Incluir 2ª folha: lista alfabética (onde cada aluno joga)</label>`,
+  });
+}
 
-    if (isByeRow(p) || !bTp) {
-      return `<tr>
-        <td style="text-align:center;font-weight:700">${p.result === 'FOLGA' ? 'FOLGA' : 'BYE'}</td>
-        <td colspan="4">${wTp ? esc(wTp.name) : '?'}</td>
-        <td style="text-align:center">${p.result === 'FOLGA' ? 'sem adversário' : 'BYE — +' + fmtPts(byePoints(t)) + ' pt'}</td>
-      </tr>`;
-    }
-
-    const wRat = wTp ? effRating(wTp, t) : '—';
-    const bRat = bTp ? effRating(bTp, t) : '—';
-
-    return `<tr>
-      <td style="text-align:center;font-weight:700">${p.table}</td>
-      <td>${wTp ? esc(wTp.name) : '?'}</td>
-      <td style="text-align:center;color:#666">${wRat}</td>
-      <td style="text-align:center;font-size:18px;padding:8px 16px">${p.result ? resultLabel(p.result) : '___ × ___'}</td>
-      <td style="text-align:center;color:#666">${bRat}</td>
-      <td>${bTp ? esc(bTp.name) : '?'}</td>
+function printStandings(tid) {
+  const t = getTournament(tid);
+  if (!t) return;
+  const standings = calcStandings(t);
+  if (!standings.length) { toast('Nenhum resultado para imprimir.', 'warn'); return; }
+  const sysLabel = (SYSTEM_LABELS[t.system] || '').replace(/^\S+\s/, '');
+  const roundsPlayed = t.rounds.filter(r => r.pairings.some(p => p.result && p.result !== 'FOLGA' && p.result !== 'BYE')).length;
+  const tbs = tournamentTiebreaks(t);
+  const big = standings.length > 40;
+  const medal = pos => pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : '';
+  const rows = standings.map(s => {
+    const gp = s.tp.globalPlayerId ? getGP(s.tp.globalPlayerId) : null;
+    const tDelta = gp ? gp.ratingHistory.filter(h => h.tournamentId === t.id).reduce((a, h) => a + (h.delta || 0), 0) : 0;
+    return `<tr class="${s.rank <= 3 ? 'top top' + s.rank : ''}">
+      <td class="c b">${medal(s.rank) || s.rank}${s.sharedRank ? '=' : ''}</td>
+      <td class="b">${esc(s.tp.name)}${!s.tp.active ? ' <span class="m">(retirado)</span>' : ''}</td>
+      <td class="m">${esc(s.tp.class || '')}</td>
+      <td class="c pts">${fmtPts(s.pts)}</td>
+      ${tbs.map(c => `<td class="c">${fmtTb(c, s.tb[c])}</td>`).join('')}
+      <td class="c">${s.wins}/${s.draws}/${s.losses}</td>
+      <td class="c">${s.currentRating}${tDelta ? ` <span class="${tDelta > 0 ? 'up' : 'dn'}">${tDelta > 0 ? '+' : '−'}${Math.abs(tDelta)}</span>` : ''}</td>
     </tr>`;
   }).join('');
-
-  const html = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<title>${esc(t.name)} — Rodada ${roundNum}</title>
-<style>
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Segoe UI',sans-serif; color:#111; background:#fff; padding:15mm 12mm; font-size:12pt; }
-  .rpt-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
-  .logo { font-size:16px; font-weight:800; color:#b8860b; }
-  .tourney-name { font-size:22pt; font-weight:800; text-align:center; margin:8px 0 4px; }
-  .round-label { text-align:center; font-size:16pt; color:#555; margin-bottom:12px; }
-  .divider { border:none; border-top:2px solid #b8860b; margin:10px 0; }
-  table { width:100%; border-collapse:collapse; }
-  th { background:#f5f5f5; font-weight:700; padding:8px 10px; text-align:left; border-bottom:2px solid #ddd; font-size:11pt; }
-  td { padding:10px 10px; border-bottom:1px solid #eee; vertical-align:middle; font-size:12pt; }
-  tr:nth-child(even) td { background:#fafafa; }
-  tr:last-child td { border-bottom:none; }
-  .footer { text-align:center; font-size:9pt; color:#aaa; margin-top:16px; border-top:1px solid #eee; padding-top:8px; }
-  @media print {
-    body { padding:8mm 8mm; }
-    .no-print { display:none !important; }
-    @page { size:A4 portrait; margin:8mm; }
-    tr { break-inside:avoid; page-break-inside:avoid; }
-  }
-</style>
-</head>
-<body>
-  <button class="no-print" onclick="window.print()" style="position:fixed;top:10px;right:10px;padding:8px 16px;background:#b8860b;color:#fff;border:none;border-radius:6px;font-size:14px;cursor:pointer">🖨️ Imprimir</button>
-  <div class="rpt-header">
-    <div class="logo">♟ Xadrez com Z Play</div>
-    <div style="font-size:9pt;color:#888">${today}</div>
-  </div>
-  <div class="tourney-name">${esc(t.name)}</div>
-  <div class="round-label">Rodada ${roundNum}</div>
-  ${ST.settings.professorName ? `<div style="text-align:center;font-size:10pt;color:#777;margin-top:-8px;margin-bottom:6px">Professor: ${esc(ST.settings.professorName)}</div>` : ''}
-  <hr class="divider">
-  <table>
-    <thead><tr><th style="width:60px;text-align:center">Mesa</th><th>⬜ Brancas</th><th style="width:80px;text-align:center">Rating</th><th style="width:140px;text-align:center">Resultado</th><th style="width:80px;text-align:center">Rating</th><th>⬛ Pretas</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table>
-  <div class="footer">Xadrez com Z Play — ${esc(t.name)} — Rodada ${roundNum}</div>
-</body>
-</html>`;
-
-  const win = window.open('', '_blank');
-  if (win) { win.document.write(html); win.document.close(); }
-  else { toast('Popup bloqueado. Permita popups para este site.', 'warn'); }
+  const body = `<div class="pg">${printHeader(esc(t.name), `Classificação · ${sysLabel} · ${roundsPlayed} rodada(s) · ${standings.length} jogadores`)}
+    <table class="st"><thead><tr><th class="c">Pos.</th><th>Nome</th><th>Turma</th><th class="c">Pts</th>${tbs.map(c => `<th class="c">${TB_DEFS[c].short}</th>`).join('')}<th class="c">V/E/D</th><th class="c">Rating</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="legend"><b>Desempates:</b> ${tbs.map((c, i) => `${i + 1}º ${TB_DEFS[c].short} = ${esc(TB_DEFS[c].label)}`).join(' · ')}</div>
+    <div class="ft"><span>${esc(t.name)}</span><span>Xadrez com Z Play</span></div></div>`;
+  openPrintWindow(`${t.name} — Classificação`, body, {
+    fit: 'auto', css: `
+    .st td{font-size:${big ? 9.5 : 11}pt;padding:${big ? '2px 5px' : '4px 6px'}}
+    .st .pts{font-weight:900;font-size:1.15em}
+    .st tr.top td{font-weight:800}.st tr.top1 td{background:#fff3c4!important}.st tr.top2 td{background:#ececec!important}.st tr.top3 td{background:#f8e3cf!important}
+    .up{color:#1b7a2e;font-weight:800;font-size:.85em}.dn{color:#b3261e;font-weight:800;font-size:.85em}`,
+  });
 }
 
 function emitirRelatorio(playerId) {
@@ -8389,11 +8500,56 @@ function deleteClassGroup(id) { const g = getClassGroup(id); if (!g) return; sho
 
 function renderLessonsView(){
   const contents=ST.lessonContents||[], lessons=[...(ST.lessons||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  return `<div class="view"><div class="ph"><div class="ph-left"><h1>📚 Aulas</h1><p>Cadastre conteúdos, registre aulas e libere conquistas automaticamente.</p></div><div class="ph-right"><button class="btn btn-sec" onclick="showLessonContentModal()">+ Conteúdo</button><button class="btn btn-primary" onclick="showRegisterLessonModal()">+ Registrar aula</button></div></div>
-    <div class="tabs"><div class="tab ${(ST.lessonTab||'history')==='history'?'active':''}" onclick="ST.lessonTab='history';render()">🗓️ Histórico</div><div class="tab ${ST.lessonTab==='contents'?'active':''}" onclick="ST.lessonTab='contents';render()">📖 Conteúdos</div></div>
-    ${(ST.lessonTab||'history')==='contents'?renderLessonContents(contents):renderLessonHistory(lessons)}
+  const tab=ST.lessonTab||'plan';
+  const t=(k,label)=>`<div class="tab ${tab===k?'active':''}" onclick="ST.lessonTab='${k}';render()">${label}</div>`;
+  return `<div class="view"><div class="ph"><div class="ph-left"><h1>📚 Aulas</h1><p>Plano de aulas pronto para o projetor, registro de presença e conquistas automáticas.</p></div><div class="ph-right"><button class="btn btn-sec" onclick="showLessonContentModal()">+ Conteúdo</button><button class="btn btn-primary" onclick="showRegisterLessonModal()">+ Registrar aula</button></div></div>
+    <div class="tabs">${t('plan','🎓 Plano de aulas')}${t('history','🗓️ Histórico')}${t('contents','📖 Conteúdos')}</div>
+    ${tab==='contents'?renderLessonContents(contents):tab==='history'?renderLessonHistory(lessons):renderLessonPlan()}
   </div>`;
 }
+// ---------------------------------------------------------------- plano de aulas (aulas/serie-N.js)
+const PLAN_GRADES=['1','2','3','4','5','6','7','8','9'];
+function planSeries(){return window.AULAS||{};}
+function planDone(aulaId,classId){
+  const ids=new Set((ST.lessonContents||[]).filter(c=>c.planId===aulaId).map(c=>c.id));
+  return (ST.lessons||[]).filter(l=>ids.has(l.contentId)&&(!classId||l.classId===classId)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+}
+function renderLessonPlan(){
+  if(!window.AulaPlayer||!window.AULAS) return `<div class="empty"><div class="empty-ic">🎓</div><div class="empty-txt">Plano de aulas não encontrado</div><div class="empty-sub">A pasta <b>aulas/</b> precisa ficar ao lado deste arquivo. Copie a pasta <b>sistema</b> inteira (o arquivo .html e a pasta aulas).</div></div>`;
+  const S=planSeries(), grade=S[ST.planGrade]?ST.planGrade:Object.keys(S)[0], serie=S[grade];
+  const classId=ST.planClass&&getClassGroup(ST.planClass)?ST.planClass:'';
+  const chips=PLAN_GRADES.map(g=>S[g]?`<button class="plan-chip ${g===grade?'active':''}" onclick="ST.planGrade='${g}';render()">${g}º ano</button>`:`<button class="plan-chip off" disabled title="Em preparação">${g}º ano</button>`).join('');
+  const done=serie.aulas.filter(a=>planDone(a.id,classId).length).length;
+  const next=serie.aulas.find(a=>!planDone(a.id,classId).length);
+  const bims=[1,2,3,4].map(b=>{
+    const list=serie.aulas.filter(a=>a.bimestre===b);
+    return `<div class="plan-bim"><h3><span>${b}º bimestre</span> ${esc(serie.bimestres[b-1]||'')}</h3><div class="plan-grid">${list.map(a=>{
+      const reg=planDone(a.id,classId), isNext=next&&next.id===a.id;
+      return `<div class="plan-card ${reg.length?'done':''} ${isNext?'next':''}"><div class="plan-top"><span class="plan-ic">${esc(a.icone||'♟️')}</span><span class="plan-wk">Semana ${a.semana}</span>${reg.length?`<span class="plan-ok" title="Dada em ${fmtDateBR(reg[0].date)}">✓ ${fmtDateBR(reg[0].date)}</span>`:isNext?'<span class="plan-nx">Próxima</span>':''}</div>
+        <div class="plan-title">${esc(a.titulo)}</div><div class="plan-obj">${esc(a.objetivo||'')}</div>
+        <div class="plan-act"><button class="btn btn-primary btn-sm" onclick="startPlanLesson('${a.id}')">▶ Dar aula</button><button class="btn btn-sec btn-sm" onclick="registerPlanLesson('${a.id}')">✔ Registrar</button></div></div>`;}).join('')}</div></div>`;}).join('');
+  return `<div class="plan-head"><div class="plan-chips">${chips}</div>
+    <div class="plan-tools"><select class="finp" onchange="ST.planClass=this.value;render()"><option value="">Progresso: todas as turmas</option>${(ST.classGroups||[]).map(g=>`<option value="${g.id}" ${classId===g.id?'selected':''}>Progresso: ${esc(g.name)}</option>`).join('')}</select>
+    ${next?`<button class="btn btn-primary" onclick="startPlanLesson('${next.id}')">▶ Próxima aula: ${esc(next.titulo)}</button>`:''}</div></div>
+    <div class="plan-sum"><b>${esc(serie.nome)}</b> · ${esc(serie.idade)} · ${serie.aulas.length} aulas (1 por semana) · <b>${done}</b> de ${serie.aulas.length} dadas${classId?' por esta turma':''}<div class="plan-bar"><i style="width:${done/serie.aulas.length*100}%"></i></div><small>${esc(serie.descricao||'')}</small></div>
+    ${bims}`;
+}
+function findPlanLesson(id){for(const s of Object.values(planSeries())){const a=(s.aulas||[]).find(x=>x.id===id);if(a)return {aula:a,serie:s};}return null;}
+function startPlanLesson(id){
+  const f=findPlanLesson(id);if(!f)return;
+  AulaPlayer.abre(f.aula,{serie:f.serie.nome,base:'aulas/',aoRegistrar:()=>registerPlanLesson(id)});
+}
+// conteúdo (com conquista) criado na primeira vez que a aula do plano é registrada
+function ensurePlanContent(a){
+  let c=(ST.lessonContents||[]).find(x=>x.planId===a.id);
+  if(c)return c;
+  const achievementId=uid(),today=new Date().toISOString().slice(0,10);
+  (ST.customAchievements||(ST.customAchievements=[])).push({id:achievementId,title:a.titulo,subtitle:a.objetivo||'',icon:a.icone||'📘',createdAt:today,source:'lesson'});
+  c={id:uid(),title:a.titulo,description:a.objetivo||'',icon:a.icone||'📘',achievementId,planId:a.id,createdAt:today};
+  (ST.lessonContents||(ST.lessonContents=[])).push(c);save();
+  return c;
+}
+function registerPlanLesson(id){const f=findPlanLesson(id);if(!f)return;const c=ensurePlanContent(f.aula);showRegisterLessonModal(ST.planClass||'',c.id);}
 function renderLessonContents(contents){return contents.length?`<div class="lesson-grid">${contents.map(c=>`<div class="lesson-card"><div class="tcard-actions"><button class="btn btn-icon btn-xs" onclick="showLessonContentModal('${c.id}')">✏️</button><button class="btn btn-icon btn-xs" onclick="deleteLessonContent('${c.id}')">🗑️</button></div><h3>${esc(c.icon||'📘')} ${esc(c.title)}</h3><div class="txt-m" style="font-size:13px">${esc(c.description||'Sem descrição')}</div><div class="meta">Conquista: ${esc(getAchName(c.achievementId))}</div></div>`).join('')}</div>`:`<div class="empty"><div class="empty-ic">📖</div><div class="empty-txt">Nenhum conteúdo cadastrado</div><div class="empty-sub">Cada conteúdo gera uma conquista vinculada.</div></div>`;}
 function renderLessonHistory(lessons){return lessons.length?`<div class="tbox"><table><thead><tr><th>Data</th><th>Conteúdo</th><th>Turma</th><th>Alunos</th><th></th></tr></thead><tbody>${lessons.map(l=>{const c=getLessonContent(l.contentId),g=getClassGroup(l.classId);return `<tr><td>${fmtDateBR(l.date)}</td><td><strong>${esc(c?.title||l.contentTitle||'Conteúdo removido')}</strong>${l.notes?`<br><small class="txt-m">${esc(l.notes)}</small>`:''}</td><td>${esc(g?.name||l.className||'Individual')}</td><td>${(l.studentIds||[]).length}</td><td class="tr"><button class="btn btn-icon btn-xs" onclick="deleteLesson('${l.id}')">🗑️</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty"><div class="empty-ic">🗓️</div><div class="empty-txt">Nenhuma aula registrada</div><div class="empty-sub">Registre uma aula para alunos selecionados ou para uma turma inteira.</div></div>`;}
 
@@ -8413,11 +8569,11 @@ function saveLessonContent(id){
 }
 function deleteLessonContent(id){const c=getLessonContent(id);if(!c)return;showConfirm(`Excluir o conteúdo "${c.title}"? A conquista já obtida pelos alunos será mantida.`,()=>{ST.lessonContents=ST.lessonContents.filter(x=>x.id!==id);save();toast('Conteúdo excluído.','warn');render();});}
 
-function showRegisterLessonModal(preClassId=''){
+function showRegisterLessonModal(preClassId='',preContentId=''){
  const contents=ST.lessonContents||[];if(!contents.length){toast('Cadastre um conteúdo antes de registrar a aula.','warn');showLessonContentModal();return;}
  window._lessonSelected=new Set(preClassId?(getClassGroup(preClassId)?.studentIds||[]):[]);
  showModal(`<div class="m-hdr"><span class="m-title">📚 Registrar aula</span><button class="m-close" onclick="hideModal()">×</button></div>
- <div class="frow"><div class="fg"><label class="flabel">Data *</label><input type="date" class="finp" id="lesson-date" value="${new Date().toISOString().slice(0,10)}"></div><div class="fg"><label class="flabel">Conteúdo *</label><select class="finp" id="lesson-content">${contents.map(c=>`<option value="${c.id}">${esc(c.icon||'📘')} ${esc(c.title)}</option>`).join('')}</select></div></div>
+ <div class="frow"><div class="fg"><label class="flabel">Data *</label><input type="date" class="finp" id="lesson-date" value="${new Date().toISOString().slice(0,10)}"></div><div class="fg"><label class="flabel">Conteúdo *</label><select class="finp" id="lesson-content">${contents.map(c=>`<option value="${c.id}" ${preContentId===c.id?'selected':''}>${esc(c.icon||'📘')} ${esc(c.title)}</option>`).join('')}</select></div></div>
  <div class="fg"><label class="flabel">Turma criada (opcional)</label><select class="finp" id="lesson-class" onchange="loadLessonClass(this.value)"><option value="">Selecionar alunos manualmente</option>${(ST.classGroups||[]).map(g=>`<option value="${g.id}" ${preClassId===g.id?'selected':''}>${esc(g.name)} (${(g.studentIds||[]).length})</option>`).join('')}</select></div>
  <div class="fg"><label class="flabel">Buscar aluno</label><input class="finp" id="lesson-player-search" oninput="filterLessonPlayers(this.value)" placeholder="Nome, série ou escola"></div>
  <div class="fg"><label class="flabel">Presença — marque somente quem participou da aula</label><div class="check-list" id="lesson-player-list">${renderLessonPlayerRows(window._lessonSelected,'',preClassId)}</div></div>

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Confere todas as lições da seção Aprender (content/aprender/) pelas regras do xadrez.
+// Confere todas as lições da seção Aprender (content/aprender/) e as aulas do sistema do professor
+// (sistema/aulas/serie-N.js) pelas regras do xadrez.
 // Roda sozinho antes de cada publicação (.github/workflows/publica.yml): lição com erro
 // não vai ao ar. Para rodar à mão:
 //   node ferramentas/valida-aprender.js
@@ -152,6 +153,27 @@ const js = fs.readFileSync(path.join(RAIZ, 'js', 'aprender.js'), 'utf8');
   .filter(n => /^(gesto-|peca-)/.test(n) || POSES_DO_SITE.includes(n))
   .forEach(n => { if (!existentes.has(n)) erros.push('js/aprender.js: a pose "' + n + '" não existe em assets/aprender/avatar/'); });
 
+function confereLicao(L, base) {
+  licoesVistas++;
+  if (L.avatar && !existentes.has(L.avatar)) erros.push(base + ': avatar "' + L.avatar + '" não existe');
+  (L.teoria || []).forEach((p, i) => {
+    const onde = base + ' teoria ' + (i + 1);
+    if (p.pose && !existentes.has(p.pose)) erros.push(onde + ': pose "' + p.pose + '" não existe');
+    try { X.deFEN(fen(p.fen)); } catch (e) { erros.push(onde + ': posição inválida'); return; }
+    confereReis(p.fen, onde);
+    const depois = joga(p.fen, p.animacao, onde);
+    (p.destaques || []).forEach(d => d.casas.forEach(c => { if (!casaOk(c)) erros.push(onde + ': destaque com casa inválida ' + c); }));
+    if (p.interativo) {
+      if (p.interativo.lance && depois && !X.deUCI(depois, p.interativo.lance)) erros.push(onde + ': o lance pedido ' + p.interativo.lance + ' é ilegal');
+      if (p.interativo.lance) confereCor(p.texto, onde);
+      if (p.interativo.casa && !casaOk(p.interativo.casa)) erros.push(onde + ': casa pedida inválida');
+    }
+    if (!(p.animacao || []).length) { confereSetas(p, onde); confereContagem(p, onde); }
+  });
+  ((L.exercicios || {}).itens || []).forEach((x, i) => confereItem(x, base + ' exercício ' + (i + 1)));
+  (L.avaliacao || []).forEach((x, i) => confereItem(x, base + ' avaliação ' + (i + 1)));
+}
+
 const colecoes = JSON.parse(fs.readFileSync(path.join(PASTA, 'colecoes.json'), 'utf8')).colecoes;
 for (const c of colecoes) for (const slug of c.cards) {
   const dirCard = path.join(PASTA, 'cards', slug);
@@ -161,25 +183,22 @@ for (const c of colecoes) for (const slug of c.cards) {
     if (!fs.existsSync(arq)) { erros.push(slug + ': falta o arquivo ' + item.id + '.json'); continue; }
     let L;
     try { L = JSON.parse(fs.readFileSync(arq, 'utf8')); } catch (e) { erros.push(item.id + ': JSON inválido (' + e.message + ')'); continue; }
-    licoesVistas++;
-    const base = slug + '/' + item.id;
-    if (L.avatar && !existentes.has(L.avatar)) erros.push(base + ': avatar "' + L.avatar + '" não existe');
-    (L.teoria || []).forEach((p, i) => {
-      const onde = base + ' teoria ' + (i + 1);
-      if (p.pose && !existentes.has(p.pose)) erros.push(onde + ': pose "' + p.pose + '" não existe');
-      try { X.deFEN(fen(p.fen)); } catch (e) { erros.push(onde + ': posição inválida'); return; }
-      confereReis(p.fen, onde);
-      const depois = joga(p.fen, p.animacao, onde);
-      (p.destaques || []).forEach(d => d.casas.forEach(c => { if (!casaOk(c)) erros.push(onde + ': destaque com casa inválida ' + c); }));
-      if (p.interativo) {
-        if (p.interativo.lance && depois && !X.deUCI(depois, p.interativo.lance)) erros.push(onde + ': o lance pedido ' + p.interativo.lance + ' é ilegal');
-        if (p.interativo.lance) confereCor(p.texto, onde);
-        if (p.interativo.casa && !casaOk(p.interativo.casa)) erros.push(onde + ': casa pedida inválida');
-      }
-      if (!(p.animacao || []).length) { confereSetas(p, onde); confereContagem(p, onde); }
-    });
-    ((L.exercicios || {}).itens || []).forEach((x, i) => confereItem(x, base + ' exercício ' + (i + 1)));
-    (L.avaliacao || []).forEach((x, i) => confereItem(x, base + ' avaliação ' + (i + 1)));
+    confereLicao(L, slug + '/' + item.id);
+  }
+}
+
+// Aulas do sistema do professor (sistema/aulas/serie-N.js): as mesmas regras, aula por aula.
+const vm = require('vm');
+const PASTA_AULAS = path.join(RAIZ, 'sistema', 'aulas');
+let aulasVistas = 0;
+if (fs.existsSync(PASTA_AULAS)) for (const arq of fs.readdirSync(PASTA_AULAS).filter(f => /^serie-\d+\.js$/.test(f)).sort()) {
+  const ctx = { window: {} };
+  try { vm.runInNewContext(fs.readFileSync(path.join(PASTA_AULAS, arq), 'utf8'), ctx); } catch (e) { erros.push('sistema/aulas/' + arq + ': não carrega (' + e.message + ')'); continue; }
+  for (const serie of Object.values(ctx.window.AULAS || {})) for (const L of serie.aulas || []) {
+    aulasVistas++;
+    if (!L.id || !L.titulo) erros.push(arq + ': aula sem id ou título');
+    confereLicao(L, 'aula ' + L.id);
+    licoesVistas--;
   }
 }
 
@@ -187,4 +206,4 @@ if (erros.length) {
   console.log('Lições com problema (' + erros.length + '):\n  ' + erros.join('\n  '));
   process.exit(1);
 }
-console.log('OK: ' + licoesVistas + ' lições conferidas, nenhum problema.');
+console.log('OK: ' + licoesVistas + ' lições e ' + aulasVistas + ' aulas do sistema conferidas, nenhum problema.');
