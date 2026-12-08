@@ -1401,6 +1401,153 @@ html[data-theme="claro"] .m-overlay{background:rgba(15,23,42,.45)}
 html[data-theme="contraste"] .tab.active,html[data-theme="contraste"] .n-item.active{outline:2px solid var(--accent);outline-offset:-2px}
 body.projector .t-hdr .meta,body.projector .crumb{display:none!important}
 @media print{#sidebar,.mobile-header{display:none!important}#content{margin:0!important}}
+
+/* ================================================================
+   VISUAL 4 — estética de xadrez: marfim, ébano e dourado
+   Claro é o padrão. Menu em ébano, títulos com serifa, padrão
+   quadriculado como assinatura visual.
+   ================================================================ */
+:root{
+  --bg0:#12110e;--bg1:#1a1814;--bg2:#201d18;--bg3:#29251f;--bg4:#312c25;
+  --txt1:#f2ece0;--txt2:#bdb3a1;--txt3:#8d846f;--bdr:#2e2a23;--bdr2:#3f392f;
+  --sq-l:#f0d9b5;--sq-d:#b58863;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,serif;
+  --checker:conic-gradient(var(--sq-d) 25%,var(--sq-l) 0 50%,var(--sq-d) 0 75%,var(--sq-l) 0);
+}
+html[data-theme="claro"]{
+  --bg0:#f4f1ea;--bg1:#fffdf9;--bg2:#f9f6ef;--bg3:#f0ebe0;--bg4:#e9e3d6;
+  --txt1:#1f1c17;--txt2:#585145;--txt3:#857c6d;
+  --bdr:#e6dece;--bdr2:#d4c9b3;
+  --ok:#2f7d4a;--err:#b83227;--warn:#b8670b;--info:#2f5f9e;
+  --sh-1:0 1px 2px rgba(60,45,20,.06);--sh-2:0 6px 18px rgba(60,45,20,.09);--sh-3:0 22px 50px rgba(40,30,10,.2);
+}
+html[data-theme="claro"][data-accent="dourado"],html[data-theme="claro"]:not([data-accent]){--accent:#a8740f;--accent2:#c48d1e;--accent3:#7c560a;--accent-ink:#fff}
+html[data-theme="claro"]{--accent-soft:color-mix(in srgb,var(--accent) 13%,transparent)}
+
+/* tipografia: títulos com serifa, texto sem serifa */
+.ph-left h1,.t-hdr-title h1,.home-hero h1,.profile-name,.panel-h h2,.round-head h2,.plan-bim h3,.s-brand b,.kpi .k-v,.stat-card .val,.prof-stat .val,.empty-txt,.ph-tt,.mobile-header .mh-t b{font-family:var(--serif);letter-spacing:-.01em}
+.ph-left h1,.t-hdr-title h1{font-size:27px;font-weight:700}
+.kpi .k-v{font-weight:700}
+
+/* menu em ébano (em todos os temas) */
+#sidebar,.mobile-header{
+  --bg1:#1b1813;--bg2:#221e18;--bg3:#2d2820;--txt1:#f5eee0;--txt2:#cdbfa6;--txt3:#91866f;--bdr:#302a21;--bdr2:#423a2e;
+  --accent:var(--accent2);--accent-soft:color-mix(in srgb,var(--accent2) 20%,transparent);
+  color:var(--txt1)}
+#sidebar{background:linear-gradient(180deg,#1e1a14 0%,#15130f 100%);border-right:1px solid #0c0b08}
+.mobile-header{background:#1b1813!important;border-bottom:1px solid #0c0b08}
+html[data-theme="contraste"] #sidebar,html[data-theme="contraste"] .mobile-header{--bg1:#000;--bg3:#1c1c1c;--txt2:#e5e5e5;background:#000!important}
+.s-logo{position:relative;padding-bottom:22px}
+.s-logo::after{content:'';position:absolute;left:18px;right:18px;bottom:6px;height:6px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--sq-l) 0 12px,var(--sq-d) 12px 24px);opacity:.55}
+.s-brand b{font-size:17px;font-weight:700}
+.n-sec{color:#8f846e}
+.n-item.active{color:#fff}
+
+/* cabeçalho de página: cartão com tabuleiro esmaecido à direita */
+.view>.ph{background:var(--bg1);border:1px solid var(--bdr);border-radius:16px;padding:20px 24px;position:relative;overflow:hidden;box-shadow:var(--sh-1)}
+.t-hdr{background:var(--bg1);border:1px solid var(--bdr);border-radius:16px;padding:16px 24px 20px;position:relative;overflow:hidden;box-shadow:var(--sh-1)}
+.t-hdr>*{position:relative;z-index:1}
+.view>.ph::after,.home-hero::after,.profile-header::after,.t-hdr::after{content:'';position:absolute;top:0;right:0;bottom:0;width:300px;background:var(--checker);background-size:28px 28px;opacity:.13;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 85%);mask-image:linear-gradient(90deg,transparent,#000 85%)}
+.view>.ph>*,.home-hero>*,.profile-header>*{position:relative;z-index:1}
+.profile-header{position:relative;overflow:hidden}
+.ph-ic{background:linear-gradient(145deg,var(--accent2),var(--accent3));color:var(--accent-ink);border:none;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 30%,transparent)}
+
+/* painéis: título + conteúdo num bloco só */
+.panel{background:var(--bg1);border:1px solid var(--bdr);border-radius:14px;box-shadow:var(--sh-1);margin-bottom:18px;overflow:hidden;min-width:0}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px 12px;padding:16px 20px;border-bottom:1px solid var(--bdr);flex-wrap:wrap}
+.panel-h>div{min-width:0}
+.panel-h h2{font-size:19px;font-weight:700;line-height:1.2}
+.panel-h p{font-size:13px;color:var(--txt3);margin-top:2px}
+.panel-empty{padding:22px 20px;color:var(--txt2);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14.5px}
+.filters:has(+ .tbox){background:var(--bg1);border:1px solid var(--bdr);border-bottom:none;border-radius:14px 14px 0 0;padding:14px 16px;margin-bottom:0;box-shadow:var(--sh-1)}
+.filters+.tbox{border-radius:0 0 14px 14px}
+.prof-card h3,.settings-section h3{font-family:var(--serif);font-size:18px;font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--bdr)}
+
+/* INÍCIO */
+.home-hero{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;
+  background:linear-gradient(135deg,#1f1b15 0%,#2c251a 100%);color:#f5eee0;border-radius:18px;padding:30px 32px;position:relative;overflow:hidden;margin-bottom:18px;box-shadow:var(--sh-2)}
+.home-hero::after{opacity:.2;width:420px}
+.hh-txt{min-width:0;flex:1 1 320px}
+.hh-txt small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d9ad55}
+.home-hero h1{font-size:32px;font-weight:700;line-height:1.15;margin:6px 0 6px;color:#fff;overflow-wrap:anywhere}
+.home-hero p{color:#cdbfa6;font-size:15px}
+.hh-act{display:flex;gap:10px;flex-wrap:wrap}
+.home-hero .btn-primary{--accent:#d9a23a;--accent2:#e8b453;--accent-ink:#1b1408;background:#d9a23a;color:#1b1408}
+.home-hero .btn-sec{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#f5eee0;box-shadow:none}
+.home-hero .btn-sec:hover{background:rgba(255,255,255,.16)}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+.home-grid>div{min-width:0}
+.h-row{display:flex;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--bdr);flex-wrap:wrap}
+.h-row:last-child{border-bottom:none}
+.h-ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;background:var(--bg3)}
+.h-ic.tor{background:var(--accent-soft);color:var(--accent)}
+.h-ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h-main{flex:1 1 200px;min-width:0}
+.h-main b{display:block;font-size:15px;overflow-wrap:anywhere}
+.h-main small{display:block;color:var(--txt2);font-size:13.5px;overflow-wrap:anywhere}
+.h-main .plan-bar{height:6px;margin-top:8px;max-width:360px}
+.h-act{flex-shrink:0}
+.h-top{list-style:none;margin:0;padding:0}
+.h-top li{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--bdr);cursor:pointer}
+.h-top li:last-child{border-bottom:none}
+.h-top li:hover{background:var(--bg2)}
+.h-top .av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0}
+.h-pos{width:22px;text-align:center;font-family:var(--serif);font-weight:700;font-size:18px;color:var(--txt3)}
+.h-pos.p1{color:#c9971c}.h-pos.p2{color:#8e98a6}.h-pos.p3{color:#b06a35}
+.h-nm{flex:1;min-width:0;line-height:1.25}
+.h-nm b{display:block;overflow-wrap:anywhere}
+.h-nm small{color:var(--txt3);font-size:12.5px}
+.h-rt{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.h-game{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;padding:11px 20px;border-bottom:1px solid var(--bdr);align-items:center;font-size:14px}
+.h-game:last-child{border-bottom:none}
+.hg-w{text-align:right;overflow-wrap:anywhere;font-weight:600}
+.hg-b{overflow-wrap:anywhere;font-weight:600}
+.hg-r{font-weight:800;background:var(--bg3);border-radius:6px;padding:2px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){.home-grid{grid-template-columns:1fr}}
+
+/* TORNEIO em 3 passos */
+.tabs.t-steps{display:flex;align-items:center;gap:4px;border:1px solid var(--bdr);background:var(--bg1);border-radius:14px;padding:8px;box-shadow:var(--sh-1);margin-bottom:16px;flex-wrap:wrap}
+.t-steps .step{flex:1 1 170px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;border-bottom:none!important;margin:0;white-space:normal!important;min-width:0}
+.t-steps .step:hover{background:var(--bg2)}
+.t-steps .step.active{background:var(--accent-soft)}
+.st-n{width:34px;height:34px;border-radius:50%;border:2px solid var(--bdr2);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--serif);font-size:16px;color:var(--txt2);flex-shrink:0;background:var(--bg1)}
+.st-n svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.step.done .st-n{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.active .st-n{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.st-t{min-width:0;line-height:1.25}
+.st-t b{display:block;font-size:15.5px;color:var(--txt1)}
+.st-t small{font-size:12.5px;color:var(--txt3);font-weight:500}
+.st-line{flex:0 1 28px;height:2px;background:var(--bdr2);border-radius:2px}
+.t-steps .st-extra{flex:0 0 auto;color:var(--txt2);font-size:14px;gap:8px}
+.st-extra svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.next-step{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:var(--bg1);border:1px solid var(--bdr);border-left:5px solid var(--accent);margin-bottom:16px;box-shadow:var(--sh-1);flex-wrap:wrap}
+.ns-ic{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ns-ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ns-t{flex:1 1 220px;min-width:0;font-weight:600;font-size:15px}
+.ns-t small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3)}
+.next-step.done{border-left-color:var(--ok)}
+.next-step.done .ns-ic{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.t-hdr .crumb{margin-bottom:6px}
+body.projector .t-steps,body.projector .next-step{display:none!important}
+
+@media(max-width:640px){
+  .view>.ph,.t-hdr{padding:16px}
+  .view>.ph::after{width:160px}
+  .ph-left h1,.t-hdr-title h1{font-size:22px}
+  .home-hero{padding:22px 18px}
+  .home-hero h1{font-size:25px}
+  .hh-act,.hh-act .btn{width:100%;justify-content:center}
+  .t-steps .step{flex:1 1 0;flex-direction:column;gap:5px;padding:8px 4px;text-align:center}
+  .t-steps .st-t small{display:none}
+  .t-steps .st-t b{font-size:13.5px}
+  .t-steps .st-extra{flex:1 1 100%;flex-direction:row;justify-content:center;padding:8px}
+  .st-line{display:none}
+  .panel-h{padding:14px 16px}
+  .h-row,.h-top li,.h-game{padding-left:16px;padding-right:16px}
+  .h-act,.h-act .btn{width:100%;justify-content:center}
+  .filters:has(+ .tbox){padding:12px}
+}
 </style>
 </head>
 <body>
@@ -1661,7 +1808,7 @@ let ST = {
   classGroups: [],
   lessons: [],
   settings: { pin: '0000', pinFirstAccess: true, professorName: '', streakDrawResets: true },
-  view: 'players',
+  view: 'home',
   tid: null,
   ttab: 'jogadores',
   tround: null,
@@ -2904,6 +3051,7 @@ function navigate(view, arg, tab) {
 function renderSidebar() {
   const pendingCount = (ST.pendingGames || []).length;
   const navItems = [
+    { id: 'nav-home',        view: 'home',        icon: 'home',   label: 'Início' },
     { sec: 'Competição' },
     { id: 'nav-players',     view: 'players',     icon: 'users',  label: 'Jogadores', short: 'Alunos' },
     { id: 'nav-tournaments', view: 'tournaments', icon: 'trophy', label: 'Torneios' },
@@ -2937,7 +3085,8 @@ function renderSidebar() {
 function render() {
   renderSidebar();
   const c = document.getElementById('content');
-  if (ST.view === 'players') c.innerHTML = renderPlayersView();
+  if (ST.view === 'home') c.innerHTML = renderHomeView();
+  else if (ST.view === 'players') c.innerHTML = renderPlayersView();
   else if (ST.view === 'tournaments') c.innerHTML = renderTournamentsView();
   else if (ST.view === 'tournament') c.innerHTML = renderTournamentView();
   else if (ST.view === 'ranking') c.innerHTML = renderRankingView();
@@ -4726,7 +4875,11 @@ function submitBatchCreate() {
    SETTINGS VIEW
    ================================================================ */
 const ACCENTS = [['dourado','#f0a500'],['azul','#3b82f6'],['verde','#22c55e'],['roxo','#a855f7'],['rosa','#ec4899'],['vermelho','#ef4444'],['ciano','#06b6d4']];
-function appearance() { return Object.assign({ theme: 'escuro', accent: 'dourado', font: 'normal' }, ST.settings.appearance || {}); }
+function appearance() {
+  // visual 3: o tema claro com cara de xadrez passa a ser o padrão (uma vez só; depois vale a escolha do professor)
+  if (ST.settings && !ST.settings.visual3) { ST.settings.visual3 = true; if (ST.settings.appearance && ST.settings.appearance.theme === 'escuro') ST.settings.appearance.theme = 'claro'; }
+  return Object.assign({ theme: 'claro', accent: 'dourado', font: 'normal' }, ST.settings.appearance || {});
+}
 function applyAppearance() {
   const a = appearance(), el = document.documentElement;
   el.dataset.theme = a.theme; el.dataset.accent = a.accent; el.dataset.font = a.font;
@@ -4744,8 +4897,8 @@ function setRatingMode(mode, k) {
 function renderAppearanceSettings() {
   const a = appearance();
   const themes = [
-    ['escuro', '🌙 Escuro', 'Padrão, confortável em sala escura.'],
-    ['claro', '☀️ Claro (projetor)', 'Fundo branco e texto preto: o melhor para projetor em sala clara.'],
+    ['claro', '☀️ Claro (padrão)', 'Fundo marfim e texto escuro: o melhor para o dia a dia e para projetor em sala clara.'],
+    ['escuro', '🌙 Escuro', 'Confortável em sala escura.'],
     ['contraste', '⚫ Alto contraste', 'Preto puro e texto branco forte.'],
   ];
   const fonts = [['normal', 'Normal'], ['grande', 'Grande'], ['enorme', 'Enorme']];
@@ -5883,7 +6036,9 @@ function renderTournamentView() {
         </div>
       </div>
     </div>
-    <div class="tabs">${tabsHtml}</div>
+    ${tournamentSteps(t)}
+    ${(() => { const ns = tournamentNextStep(t); if (ns.kind === 'results' && ST.ttab === 'emparceiramento') return ''; if (ns.kind === 'done' && ST.ttab === 'classificacao') return '';
+      return `<div class="next-step ${ns.kind}"><span class="ns-ic">${kIcon(ns.kind === 'done' ? 'trophy' : ns.kind === 'finish' ? 'flag' : 'arrowRight')}</span><div class="ns-t"><small>${ns.kind === 'done' ? 'Resultado' : 'Próximo passo'}</small>${esc(ns.txt)}</div><button class="btn btn-primary btn-sm" onclick="${ns.act}">${esc(ns.btn)}</button></div>`; })()}
     <div class="tab-panel active">${content}</div>
   </div>`;
 }
@@ -9163,6 +9318,134 @@ function startDecorator() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startDecorator); else startDecorator();
 
+
+/* ================================================================
+   INÍCIO — o painel do dia
+   ================================================================ */
+ICON_PATHS.home = '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>';
+ICON_PATHS.arrowRight = '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>';
+VIEW_ICON.home = 'home';
+const kIcon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[n] || ''}</svg>`;
+
+function tournamentNextStep(t) {
+  const active = t.players.filter(p => p.active);
+  const prog = tournamentProgress(t);
+  const isRR = isRoundRobin(t);
+  if (t.status !== 'active') {
+    const top = calcStandings(t)[0];
+    return { kind: 'done', tab: 'classificacao', txt: top ? `Torneio encerrado. Campeão: ${top.tp.name}` : 'Torneio encerrado.', btn: 'Ver resultado final', act: `ST.ttab='classificacao';render()` };
+  }
+  if (!t.rounds.length) {
+    if (active.length < 2) return { kind: 'players', tab: 'jogadores', txt: 'Inscreva pelo menos 2 jogadores para começar.', btn: 'Adicionar jogadores', act: `ST.ttab='jogadores';render();showAddTpPlayerModal('${t.id}')` };
+    return { kind: 'pair', tab: 'emparceiramento', txt: `${active.length} jogadores inscritos. Próximo passo: ${isRR ? 'gerar a tabela de jogos' : 'emparceirar a rodada 1'}.`, btn: isRR ? 'Gerar tabela' : 'Emparceirar rodada 1', act: `pairNextRound('${t.id}')` };
+  }
+  const pend = t.rounds.find(r => !allResultsIn(r, t));
+  if (pend) {
+    const miss = pend.pairings.filter(p => !p.result && pairingCounts(t, p)).length;
+    return { kind: 'results', tab: 'emparceiramento', round: pend.number, txt: `Lance os resultados da rodada ${pend.number}: falta${miss === 1 ? '' : 'm'} ${miss} mesa${miss === 1 ? '' : 's'}.`, btn: 'Lançar resultados', act: `ST.ttab='emparceiramento';ST.tround=${pend.number};render()` };
+  }
+  if (!isRR && (!prog.total || t.rounds.length < prog.total))
+    return { kind: 'pair', tab: 'emparceiramento', txt: `Rodada ${t.rounds.length} completa. Próximo passo: emparceirar a rodada ${t.rounds.length + 1}.`, btn: `Emparceirar rodada ${t.rounds.length + 1}`, act: `ST.ttab='emparceiramento';pairNextRound('${t.id}')` };
+  return { kind: 'finish', tab: 'classificacao', txt: 'Todas as rodadas foram jogadas. Confira a classificação e encerre o torneio.', btn: 'Encerrar torneio', act: `confirmFinishTournament('${t.id}')` };
+}
+
+function tournamentSteps(t) {
+  const prog = tournamentProgress(t);
+  const n = t.players.filter(p => p.active).length;
+  const started = t.rounds.length > 0;
+  const allDone = started && t.rounds.every(r => allResultsIn(r, t)) && (isRoundRobin(t) || !prog.total || t.rounds.length >= prog.total);
+  const steps = [
+    { id: 'jogadores', n: 1, t: 'Inscrição', s: `${n} jogador${n === 1 ? '' : 'es'}`, done: started },
+    { id: 'emparceiramento', n: 2, t: 'Rodadas', s: started ? `${prog.done}${prog.total ? ' de ' + prog.total : ''} concluída${prog.done === 1 ? '' : 's'}` : 'ainda não começou', done: allDone || t.status !== 'active' },
+    { id: 'classificacao', n: 3, t: 'Resultado', s: t.status !== 'active' ? 'torneio encerrado' : 'classificação ao vivo', done: t.status !== 'active' },
+  ];
+  return `<div class="tabs t-steps">${steps.map(st => `<div class="tab step ${ST.ttab === st.id ? 'active' : ''} ${st.done ? 'done' : ''}" onclick="ST.ttab='${st.id}';render()">
+      <span class="st-n">${st.done ? kIcon('check') : st.n}</span><span class="st-t"><b>${st.t}</b><small>${esc(st.s)}</small></span></div>`).join('<span class="st-line"></span>')}
+    <div class="tab step st-extra ${ST.ttab === 'tabela' ? 'active' : ''}" onclick="ST.ttab='tabela';render()">${kIcon('grid')}<span>Tabela cruzada</span></div></div>`;
+}
+
+function renderHomeView() {
+  const now = new Date();
+  const h = now.getHours();
+  const hello = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+  const prof = (ST.settings.professorName || '').trim();
+  const dateTxt = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const players = (ST.players || []).filter(p => p.active !== false);
+  const games = getAllGamesUnified();
+  const monthKey = now.toISOString().slice(0, 7);
+  const gamesMonth = games.filter(g => (g.date || '').slice(0, 7) === monthKey).length;
+  const activeT = (ST.tournaments || []).filter(t => t.status === 'active');
+  const lessonsDone = (ST.lessons || []).length;
+
+  const groups = (ST.classGroups || []).slice().sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR', { numeric: true }));
+  const classRows = groups.map(g => {
+    const p = window.AULAS ? classPlanProgress(g) : { serie: null, done: [], next: null };
+    const tot = p.serie ? p.serie.aulas.length : 0;
+    const right = !p.serie ? `<button class="btn btn-sec btn-sm" onclick="showClassGroupModal('${g.id}')">Definir série</button>`
+      : p.next ? `<button class="btn btn-primary btn-sm" onclick="startPlanLesson('${p.next.id}','${g.id}')">▶ Dar aula</button>`
+      : '<span class="badge b-active">Ano completo</span>';
+    return `<div class="h-row">
+      <div class="h-ic les">${p.next ? esc(p.next.icone || '♟️') : '🏆'}</div>
+      <div class="h-main"><b>${esc(g.name)}</b>
+        <small>${p.serie ? (p.next ? `Aula ${p.next.semana} de ${tot} · ${esc(p.next.titulo)}` : `Completou as ${tot} aulas`) : (p.grade ? `Plano do ${p.grade}º ano em preparação` : 'Sem série definida')}</small>
+        ${p.serie ? `<div class="plan-bar"><i style="width:${tot ? p.done.length / tot * 100 : 0}%"></i></div>` : ''}</div>
+      <div class="h-act">${right}</div></div>`;
+  }).join('');
+  const lessonsCard = `<section class="panel">
+    <header class="panel-h"><div><h2>Aulas de hoje</h2><p>A próxima aula do plano de cada turma</p></div><button class="btn btn-sec btn-sm" onclick="navigate('lessons')">Plano de aulas</button></header>
+    ${groups.length ? `<div class="h-list">${classRows}</div>` : `<div class="panel-empty">Cadastre as suas turmas para o sistema mostrar a aula do dia de cada uma.<button class="btn btn-primary btn-sm" onclick="navigate('classes');showClassGroupModal()">+ Nova turma</button></div>`}
+  </section>`;
+
+  const tRows = activeT.map(t => {
+    const pr = tournamentProgress(t), ns = tournamentNextStep(t);
+    const pct = pr.total ? pr.done / pr.total * 100 : (t.rounds.length ? 50 : 0);
+    return `<div class="h-row">
+      <div class="h-ic tor">${kIcon('trophy')}</div>
+      <div class="h-main"><b class="nome-clicavel" onclick="openTournament('${t.id}')">${esc(t.name)}</b><small>${esc(ns.txt)}</small><div class="plan-bar"><i style="width:${pct}%"></i></div></div>
+      <div class="h-act"><button class="btn btn-sec btn-sm" onclick="openTournament('${t.id}')">Abrir</button></div></div>`;
+  }).join('');
+  const tourCard = `<section class="panel">
+    <header class="panel-h"><div><h2>Torneios em andamento</h2><p>O próximo passo de cada torneio</p></div><button class="btn btn-sec btn-sm" onclick="navigate('tournaments')">Todos os torneios</button></header>
+    ${activeT.length ? `<div class="h-list">${tRows}</div>` : `<div class="panel-empty">Nenhum torneio em andamento.<button class="btn btn-primary btn-sm" onclick="showNewTournamentModal()">+ Novo torneio</button></div>`}
+  </section>`;
+
+  const top = players.slice().sort((a, b) => b.currentRating - a.currentRating).slice(0, 5);
+  const topCard = `<section class="panel">
+    <header class="panel-h"><div><h2>Ranking</h2><p>Os 5 maiores ratings</p></div><button class="btn btn-sec btn-sm" onclick="navigate('ranking')">Ver tudo</button></header>
+    ${top.length ? `<ol class="h-top">${top.map((p, i) => `<li onclick="navigate('profile','${p.id}')"><span class="h-pos p${i + 1}">${i + 1}</span>${avatarHtml(p)}<span class="h-nm"><b>${esc(p.name)}</b><small>${esc(p.class || '')}</small></span><span class="h-rt">${p.currentRating}</span></li>`).join('')}</ol>`
+      : `<div class="panel-empty">Cadastre os alunos para montar o ranking.<button class="btn btn-primary btn-sm" onclick="navigate('players');showAddPlayerModal()">+ Novo jogador</button></div>`}
+  </section>`;
+
+  const lastGames = games.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+  const res = r => r === '1-0' ? '1–0' : r === '0-1' ? '0–1' : '½–½';
+  const gamesCard = `<section class="panel">
+    <header class="panel-h"><div><h2>Últimas partidas</h2><p>Torneios e partidas avulsas</p></div><button class="btn btn-sec btn-sm" onclick="navigate('casual')">Ver todas</button></header>
+    ${lastGames.length ? `<div class="h-games">${lastGames.map(g => `<div class="h-game"><span class="hg-w">${esc(g.whiteName)}</span><span class="hg-r">${res(g.result)}</span><span class="hg-b">${esc(g.blackName)}</span></div>`).join('')}</div>`
+      : `<div class="panel-empty">Nenhuma partida registrada ainda.</div>`}
+  </section>`;
+
+  const kpi = (icn, v, l, s, cls = '') => `<div class="kpi ${cls}"><div class="k-ic">${kIcon(icn)}</div><div><div class="k-v">${v}</div><div class="k-l">${l}</div><div class="k-s">${s}</div></div></div>`;
+  return `<div class="view home">
+    <div class="home-hero">
+      <div class="hh-txt"><small>${esc(dateTxt)}</small><h1>${hello}${prof ? ', ' + esc(prof) : ''}!</h1><p>Tudo o que a sua escola de xadrez precisa hoje, num lugar só.</p></div>
+      <div class="hh-act">
+        <button class="btn btn-primary" onclick="showRegisterLessonModal()">✔ Registrar aula</button>
+        <button class="btn btn-sec" onclick="showNewCasualGameModal()">♟ Partida avulsa</button>
+        <button class="btn btn-sec" onclick="showNewTournamentModal()">🏆 Novo torneio</button>
+      </div>
+    </div>
+    <div class="kpis">
+      ${kpi('users', players.length, 'Alunos', `${(ST.classGroups || []).length} turma${(ST.classGroups || []).length === 1 ? '' : 's'}`)}
+      ${kpi('pawn', gamesMonth, 'Partidas no mês', `${games.length} no total`, 'info')}
+      ${kpi('trophy', activeT.length, 'Torneios ativos', `${(ST.tournaments || []).length + (ST.archivedTournaments || []).length} no total`, 'ok')}
+      ${kpi('book', lessonsDone, 'Aulas dadas', 'registradas no sistema', 'alt')}
+    </div>
+    <div class="home-grid">
+      <div class="hg-main">${lessonsCard}${tourCard}</div>
+      <div class="hg-side">${topCard}${gamesCard}</div>
+    </div>
+  </div>`;
+}
 
 /* ================================================================
    INIT
