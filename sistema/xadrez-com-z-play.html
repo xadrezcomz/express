@@ -1032,16 +1032,386 @@ html[data-theme="claro"] .next-ach-card .nac-title,html[data-theme="claro"] .nex
 .ach-card .ach-icon{font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji','Segoe UI Symbol',sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
 .ach-card.locked .ach-icon{color:var(--txt2);text-shadow:none}
 </style>
+<style id="design3">
+/* ================================================================
+   DESIGN 3 — visual profissional
+   Camada final: refina as cores, a tipografia e os componentes.
+   Tudo continua nas mesmas variáveis, então os temas (escuro, claro,
+   contraste) e as cores de destaque seguem funcionando.
+   ================================================================ */
+:root{
+  --bg0:#0b0f17;--bg1:#121826;--bg2:#182032;--bg3:#1f2940;--bg4:#26314a;
+  --txt1:#e9edf5;--txt2:#aab4c8;--txt3:#7f8aa1;
+  --bdr:#232d43;--bdr2:#34405a;
+  --alt:transparent;
+  --ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--info:#3b82f6;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;
+  --sh-1:0 1px 2px rgba(0,0,0,.28);
+  --sh-2:0 4px 16px rgba(0,0,0,.28);
+  --sh-3:0 18px 48px rgba(0,0,0,.45);
+  --side-w:248px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html[data-theme="claro"]{
+  --bg0:#f3f5f9;--bg1:#ffffff;--bg2:#f6f8fb;--bg3:#eceff5;--bg4:#e6eaf1;
+  --bdr:#dfe4ec;--bdr2:#c3cbd9;
+  --sh-1:0 1px 2px rgba(16,24,40,.06);
+  --sh-2:0 4px 14px rgba(16,24,40,.08);
+  --sh-3:0 20px 50px rgba(16,24,40,.18);
+}
+html[data-theme="contraste"]{--sh-1:none;--sh-2:none}
+
+body{font-family:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg0);color:var(--txt1);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-feature-settings:"cv11","ss01";letter-spacing:-.003em}
+h1,h2,h3,h4{letter-spacing:-.015em}
+::selection{background:var(--accent-soft)}
+
+/* ícones em linha (substituem os emojis da interface) */
+.i{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:0}
+.i svg{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn .i svg{width:16px;height:16px}
+.btn-sm .i svg,.btn-xs .i svg{width:15px;height:15px}
+
+/* ---------- MOLDURA: menu lateral ---------- */
+#sidebar{width:var(--side-w);min-width:var(--side-w);background:var(--bg1);border-right:1px solid var(--bdr);padding:0}
+#content{margin-left:var(--side-w)}
+.s-logo{padding:18px 18px 16px;gap:12px;border-bottom:none;color:var(--txt1);font-size:15px;letter-spacing:0}
+.s-logo .ck{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--accent2),var(--accent3));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent);font-size:0}
+.s-logo .ck svg{width:26px;height:26px;fill:var(--accent-ink);stroke:none}
+.ck svg .eye{fill:var(--accent2)}
+.s-brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.s-brand b{font-size:15.5px;font-weight:800;color:var(--txt1);white-space:nowrap}
+.s-brand small{font-size:11.5px;font-weight:600;color:var(--txt3);white-space:nowrap}
+.s-nav{padding:6px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.n-sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--txt3);padding:14px 10px 6px}
+.n-item{padding:9px 10px;border-radius:9px;border-left:none!important;gap:11px;color:var(--txt2);font-weight:600;font-size:14.5px;position:relative;transition:background .15s var(--ease),color .15s}
+.n-item .ic{width:20px;font-size:0;display:flex;align-items:center;justify-content:center}
+.n-item .ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.n-item:hover{background:var(--bg3);color:var(--txt1)}
+.n-item.active{background:var(--accent-soft)!important;color:var(--txt1)}
+.n-item.active .ic{color:var(--accent)}
+.n-item.active::before{content:'';position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.n-item .badge{margin-left:auto!important}
+.s-foot{padding:12px;border-top:1px solid var(--bdr);gap:6px}
+.s-foot .btn{justify-content:flex-start;background:transparent;border:1px solid transparent;color:var(--txt2);font-weight:600;min-height:36px}
+.s-foot .btn:hover{background:var(--bg3);color:var(--txt1)}
+.s-foot-note{font-size:11px;color:var(--txt3);padding:4px 10px 0;line-height:1.35}
+
+/* cabeçalho do celular */
+.mobile-header{gap:10px}
+.mobile-header .ck{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--accent2),var(--accent3));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mobile-header .ck svg{width:19px;height:19px;fill:var(--accent-ink)}
+.mobile-header .mh-t{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.mobile-header .mh-t b{font-size:15px;color:var(--txt1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobile-header .mh-t small{font-size:11px;color:var(--txt3);font-weight:600}
+
+/* ---------- PÁGINA ---------- */
+.view{padding:30px 36px 48px;max-width:1320px}
+.ph{align-items:center;margin-bottom:24px;gap:16px}
+.ph-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 320px}
+.ph-left>div{min-width:0}
+.ph-ic{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.ph-ic svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ph-left h1,.t-hdr-title h1{font-size:24px;font-weight:800;line-height:1.2}
+.ph-left p{font-size:14px;color:var(--txt2);margin-top:3px}
+.ph-right{gap:10px;align-items:center}
+.crumb{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--txt2);cursor:pointer;margin-bottom:10px;padding:4px 8px 4px 4px;border-radius:8px;background:none;border:none;font-family:inherit}
+.crumb:hover{color:var(--txt1);background:var(--bg3)}
+.crumb .i svg{width:16px;height:16px}
+
+/* ---------- BOTÕES ---------- */
+.btn{min-height:38px;padding:8px 15px;border-radius:9px;font-weight:600;font-size:14px;gap:8px;line-height:1.2;transition:background .15s var(--ease),border-color .15s,color .15s,box-shadow .15s,transform .05s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 2px 8px color-mix(in srgb,var(--accent) 28%,transparent)}
+.btn-primary:hover{background:var(--accent2)}
+.btn-sec{background:var(--bg1);color:var(--txt1);border:1px solid var(--bdr2);box-shadow:var(--sh-1)}
+.btn-sec:hover{background:var(--bg3);border-color:var(--bdr2)}
+.btn-danger{background:var(--err);color:#fff}
+.btn-danger:hover{background:color-mix(in srgb,var(--err) 85%,#000)}
+.btn-ok{background:var(--ok);color:#fff}
+.btn-ok:hover{background:color-mix(in srgb,var(--ok) 85%,#000)}
+.btn-warn{background:var(--warn);color:#1b1200}
+.btn-sm{min-height:34px;padding:6px 12px;font-size:13.5px;border-radius:8px}
+.btn-xs{min-height:28px;padding:4px 9px;font-size:12.5px;border-radius:7px}
+.btn-icon{min-height:32px;min-width:32px;padding:0 7px;justify-content:center;background:transparent;border:1px solid transparent;color:var(--txt2);box-shadow:none}
+.btn-icon:hover{background:var(--bg3);color:var(--txt1);border-color:var(--bdr)}
+.btn-icon[title^="Excluir"]:hover,.btn-icon[title^="Retirar"]:hover,.btn-icon[title^="Apagar"]:hover,.btn-icon[title^="Remover"]:hover{color:var(--err);background:color-mix(in srgb,var(--err) 12%,transparent)}
+.btn-outline-err{border:1px solid color-mix(in srgb,var(--err) 55%,transparent);background:transparent;color:var(--err)}
+
+/* ---------- CAMPOS ---------- */
+.finput,.finp{min-height:40px;padding:8px 12px;border-radius:9px;background:var(--bg1);border:1px solid var(--bdr2);color:var(--txt1);transition:border-color .15s,box-shadow .15s}
+.finp{background:var(--bg0)}
+html[data-theme="claro"] .finp{background:#fff}
+textarea.finp,textarea.finput{min-height:80px}
+.finput:focus,.finp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+select.finput,select.finp{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a94a8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+select[multiple].finp,select[size].finp{background-image:none;padding-right:12px}
+.flabel{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--txt2);margin-bottom:6px}
+.fg{margin-bottom:16px}
+.filters{gap:10px;margin-bottom:18px;align-items:center}
+.filters .finput{flex:1 1 170px;min-width:0}
+.filters .search-wrap{flex:2 1 240px}
+.search-wrap{position:relative;display:flex;min-width:0}
+.search-wrap .finput{padding-left:38px;width:100%}
+.search-wrap .i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--txt3);pointer-events:none}
+.search-wrap .i svg{width:17px;height:17px}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+
+/* ---------- TABELAS ---------- */
+.tbox{background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--r-md);box-shadow:var(--sh-1)}
+th{background:var(--bg2);color:var(--txt3);font-size:12px!important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:11px 16px;border-bottom:1px solid var(--bdr)}
+td{padding:12px 16px;border-bottom:1px solid var(--bdr);vertical-align:middle}
+tr:nth-child(even){background:transparent}
+tr.hover-row:hover td{background:color-mix(in srgb,var(--bg3) 55%,transparent)}
+.nome-clicavel{text-decoration:none!important;cursor:pointer;font-weight:700}
+.nome-clicavel:hover{color:var(--accent);text-decoration:underline!important;text-decoration-style:solid!important;text-underline-offset:3px}
+.who{display:flex;align-items:center;gap:11px;min-width:0}
+.who .av{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.who-t{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.who-t small{font-size:12.5px;color:var(--txt3);font-weight:500;overflow-wrap:anywhere}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- CARTÕES ---------- */
+.tcard,.lesson-card,.plan-card,.prof-card,.settings-section,.stat-card,.plan-sum{border-radius:var(--r-md);border:1px solid var(--bdr);background:var(--bg1);box-shadow:var(--sh-1)}
+.tcard{padding:18px 18px 16px;transition:border-color .15s,box-shadow .2s,transform .2s var(--ease)}
+.tcard:hover{background:var(--bg1);border-color:color-mix(in srgb,var(--accent) 55%,var(--bdr));box-shadow:var(--sh-2);transform:translateY(-2px)}
+.prof-card,.settings-section{padding:20px 22px;margin-bottom:18px}
+.prof-card h3,.settings-section h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.prof-card h3 .i,.settings-section h3 .i,.sec-title .i{color:var(--accent)}
+.sec-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.cards{gap:16px}
+
+/* indicadores (números grandes) */
+.stat-cards,.prof-stat-grid{gap:12px}
+.stat-card,.prof-stat{text-align:left;padding:16px 18px;border-radius:var(--r-md);background:var(--bg1);border:1px solid var(--bdr)}
+.prof-stat{background:var(--bg2)}
+.stat-card .val,.prof-stat .val{font-size:28px;font-weight:800;line-height:1.1;color:var(--txt1);font-variant-numeric:tabular-nums}
+.stat-card .lbl,.prof-stat .lbl{font-size:13px;color:var(--txt2);margin-top:4px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--r-md);padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:var(--sh-1);min-width:0}
+.kpi .k-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--accent-soft);color:var(--accent)}
+.kpi .k-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi .k-v{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .k-l{font-size:13px;color:var(--txt2);font-weight:600;line-height:1.25}
+.kpi .k-s{font-size:12px;color:var(--txt3)}
+.kpi.ok .k-ic{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.kpi.info .k-ic{background:color-mix(in srgb,var(--info) 15%,transparent);color:var(--info)}
+.kpi.alt .k-ic{background:color-mix(in srgb,#a855f7 15%,transparent);color:#a855f7}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:0 24px;margin:0}
+.facts>div{padding:11px 0;border-bottom:1px solid var(--bdr);min-width:0}
+.facts dt{font-size:12.5px;color:var(--txt3);font-weight:600}
+.facts dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.kpi .k-v small{font-weight:700}
+
+.tcard-stats{gap:8px 16px;flex-wrap:wrap;color:var(--txt2);font-size:13px}
+.tcard-stats .m-it,.m-it{display:inline-flex;align-items:center;gap:6px}
+.tcard-stats .i,.profile-meta .i{color:var(--txt3)}
+.tcard-name{font-size:16.5px;font-weight:800;line-height:1.3}
+
+/* ---------- SELOS ---------- */
+.badge{border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;line-height:1.5;border:1px solid transparent}
+.b-swiss{background:color-mix(in srgb,var(--info) 15%,transparent);color:color-mix(in srgb,var(--info) 70%,var(--txt1))}
+.b-rr{background:color-mix(in srgb,#a855f7 15%,transparent);color:color-mix(in srgb,#a855f7 65%,var(--txt1))}
+.b-active{background:color-mix(in srgb,var(--ok) 15%,transparent);color:color-mix(in srgb,var(--ok) 75%,var(--txt1))}
+.b-done{background:var(--bg3);color:var(--txt2)}
+.b-gold{background:var(--accent-soft);color:color-mix(in srgb,var(--accent) 80%,var(--txt1))}
+.b-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:color-mix(in srgb,var(--warn) 80%,var(--txt1))}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:2px}
+
+/* ---------- ABAS ---------- */
+.tabs{border-bottom:1px solid var(--bdr);margin-bottom:22px;gap:4px}
+.tab{padding:11px 14px;margin-bottom:-1px;border-bottom:2px solid transparent;font-weight:600;font-size:14.5px;color:var(--txt2);gap:8px;border-radius:8px 8px 0 0}
+.tab:hover{color:var(--txt1);background:color-mix(in srgb,var(--bg3) 60%,transparent)}
+.tab.active{color:var(--txt1);border-bottom-color:var(--accent)}
+.tab.active .i{color:var(--accent)}
+.tab .i svg{width:17px;height:17px}
+
+/* seletor de rodada e de série: controle segmentado */
+.round-sel{gap:4px;background:var(--bg1);border:1px solid var(--bdr);border-radius:11px;padding:4px;display:inline-flex}
+.round-sel>span,.round-sel>label{padding:0 6px 0 8px;font-weight:600;color:var(--txt2);font-size:13.5px}
+.r-btn{border:1px solid transparent;background:transparent;border-radius:8px;min-height:34px;color:var(--txt2);font-weight:700;padding:5px 12px}
+.r-btn:hover{background:var(--bg3);color:var(--txt1);border-color:transparent}
+.r-btn.active{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)}
+.r-btn.done{border-color:transparent}
+.pair-toolbar{margin-bottom:16px}
+.round-sel:empty{display:none}
+.round-head h2{font-size:22px;font-weight:800}
+.grade-btn,.plan-chip{border-radius:999px;border:1px solid var(--bdr2);background:var(--bg1);color:var(--txt2);font-weight:600;padding:6px 13px;min-height:32px}
+.grade-btn.sel,.plan-chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* ---------- AVISOS ---------- */
+.alert{border-radius:10px;padding:12px 14px;font-size:14px;gap:10px;align-items:flex-start;line-height:1.45}
+.alert>.i{margin-top:1px}
+.alert>.i svg{width:18px;height:18px}
+.alert-warn{background:color-mix(in srgb,var(--warn) 10%,var(--bg1));border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);color:color-mix(in srgb,var(--warn) 55%,var(--txt1))}
+.alert-info{background:color-mix(in srgb,var(--info) 9%,var(--bg1));border:1px solid color-mix(in srgb,var(--info) 32%,transparent);color:color-mix(in srgb,var(--info) 45%,var(--txt1))}
+.alert-ok{background:color-mix(in srgb,var(--ok) 9%,var(--bg1));border:1px solid color-mix(in srgb,var(--ok) 32%,transparent);color:color-mix(in srgb,var(--ok) 50%,var(--txt1))}
+
+/* ---------- VAZIO ---------- */
+.empty{padding:56px 20px;border:1px dashed var(--bdr2);border-radius:var(--r-lg);background:color-mix(in srgb,var(--bg1) 60%,transparent)}
+.empty-ic{font-size:0;width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.empty-ic svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.empty-ic.raw{font-size:28px}
+.empty-txt{font-size:16px;font-weight:700;color:var(--txt1)}
+.empty-sub{font-size:14px;color:var(--txt2)}
+
+/* ---------- JANELAS ---------- */
+.m-overlay{background:rgba(5,8,14,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.m-box{border-radius:var(--r-lg);padding:24px 26px;box-shadow:var(--sh-3);border:1px solid var(--bdr)}
+.m-hdr{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--bdr);gap:12px}
+.m-title{font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px}
+.m-title .i{color:var(--accent)}
+.m-close{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.m-close:hover{background:var(--bg3)}
+.factions{border-top:1px solid var(--bdr);margin-top:22px;padding-top:16px;gap:10px}
+
+/* listas de escolha */
+.psel-list,.check-list{border-radius:10px;border-color:var(--bdr2)}
+.psel-item.sel,.check-row.sel{background:var(--accent-soft)}
+
+/* aviso rápido */
+#toast{border-radius:11px;padding:12px 16px;box-shadow:var(--sh-3);background:var(--bg1);border:1px solid var(--bdr2);color:var(--txt1);font-weight:600;font-size:14px;max-width:min(420px,calc(100vw - 32px))}
+#toast.t-ok{border-left:4px solid var(--ok);color:var(--txt1)}
+#toast.t-err{border-left:4px solid var(--err);color:var(--txt1)}
+#toast.t-warn{border-left:4px solid var(--warn);color:var(--txt1)}
+
+/* barras de rolagem discretas */
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:9px;border:2px solid var(--bg0)}
+
+/* ---------- TORNEIO ---------- */
+.t-hdr{display:block;margin-bottom:20px}
+.t-hdr-row{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.t-hdr-title{flex:1 1 360px;min-width:0}
+.t-hdr-title .meta{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--txt2);font-weight:500}
+.t-hdr-title .meta .m-it{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.t-hdr-title .meta .m-it .i{color:var(--txt3)}
+.t-hdr-title .meta .m-it .i svg{width:15px;height:15px}
+.t-prog{display:inline-flex;align-items:center;gap:8px}
+.t-prog i{display:block;width:90px;height:6px;border-radius:9px;background:var(--bg3);overflow:hidden}
+.t-prog i b{display:block;height:100%;background:var(--accent);border-radius:9px}
+.t-hdr-right{gap:8px;flex-wrap:wrap}
+.tb-line{font-size:12.5px;color:var(--txt3)}
+
+/* emparceiramento: cartões mais limpos */
+.pair-card{border-width:1px;border-radius:12px;box-shadow:var(--sh-1)}
+.pair-card.has-result{border-color:var(--bdr)}
+.pair-card.pending{border-color:color-mix(in srgb,var(--warn) 45%,var(--bdr))}
+.pc-table{background:var(--bg2);border-right:1px solid var(--bdr)}
+.pc-result{background:var(--bg2)}
+.res-btn{border:1px solid var(--bdr2);border-radius:8px;font-weight:800}
+.res-more{border:1px solid var(--bdr2)}
+.pc-side.win{background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.pc-side.draw{background:color-mix(in srgb,var(--info) 7%,transparent)}
+
+/* classificação */
+table.standings tr.pos-row-1 td{background:color-mix(in srgb,#f5c542 9%,transparent)!important}
+table.standings tr.pos-row-2 td{background:color-mix(in srgb,#c0c7d2 8%,transparent)!important}
+table.standings tr.pos-row-3 td{background:color-mix(in srgb,#d08a4c 8%,transparent)!important}
+
+table.standings th,table.standings td.tc{white-space:nowrap}
+
+/* ranking */
+.rk{border-width:1px;border-radius:12px;box-shadow:var(--sh-1)}
+.rk:hover{transform:none;border-color:color-mix(in srgb,var(--accent) 55%,var(--bdr))}
+.hl{border-width:1px;border-radius:12px;box-shadow:var(--sh-1)}
+.pod{border-radius:16px}
+
+/* perfil */
+.profile-header{align-items:center;gap:18px;background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh-1);margin-bottom:20px}
+.profile-name{font-size:24px;font-weight:800;line-height:1.2}
+.profile-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin-top:4px}
+.profile-acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+
+/* plano de aulas */
+.plan-hero{border:1px solid color-mix(in srgb,var(--accent) 55%,var(--bdr));box-shadow:0 0 0 3px var(--accent-soft),var(--sh-2);border-radius:var(--r-lg);padding:20px 22px}
+.plan-bim h3 span{background:var(--accent-soft);color:var(--accent);border-radius:6px}
+.plan-card{padding:14px 16px;transition:border-color .15s,box-shadow .2s}
+.plan-card:hover{box-shadow:var(--sh-2)}
+.plan-chip.active{color:var(--accent-ink)}
+
+/* configurações: opções */
+.opt-card{border-width:1px;border-radius:12px}
+.opt-card.on{box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* ---------- RESPONSIVO da nova moldura ---------- */
+@media(max-width:1100px){.view{padding:24px 24px 40px}}
+@media(max-width:860px){
+  :root{--side-w:76px}
+  .s-logo{padding:14px 0;justify-content:center}
+  .s-brand,.n-sec,.s-foot-note{display:none}
+  .s-nav{padding:6px 8px;gap:2px}
+  .n-item{flex-direction:column;gap:3px;padding:8px 2px;border-radius:10px;font-size:10px}
+  .n-item.active::before{display:none}
+  .n-item .badge{position:absolute;top:3px;right:6px;margin:0!important;padding:0 5px;font-size:10px!important}
+  .s-foot{padding:8px}
+  .s-foot .btn{justify-content:center;padding:6px;font-size:0}
+  .s-foot .btn .i svg{width:18px;height:18px}
+  .view{padding:20px 18px 40px}
+}
+@media(max-width:640px){
+  .mobile-header{height:56px;padding:0 16px;background:color-mix(in srgb,var(--bg1) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #content{margin-left:0;margin-top:56px;padding-bottom:76px}
+  #sidebar{width:100%;min-width:0;height:auto;background:color-mix(in srgb,var(--bg1) 96%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom)}
+  .s-nav{flex-direction:row;padding:4px;gap:0}
+  .n-item{border-top:none!important;border-radius:10px;padding:6px 1px;min-height:54px}
+  .n-item.active{background:transparent!important}
+  .n-item .ic{width:46px;height:28px;border-radius:999px}
+  .n-item.active .ic{background:var(--accent-soft)}
+  .who-t small{display:none}
+  .who{gap:9px}
+  .who .av{width:30px;height:30px;font-size:12px}
+  .n-item.active .lbl-s{color:var(--txt1)}
+  .view{padding:16px 14px 28px}
+  .ph{margin-bottom:18px}
+  .ph-left{flex-basis:100%}
+  .ph-ic{width:40px;height:40px;border-radius:11px}
+  .ph-ic svg{width:20px;height:20px}
+  .ph-left h1,.t-hdr-title h1{font-size:20px}
+  .ph-left p{font-size:13px}
+  .filters{flex-direction:column;align-items:stretch}
+  .filters .finput,.filters .search-wrap{flex:1 1 auto;width:100%}
+  .round-sel{display:flex;flex-wrap:wrap;width:100%}
+  .profile-header{padding:16px}
+  .profile-acts{margin-left:0;width:100%}
+  .profile-acts .btn{flex:1;justify-content:center}
+  .prof-card,.settings-section{padding:16px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:12px;gap:10px;flex-direction:column;align-items:flex-start}
+  .kpi .k-ic{width:34px;height:34px}
+  .kpi .k-v{font-size:21px}
+  .m-box{border-radius:18px 18px 0 0;padding:20px 16px}
+  .btn{min-height:44px}
+  .btn-icon{min-height:40px;min-width:40px}
+  .t-prog i{width:60px}
+  #toast{bottom:84px;right:12px;left:12px;max-width:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .n-sec{display:none}
+  .s-nav{padding:4px 6px;gap:0}
+  .n-item{padding:3px 2px}
+}
+html[data-theme="claro"] .s-logo .ck svg,html[data-theme="claro"] .mobile-header .ck svg{fill:var(--accent-ink)}
+html[data-theme="claro"] .m-overlay{background:rgba(15,23,42,.45)}
+html[data-theme="contraste"] .tab.active,html[data-theme="contraste"] .n-item.active{outline:2px solid var(--accent);outline-offset:-2px}
+body.projector .t-hdr .meta,body.projector .crumb{display:none!important}
+@media print{#sidebar,.mobile-header{display:none!important}#content{margin:0!important}}
+</style>
 </head>
 <body>
-<div class="mobile-header">♟ Xadrez com Z Play</div>
+<div class="mobile-header"><span class="ck"></span><span class="mh-t"><b id="mh-title">Xadrez com Z Play</b><small>Xadrez com Z</small></span></div>
 <div id="app">
   <aside id="sidebar">
-    <div class="s-logo"><span class="ck">♟</span>Xadrez com Z Play</div>
+    <div class="s-logo"><span class="ck">♟</span><span class="s-brand"><b>Xadrez com Z</b><small>Gestão de xadrez escolar</small></span></div>
     <nav class="s-nav" id="s-nav-container"></nav>
     <div class="s-foot">
-      <button class="btn btn-sec btn-sm" onclick="exportBackup()">📤 Exportar</button>
-      <button class="btn btn-sec btn-sm" onclick="document.getElementById('imp-file').click()">📥 Importar</button>
+      <button class="btn btn-sec btn-sm" onclick="exportBackup()" title="Salvar uma cópia de segurança dos dados">📤 Exportar backup</button>
+      <button class="btn btn-sec btn-sm" onclick="document.getElementById('imp-file').click()" title="Carregar uma cópia de segurança">📥 Importar backup</button>
       <input type="file" id="imp-file" accept=".json" style="display:none" onchange="importBackup(this)">
     </div>
   </aside>
@@ -2534,25 +2904,31 @@ function navigate(view, arg, tab) {
 function renderSidebar() {
   const pendingCount = (ST.pendingGames || []).length;
   const navItems = [
-    { id: 'nav-players',     view: 'players',     icon: '👥', label: 'Jogadores', short: 'Alunos' },
-    { id: 'nav-tournaments', view: 'tournaments',  icon: '🏆', label: 'Torneios' },
-    { id: 'nav-ranking',     view: 'ranking',      icon: '🏅', label: 'Ranking' },
-    { id: 'nav-casual',      view: 'casual',       icon: '♟️', label: 'Partidas',
-      badge: pendingCount > 0 ? `<span class="badge b-warn" style="margin-left:4px;font-size:11px">${pendingCount}</span>` : '' },
-    { id: 'nav-lessons',     view: 'lessons',      icon: '📚', label: 'Aulas' },
-    { id: 'nav-classes',     view: 'classes',      icon: '🏫', label: 'Turmas' },
-    { id: 'nav-professor',   view: 'professor',    icon: '🎓', label: 'Professor', short: 'Painel' },
-    { id: 'nav-settings',    view: 'settings',     icon: '⚙️', label: 'Configurações', short: 'Ajustes' },
+    { sec: 'Competição' },
+    { id: 'nav-players',     view: 'players',     icon: 'users',  label: 'Jogadores', short: 'Alunos' },
+    { id: 'nav-tournaments', view: 'tournaments', icon: 'trophy', label: 'Torneios' },
+    { id: 'nav-ranking',     view: 'ranking',     icon: 'medal',  label: 'Ranking' },
+    { id: 'nav-casual',      view: 'casual',      icon: 'pawn',   label: 'Partidas',
+      badge: pendingCount > 0 ? `<span class="badge b-warn">${pendingCount}</span>` : '' },
+    { sec: 'Ensino' },
+    { id: 'nav-lessons',     view: 'lessons',     icon: 'book',   label: 'Aulas' },
+    { id: 'nav-classes',     view: 'classes',     icon: 'school', label: 'Turmas' },
+    { sec: 'Gestão' },
+    { id: 'nav-professor',   view: 'professor',   icon: 'cap',    label: 'Professor', short: 'Painel' },
+    { id: 'nav-settings',    view: 'settings',    icon: 'gear',   label: 'Configurações', short: 'Ajustes' },
   ];
   const activeView = ST.view === 'tournament' ? 'tournaments' : ST.view === 'profile' ? 'players' : ST.view;
   const nav = document.getElementById('s-nav-container');
   if (nav) {
-    nav.innerHTML = navItems.map(item =>
-      `<div class="n-item ${activeView === item.view ? 'active' : ''}" id="${item.id}" onclick="navigate('${item.view}')">
-        <span class="ic">${item.icon}</span><span class="lbl">${esc(item.label)}</span><span class="lbl-s">${esc(item.short || item.label)}</span>${item.badge || ''}
+    nav.innerHTML = navItems.map(item => item.sec ? `<div class="n-sec">${esc(item.sec)}</div>` :
+      `<div class="n-item ${activeView === item.view ? 'active' : ''}" id="${item.id}" onclick="navigate('${item.view}')" title="${esc(item.label)}">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[item.icon]}</svg></span><span class="lbl">${esc(item.label)}</span><span class="lbl-s">${esc(item.short || item.label)}</span>${item.badge || ''}
        </div>`
     ).join('');
   }
+  const cur = navItems.find(i => i.view === activeView);
+  const mh = document.getElementById('mh-title');
+  if (mh && cur) mh.textContent = cur.label;
 }
 
 /* ================================================================
@@ -2601,9 +2977,8 @@ function renderPlayersView() {
                   delta < 0 ? `<span class="r-dn">▼${Math.abs(delta)}</span>` :
                   `<span class="r-eq">—</span>`;
     return `<tr class="hover-row">
-      <td><strong class="nome-clicavel" onclick="navigate('profile','${p.id}')">${esc(p.name)}</strong></td>
+      <td><div class="who">${avatarHtml(p)}<div class="who-t"><strong class="nome-clicavel" onclick="navigate('profile','${p.id}')">${esc(p.name)}</strong><small>${esc(p.school||'Sem escola')}</small></div></div></td>
       <td>${esc(p.class)}</td>
-      <td class="hide-mobile">${esc(p.school||'—')}</td>
       <td class="tc hide-mobile">${p.initialRating}</td>
       <td class="tc"><strong class="txt-acc">${p.currentRating}</strong> ${dHtml}</td>
       <td class="tc hide-mobile">${p.totalGames}</td>
@@ -2642,9 +3017,9 @@ function renderPlayersView() {
     <div class="tbox">
       <table>
         <thead><tr>
-          <th>Nome</th><th>Turma</th><th class="hide-mobile">Escola</th>
-          <th class="tc hide-mobile">Rating Inicial</th>
-          <th class="tc">Rating Atual</th>
+          <th>Jogador</th><th>Turma</th>
+          <th class="tc hide-mobile">Rating inicial</th>
+          <th class="tc">Rating atual</th>
           <th class="tc hide-mobile">Partidas</th>
           <th class="tr">Ações</th>
         </tr></thead>
@@ -2674,9 +3049,8 @@ function filterPlayersInPlace(val) {
                   delta < 0 ? `<span class="r-dn">▼${Math.abs(delta)}</span>` :
                   `<span class="r-eq">—</span>`;
     return `<tr class="hover-row">
-      <td><strong class="nome-clicavel" onclick="navigate('profile','${p.id}')">${esc(p.name)}</strong></td>
+      <td><div class="who">${avatarHtml(p)}<div class="who-t"><strong class="nome-clicavel" onclick="navigate('profile','${p.id}')">${esc(p.name)}</strong><small>${esc(p.school||'Sem escola')}</small></div></div></td>
       <td>${esc(p.class)}</td>
-      <td class="hide-mobile">${esc(p.school||'—')}</td>
       <td class="tc hide-mobile">${p.initialRating}</td>
       <td class="tc"><strong class="txt-acc">${p.currentRating}</strong> ${dHtml}</td>
       <td class="tc hide-mobile">${p.totalGames}</td>
@@ -2700,13 +3074,12 @@ function renderTournamentsView() {
     return `<div class="tcard" onclick="openTournament('${t.id}')">
       <div class="tcard-name">${esc(t.name)}</div>
       <div class="tcard-meta">
-        <span class="badge ${isRoundRobin(t)?'b-rr':'b-swiss'}">${SYSTEM_LABELS[t.system]||t.system}</span>
-        <span class="badge ${t.status==='active'?'b-active':'b-done'}">${t.status==='active'?'● Em andamento':'✓ Encerrado'}</span>
+        <span class="badge ${t.status==='active'?'b-active':'b-done'}">${t.status==='active'?'<span class="dot"></span> Em andamento':'Encerrado'}</span>
+        <span class="badge b-done">${esc(String(SYSTEM_LABELS[t.system]||t.system).replace(/^[^\p{L}]+/u,''))}</span>
       </div>
       <div class="tcard-stats">
-        <span>👥 ${activePlayers} jogadores</span>
-        <span>📋 ${totalRounds} rodada(s)</span>
-        <span>✅ ${completedRounds} concluída(s)</span>
+        <span class="m-it">${ic('users')}${activePlayers} jogadores</span>
+        <span class="m-it">${ic('flag')}${completedRounds} de ${totalRounds} rodada${totalRounds === 1 ? '' : 's'} concluída${completedRounds === 1 ? '' : 's'}</span>
       </div>
       <div class="tcard-actions">
         <button class="btn btn-icon btn-xs" onclick="event.stopPropagation();confirmDeleteTournament('${t.id}')" title="Excluir torneio">🗑️</button>
@@ -2721,7 +3094,7 @@ function renderTournamentsView() {
         <p>${ST.tournaments.length} torneio(s) cadastrado(s)</p>
       </div>
       <div class="ph-right" style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-sec" onclick="showExternalEventModal()">🏅 + Registrar Evento Externo</button>
+        <button class="btn btn-sec" onclick="showExternalEventModal()">🏅 Registrar evento externo</button>
         <button class="btn btn-primary" onclick="showNewTournamentModal()">+ Novo Torneio</button>
       </div>
     </div>
@@ -3705,35 +4078,18 @@ function renderProfessorView() {
       <button class="btn btn-sec" onclick="showProfessorPrintModal()">🖨️ Imprimir Relatórios por Turma</button>
     </div></div>
 
-    <div class="prof-card">
-      <h3>🔍 Filtros</h3>
-      <div class="filters" style="margin-bottom:0;align-items:center">
-        <select class="finput" onchange="${onSchoolChange}">${schoolOpts}</select>
-        <select class="finput" onchange="${onGradeChange}">${gradeOpts}</select>
-        <select class="finput" onchange="${onClassChange}">${classOpts}</select>
-        ${hasFilter ? `<button class="btn btn-sec btn-sm" style="white-space:nowrap" onclick="${resetFilters}">🧹 Limpar filtros</button>` : ''}
-      </div>
+    <div class="filters">
+      <select class="finput" onchange="${onSchoolChange}">${schoolOpts}</select>
+      <select class="finput" onchange="${onGradeChange}">${gradeOpts}</select>
+      <select class="finput" onchange="${onClassChange}">${classOpts}</select>
+      ${hasFilter ? `<button class="btn btn-sec btn-sm" style="white-space:nowrap" onclick="${resetFilters}">🧹 Limpar filtros</button>` : ''}
     </div>
 
-    <div class="prof-card">
-      <h3>📊 Visão Geral do Programa${subtag}</h3>
-      <div class="prof-stat-grid">
-        <div class="prof-stat"><div class="val">${filteredPlayers.length}</div><div class="lbl">Jogadores</div></div>
-        <div class="prof-stat"><div class="val">${totalGames}</div><div class="lbl">Partidas Jogadas</div></div>
-        <div class="prof-stat"><div class="val">${totalTournaments}</div><div class="lbl">Torneios</div></div>
-        <div class="prof-stat"><div class="val">${activeTournaments}</div><div class="lbl">Em Andamento</div></div>
-        <div class="prof-stat"><div class="val">${finishedTournaments}</div><div class="lbl">Encerrados</div></div>
-        <div class="prof-stat"><div class="val">${totalAchievements}</div><div class="lbl">Conquistas Desbloqueadas</div></div>
-      </div>
-    </div>
-
-    <div class="prof-card">
-      <h3>📅 Atividade Recente${subtag}</h3>
-      <div class="prof-stat-grid">
-        <div class="prof-stat"><div class="val">${games7}</div><div class="lbl">Partidas (7 dias)</div></div>
-        <div class="prof-stat"><div class="val">${games30}</div><div class="lbl">Partidas (30 dias)</div></div>
-        <div class="prof-stat"><div class="val">${activePlayers30}</div><div class="lbl">Jogadores Ativos (30 dias)</div></div>
-      </div>
+    <div class="kpis">
+      <div class="kpi"><div class="k-ic">${ic('users').replace(/^<span class="i">|<\/span>$/g,'')}</div><div><div class="k-v">${filteredPlayers.length}</div><div class="k-l">Jogadores</div><div class="k-s">${activePlayers30} ativos nos últimos 30 dias</div></div></div>
+      <div class="kpi info"><div class="k-ic">${ic('pawn').replace(/^<span class="i">|<\/span>$/g,'')}</div><div><div class="k-v">${totalGames}</div><div class="k-l">Partidas jogadas</div><div class="k-s">${games30} em 30 dias · ${games7} em 7 dias</div></div></div>
+      <div class="kpi ok"><div class="k-ic">${ic('trophy').replace(/^<span class="i">|<\/span>$/g,'')}</div><div><div class="k-v">${totalTournaments}</div><div class="k-l">Torneios</div><div class="k-s">${activeTournaments} em andamento · ${finishedTournaments} encerrados</div></div></div>
+      <div class="kpi alt"><div class="k-ic">${ic('star').replace(/^<span class="i">|<\/span>$/g,'')}</div><div><div class="k-v">${totalAchievements}</div><div class="k-l">Conquistas</div><div class="k-s">desbloqueadas pelos alunos</div></div></div>
     </div>
 
     <div class="prof-card">
@@ -4563,17 +4919,16 @@ function renderProfileView() {
   else if (ST.profileTab === 'medals') content = renderProfileMedals(p);
 
   return `<div class="view">
-    <div class="profile-back">
-      <button class="btn btn-sec btn-sm" onclick="navigate('players')">← Voltar</button>
-    </div>
+    <button class="crumb" onclick="navigate('players')">${ic('chevLeft')}Jogadores</button>
     <div class="profile-header">
       <div class="profile-avatar-wrap">${avatarHtml(p, 'profile-av')}</div>
       <div class="profile-info">
         <div class="profile-name">${esc(p.name)}</div>
-        <div class="profile-meta">${ligaBadge(p.currentRating)} ${esc(p.school||'—')} · ${esc(p.class||'—')} · <strong class="txt-acc">${p.currentRating}</strong></div>
+        <div class="profile-meta">${ligaBadge(p.currentRating)}<span class="m-it">${ic('school')} ${esc(p.school||'—')}</span><span class="txt-d">·</span><span>${esc(p.class||'—')}</span><span class="txt-d">·</span><span>Rating <strong class="txt-acc">${p.currentRating}</strong></span></div>
       </div>
-      <div style="margin-left:auto">
-        <button class="btn btn-sec btn-sm" onclick="emitirRelatorio('${p.id}')">📄 Emitir Relatório</button>
+      <div class="profile-acts">
+        <button class="btn btn-sec btn-sm" onclick="showEditPlayerModal('${p.id}')">✏️ Editar</button>
+        <button class="btn btn-primary btn-sm" onclick="emitirRelatorio('${p.id}')">📄 Emitir relatório</button>
       </div>
     </div>
     <div class="tabs">${tabsHtml}</div>
@@ -4635,25 +4990,24 @@ function renderProfileOverview(p) {
       </div>` : ''}
     </div>` : '';
 
+  const kIc = n => ic(n).replace(/^<span class="i">|<\/span>$/g, '');
   return `
-    ${rankPosCard}
-    <div class="stat-cards">
-      <div class="stat-card"><div class="val txt-acc">${p.currentRating}</div><div class="lbl">Rating Atual ${dHtml}</div></div>
-      <div class="stat-card"><div class="val">${p.totalGames}</div><div class="lbl">Total de Partidas</div></div>
-      <div class="stat-card"><div class="val">${k}</div><div class="lbl">Fator K</div></div>
-      ${age !== null ? `<div class="stat-card"><div class="val">${age}</div><div class="lbl">anos de idade</div></div>` : ''}
+    <div class="kpis">
+      <div class="kpi"><div class="k-ic">${kIc('trend')}</div><div><div class="k-v">${p.currentRating} <small style="font-size:14px">${dHtml}</small></div><div class="k-l">Rating atual</div><div class="k-s">começou com ${p.initialRating}</div></div></div>
+      ${globalPos > 0 ? `<div class="kpi alt"><div class="k-ic">${kIc('medal')}</div><div><div class="k-v">#${globalPos} <small style="font-size:14px">${posArrowHtml}</small></div><div class="k-l">Ranking geral</div><div class="k-s">de ${totalGlobal} jogadores</div></div></div>` : ''}
+      ${totalClass > 1 ? `<div class="kpi ok"><div class="k-ic">${kIc('school')}</div><div><div class="k-v">#${classPos}</div><div class="k-l">Ranking da turma</div><div class="k-s">${esc(p.class||'—')} · ${totalClass} jogadores</div></div></div>` : ''}
+      <div class="kpi info"><div class="k-ic">${kIc('pawn')}</div><div><div class="k-v">${p.totalGames}</div><div class="k-l">Partidas</div><div class="k-s">Fator K ${k}</div></div></div>
     </div>
-    <div class="tbox" style="padding:18px;border-radius:10px">
-      <table style="width:100%">
-        <tbody>
-          <tr><td class="txt-d" style="width:180px;padding:8px 0">Escola</td><td><strong>${esc(p.school||'—')}</strong></td></tr>
-          <tr><td class="txt-d" style="padding:8px 0">Turma</td><td><strong>${esc(p.class||'—')}</strong></td></tr>
-          ${p.birthDate ? `<tr><td class="txt-d" style="padding:8px 0">Data de Nascimento</td><td>${fmtDateBR(p.birthDate)} ${age !== null ? `(${age} anos)` : ''}</td></tr>` : ''}
-          ${p.programStart ? `<tr><td class="txt-d" style="padding:8px 0">Início no Programa</td><td>${fmtDateBR(p.programStart)} ${progTime ? `(${progTime})` : ''}</td></tr>` : ''}
-          <tr><td class="txt-d" style="padding:8px 0">Rating Inicial</td><td>${p.initialRating}</td></tr>
-          <tr><td class="txt-d" style="padding:8px 0">Fator K</td><td>${kLabel}</td></tr>
-        </tbody>
-      </table>
+    <div class="prof-card">
+      <h3>Dados do aluno</h3>
+      <dl class="facts">
+        <div><dt>Escola</dt><dd>${esc(p.school||'—')}</dd></div>
+        <div><dt>Turma</dt><dd>${esc(p.class||'—')}</dd></div>
+        ${p.birthDate ? `<div><dt>Nascimento</dt><dd>${fmtDateBR(p.birthDate)}${age !== null ? ` · ${age} anos` : ''}</dd></div>` : ''}
+        ${p.programStart ? `<div><dt>No programa desde</dt><dd>${fmtDateBR(p.programStart)}${progTime ? ` · ${progTime}` : ''}</dd></div>` : ''}
+        <div><dt>Rating inicial</dt><dd>${p.initialRating}</dd></div>
+        <div><dt>Fator K</dt><dd>${kLabel}</dd></div>
+      </dl>
     </div>`;
 }
 
@@ -5502,22 +5856,31 @@ function renderTournamentView() {
   else if (ST.ttab === 'classificacao') content = renderStandingsTab(t);
   else if (ST.ttab === 'tabela') content = renderCrossTab(t);
   const prog = tournamentProgress(t);
-  const sysLabel = `<span class="badge ${isRoundRobin(t) ? 'b-rr' : 'b-swiss'}">${SYSTEM_LABELS[t.system] || t.system}</span>`;
-  const statusLabel = t.status === 'active' ? '<span class="badge b-active">● Em andamento</span>' : '<span class="badge b-done">✓ Encerrado</span>';
-  const progLabel = `<span class="badge b-gold">Rodada ${prog.done}${prog.total ? ' de ' + prog.total : ''} concluída(s)</span>`;
-  const tbLabel = `<span class="badge b-done" title="Critérios de desempate, nesta ordem">Desempate: ${tournamentTiebreaks(t).map(c => TB_DEFS[c].short).join(' › ')}</span>`;
+  const pct = prog.total ? Math.round(100 * prog.done / prog.total) : 0;
+  const statusLabel = t.status === 'active'
+    ? '<span class="badge b-active"><span class="dot"></span> Em andamento</span>'
+    : '<span class="badge b-done">Encerrado</span>';
+  const nPlayers = t.players.filter(p => p.active).length;
   return `<div class="view">
     <div class="t-hdr">
-      <div><button class="btn btn-sec btn-sm" onclick="navigate('tournaments')">← Voltar</button></div>
-      <div class="t-hdr-title">
-        <h1>${esc(t.name)}</h1>
-        <div class="meta">${sysLabel}${statusLabel}${progLabel}${tbLabel}</div>
-      </div>
-      <div class="t-hdr-right">
-        <button class="btn btn-sec btn-sm" onclick="showTournamentSettingsModal('${t.id}')">⚙️ Regras e desempates</button>
-        ${t.status === 'active'
-          ? `<button class="btn btn-sec btn-sm" onclick="confirmFinishTournament('${t.id}')">🏁 Encerrar</button>`
-          : `<button class="btn btn-sec btn-sm" onclick="reopenTournament('${t.id}')">↩ Reabrir</button>`}
+      <button class="crumb" onclick="navigate('tournaments')">${ic('chevLeft')}Torneios</button>
+      <div class="t-hdr-row">
+        <div class="t-hdr-title">
+          <h1>${esc(t.name)}</h1>
+          <div class="meta">
+            ${statusLabel}
+            <span class="m-it">${ic(isRoundRobin(t) ? 'refresh' : 'shuffle')}${esc(String(SYSTEM_LABELS[t.system] || t.system).replace(/^[^\p{L}]+/u, ''))}</span>
+            <span class="m-it">${ic('users')}${nPlayers} jogador${nPlayers === 1 ? '' : 'es'}</span>
+            <span class="m-it t-prog">${ic('flag')}${prog.total ? prog.done + ' de ' + prog.total + ' rodadas' : prog.done + ' rodada' + (prog.done === 1 ? '' : 's') + ' jogada' + (prog.done === 1 ? '' : 's')}${prog.total ? `<i><b style="width:${pct}%"></b></i>` : ''}</span>
+            <span class="m-it tb-line" title="Critérios de desempate, nesta ordem">Desempate: ${tournamentTiebreaks(t).map(c => TB_DEFS[c].short).join(' › ')}</span>
+          </div>
+        </div>
+        <div class="t-hdr-right">
+          <button class="btn btn-sec btn-sm" onclick="showTournamentSettingsModal('${t.id}')">⚙️ Regras</button>
+          ${t.status === 'active'
+            ? `<button class="btn btn-sec btn-sm" onclick="confirmFinishTournament('${t.id}')">🏁 Encerrar torneio</button>`
+            : `<button class="btn btn-sec btn-sm" onclick="reopenTournament('${t.id}')">↩ Reabrir</button>`}
+        </div>
       </div>
     </div>
     <div class="tabs">${tabsHtml}</div>
@@ -8657,6 +9020,151 @@ function deleteLesson(id){const l=(ST.lessons||[]).find(x=>x.id===id);if(!l)retu
 
 
 /* ================================================================
+   DESIGN 3 — ícones em linha e acabamento da interface
+   Os emojis do começo dos botões, abas e títulos viram ícones SVG
+   (os das conquistas, medalhas e aulas continuam como estão).
+   ================================================================ */
+const ICON_PATHS = {
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/>',
+  trophy: '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/>',
+  medal: '<circle cx="12" cy="15" r="6"/><path d="m8.5 10.2-3-7.2h5l2 4.5"/><path d="m15.5 10.2 3-7.2h-5l-1.5 3.5"/><path d="M12 12.5v5"/>',
+  pawn: '<circle cx="12" cy="6" r="3"/><path d="M9.5 10h5"/><path d="M10 10c0 3-1.5 5-3 7h10c-1.5-2-3-4-3-7"/><path d="M5.5 21h13"/><path d="M6.5 17.5h11V21h-11z"/>',
+  book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M4 19.5A2 2 0 0 0 6 22h13v-3"/><path d="M9 7h6"/>',
+  school: '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/><path d="M12 9.5v.01"/>',
+  cap: '<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+  ban: '<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
+  eraser: '<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>',
+  print: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  unlock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/>',
+  checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  alert: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  clipboard: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-9"/>',
+  trend: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m16 7 3 3"/><path d="m19 4 2 2"/>',
+  swords: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M9.5 6.5 14 2h3v3l-4.5 4.5"/><path d="M5 14l-2 2"/><path d="m3 21 4-4"/>',
+  play: '<path d="M7 4v16l13-8z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  gamepad: '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 13h.01"/><path d="M18 11h.01"/>',
+  sparkle: '<path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/><path d="m6 6 2.5 2.5"/><path d="m15.5 15.5 2.5 2.5"/><path d="m18 6-2.5 2.5"/><path d="M8.5 15.5 6 18"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 11c0-5-4.5-9-10-9z"/>',
+  clip: '<path d="m21.4 11-8.5 8.6a6 6 0 0 1-8.5-8.5l8.6-8.5a4 4 0 0 1 5.6 5.6l-8.6 8.5a2 2 0 0 1-2.8-2.8l8-7.9"/>',
+  dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h.01"/><path d="M16 8h.01"/><path d="M12 12h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/>',
+  save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>',
+  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+  plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+  grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  chevLeft: '<path d="m15 18-6-6 6-6"/>',
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  shuffle: '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+};
+const KNIGHT_LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 21.5h12v-2h-12z M8 19h9.5c.2-3.4-.4-6.6-1.6-9-1.2-2.4-3.2-4.3-5.4-5.2L10 3l-1.3 1.9C6.6 6.3 5 8.6 4.6 11.2c-.1.7.3 1.3 1 1.4l1.2.2 1.6-1.6 2.6-.2c-1.8 1.9-3.4 4.2-3 8z"/><circle class="eye" cx="10.2" cy="7.6" r=".9"/></svg>';
+function ic(name) {
+  const p = ICON_PATHS[name];
+  return p ? `<span class="i"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span>` : '';
+}
+const EMOJI_ICON = {
+  '👥':'users','👤':'user','🏆':'trophy','🏅':'medal','🎖':'medal','🥇':'medal','♟':'pawn','📚':'book','📖':'book','🏫':'school','🎓':'cap',
+  '⚙':'gear','📤':'upload','📥':'download','✏':'edit','✎':'edit','🗑':'trash','🚫':'ban','⛔':'ban','🧹':'eraser','🖨':'print','📅':'calendar','🗓':'calendar',
+  '🔒':'lock','🔓':'unlock','✅':'checkCircle','✔':'check','✓':'check','✕':'x','✖':'x','❌':'x','⚠':'alert','ℹ':'info','💡':'info','🏁':'flag','📋':'clipboard',
+  '📊':'chart','📈':'trend','🔑':'key','⚔':'swords','▶':'play','🔍':'search','🔎':'search','🎮':'gamepad','🆕':'sparkle','✨':'sparkle','🗂':'folder','📁':'folder',
+  '🎨':'palette','📎':'clip','🎲':'dice','💾':'save','📄':'file','📝':'file','📽':'monitor','🖥':'monitor','📺':'monitor','↩':'undo','↺':'refresh','🔄':'refresh','🔁':'refresh',
+  '🧮':'grid','⏳':'clock','⌛':'clock','⏱':'clock','⭐':'star','🌟':'star','🔔':'bell','👁':'eye','🔗':'link','🔀':'shuffle','🎯':'target','⚡':'zap','➕':'plus','+':'plus',
+};
+const LEAD_EMOJI = /^\s*((?:\p{Extended_Pictographic}|[✓✕✎↺]|\+(?=\s))(?:️|‍\p{Extended_Pictographic}️?)*)\s*/u;
+const DECOR_SEL = '.btn,.tab,.ph-left h1,.m-title,.sec-title,.prof-card>h3,.settings-section>h3,.alert,.empty-ic,.crumb';
+const VIEW_ICON = { players:'users', profile:'users', tournaments:'trophy', tournament:'trophy', ranking:'medal', casual:'pawn', lessons:'book', classes:'school', professor:'cap', settings:'gear' };
+
+function decorateEl(el) {
+  if (el.dataset.dz) return;
+  el.dataset.dz = '1';
+  if (el.closest('.ach-card,.medal-card,.ap-raiz,#ap-raiz,.pair-card,.pod,.rk')) return;
+  if (el.classList.contains('empty-ic')) {
+    const t = el.textContent.trim();
+    const m = t.match(LEAD_EMOJI);
+    const name = m ? EMOJI_ICON[m[1].replace(/️/g, '')] : (t === '♟' || t === '♞' ? 'pawn' : null);
+    if (name) el.innerHTML = ic(name).replace('<span class="i">', '').replace(/<\/span>$/, '');
+    else el.classList.add('raw');
+    return;
+  }
+  // primeiro nó de texto (direto ou dentro de um <strong>/<span> inicial)
+  let n = el.firstChild;
+  while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling;
+  if (n && n.nodeType === 1 && !n.classList.contains('i') && /^(STRONG|B|SPAN)$/.test(n.tagName) && n.firstChild && n.firstChild.nodeType === 3) n = n.firstChild;
+  if (!n || n.nodeType !== 3) return;
+  const m = n.textContent.match(LEAD_EMOJI);
+  if (!m) return;
+  const key = m[1].replace(/️/g, '');
+  const name = EMOJI_ICON[key];
+  const rest = n.textContent.slice(m[0].length);
+  const onlyEmoji = !rest.trim() && !(n.nextSibling && (n.nextSibling.textContent || '').trim());
+  if (!name && onlyEmoji) return;                 // emoji sozinho sem ícone equivalente: fica como está
+  n.textContent = rest;
+  if (name) {
+    const t = document.createElement('template');
+    t.innerHTML = ic(name);
+    n.parentNode.insertBefore(t.content.firstChild, n);
+  }
+  if (el.matches('.ph-left h1')) {                // título da página ganha o quadradinho com ícone
+    const wrap = el.closest('.ph-left');
+    if (wrap && !wrap.querySelector('.ph-ic')) {
+      const lead = el.querySelector('.i'); if (lead) lead.remove();
+      const box = document.createElement('div'); box.className = 'ph-ic';
+      box.innerHTML = ICON_PATHS[VIEW_ICON[ST.view] || name] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[VIEW_ICON[ST.view] || name]}</svg>` : '';
+      const txt = document.createElement('div');
+      while (wrap.firstChild) txt.appendChild(wrap.firstChild);
+      wrap.appendChild(box); wrap.appendChild(txt);
+    }
+  }
+}
+function decorateUI(root) {
+  (root || document).querySelectorAll(DECOR_SEL).forEach(decorateEl);
+  (root || document).querySelectorAll('input.finput[placeholder^="🔍"]').forEach(inp => {
+    if (inp.dataset.dz) return; inp.dataset.dz = '1';
+    inp.placeholder = inp.placeholder.replace(/^🔍\s*/, '');
+    if (inp.parentElement.classList.contains('search-wrap')) return;
+    const w = document.createElement('div'); w.className = 'search-wrap';
+    inp.parentNode.insertBefore(w, inp); w.appendChild(inp); w.insertAdjacentHTML('afterbegin', ic('search'));
+  });
+}
+let _dzPending = false;
+function scheduleDecorate() {
+  if (_dzPending) return; _dzPending = true;
+  queueMicrotask(() => { _dzPending = false; decorateUI(document.getElementById('content')); decorateUI(document.getElementById('modal-box')); decorateUI(document.getElementById('sidebar')); });
+}
+function startDecorator() {
+  const mo = new MutationObserver(scheduleDecorate);
+  ['content', 'modal-box', 'sidebar'].forEach(id => { const el = document.getElementById(id); if (el) mo.observe(el, { childList: true, subtree: true }); });
+  const logo = document.querySelector('#sidebar .s-logo .ck'); if (logo) logo.innerHTML = KNIGHT_LOGO;
+  const mh = document.querySelector('.mobile-header .ck'); if (mh) mh.innerHTML = KNIGHT_LOGO;
+  scheduleDecorate();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startDecorator); else startDecorator();
+
+
+/* ================================================================
    INIT
    ================================================================ */
 load();
@@ -8664,6 +9172,7 @@ applyAppearance();
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('projector')) document.body.classList.remove('projector'); });
 
 render();
+
 </script>
 </body>
 </html>
