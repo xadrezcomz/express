@@ -88,14 +88,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "inicial",
-     "texto": "Depois as pretas respondem. Um lance de cada vez, como numa conversa.",
-     "animacao": [
-      "e2e4",
-      "e7e5"
-     ]
-    },
-    {
-     "fen": "inicial",
      "texto": "O objetivo do jogo é pegar o rei do adversário. Isso tem um nome: **xeque-mate**!",
      "ilustra": "coroa"
     },
@@ -104,10 +96,6 @@ window.AULAS['1'] = {
      "texto": "Este é o **tabuleiro**. É o campo onde a batalha acontece.",
      "pose": "apresentando",
      "ilustra": "mapa"
-    },
-    {
-     "fen": "vazio",
-     "texto": "Ele é cheio de quadradinhos, chamados **casas**. Ao todo são 64!"
     },
     {
      "fen": "vazio",
@@ -387,25 +375,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "vazio",
-     "texto": "Cada fileira tem um **número**. Esta é a fileira 1, pertinho de você.",
-     "destaques": [
-      {
-       "casas": [
-        "a1",
-        "b1",
-        "c1",
-        "d1",
-        "e1",
-        "f1",
-        "g1",
-        "h1"
-       ],
-       "cor": "amarelo"
-      }
-     ]
-    },
-    {
-     "fen": "vazio",
      "texto": "São **8 fileiras**: da 1, perto de você, até a 8, lá longe. Os números ficam na beirada.",
      "setas": [
       {
@@ -490,57 +459,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "vazio",
-     "texto": "Cada coluna tem uma **letra**: a, b, c, d, e, f, g, h. Olhe as letrinhas embaixo.",
-     "destaques": [
-      {
-       "casas": [
-        "a1",
-        "b1",
-        "c1",
-        "d1",
-        "e1",
-        "f1",
-        "g1",
-        "h1"
-       ],
-       "cor": "amarelo"
-      }
-     ]
-    },
-    {
-     "fen": "vazio",
-     "texto": "Não confunda: **fileira** é deitada, **coluna** é em pé.",
-     "destaques": [
-      {
-       "casas": [
-        "a4",
-        "b4",
-        "c4",
-        "d4",
-        "e4",
-        "f4",
-        "g4",
-        "h4"
-       ],
-       "cor": "amarelo"
-      },
-      {
-       "casas": [
-        "b1",
-        "b2",
-        "b3",
-        "b4",
-        "b5",
-        "b6",
-        "b7",
-        "b8"
-       ],
-       "cor": "azul"
-      }
-     ]
-    },
-    {
-     "fen": "vazio",
      "texto": "Sua vez: toque na casa amarela da coluna g.",
      "pose": "curioso",
      "destaques": [
@@ -579,86 +497,6 @@ window.AULAS['1'] = {
        "de": "a1",
        "para": "h8",
        "cor": "azul"
-      }
-     ]
-    },
-    {
-     "fen": "vazio",
-     "texto": "Repare: as casas de uma diagonal têm todas a **mesma cor**.",
-     "destaques": [
-      {
-       "casas": [
-        "a1",
-        "b2",
-        "c3",
-        "d4",
-        "e5",
-        "f6",
-        "g7",
-        "h8"
-       ],
-       "cor": "verde"
-      }
-     ],
-     "pose": "surpreso"
-    },
-    {
-     "fen": "vazio",
-     "texto": "Sua vez: toque na última casa do escorregador, lá em cima.",
-     "pose": "curioso",
-     "destaques": [
-      {
-       "casas": [
-        "b2",
-        "c3",
-        "d4",
-        "e5",
-        "f6",
-        "g7"
-       ],
-       "cor": "amarelo"
-      }
-     ],
-     "interativo": {
-      "casa": "h8",
-      "acerto": "Isso! Chegou no topo."
-     }
-    },
-    {
-     "fen": "vazio",
-     "texto": "Toda casa tem um **nome**, como o endereço da sua casa!",
-     "pose": "apresentando",
-     "ilustra": "endereco"
-    },
-    {
-     "fen": "vazio",
-     "texto": "Primeiro vem a **letra** da coluna, depois o **número** da fileira.",
-     "destaques": [
-      {
-       "casas": [
-        "e1",
-        "e2",
-        "e3",
-        "e4",
-        "e5",
-        "e6",
-        "e7",
-        "e8"
-       ],
-       "cor": "azul"
-      },
-      {
-       "casas": [
-        "a4",
-        "b4",
-        "c4",
-        "d4",
-        "e4",
-        "f4",
-        "g4",
-        "h4"
-       ],
-       "cor": "amarelo"
       }
      ]
     },
@@ -1029,18 +867,6 @@ window.AULAS['1'] = {
      }
     },
     {
-     "fen": "vazio",
-     "texto": "Primeiro, gire o tabuleiro: casa **clara** no canto da direita.",
-     "destaques": [
-      {
-       "casas": [
-        "h1"
-       ],
-       "cor": "amarelo"
-      }
-     ]
-    },
-    {
      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w - - 0 1",
      "texto": "Está faltando a dama branca! Toque na casa dela.",
      "pose": "curioso",
@@ -1048,11 +874,6 @@ window.AULAS['1'] = {
       "casa": "d1",
       "acerto": "Isso! Dama branca na casa clara."
      }
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: torres nos cantos, depois cavalos e bispos, a dama na sua cor, o rei do lado e os peões na frente!",
-     "pose": "aprovando"
     }
    ],
    "exercicios": {
@@ -1287,17 +1108,6 @@ window.AULAS['1'] = {
      ]
     },
     {
-     "fen": "7k/8/3p4/8/3R1P2/8/8/7K w - - 0 1",
-     "texto": "E ninguém captura peça amiga: só as do adversário.",
-     "setas": [
-      {
-       "de": "d4",
-       "para": "f4",
-       "cor": "vermelho"
-      }
-     ]
-    },
-    {
      "fen": "inicial",
      "texto": "Resumo: a torre anda reto, quantas casas quiser, e captura sem pular ninguém.",
      "pose": "aprovando"
@@ -1470,30 +1280,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "1k6/8/8/8/3B4/8/7K/8 w - - 0 1",
-     "texto": "Quantas casas quiser! Daqui o bispo alcança **13 casas**.",
-     "destaques": [
-      {
-       "casas": [
-        "e3",
-        "f2",
-        "g1",
-        "e5",
-        "f6",
-        "g7",
-        "h8",
-        "c3",
-        "b2",
-        "a1",
-        "c5",
-        "b6",
-        "a7"
-       ],
-       "cor": "verde"
-      }
-     ]
-    },
-    {
-     "fen": "1k6/8/8/8/3B4/8/7K/8 w - - 0 1",
      "texto": "Segredo do bispo: ele **nunca muda de cor**. Este aqui vive nas casas escuras.",
      "pose": "surpreso",
      "destaques": [
@@ -1534,12 +1320,6 @@ window.AULAS['1'] = {
       "lance": "d4b6",
       "acerto": "Nham! Na diagonal."
      }
-    },
-    {
-     "fen": "1k6/8/8/8/3Q4/8/7K/8 w - - 0 1",
-     "texto": "Esta é a **dama**, a peça mais forte. Ela é uma super-heroína!",
-     "pose": "apresentando",
-     "ilustra": "raio"
     },
     {
      "fen": "1k6/8/8/8/3Q4/8/7K/8 w - - 0 1",
@@ -1590,45 +1370,6 @@ window.AULAS['1'] = {
        "de": "d4",
        "para": "g1",
        "cor": "azul"
-      }
-     ]
-    },
-    {
-     "fen": "1k6/8/8/8/3Q4/8/7K/8 w - - 0 1",
-     "texto": "Juntando tudo, daqui ela alcança **27 casas**!",
-     "pose": "surpreso",
-     "destaques": [
-      {
-       "casas": [
-        "e4",
-        "f4",
-        "g4",
-        "h4",
-        "c4",
-        "b4",
-        "a4",
-        "d3",
-        "d2",
-        "d1",
-        "d5",
-        "d6",
-        "d7",
-        "d8",
-        "e3",
-        "f2",
-        "g1",
-        "e5",
-        "f6",
-        "g7",
-        "h8",
-        "c3",
-        "b2",
-        "a1",
-        "c5",
-        "b6",
-        "a7"
-       ],
-       "cor": "verde"
       }
      ]
     },
@@ -1886,25 +1627,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "k7/8/8/8/4K3/8/8/8 w - - 0 1",
-     "texto": "No meio do tabuleiro, ele tem **8 casas** para ir.",
-     "destaques": [
-      {
-       "casas": [
-        "f4",
-        "d4",
-        "e3",
-        "e5",
-        "f3",
-        "f5",
-        "d3",
-        "d5"
-       ],
-       "cor": "verde"
-      }
-     ]
-    },
-    {
-     "fen": "k7/8/8/8/4K3/8/8/8 w - - 0 1",
      "texto": "Sua vez: leve o rei branco para cima, até a casa ==e5==.",
      "pose": "curioso",
      "interativo": {
@@ -1962,25 +1684,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "k7/8/8/8/3N4/8/8/7K w - - 0 1",
-     "texto": "Daqui do meio, o cavalo tem **8 casas** para pular.",
-     "destaques": [
-      {
-       "casas": [
-        "e2",
-        "f3",
-        "c2",
-        "b3",
-        "e6",
-        "f5",
-        "c6",
-        "b5"
-       ],
-       "cor": "verde"
-      }
-     ]
-    },
-    {
-     "fen": "k7/8/8/8/3N4/8/8/7K w - - 0 1",
      "texto": "Truque: o cavalo **sempre troca de cor**. Saiu da casa escura, cai na clara!",
      "pose": "surpreso",
      "destaques": [
@@ -2009,26 +1712,6 @@ window.AULAS['1'] = {
      }
     },
     {
-     "fen": "k7/8/8/2PPP3/2PNP3/2PPP3/8/7K w - - 0 1",
-     "texto": "Mesmo cercado, ele pula por cima. Ainda tem **8 casas** para ir!",
-     "pose": "surpreso",
-     "destaques": [
-      {
-       "casas": [
-        "e2",
-        "f3",
-        "c2",
-        "b3",
-        "e6",
-        "f5",
-        "c6",
-        "b5"
-       ],
-       "cor": "verde"
-      }
-     ]
-    },
-    {
      "fen": "k7/8/2r5/8/3N4/8/8/7K w - - 0 1",
      "texto": "Capture a torre preta com o cavalo branco!",
      "pose": "curioso",
@@ -2036,11 +1719,6 @@ window.AULAS['1'] = {
       "lance": "d4c6",
       "acerto": "Hop, nham! Pulou e capturou."
      }
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: o rei anda uma casa e nunca encosta no outro rei. O cavalo anda em L e pula!",
-     "pose": "aprovando"
     }
    ],
    "exercicios": {
@@ -2115,14 +1793,6 @@ window.AULAS['1'] = {
        "Na diagonal"
       ],
       "correta": 0
-     },
-     {
-      "tipo": "autoral",
-      "fen": "k7/8/8/4q3/8/5N2/8/7K w - - 0 1",
-      "pergunta": "Capture a dama preta",
-      "solucao": [
-       "f3e5"
-      ]
      }
     ]
    },
@@ -2177,14 +1847,6 @@ window.AULAS['1'] = {
       "Não"
      ],
      "correta": 0
-    },
-    {
-     "tipo": "autoral",
-     "fen": "7k/8/8/7r/8/6N1/8/K7 w - - 0 1",
-     "pergunta": "Capture a torre preta",
-     "solucao": [
-      "g3h5"
-     ]
     }
    ]
   },
@@ -2229,18 +1891,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "7k/8/8/8/4P3/8/8/K7 w - - 0 1",
-     "texto": "Depois do primeiro passo, é uma casa de cada vez.",
-     "destaques": [
-      {
-       "casas": [
-        "e5"
-       ],
-       "cor": "verde"
-      }
-     ]
-    },
-    {
-     "fen": "7k/8/8/8/4P3/8/8/K7 w - - 0 1",
      "texto": "O peão **nunca volta** para trás.",
      "pose": "atencao",
      "setas": [
@@ -2277,18 +1927,6 @@ window.AULAS['1'] = {
       "lance": "e4d5",
       "acerto": "Nham! Na diagonal."
      }
-    },
-    {
-     "fen": "7k/8/8/4p3/4P3/8/8/K7 w - - 0 1",
-     "texto": "Se tem alguém bem na frente, o peão fica **travado**: não anda e não captura para a frente.",
-     "pose": "atencao",
-     "setas": [
-      {
-       "de": "e4",
-       "para": "e5",
-       "cor": "vermelho"
-      }
-     ]
     },
     {
      "fen": "8/4P3/7k/8/8/8/8/K7 w - - 0 1",
@@ -2601,12 +2239,6 @@ window.AULAS['1'] = {
      ]
     },
     {
-     "fen": "7k/8/8/8/8/8/4P3/K7 w - - 0 1",
-     "texto": "Este é o **peão**, o soldadinho corajoso. Ele só anda **para a frente**!",
-     "pose": "apresentando",
-     "ilustra": "soldado"
-    },
-    {
      "fen": "4k3/pppppppp/8/8/8/8/PPPPPPPP/4K3 w - - 0 1",
      "texto": "Hoje tem **jogo dos peões**! Só os soldadinhos jogam; os reis ficam olhando.",
      "pose": "apresentando",
@@ -2753,14 +2385,6 @@ window.AULAS['1'] = {
        "c6"
       ],
       "origem": "e5"
-     },
-     {
-      "tipo": "autoral",
-      "fen": "8/3P4/7k/8/8/8/8/K7 w - - 0 1",
-      "pergunta": "Promova o peão branco a dama",
-      "solucao": [
-       "d7d8q"
-      ]
      }
     ]
    },
@@ -3076,21 +2700,6 @@ window.AULAS['1'] = {
       "lance": "a8e8",
       "acerto": "Nham! Fim do perigo."
      }
-    },
-    {
-     "fen": "7k/8/8/8/8/8/4q3/4K3 w - - 0 1",
-     "texto": "Capture a dama preta com o rei branco!",
-     "pose": "curioso",
-     "interativo": {
-      "lance": "e1e2",
-      "acerto": "O rei capturou a dama!"
-     }
-    },
-    {
-     "fen": "inicial",
-     "texto": "Os três jeitos de sair do xeque: **fugir**, **tapar** ou **capturar**!",
-     "pose": "gesto-tres",
-     "ilustra": "tres"
     },
     {
      "fen": "inicial",
@@ -3886,21 +3495,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "inicial",
-     "texto": "São **4 casas** no meio, as mais importantes. Quem manda no centro, manda no jogo!",
-     "destaques": [
-      {
-       "casas": [
-        "d4",
-        "e4",
-        "d5",
-        "e5"
-       ],
-       "cor": "verde"
-      }
-     ]
-    },
-    {
-     "fen": "inicial",
      "texto": "Jogue o peão branco do rei duas casas, até ==e4==!",
      "pose": "curioso",
      "interativo": {
@@ -3949,13 +3543,6 @@ window.AULAS['1'] = {
     },
     {
      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1",
-     "texto": "O bispo sai para c4, mirando no meio.",
-     "animacao": [
-      "f1c4"
-     ]
-    },
-    {
-     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1",
      "texto": "Sua vez: tire o bispo branco para ==c4==!",
      "pose": "curioso",
      "interativo": {
@@ -3976,19 +3563,6 @@ window.AULAS['1'] = {
       "lance": "e1g1",
       "acerto": "Rei no castelo, seguro!"
      }
-    },
-    {
-     "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
-     "texto": "Rei no meio do tabuleiro é perigoso: ele fica exposto aos ataques.",
-     "pose": "atencao",
-     "destaques": [
-      {
-       "casas": [
-        "e1"
-       ],
-       "cor": "vermelho"
-      }
-     ]
     },
     {
      "fen": "inicial",
@@ -4328,11 +3902,6 @@ window.AULAS['1'] = {
       "lance": "b3b1",
       "acerto": "Mate! A escada desceu até o fim."
      }
-    },
-    {
-     "fen": "7K/8/1R6/R7/4k3/8/8/8 w - - 0 1",
-     "texto": "Cuidado: as torres ficam **longe** do rei, senão ele captura uma!",
-     "pose": "atencao"
     },
     {
      "fen": "8/8/6k1/1R6/R7/8/8/2K5 w - - 0 1",
@@ -4786,19 +4355,6 @@ window.AULAS['1'] = {
      ]
     },
     {
-     "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
-     "texto": "O **bispo** também vale 3.",
-     "pose": "peca-bispo",
-     "destaques": [
-      {
-       "casas": [
-        "d4"
-       ],
-       "cor": "amarelo"
-      }
-     ]
-    },
-    {
      "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
      "texto": "A **torre** vale 5.",
      "pose": "peca-torre",
@@ -4823,18 +4379,6 @@ window.AULAS['1'] = {
        "cor": "amarelo"
       }
      ]
-    },
-    {
-     "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
-     "texto": "E o **rei**? Ele não tem preço: perdeu o rei, perdeu o jogo!",
-     "pose": "peca-rei",
-     "ilustra": "coroa"
-    },
-    {
-     "fen": "4k3/3n4/8/8/3R4/8/8/4K3 w - - 0 1",
-     "texto": "Dar uma torre (5) por um cavalo (3) é mau negócio!",
-     "pose": "atencao",
-     "ilustra": "balanca"
     },
     {
      "fen": "7k/8/8/3n4/8/8/8/3R3K w - - 0 1",
@@ -4863,12 +4407,6 @@ window.AULAS['1'] = {
        "cor": "vermelho"
       }
      ]
-    },
-    {
-     "fen": "7k/8/4p3/3n4/8/8/8/3R3K w - - 0 1",
-     "texto": "Se a torre (5) capturar o cavalo (3), o peão captura a torre. Mau negócio!",
-     "pose": "pensativo",
-     "ilustra": "balanca"
     },
     {
      "fen": "inicial",
@@ -5622,17 +5160,6 @@ window.AULAS['1'] = {
      ],
      "correta": 1,
      "fen": "R6k/8/7K/8/8/8/8/8 b - - 0 1"
-    },
-    {
-     "tipo": "multipla",
-     "pergunta": "Xeque, mate ou afogamento?",
-     "opcoes": [
-      "Xeque",
-      "Xeque-mate",
-      "Empate por afogamento"
-     ],
-     "correta": 2,
-     "fen": "7k/5K2/6Q1/8/8/8/8/8 b - - 0 1"
     }
    ]
   },

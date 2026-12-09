@@ -194,4 +194,19 @@ junta({ titulo: 'Caça às táticas', icone: '🏹', ilustra: 'alvo',
 inteira(51);
 inteira(52);
 
+// ================================================================ cabe em 20 minutos
+// A aula tem 50 minutos: metade teoria (explicação + exercícios + desafio), metade partidas.
+// Aqui ficam só os passos essenciais das aulas que vieram mais longas do banco.
+const ENXUGA = {
+  1: [0, 1, 2, 4, 5, 7, 8, 9, 10], 2: [0, 2, 3, 4, 7, 8, 13, 14, 15], 3: [0, 1, 2, 3, 4, 5, 6, 7, 9],
+  4: [0, 1, 2, 3, 4, 5, 6, 7, 9], 5: [0, 1, 3, 4, 5, 7, 8, 10, 11], 6: [0, 1, 3, 4, 5, 6, 8, 9, 11],
+  7: [0, 1, 2, 4, 5, 6, 8, 9, 10], 8: [0, 1, 2, 3, 4, 5, 7, 8, 9], 10: [0, 1, 2, 3, 4, 5, 6, 7, 10],
+  15: [0, 2, 3, 4, 5, 7, 8, 9, 11], 17: [0, 1, 2, 3, 4, 5, 6, 7, 9], 20: [0, 1, 2, 4, 5, 8, 9, 10, 12]
+};
+Object.entries(ENXUGA).forEach(([n, idx]) => { const a = A[n - 1] = Object.assign({}, A[n - 1]); a.teoria = idx.map(i => a.teoria[i]); });
+A.forEach((a, i) => {
+  if (a.exercicios.itens.length > 6) A[i] = a = Object.assign({}, a, { exercicios: Object.assign({}, a.exercicios, { itens: a.exercicios.itens.slice(0, 6) }) });
+  if (a.avaliacao.length > 4) A[i] = Object.assign({}, a, { avaliacao: a.avaliacao.slice(0, 4) });
+});
+
 module.exports = A;

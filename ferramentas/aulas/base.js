@@ -173,5 +173,16 @@ function repeticoes(a, nome) {
   return out;
 }
 
-module.exports = { repeticoes, X, F, depoisDe, confere, vai, raios, setasPara, atacadas, estado, legal, lancesQueDaoXeque, daMate,
+// Cabe nos 20 a 25 minutos de teoria (a outra metade da aula de 50 minutos é partida)
+const LIMITE = { teoria: 9, exercicios: 6, desafios: 4 };
+function tamanho(a, nome) {
+  const out = [], t = (a.teoria || []).length, e = ((a.exercicios || {}).itens || []).length, d = (a.avaliacao || []).length;
+  if (t > LIMITE.teoria) out.push(`${nome}: ${t} passos de explicação (máximo ${LIMITE.teoria})`);
+  if (e > LIMITE.exercicios) out.push(`${nome}: ${e} exercícios (máximo ${LIMITE.exercicios})`);
+  if (d > LIMITE.desafios) out.push(`${nome}: ${d} desafios (máximo ${LIMITE.desafios})`);
+  if (!a.atividade) out.push(`${nome}: falta a atividade da parte prática`);
+  return out;
+}
+
+module.exports = { tamanho, LIMITE, repeticoes, X, F, depoisDe, confere, vai, raios, setasPara, atacadas, estado, legal, lancesQueDaoXeque, daMate,
   PROBLEMAS, claras: LINHA.claras, escuras: LINHA.escuras, fileira, coluna, passo, cor, verde, mc, mcEstado, casa, casaPeca, casaAtacada, lance, falha };

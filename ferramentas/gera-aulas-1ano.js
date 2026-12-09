@@ -3,10 +3,10 @@
 // Uso: node ferramentas/gera-aulas-1ano.js
 'use strict';
 const fs = require('fs'), path = require('path');
-const { PROBLEMAS, repeticoes } = require('./aulas/base');
+const { PROBLEMAS, repeticoes, tamanho } = require('./aulas/base');
 const aulas = require('./aulas/1ano');
 const POR_BIMESTRE = 8;
-aulas.forEach((a, i) => PROBLEMAS.push(...repeticoes(a, 'aula ' + (i + 1) + ' (' + a.titulo + ')')));
+aulas.forEach((a, i) => PROBLEMAS.push(...repeticoes(a, 'aula ' + (i + 1) + ' (' + a.titulo + ')'), ...tamanho(a, 'aula ' + (i + 1) + ' (' + a.titulo + ')')));
 if (PROBLEMAS.length) { console.error(PROBLEMAS.join('\n')); process.exit(1); }
 if (aulas.length !== 4 * POR_BIMESTRE) throw new Error('o 1º ano precisa de 32 aulas, tem ' + aulas.length);
 const serie = {
