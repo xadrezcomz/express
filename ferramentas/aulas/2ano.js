@@ -420,31 +420,31 @@ aula({ titulo: 'Revisão e mini-torneio do 1º bimestre', icone: '🏆', ilustra
     ] });
 }
 {
-  const P1 = F('Kg1 kg8 Ra1 Pa2 Pf2 Pg2 Ph2 pa7 pf7 pg7 ph7'), P2 = F('Kg1 kg8 Na1 Pf2 Pg2 Ph2 pf7 pg7 ph7'), P3 = F('Kg1 kg8 Rd1 pd5 pf7 pg7 ph7 Pf2 Pg2 Ph2');
-  aula({ titulo: 'Um plano simples', icone: '🗺️', ilustra: 'mapa',
-    objetivo: 'Fazer um plano: torre na coluna aberta, melhorar a pior peça ou atacar uma peça fraca.',
-    atividade: 'Partidas com plano: antes do 10º lance, cada aluno escreve o seu plano em uma frase.',
-    abertura: 'Peças fora, rei seguro… e agora? Agora tem plano!',
+  const P = F('Kg1 kg8 Pa4 Pe4 pe5 ph7');
+  aula({ titulo: 'Batalha de Peões e o peão passado', icone: '💂', ilustra: 'soldado',
+    objetivo: 'Reconhecer o peão passado (nenhum peão adversário consegue pará-lo) e correr com ele para promover.',
+    atividade: 'Batalha de Peões: só reis e peões no tabuleiro; vence quem promover primeiro.',
+    abertura: 'Hoje os soldadinhos são os heróis!',
     teoria: [
-      passo(ini, 'Peças fora, rei seguro… e agora? Agora a gente faz um **plano**!', { pose: 'pensativo', ilustra: 'mapa' }),
-      passo(P1, 'Plano 1: a torre branca adora **coluna aberta**, sem peões. Vai para d1 e depois invade!', { animacao: ['a1d1', 'g8f8', 'd1d7'] }),
-      passo(P2, 'Plano 2: melhore a sua **pior peça**. O cavalo branco do canto quer ir para o centro.', { animacao: ['a1b3', 'g8f8', 'b3d4'] }),
-      passo(P3, 'Plano 3: ataque uma **peça fraca**, como um peão sozinho.', { setas: [{ de: 'd1', para: 'd5', cor: 'verde' }] }),
-      passo(P3, 'Sua vez: capture o peão preto fraco com a torre branca!', { pose: 'curioso', interativo: { lance: 'd1d5', acerto: 'Plano cumprido!' } }),
-      passo(ini, 'Resumo: coluna aberta, melhorar a pior peça ou atacar a peça fraca. Escolha um plano!', { pose: 'aprovando' })
+      passo(F('Ke1 ke8 Pa2 Pb2 Pc2 Pd2 pa7 pb7 pc7 pd7'), 'Hoje tem **Batalha de Peões**: só os peões e os reis jogam!', { pose: 'apresentando', ilustra: 'soldado' }),
+      passo(P, 'Peão **passado**: nenhum peão preto consegue parar o peão branco de a4.', { destaques: cor(['a5', 'a6', 'a7', 'a8'], 'amarelo') }),
+      passo(P, 'Peão passado tem que correr! Cada passo deixa ele mais perto de virar dama.', { animacao: ['a4a5', 'h7h6', 'a5a6'] }),
+      passo(F('Kg1 kg8 Pb6 pg7'), 'Sua vez: avance o peão branco passado!', { pose: 'curioso', interativo: { lance: 'b6b7', acerto: 'Quase dama!' } }),
+      passo(F('Kg1 kg8 Pd4 pd5'), 'Peões travados, um de frente para o outro, não são passados.', { pose: 'atencao' }),
+      passo(ini, 'Resumo: peão passado corre para a última fileira e vira dama!', { pose: 'aprovando' })
     ],
-    exercicios: ex('Planos', [
-      lance(F('Kh1 kg8 Ra1 Pa2 Pb2 Pd3 pa7 pb7 pd6'), 'Leve a torre branca para a coluna c, que está aberta', ['a1c1']),
-      mc('Qual é a pior peça branca?', ['O cavalo branco no canto', 'A torre branca na coluna aberta'], 0, null, { fen: F('Kg1 kg8 Nh1 Rd1 Pf2 Pg2 pf7 pg7') }),
-      lance(F('Kg1 kg8 Nb1 Pf2 Pg2 Ph2 pf7 pg7 ph7'), 'Melhore a pior peça: leve o cavalo branco para d2', ['b1d2']),
-      mc('O que é uma coluna aberta?', ['Uma coluna sem peões', 'Uma coluna sem reis'], 0),
-      lance(F('Kg1 kg8 Re2 pc5 pf7 pg7 ph7 Pf2 Pg2 Ph2'), 'Ataque o peão fraco: leve a torre branca para c2', ['e2c2'])
+    exercicios: ex('Peão passado', [
+      mc('O peão branco de c4 é passado?', ['Sim', 'Não, o peão preto de d5 está no caminho'], 1, null, { fen: F('Kg1 kg8 Pc4 pd5') }),
+      mc('O peão branco de h5 é passado?', ['Sim', 'Não'], 0, null, { fen: F('Kg1 kg8 Ph5 pa7') }),
+      lance(F('Kb1 kg8 Pa6 ph7'), 'Avance o peão branco passado', ['a6a7']),
+      lance(F('Kg1 kg8 Pc7'), 'Promova o peão branco: escolha a dama', ['c7c8q']),
+      mc('Na Batalha de Peões, quem vence?', ['Quem promover um peão primeiro', 'Quem tiver mais peões'], 0)
     ]),
     avaliacao: [
-      lance(F('Kg1 kg8 Ra1 Pa2 Pb2 Pc2 pa7 pb7 pc7'), 'Leve a torre branca para a coluna e, que está aberta', ['a1e1']),
-      mc('Fazer um plano serve para…', ['Saber o que fazer nos próximos lances', 'Jogar mais rápido'], 0),
-      lance(F('Kg1 kg8 Na3 Pf2 Pg2 Ph2 pf7 pg7 ph7'), 'Melhore o cavalo branco: leve ele para c4', ['a3c4']),
-      mc('Qual peça preta é fraca?', ['O peão preto sozinho em d5', 'O peão preto de g7'], 0, null, { fen: F('Kg1 kg8 Rd1 Re1 pd5 pf7 pg7 ph7') })
+      mc('Qual peão branco é passado?', ['O de a4', 'O de e4'], 0, null, { fen: F('Kg1 kg8 Pa4 Pe4 pe5 pf7') }),
+      lance(F('Kg1 kh8 Pb5 pg7'), 'Avance o peão branco passado', ['b5b6']),
+      mc('Um peão passado deve…', ['Correr para promover', 'Ficar parado'], 0),
+      lance(F('Ka1 kh8 Pe7'), 'Promova o peão branco: escolha a dama', ['e7e8q'])
     ] });
 }
 aula({ titulo: 'Revisão e torneio do 2º bimestre', icone: '🏆', ilustra: 'festa',
@@ -472,4 +472,4 @@ aula({ titulo: 'Revisão e torneio do 2º bimestre', icone: '🏆', ilustra: 'fe
     mc('Torres ligadas…', ['Protegem uma à outra', 'Não podem se mexer'], 0)
   ] });
 
-module.exports = A;
+module.exports = [...A, ...require('./2ano-b')];

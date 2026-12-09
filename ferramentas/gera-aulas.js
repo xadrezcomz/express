@@ -1,0 +1,24 @@
+// Gera sistema/aulas/serie-N.js a partir de ferramentas/aulas/Nano.js (32 aulas, 4 bimestres de 8).
+// Uso: node ferramentas/gera-aulas.js 2      (o 1º ano continua com gera-aulas-1ano.js)
+// Com COLETA=1, lista todos os problemas de uma vez.
+'use strict';
+const fs = require('fs'), path = require('path');
+const { PROBLEMAS, repeticoes, tamanho } = require('./aulas/base');
+const N = String(process.argv[2] || '');
+const SERIES = {
+  2: { idade: '7 e 8 anos',
+    descricao: 'Aula 1 de revisão geral para os alunos novos. Segurança das peças no 1º bimestre; começar bem a partida no 2º; mates rápidos e padrões de mate no 3º; ataque duplo e garfos no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.',
+    bimestres: ['Revisão e segurança das peças', 'Começando bem a partida', 'Mates rápidos e padrões de mate', 'Primeiras táticas: ataque duplo e garfos'] }
+};
+if (!SERIES[N]) { console.error('uso: node ferramentas/gera-aulas.js <ano>  (anos prontos: ' + Object.keys(SERIES).join(', ') + ')'); process.exit(1); }
+const POR_BIMESTRE = 8;
+const aulas = require('./aulas/' + N + 'ano');
+aulas.forEach((a, i) => { const nome = 'aula ' + (i + 1) + ' (' + a.titulo + ')'; PROBLEMAS.push(...repeticoes(a, nome), ...tamanho(a, nome)); });
+if (aulas.length !== 4 * POR_BIMESTRE) PROBLEMAS.push('o ' + N + 'º ano precisa de 32 aulas, tem ' + aulas.length);
+if (PROBLEMAS.length) { console.error(PROBLEMAS.join('\n')); process.exit(1); }
+const serie = Object.assign({ serie: N, nome: N + 'º ano' }, SERIES[N], {
+  aulas: aulas.map((a, i) => Object.assign({ id: N + '-' + String(i + 1).padStart(2, '0'), semana: i + 1, bimestre: Math.floor(i / POR_BIMESTRE) + 1 }, a))
+});
+const out = path.join(__dirname, '..', 'sistema', 'aulas', 'serie-' + N + '.js');
+fs.writeFileSync(out, '// Gerado por ferramentas/gera-aulas.js ' + N + ' — não edite à mão.\nwindow.AULAS = window.AULAS || {};\nwindow.AULAS[\'' + N + '\'] = ' + JSON.stringify(serie, null, 1) + ';\n');
+console.log('ok:', serie.aulas.length, 'aulas →', path.relative(process.cwd(), out));
