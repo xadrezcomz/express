@@ -11,7 +11,10 @@ const SERIES = {
     bimestres: ['Revisão e segurança das peças', 'Começando bem a partida', 'Mates rápidos e padrões de mate', 'Primeiras táticas: ataque duplo e garfos'] },
   3: { idade: '8 e 9 anos',
     descricao: 'Aula 1 de revisão geral para os alunos novos. O ano das táticas: garfo e cravada no 1º bimestre; espeto, ataque descoberto e xeque duplo no 2º; remoção do defensor e desvio no 3º; mates em 1 e em 2 no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.',
-    bimestres: ['Revisão, garfos e cravadas', 'Espeto, ataque descoberto e xeque duplo', 'Remoção do defensor e desvio', 'Mate em 1 e mate em 2'] }
+    bimestres: ['Revisão, garfos e cravadas', 'Espeto, ataque descoberto e xeque duplo', 'Remoção do defensor e desvio', 'Mate em 1 e mate em 2'] },
+  4: { idade: '9 e 10 anos',
+    descricao: 'Aula 1 de revisão geral para os alunos novos. O ano dos finais: mates básicos, peão passado, quadrado e promoção no 1º bimestre; oposição, casas-chave e zugzwang no 2º; finais de peões e rei ativo no 3º; peças contra peões e afogamento no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.',
+    bimestres: ['Revisão, mates básicos e o peão que vira dama', 'Oposição, casas-chave e zugzwang', 'Finais de peões e rei ativo', 'Peças contra peões e afogamento'] }
 };
 if (!SERIES[N]) { console.error('uso: node ferramentas/gera-aulas.js <ano>  (anos prontos: ' + Object.keys(SERIES).join(', ') + ')'); process.exit(1); }
 const POR_BIMESTRE = 8;

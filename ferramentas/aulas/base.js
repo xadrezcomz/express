@@ -114,7 +114,7 @@ function mcEstado(fen, pergunta, opcoes, explicacao) {
 }
 const casa = (fen, pergunta, resposta, dica, explicacao) => {
   if (fen !== 'vazio' && fen !== 'inicial') confere(fen, pergunta);
-  return Object.assign({ tipo: 'casa', fen, pergunta, resposta }, dica ? { dica } : {}, explicacao ? { explicacao } : {});
+  return Object.assign({ tipo: 'casa', fen, pergunta, resposta: [].concat(resposta) }, dica ? { dica } : {}, explicacao ? { explicacao } : {});
 };
 const GENERO = { rei: 'o', bispo: 'o', cavalo: 'o', 'peão': 'o', dama: 'a', torre: 'a' };
 function comCor(texto, fen, origem) {

@@ -6,6 +6,7 @@
 'use strict';
 const path = require('path'), fs = require('fs');
 const X = require(path.join(__dirname, '..', 'js', 'xadrez.js'));
+const F = require('./finais');
 const V = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const mat = pos => pos.casas.reduce((s, p) => s + (p ? (p === p.toUpperCase() ? 1 : -1) * V[p.toLowerCase()] : 0), 0);
 const MATE = 1000;
@@ -38,6 +39,7 @@ function confere(it, onde) {
   const pos = X.deFEN(it.fen), sol = it.solucao, out = [];
   if (pos.casas.filter(Boolean).length > MAXPECAS) return out;
   const primeiro = X.deUCI(pos, sol[0]);
+  if (F.ehKPK(it.fen)) return confereKPK(it, onde, pos);
   if (/mate/i.test(it.pergunta)) {
     const n = Math.ceil(sol.length / 2);
     if (n < 2) return out;
@@ -60,6 +62,31 @@ function confere(it, onde) {
   if (s.v - base < 1) out.push(`${onde}: "${it.pergunta}" — ${sol[0]} não ganha material (${s.v - base})`);
   const rivais = notas.filter(x => x.u !== sol[0] && x.v >= s.v - 0.5 && x.v - base >= 1).map(x => x.u + '(' + (x.v - base) + ')');
   if (rivais.length) out.push(`${onde}: "${it.pergunta}" — ${sol[0]} ganha ${s.v - base}, mas também ganham: ${rivais.join(' ')}`);
+  return out;
+}
+// Final de rei e peão contra rei: resultado exato pela tabela (finais.js). O lance pedido precisa
+// manter o melhor resultado (vitória para o lado do peão, empate para o outro) e, se a pergunta não
+// disser o lance, ser o único que mantém.
+const EXPLICITA = /==[a-h][1-8]==|\b(para|até|em) (a casa )?[a-h][1-8]\b|^(Sua vez: )?(promova|avance|jogue|leve)/i;
+function confereKPK(it, onde, pos) {
+  const peao = pos.casas.some(p => p === 'P') ? 'w' : 'b', meu = pos.vez === peao, out = [];
+  const nota = l => {                                       // 1 = bom para quem joga
+    const d = X.joga(pos, l), fen = X.paraFEN(d);
+    if (F.ehKPK(fen)) { const r = F.kpk(fen); return meu ? +(r === 'vence') : +(r === 'empate'); }
+    if (!meu) return 1;                                     // capturou o peão: empate garantido
+    if (!X.lances(d).length) return +X.ehMate(d);          // promoveu: mate é vitória, afogamento não
+    return +(-busca(d, 1, -Infinity, Infinity) >= 4);       // a peça nova sobrevive?
+  };
+  const notas = X.lances(pos).map(l => ({ u: X.uci(l), v: nota(l) }));
+  const s = notas.find(x => x.u === it.solucao[0]), melhor = Math.max(...notas.map(x => x.v));
+  const alvo = meu ? 'vence' : 'empata';
+  if (!s) return [`${onde}: lance ${it.solucao[0]} ilegal`];
+  if (!melhor) out.push(`${onde}: "${it.pergunta}" — nenhum lance ${alvo} nesta posição`);
+  else if (s.v < melhor) out.push(`${onde}: "${it.pergunta}" — ${s.u} não ${alvo}, mas ${notas.filter(x => x.v === melhor).map(x => x.u).join(' ')} ${alvo}`);
+  else if (!EXPLICITA.test(it.pergunta)) {
+    const rivais = notas.filter(x => x.v === melhor && x.u !== s.u).map(x => x.u);
+    if (rivais.length) out.push(`${onde}: "${it.pergunta}" — ${s.u} ${alvo}, mas também ${alvo}: ${rivais.join(' ')}`);
+  }
   return out;
 }
 function confereSerie(S) {
