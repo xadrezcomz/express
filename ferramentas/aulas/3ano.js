@@ -246,4 +246,226 @@ const verm = (de, para) => ({ de, para, cor: 'vermelho' });
     ] });
 }
 
+// ================================================================ 2º BIMESTRE: espeto, ataque descoberto e xeque duplo
+{
+  const E = F('Kf2 ke8 Rg7 ba8'), E2 = depoisDe(['g7g8', 'e8d7'], E);
+  aula({ titulo: 'O espeto', icone: '🍢', ilustra: 'alvo',
+    objetivo: 'Atacar uma peça valiosa (de preferência o rei) que, ao sair da frente, deixa outra peça para ser capturada.',
+    atividade: 'Partidas com caça ao espeto: quando o rei ou a dama ficarem na mesma linha de outra peça, a dupla para e procura o espeto.',
+    abertura: 'Hoje a gente espeta duas peças numa linha só!',
+    teoria: [
+      passo(E, 'O **espeto** é a cravada ao contrário: a peça mais valiosa fica na frente.', { pose: 'apresentando', ilustra: 'alvo' }),
+      passo(E, 'A torre branca dá xeque em g8. O rei preto precisa sair da frente…', { animacao: ['g7g8'] }),
+      passo(E2, '…e a torre branca captura o bispo preto, que estava escondido atrás do rei!', { setas: [verm('g8', 'a8')] }),
+      passo(F('Kc1 kg6 Bb5 rh7'), 'Sua vez: faça o espeto com o bispo branco!', { pose: 'curioso', interativo: { lance: 'b5d3', acerto: 'Espetou!' } }),
+      passo(ini, 'O espeto com xeque é o mais forte: o rei é obrigado a sair da frente.', { pose: 'atencao' }),
+      passo(ini, 'Resumo: rei ou dama na mesma linha de outra peça? Procure o espeto!', { pose: 'aprovando' })
+    ],
+    exercicios: ex('Espeto', [
+      lance(F('Ka2 kf8 Rh2 bb8'), 'Faça o espeto com a torre branca', ['h2h8']),
+      lance(F('Kh1 ke6 Ba4 rf7'), 'Faça o espeto com o bispo branco', ['a4b3']),
+      lance(F('Ka3 ke6 Qc5 rg4'), 'Faça o espeto com a dama branca', ['c5c8']),
+      mc('No espeto, a peça mais valiosa fica…', ['Na frente', 'Atrás'], 0),
+      lance(F('Kb3 kf6 Rh2 ba6'), 'Faça o espeto com a torre branca', ['h2h6'])
+    ]),
+    avaliacao: [
+      lance(F('Kg1 ke6 Bg2 rd7'), 'Faça o espeto com o bispo branco', ['g2h3']),
+      lance(F('Kd2 kf6 Qa8 rh4'), 'Faça o espeto com a dama branca', ['a8d8']),
+      lance(F('Kd1 ke7 Rc6 bh7'), 'Faça o espeto com a torre branca', ['c6c7']),
+      mc('A peça da frente vale mais que a de trás. Isso é…', ['Espeto', 'Cravada'], 0)
+    ] });
+}
+{
+  const C = F('Kf2 kh8 Ba5 nc8 rg7'), E = F('Kg3 kd7 Bh5 rc8');
+  aula({ titulo: 'Cravada ou espeto?', icone: '⚖️', ilustra: 'alfinete',
+    objetivo: 'Diferenciar a cravada (a peça barata na frente) do espeto (a peça valiosa na frente) e usar as duas.',
+    atividade: 'Partidas com o desafio da linha: a cada lance, procurar duas peças do adversário na mesma linha.',
+    abertura: 'Cravada e espeto moram na mesma linha. Qual é qual?',
+    teoria: [
+      passo(ini, 'Cravada e espeto usam a mesma linha. A diferença é **quem está na frente**.', { pose: 'pensativo', ilustra: 'alfinete' }),
+      passo(C, 'Cravada: o bispo branco ataca a torre preta, e atrás dela está o rei preto.', { animacao: ['a5c3'] }),
+      passo(E, 'Espeto: o bispo branco ataca o rei preto, e atrás dele está a torre preta.', { animacao: ['h5g4'] }),
+      passo(F('Kg3 ka6 Rh4 na7 bf6'), 'Sua vez: crave o bispo preto com a torre branca!', { pose: 'curioso', interativo: { lance: 'h4h6', acerto: 'Cravada!' } }),
+      passo(F('Ke1 ke8 Qh3 ra8'), 'Sua vez: faça o espeto com a dama branca!', { pose: 'curioso', interativo: { lance: 'h3h8', acerto: 'Espeto!' } }),
+      passo(ini, 'Resumo: mesma linha, duas táticas. A cravada prende, o espeto empurra!', { pose: 'aprovando' })
+    ],
+    exercicios: ex('Cravada ou espeto', [
+      lance(F('Ke2 ka7 Bb2 na8 rc5'), 'Crave a torre preta com o bispo branco', ['b2d4']),
+      lance(F('Kg3 ke6 Qh8 re1'), 'Faça o espeto com a dama branca', ['h8e8']),
+      lance(F('Kf2 ka7 Rc1 ng2 qg4'), 'Crave o cavalo preto com a torre branca', ['c1g1']),
+      mc('O bispo branco fez cravada ou espeto?', ['Espeto', 'Cravada'], 0, 'O rei preto está na frente da torre preta.', { fen: F('Kg1 ke6 Bh3 rd7', 'b') }),
+      lance(F('Kf3 kd6 Ra4 bh6'), 'Faça o espeto com a torre branca', ['a4a6'])
+    ]),
+    avaliacao: [
+      lance(F('Ke3 kc7 Ra1 nd3 qd5'), 'Crave o cavalo preto com a torre branca', ['a1d1']),
+      lance(F('Kc1 kc8 Qa2 rf8'), 'Faça o espeto com a dama branca', ['a2a8']),
+      lance(F('Kg1 ka8 Bd7 ne1 rb7'), 'Crave a torre preta com o bispo branco', ['d7c6']),
+      mc('Na cravada, a peça da frente vale…', ['Menos que a de trás', 'Mais que a de trás'], 0)
+    ] });
+}
+{
+  const D = F('Ka1 kd7 Rc3 Bd3 qg3 ne6'), D2 = depoisDe(['d3b5'], D);
+  aula({ titulo: 'O ataque descoberto', icone: '🎭', ilustra: 'lupa',
+    objetivo: 'Tirar uma peça da frente de outra: a peça que sai faz uma ameaça e a de trás ataca ao mesmo tempo.',
+    atividade: 'Partidas com o "esconde-esconde": a dupla procura peças suas escondidas atrás de outras, prontas para um ataque descoberto.',
+    abertura: 'Uma peça sai da frente e… surpresa! A de trás ataca.',
+    teoria: [
+      passo(D, 'O bispo branco está na frente da torre branca. A torre está "escondida".', { pose: 'apresentando', ilustra: 'lupa', destaques: cor(['c3'], 'amarelo') }),
+      passo(D, 'O bispo branco sai dando xeque… e a torre branca passa a atacar a dama preta!', { animacao: ['d3b5'] }),
+      passo(D2, 'São duas ameaças de uma vez: o rei preto precisa fugir e a dama preta cai.', { setas: [verm('b5', 'd7'), verm('c3', 'g3')] }),
+      passo(F('Kc1 ka8 Rc5 Bb5 qa5'), 'Sua vez: tire o bispo branco da frente dando xeque, e a torre ataca a dama!', { pose: 'curioso', interativo: { lance: 'b5c6', acerto: 'Ataque descoberto!' } }),
+      passo(ini, 'O segredo: a peça que sai precisa fazer uma ameaça forte, de preferência um xeque.', { pose: 'atencao' }),
+      passo(ini, 'Resumo: peça escondida atrás de outra? Tire a da frente com uma ameaça!', { pose: 'aprovando' })
+    ],
+    exercicios: ex('Ataque descoberto', [
+      lance(F('Ka3 kc8 Rd7 Nd5 qd2 bh1'), 'Faça o ataque descoberto com o cavalo branco', ['d5b6']),
+      lance(F('Kb2 kh7 Bc6 Nd5 qh1 ra7'), 'Faça o ataque descoberto com o cavalo branco', ['d5f6']),
+      mc('No ataque descoberto, quem ataca primeiro é…', ['A peça que sai da frente', 'O rei'], 0),
+      lance(F('Kb2 kf8 Rd5 Ne5 qf5 bd2'), 'Faça o ataque descoberto com o cavalo branco', ['e5d7']),
+      lance(F('Kc1 ke8 Rc7 Nb7 qa7 bg2'), 'Faça o ataque descoberto com o cavalo branco', ['b7d6'])
+    ]),
+    avaliacao: [
+      lance(F('Kb2 kg8 Be8 Nd7 qa4 ra7'), 'Faça o ataque descoberto com o cavalo branco', ['d7f6']),
+      lance(F('Kc1 kb6 Rf7 Nf6 qf3 bh2'), 'Faça o ataque descoberto com o cavalo branco', ['f6d7']),
+      mc('Por que é bom a peça da frente sair dando xeque?', ['O adversário só consegue salvar o rei', 'Porque o xeque ganha a partida'], 0),
+      lance(F('Ka2 kc7 Re2 Be3 qe5 ne8'), 'Faça o ataque descoberto com o bispo branco', ['e3b6'])
+    ] });
+}
+{
+  const X1 = F('Ka1 kb7 Re7 Bd7 qf3'), X2 = depoisDe(['d7g4'], X1);
+  aula({ titulo: 'O xeque descoberto', icone: '🎩', ilustra: 'coroa',
+    objetivo: 'Tirar uma peça da frente para a peça de trás dar xeque, e usar a peça que saiu para capturar ou atacar.',
+    atividade: 'Partidas com o "truque de mágica": quem der um xeque descoberto mostra o truque para a turma no fim.',
+    abertura: 'Hoje tem truque de mágica: o xeque aparece do nada!',
+    teoria: [
+      passo(X1, 'O bispo branco está na frente da torre branca, que mira o rei preto.', { pose: 'apresentando', ilustra: 'coroa', destaques: cor(['e7'], 'amarelo') }),
+      passo(X1, 'O bispo sai e ataca a dama preta. Ao mesmo tempo, a torre dá **xeque descoberto**!', { animacao: ['d7g4'] }),
+      passo(X2, 'O rei preto precisa sair do xeque, e o bispo branco captura a dama.', { setas: [verm('e7', 'b7'), verm('g4', 'f3')] }),
+      passo(F('Kb1 kf7 Rf4 Nf5 qe6'), 'Sua vez: tire o cavalo branco da frente para a torre dar xeque, e ataque a dama!', { pose: 'curioso', interativo: { lance: 'f5d4', acerto: 'Xeque descoberto!' } }),
+      passo(ini, 'No xeque descoberto, a peça que sai pode ir para quase qualquer casa: o adversário não tem tempo de capturar.', { pose: 'atencao' }),
+      passo(ini, 'Resumo: peça na frente da sua torre, bispo ou dama, mirando o rei? Prepare o truque!', { pose: 'aprovando' })
+    ],
+    exercicios: ex('Xeque descoberto', [
+      lance(F('Ka3 ke7 Ra7 Bd7 qh5'), 'Dê um xeque descoberto e ganhe a dama preta', ['d7g4']),
+      lance(F('Ka1 kg8 Rc8 Be8 qg4'), 'Dê um xeque descoberto e ganhe a dama preta', ['e8d7']),
+      mc('No xeque descoberto, quem dá o xeque é…', ['A peça de trás', 'A peça que saiu da frente'], 0),
+      lance(F('Kb1 kg6 Rc6 Ne6 qf3'), 'Dê um xeque descoberto e ganhe a dama preta', ['e6d4']),
+      lance(F('Ka1 kh7 Rh2 Bh5 qf5'), 'Dê um xeque descoberto e ganhe a dama preta', ['h5g4'])
+    ]),
+    avaliacao: [
+      lance(F('Ka3 kb8 Rb4 Bb6 qd2'), 'Dê um xeque descoberto e ganhe a dama preta', ['b6e3']),
+      lance(F('Ka2 kd6 Qd4 Nd5 rg8'), 'Dê um xeque descoberto e ganhe a torre preta', ['d5f6']),
+      mc('Depois de um xeque descoberto, o adversário…', ['Precisa salvar o rei primeiro', 'Pode capturar a peça que saiu'], 0),
+      lance(F('Kb1 ke7 Bg5 Nf6 rd6'), 'Dê um xeque descoberto e ganhe a torre preta', ['f6e4'])
+    ] });
+}
+{
+  const DX = F('Ka2 kg8 Rb8 Nc8 qg6'), DX2 = depoisDe(['c8e7'], DX);
+  aula({ titulo: 'O xeque duplo', icone: '⚡', ilustra: 'tres',
+    objetivo: 'Dar xeque com duas peças ao mesmo tempo: o único jeito de sair é mover o rei.',
+    atividade: 'Partidas com caça ao relâmpago: cada xeque duplo vale um ponto extra no placar da turma.',
+    abertura: 'O xeque mais poderoso do xadrez: o xeque duplo!',
+    teoria: [
+      passo(DX, 'O **xeque duplo** é um xeque descoberto em que a peça que sai também dá xeque.', { pose: 'apresentando', ilustra: 'tres' }),
+      passo(DX, 'O cavalo branco pula para e7: ele dá xeque, e a torre branca também!', { animacao: ['c8e7'] }),
+      passo(DX2, 'Dois xeques ao mesmo tempo: não dá para tapar nem capturar os dois. O rei preto tem que fugir!', { pose: 'surpreso', setas: [verm('e7', 'g8'), verm('b8', 'g8')] }),
+      passo(DX2, 'E o cavalo branco ainda ataca a dama preta. Depois que o rei foge, ela cai!', { setas: [verm('e7', 'g6')] }),
+      passo(F('Kb2 ka8 Ra3 Na4 qc8'), 'Sua vez: dê um xeque duplo com o cavalo e a torre brancos!', { pose: 'curioso', interativo: { lance: 'a4b6', acerto: 'Xeque duplo!' } }),
+      passo(ini, 'Resumo: no xeque duplo, só o rei pode se mexer. É a arma mais forte das táticas!', { pose: 'aprovando' })
+    ],
+    exercicios: ex('Xeque duplo', [
+      lance(F('Ka1 kc8 Rf8 Ne8 qb5'), 'Faça o xeque duplo com o cavalo branco', ['e8d6']),
+      lance(F('Ka3 kf7 Rf4 Nf5 qc8'), 'Faça o xeque duplo com o cavalo branco', ['f5d6']),
+      mc('Contra um xeque duplo, o que o adversário pode fazer?', ['Só mover o rei', 'Tapar um dos xeques', 'Capturar uma das peças'], 0),
+      lance(F('Kc2 ke6 Re2 Ne4 qb7'), 'Faça o xeque duplo com o cavalo branco', ['e4c5']),
+      lance(F('Kb3 ka8 Ra3 Ba4 qe4'), 'Faça o xeque duplo com o bispo branco', ['a4c6'])
+    ]),
+    avaliacao: [
+      lance(F('Kd1 ka7 Rf7 Nc7 qa3'), 'Faça o xeque duplo com o cavalo branco', ['c7b5']),
+      lance(F('Kc2 kd6 Rd2 Nd4 qh6'), 'Faça o xeque duplo com o cavalo branco', ['d4f5']),
+      lance(F('Kc1 kg7 Rb7 Bc7 qh8'), 'Faça o xeque duplo com o bispo branco', ['c7e5']),
+      mc('Xeque duplo é quando…', ['Duas peças dão xeque ao mesmo tempo', 'O mesmo rei leva dois xeques seguidos'], 0)
+    ] });
+}
+{
+  const J = F('Kb1 kc6 Bb3 Ne6 qg8 rf3'), TAT = ['Garfo', 'Cravada', 'Espeto', 'Ataque descoberto', 'Xeque duplo'];
+  const qual = (fen, peca, certa) => { const ops = [certa, ...TAT.filter(t => t !== certa)].slice(0, 3); return mc('Qual tática ' + peca + ' fez?', ops, 0, null, { fen }); };
+  aula({ titulo: 'Qual é a tática?', icone: '🔎', ilustra: 'mapa',
+    objetivo: 'Reconhecer pelo nome as cinco táticas do ano e usar o método: xeques, capturas e ameaças.',
+    atividade: 'Partidas com narrador: quando alguém fizer uma tática, o colega ao lado diz o nome dela.',
+    abertura: 'Garfo, cravada, espeto, descoberto, xeque duplo: você reconhece todas?',
+    teoria: [
+      passo(ini, 'Já conhecemos cinco táticas: **garfo**, **cravada**, **espeto**, **ataque descoberto** e **xeque duplo**.', { pose: 'apresentando', ilustra: 'mapa' }),
+      passo(ini, 'Para achar uma tática, olhe nesta ordem: os **xeques**, as **capturas** e as **ameaças**.', { pose: 'pensativo' }),
+      passo(J, 'Às vezes uma jogada junta duas táticas. O cavalo branco faz um garfo e descobre o bispo branco!', { animacao: ['e6d4'] }),
+      passo(F('Ka1 kb6 Bd6 Nf4 qg3 rf6'), 'Sua vez: ache a jogada do cavalo branco que junta garfo e ataque descoberto!', { pose: 'curioso', interativo: { lance: 'f4d5', acerto: 'Duas táticas numa jogada só!' } }),
+      passo(ini, 'Resumo: xeques, capturas e ameaças, nessa ordem. E dê nome à tática!', { pose: 'aprovando' })
+    ],
+    exercicios: ex('Dê o nome', [
+      qual(depoisDe(['f5e7'], F('Kf2 kg6 Nf5 qg8')), 'o cavalo branco', 'Garfo'),
+      qual(depoisDe(['d8f6'], F('Kc1 kh8 Bd8 na8 rg7')), 'o bispo branco', 'Cravada'),
+      qual(depoisDe(['h4h7'], F('Kh3 kf7 Rh4 bc7')), 'a torre branca', 'Espeto'),
+      lance(F('Kf3 ke8 Ne4 qe1 rb5'), 'Ache a tática do cavalo branco', ['e4d6']),
+      lance(F('Kh1 kd6 Qc1 nh7 bd7'), 'Ache a tática da dama branca', ['c1h6'])
+    ]),
+    avaliacao: [
+      qual(depoisDe(['g7e6'], F('Kg1 kf8 Bh6 Ng7 rc5')), 'o cavalo branco', 'Xeque duplo'),
+      qual(depoisDe(['c1f4'], F('Ke1 kb8 Rd1 Bc1 qb1')), 'o bispo branco', 'Ataque descoberto'),
+      lance(F('Kb1 kc7 Bg1 nd3 rd6'), 'Ache a tática do bispo branco', ['g1h2']),
+      lance(F('Kf3 kf8 Ra8 Bd8 qd6'), 'Ache a tática do bispo branco', ['d8c7'])
+    ] });
+}
+{
+  aula({ titulo: 'Caça às táticas', icone: '🎯', ilustra: 'alvo',
+    objetivo: 'Achar a tática escondida em posições misturadas, sem saber antes qual é.',
+    atividade: 'Caça em equipes: o professor monta posições no tabuleiro grande e as equipes disputam quem acha a tática primeiro. Depois, partidas.',
+    abertura: 'Hoje é caça às táticas: em cada posição tem uma escondida!',
+    teoria: [
+      passo(ini, 'Hoje é **caça às táticas**! Em cada posição tem uma tática escondida, e você não sabe qual.', { pose: 'apresentando', ilustra: 'alvo' }),
+      passo(ini, 'O método de sempre: primeiro os **xeques**, depois as **capturas**, depois as **ameaças**.', { pose: 'pensativo' }),
+      passo(F('Kg2 kd8 Nd4 qb8 rd5'), 'Sua vez: ache a tática do cavalo branco!', { pose: 'curioso', interativo: { lance: 'd4c6', acerto: 'Garfo!' } }),
+      passo(F('Kc2 ke6 Ra4 bh6'), 'Agora ache a tática da torre branca!', { pose: 'curioso', interativo: { lance: 'a4a6', acerto: 'Espeto!' } }),
+      passo(ini, 'Resumo: em toda posição, procure. Quem procura acha!', { pose: 'aprovando' })
+    ],
+    exercicios: ex('Caça às táticas', [
+      lance(F('Ka1 kh6 Ne5 qd6 re6'), 'Ache a tática das brancas', ['e5f7']),
+      lance(F('Kh2 kc6 Ra1 bf6'), 'Ache a tática das brancas', ['a1a6']),
+      lance(F('Kg1 kd7 Rf4 Nf7 qf8'), 'Ache a tática das brancas', ['f7e5']),
+      lance(F('Kh1 kd8 Rd1 Nd5 qg6'), 'Ache a tática das brancas', ['d5f4']),
+      mc('Qual é a ordem para procurar táticas?', ['Xeques, capturas e ameaças', 'Ameaças, peões e roque'], 0)
+    ]),
+    avaliacao: [
+      lance(F('Kb2 kd8 Ng7 qd3 rg5'), 'Ache a tática das brancas', ['g7e6']),
+      lance(F('Kd1 kh7 Qh2 Nh3 re6'), 'Ache a tática das brancas', ['h3g5']),
+      lance(F('Kf1 kf8 Qb1 nh3 bf6'), 'Ache a tática das brancas', ['b1f5']),
+      lance(F('Kf3 kf6 Qh2 rd4'), 'Ache a tática das brancas', ['h2h8'])
+    ] });
+}
+{
+  aula({ titulo: 'Revisão e torneio do 2º bimestre', icone: '🏆', ilustra: 'coroa',
+    objetivo: 'Revisar espeto, ataque descoberto e xeque duplo, e jogar o torneio do bimestre.',
+    atividade: 'Torneio do bimestre em 4 rodadas (sistema suíço), com anotação dos lances. Táticas feitas na partida são mostradas no fim.',
+    abertura: 'Revisão rápida e depois: torneio!',
+    teoria: [
+      passo(ini, 'Neste bimestre: **espeto**, **ataque descoberto** e **xeque duplo**.', { pose: 'apresentando', ilustra: 'coroa' }),
+      passo(F('Kd1 kb7 Be6 ra8'), 'Espeto: o bispo branco ataca o rei preto, e a torre preta, que está atrás, cai.', { animacao: ['e6d5'] }),
+      passo(F('Kg2 kd6 Rc2 Bd3 qb1'), 'Ataque descoberto: a torre branca sai dando xeque, e o bispo branco ataca a dama preta.', { animacao: ['c2c6'] }),
+      passo(F('Kf1 ke7 Re3 Ne5 qb8'), 'Xeque duplo: o cavalo branco e a torre branca dão xeque juntos!', { animacao: ['e5c6'] }),
+      passo(ini, 'Resumo: procure as linhas e as peças escondidas. Bom torneio!', { pose: 'aprovando' })
+    ],
+    exercicios: ex('Revisão', [
+      lance(F('Kf3 kh8 Rd8 Ne8 qc4'), 'Dê um xeque descoberto e ganhe a dama preta', ['e8d6']),
+      lance(F('Kd2 kd7 Qa3 ng7 bd4'), 'Faça o garfo com a dama branca', ['a3a4']),
+      lance(F('Ka1 kd6 Bd2 rc7'), 'Faça o espeto com o bispo branco', ['d2f4']),
+      lance(F('Kc1 ke7 Ba5 nh2 rd6'), 'Crave a torre preta com o bispo branco', ['a5b4']),
+      lance(F('Kf1 kd8 Ne5 rh6 bf8'), 'Faça o garfo com o cavalo branco', ['e5f7'])
+    ]),
+    avaliacao: [
+      lance(F('Kc1 kc7 Bg3 Nd6 ra3'), 'Faça o xeque duplo com o cavalo branco', ['d6b5']),
+      lance(F('Kg1 kb7 Rb4 Nb5 qa2'), 'Dê um xeque descoberto e ganhe a dama preta', ['b5c3']),
+      lance(F('Kc3 ke6 Qc7 rg4'), 'Faça o espeto com a dama branca', ['c7c8']),
+      lance(F('Kb1 kb7 Qc1 ne2 bb3'), 'Ache a tática das brancas', ['c1b2'])
+    ] });
+}
+
 module.exports = A;

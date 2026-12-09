@@ -1352,6 +1352,1122 @@ window.AULAS['3'] = {
      ]
     }
    ]
+  },
+  {
+   "id": "3-09",
+   "semana": 9,
+   "bimestre": 2,
+   "titulo": "O espeto",
+   "icone": "🍢",
+   "ilustra": "alvo",
+   "objetivo": "Atacar uma peça valiosa (de preferência o rei) que, ao sair da frente, deixa outra peça para ser capturada.",
+   "atividade": "Partidas com caça ao espeto: quando o rei ou a dama ficarem na mesma linha de outra peça, a dupla para e procura o espeto.",
+   "abertura": "Hoje a gente espeta duas peças numa linha só!",
+   "teoria": [
+    {
+     "fen": "b3k3/6R1/8/8/8/8/5K2/8 w - - 0 1",
+     "texto": "O **espeto** é a cravada ao contrário: a peça mais valiosa fica na frente.",
+     "pose": "apresentando",
+     "ilustra": "alvo"
+    },
+    {
+     "fen": "b3k3/6R1/8/8/8/8/5K2/8 w - - 0 1",
+     "texto": "A torre branca dá xeque em g8. O rei preto precisa sair da frente…",
+     "animacao": [
+      "g7g8"
+     ]
+    },
+    {
+     "fen": "b5R1/3k4/8/8/8/8/5K2/8 w - - 0 1",
+     "texto": "…e a torre branca captura o bispo preto, que estava escondido atrás do rei!",
+     "setas": [
+      {
+       "de": "g8",
+       "para": "a8",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/7r/6k1/1B6/8/8/8/2K5 w - - 0 1",
+     "texto": "Sua vez: faça o espeto com o bispo branco!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "b5d3",
+      "acerto": "Espetou!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "O espeto com xeque é o mais forte: o rei é obrigado a sair da frente.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: rei ou dama na mesma linha de outra peça? Procure o espeto!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Espeto",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "1b3k2/8/8/8/8/8/K6R/8 w - - 0 1",
+      "pergunta": "Faça o espeto com a torre branca",
+      "solucao": [
+       "h2h8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/5r2/4k3/8/B7/8/8/7K w - - 0 1",
+      "pergunta": "Faça o espeto com o bispo branco",
+      "solucao": [
+       "a4b3"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/4k3/2Q5/6r1/K7/8/8 w - - 0 1",
+      "pergunta": "Faça o espeto com a dama branca",
+      "solucao": [
+       "c5c8"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "No espeto, a peça mais valiosa fica…",
+      "opcoes": [
+       "Na frente",
+       "Atrás"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/b4k2/8/8/1K6/7R/8 w - - 0 1",
+      "pergunta": "Faça o espeto com a torre branca",
+      "solucao": [
+       "h2h6"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/3r4/4k3/8/8/8/6B1/6K1 w - - 0 1",
+     "pergunta": "Faça o espeto com o bispo branco",
+     "solucao": [
+      "g2h3"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "Q7/8/5k2/8/7r/8/3K4/8 w - - 0 1",
+     "pergunta": "Faça o espeto com a dama branca",
+     "solucao": [
+      "a8d8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/4k2b/2R5/8/8/8/8/3K4 w - - 0 1",
+     "pergunta": "Faça o espeto com a torre branca",
+     "solucao": [
+      "c6c7"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "A peça da frente vale mais que a de trás. Isso é…",
+     "opcoes": [
+      "Espeto",
+      "Cravada"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-10",
+   "semana": 10,
+   "bimestre": 2,
+   "titulo": "Cravada ou espeto?",
+   "icone": "⚖️",
+   "ilustra": "alfinete",
+   "objetivo": "Diferenciar a cravada (a peça barata na frente) do espeto (a peça valiosa na frente) e usar as duas.",
+   "atividade": "Partidas com o desafio da linha: a cada lance, procurar duas peças do adversário na mesma linha.",
+   "abertura": "Cravada e espeto moram na mesma linha. Qual é qual?",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Cravada e espeto usam a mesma linha. A diferença é **quem está na frente**.",
+     "pose": "pensativo",
+     "ilustra": "alfinete"
+    },
+    {
+     "fen": "2n4k/6r1/8/B7/8/8/5K2/8 w - - 0 1",
+     "texto": "Cravada: o bispo branco ataca a torre preta, e atrás dela está o rei preto.",
+     "animacao": [
+      "a5c3"
+     ]
+    },
+    {
+     "fen": "2r5/3k4/8/7B/8/6K1/8/8 w - - 0 1",
+     "texto": "Espeto: o bispo branco ataca o rei preto, e atrás dele está a torre preta.",
+     "animacao": [
+      "h5g4"
+     ]
+    },
+    {
+     "fen": "8/n7/k4b2/8/7R/6K1/8/8 w - - 0 1",
+     "texto": "Sua vez: crave o bispo preto com a torre branca!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "h4h6",
+      "acerto": "Cravada!"
+     }
+    },
+    {
+     "fen": "r3k3/8/8/8/8/7Q/8/4K3 w - - 0 1",
+     "texto": "Sua vez: faça o espeto com a dama branca!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "h3h8",
+      "acerto": "Espeto!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: mesma linha, duas táticas. A cravada prende, o espeto empurra!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Cravada ou espeto",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "n7/k7/8/2r5/8/8/1B2K3/8 w - - 0 1",
+      "pergunta": "Crave a torre preta com o bispo branco",
+      "solucao": [
+       "b2d4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7Q/8/4k3/8/8/6K1/8/4r3 w - - 0 1",
+      "pergunta": "Faça o espeto com a dama branca",
+      "solucao": [
+       "h8e8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/k7/8/8/6q1/8/5Kn1/2R5 w - - 0 1",
+      "pergunta": "Crave o cavalo preto com a torre branca",
+      "solucao": [
+       "c1g1"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "O bispo branco fez cravada ou espeto?",
+      "opcoes": [
+       "Espeto",
+       "Cravada"
+      ],
+      "correta": 0,
+      "explicacao": "O rei preto está na frente da torre preta.",
+      "fen": "8/3r4/4k3/8/8/7B/8/6K1 b - - 0 1"
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/3k3b/8/R7/5K2/8/8 w - - 0 1",
+      "pergunta": "Faça o espeto com a torre branca",
+      "solucao": [
+       "a4a6"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/2k5/8/3q4/8/3nK3/8/R7 w - - 0 1",
+     "pergunta": "Crave o cavalo preto com a torre branca",
+     "solucao": [
+      "a1d1"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "2k2r2/8/8/8/8/8/Q7/2K5 w - - 0 1",
+     "pergunta": "Faça o espeto com a dama branca",
+     "solucao": [
+      "a2a8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "k7/1r1B4/8/8/8/8/8/4n1K1 w - - 0 1",
+     "pergunta": "Crave a torre preta com o bispo branco",
+     "solucao": [
+      "d7c6"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Na cravada, a peça da frente vale…",
+     "opcoes": [
+      "Menos que a de trás",
+      "Mais que a de trás"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-11",
+   "semana": 11,
+   "bimestre": 2,
+   "titulo": "O ataque descoberto",
+   "icone": "🎭",
+   "ilustra": "lupa",
+   "objetivo": "Tirar uma peça da frente de outra: a peça que sai faz uma ameaça e a de trás ataca ao mesmo tempo.",
+   "atividade": "Partidas com o \"esconde-esconde\": a dupla procura peças suas escondidas atrás de outras, prontas para um ataque descoberto.",
+   "abertura": "Uma peça sai da frente e… surpresa! A de trás ataca.",
+   "teoria": [
+    {
+     "fen": "8/3k4/4n3/8/8/2RB2q1/8/K7 w - - 0 1",
+     "texto": "O bispo branco está na frente da torre branca. A torre está \"escondida\".",
+     "pose": "apresentando",
+     "ilustra": "lupa",
+     "destaques": [
+      {
+       "casas": [
+        "c3"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "8/3k4/4n3/8/8/2RB2q1/8/K7 w - - 0 1",
+     "texto": "O bispo branco sai dando xeque… e a torre branca passa a atacar a dama preta!",
+     "animacao": [
+      "d3b5"
+     ]
+    },
+    {
+     "fen": "8/3k4/4n3/1B6/8/2R3q1/8/K7 b - - 0 1",
+     "texto": "São duas ameaças de uma vez: o rei preto precisa fugir e a dama preta cai.",
+     "setas": [
+      {
+       "de": "b5",
+       "para": "d7",
+       "cor": "vermelho"
+      },
+      {
+       "de": "c3",
+       "para": "g3",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "k7/8/8/qBR5/8/8/8/2K5 w - - 0 1",
+     "texto": "Sua vez: tire o bispo branco da frente dando xeque, e a torre ataca a dama!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "b5c6",
+      "acerto": "Ataque descoberto!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "O segredo: a peça que sai precisa fazer uma ameaça forte, de preferência um xeque.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: peça escondida atrás de outra? Tire a da frente com uma ameaça!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Ataque descoberto",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "2k5/3R4/8/3N4/8/K7/3q4/7b w - - 0 1",
+      "pergunta": "Faça o ataque descoberto com o cavalo branco",
+      "solucao": [
+       "d5b6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/r6k/2B5/3N4/8/8/1K6/7q w - - 0 1",
+      "pergunta": "Faça o ataque descoberto com o cavalo branco",
+      "solucao": [
+       "d5f6"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "No ataque descoberto, quem ataca primeiro é…",
+      "opcoes": [
+       "A peça que sai da frente",
+       "O rei"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "5k2/8/8/3RNq2/8/8/1K1b4/8 w - - 0 1",
+      "pergunta": "Faça o ataque descoberto com o cavalo branco",
+      "solucao": [
+       "e5d7"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "4k3/qNR5/8/8/8/8/6b1/2K5 w - - 0 1",
+      "pergunta": "Faça o ataque descoberto com o cavalo branco",
+      "solucao": [
+       "b7d6"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "4B1k1/r2N4/8/8/q7/8/1K6/8 w - - 0 1",
+     "pergunta": "Faça o ataque descoberto com o cavalo branco",
+     "solucao": [
+      "d7f6"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/5R2/1k3N2/8/8/5q2/7b/2K5 w - - 0 1",
+     "pergunta": "Faça o ataque descoberto com o cavalo branco",
+     "solucao": [
+      "f6d7"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Por que é bom a peça da frente sair dando xeque?",
+     "opcoes": [
+      "O adversário só consegue salvar o rei",
+      "Porque o xeque ganha a partida"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "autoral",
+     "fen": "4n3/2k5/8/4q3/8/4B3/K3R3/8 w - - 0 1",
+     "pergunta": "Faça o ataque descoberto com o bispo branco",
+     "solucao": [
+      "e3b6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-12",
+   "semana": 12,
+   "bimestre": 2,
+   "titulo": "O xeque descoberto",
+   "icone": "🎩",
+   "ilustra": "coroa",
+   "objetivo": "Tirar uma peça da frente para a peça de trás dar xeque, e usar a peça que saiu para capturar ou atacar.",
+   "atividade": "Partidas com o \"truque de mágica\": quem der um xeque descoberto mostra o truque para a turma no fim.",
+   "abertura": "Hoje tem truque de mágica: o xeque aparece do nada!",
+   "teoria": [
+    {
+     "fen": "8/1k1BR3/8/8/8/5q2/8/K7 w - - 0 1",
+     "texto": "O bispo branco está na frente da torre branca, que mira o rei preto.",
+     "pose": "apresentando",
+     "ilustra": "coroa",
+     "destaques": [
+      {
+       "casas": [
+        "e7"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "8/1k1BR3/8/8/8/5q2/8/K7 w - - 0 1",
+     "texto": "O bispo sai e ataca a dama preta. Ao mesmo tempo, a torre dá **xeque descoberto**!",
+     "animacao": [
+      "d7g4"
+     ]
+    },
+    {
+     "fen": "8/1k2R3/8/8/6B1/5q2/8/K7 b - - 0 1",
+     "texto": "O rei preto precisa sair do xeque, e o bispo branco captura a dama.",
+     "setas": [
+      {
+       "de": "e7",
+       "para": "b7",
+       "cor": "vermelho"
+      },
+      {
+       "de": "g4",
+       "para": "f3",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/5k2/4q3/5N2/5R2/8/8/1K6 w - - 0 1",
+     "texto": "Sua vez: tire o cavalo branco da frente para a torre dar xeque, e ataque a dama!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "f5d4",
+      "acerto": "Xeque descoberto!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "No xeque descoberto, a peça que sai pode ir para quase qualquer casa: o adversário não tem tempo de capturar.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: peça na frente da sua torre, bispo ou dama, mirando o rei? Prepare o truque!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Xeque descoberto",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/R2Bk3/8/7q/8/K7/8/8 w - - 0 1",
+      "pergunta": "Dê um xeque descoberto e ganhe a dama preta",
+      "solucao": [
+       "d7g4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2R1B1k1/8/8/8/6q1/8/8/K7 w - - 0 1",
+      "pergunta": "Dê um xeque descoberto e ganhe a dama preta",
+      "solucao": [
+       "e8d7"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "No xeque descoberto, quem dá o xeque é…",
+      "opcoes": [
+       "A peça de trás",
+       "A peça que saiu da frente"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/2R1N1k1/8/8/5q2/8/1K6 w - - 0 1",
+      "pergunta": "Dê um xeque descoberto e ganhe a dama preta",
+      "solucao": [
+       "e6d4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/7k/8/5q1B/8/8/7R/K7 w - - 0 1",
+      "pergunta": "Dê um xeque descoberto e ganhe a dama preta",
+      "solucao": [
+       "h5g4"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "1k6/8/1B6/8/1R6/K7/3q4/8 w - - 0 1",
+     "pergunta": "Dê um xeque descoberto e ganhe a dama preta",
+     "solucao": [
+      "b6e3"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "6r1/8/3k4/3N4/3Q4/8/K7/8 w - - 0 1",
+     "pergunta": "Dê um xeque descoberto e ganhe a torre preta",
+     "solucao": [
+      "d5f6"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Depois de um xeque descoberto, o adversário…",
+     "opcoes": [
+      "Precisa salvar o rei primeiro",
+      "Pode capturar a peça que saiu"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/4k3/3r1N2/6B1/8/8/8/1K6 w - - 0 1",
+     "pergunta": "Dê um xeque descoberto e ganhe a torre preta",
+     "solucao": [
+      "f6e4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-13",
+   "semana": 13,
+   "bimestre": 2,
+   "titulo": "O xeque duplo",
+   "icone": "⚡",
+   "ilustra": "tres",
+   "objetivo": "Dar xeque com duas peças ao mesmo tempo: o único jeito de sair é mover o rei.",
+   "atividade": "Partidas com caça ao relâmpago: cada xeque duplo vale um ponto extra no placar da turma.",
+   "abertura": "O xeque mais poderoso do xadrez: o xeque duplo!",
+   "teoria": [
+    {
+     "fen": "1RN3k1/8/6q1/8/8/8/K7/8 w - - 0 1",
+     "texto": "O **xeque duplo** é um xeque descoberto em que a peça que sai também dá xeque.",
+     "pose": "apresentando",
+     "ilustra": "tres"
+    },
+    {
+     "fen": "1RN3k1/8/6q1/8/8/8/K7/8 w - - 0 1",
+     "texto": "O cavalo branco pula para e7: ele dá xeque, e a torre branca também!",
+     "animacao": [
+      "c8e7"
+     ]
+    },
+    {
+     "fen": "1R4k1/4N3/6q1/8/8/8/K7/8 b - - 0 1",
+     "texto": "Dois xeques ao mesmo tempo: não dá para tapar nem capturar os dois. O rei preto tem que fugir!",
+     "pose": "surpreso",
+     "setas": [
+      {
+       "de": "e7",
+       "para": "g8",
+       "cor": "vermelho"
+      },
+      {
+       "de": "b8",
+       "para": "g8",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "1R4k1/4N3/6q1/8/8/8/K7/8 b - - 0 1",
+     "texto": "E o cavalo branco ainda ataca a dama preta. Depois que o rei foge, ela cai!",
+     "setas": [
+      {
+       "de": "e7",
+       "para": "g6",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "k1q5/8/8/8/N7/R7/1K6/8 w - - 0 1",
+     "texto": "Sua vez: dê um xeque duplo com o cavalo e a torre brancos!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "a4b6",
+      "acerto": "Xeque duplo!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: no xeque duplo, só o rei pode se mexer. É a arma mais forte das táticas!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Xeque duplo",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "2k1NR2/8/8/1q6/8/8/8/K7 w - - 0 1",
+      "pergunta": "Faça o xeque duplo com o cavalo branco",
+      "solucao": [
+       "e8d6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2q5/5k2/8/5N2/5R2/K7/8/8 w - - 0 1",
+      "pergunta": "Faça o xeque duplo com o cavalo branco",
+      "solucao": [
+       "f5d6"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Contra um xeque duplo, o que o adversário pode fazer?",
+      "opcoes": [
+       "Só mover o rei",
+       "Tapar um dos xeques",
+       "Capturar uma das peças"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/1q6/4k3/8/4N3/8/2K1R3/8 w - - 0 1",
+      "pergunta": "Faça o xeque duplo com o cavalo branco",
+      "solucao": [
+       "e4c5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "k7/8/8/8/B3q3/RK6/8/8 w - - 0 1",
+      "pergunta": "Faça o xeque duplo com o bispo branco",
+      "solucao": [
+       "a4c6"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/k1N2R2/8/8/8/q7/8/3K4 w - - 0 1",
+     "pergunta": "Faça o xeque duplo com o cavalo branco",
+     "solucao": [
+      "c7b5"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/3k3q/8/3N4/8/2KR4/8 w - - 0 1",
+     "pergunta": "Faça o xeque duplo com o cavalo branco",
+     "solucao": [
+      "d4f5"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7q/1RB3k1/8/8/8/8/8/2K5 w - - 0 1",
+     "pergunta": "Faça o xeque duplo com o bispo branco",
+     "solucao": [
+      "c7e5"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Xeque duplo é quando…",
+     "opcoes": [
+      "Duas peças dão xeque ao mesmo tempo",
+      "O mesmo rei leva dois xeques seguidos"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-14",
+   "semana": 14,
+   "bimestre": 2,
+   "titulo": "Qual é a tática?",
+   "icone": "🔎",
+   "ilustra": "mapa",
+   "objetivo": "Reconhecer pelo nome as cinco táticas do ano e usar o método: xeques, capturas e ameaças.",
+   "atividade": "Partidas com narrador: quando alguém fizer uma tática, o colega ao lado diz o nome dela.",
+   "abertura": "Garfo, cravada, espeto, descoberto, xeque duplo: você reconhece todas?",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Já conhecemos cinco táticas: **garfo**, **cravada**, **espeto**, **ataque descoberto** e **xeque duplo**.",
+     "pose": "apresentando",
+     "ilustra": "mapa"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Para achar uma tática, olhe nesta ordem: os **xeques**, as **capturas** e as **ameaças**.",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "6q1/8/2k1N3/8/8/1B3r2/8/1K6 w - - 0 1",
+     "texto": "Às vezes uma jogada junta duas táticas. O cavalo branco faz um garfo e descobre o bispo branco!",
+     "animacao": [
+      "e6d4"
+     ]
+    },
+    {
+     "fen": "8/8/1k1B1r2/8/5N2/6q1/8/K7 w - - 0 1",
+     "texto": "Sua vez: ache a jogada do cavalo branco que junta garfo e ataque descoberto!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "f4d5",
+      "acerto": "Duas táticas numa jogada só!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: xeques, capturas e ameaças, nessa ordem. E dê nome à tática!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Dê o nome",
+    "itens": [
+     {
+      "tipo": "multipla",
+      "pergunta": "Qual tática o cavalo branco fez?",
+      "opcoes": [
+       "Garfo",
+       "Cravada",
+       "Espeto"
+      ],
+      "correta": 0,
+      "fen": "6q1/4N3/6k1/8/8/8/5K2/8 b - - 0 1"
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Qual tática o bispo branco fez?",
+      "opcoes": [
+       "Cravada",
+       "Garfo",
+       "Espeto"
+      ],
+      "correta": 0,
+      "fen": "n6k/6r1/5B2/8/8/8/8/2K5 b - - 0 1"
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Qual tática a torre branca fez?",
+      "opcoes": [
+       "Espeto",
+       "Garfo",
+       "Cravada"
+      ],
+      "correta": 0,
+      "fen": "8/2b2k1R/8/8/8/7K/8/8 b - - 0 1"
+     },
+     {
+      "tipo": "autoral",
+      "fen": "4k3/8/8/1r6/4N3/5K2/8/4q3 w - - 0 1",
+      "pergunta": "Ache a tática do cavalo branco",
+      "solucao": [
+       "e4d6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/3b3n/3k4/8/8/8/8/2Q4K w - - 0 1",
+      "pergunta": "Ache a tática da dama branca",
+      "solucao": [
+       "c1h6"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "multipla",
+     "pergunta": "Qual tática o cavalo branco fez?",
+     "opcoes": [
+      "Xeque duplo",
+      "Garfo",
+      "Cravada"
+     ],
+     "correta": 0,
+     "fen": "5k2/8/4N2B/2r5/8/8/8/6K1 b - - 0 1"
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Qual tática o bispo branco fez?",
+     "opcoes": [
+      "Ataque descoberto",
+      "Garfo",
+      "Cravada"
+     ],
+     "correta": 0,
+     "fen": "1k6/8/8/8/5B2/8/8/1q1RK3 b - - 0 1"
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/2k5/3r4/8/8/3n4/8/1K4B1 w - - 0 1",
+     "pergunta": "Ache a tática do bispo branco",
+     "solucao": [
+      "g1h2"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "R2B1k2/8/3q4/8/8/5K2/8/8 w - - 0 1",
+     "pergunta": "Ache a tática do bispo branco",
+     "solucao": [
+      "d8c7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-15",
+   "semana": 15,
+   "bimestre": 2,
+   "titulo": "Caça às táticas",
+   "icone": "🎯",
+   "ilustra": "alvo",
+   "objetivo": "Achar a tática escondida em posições misturadas, sem saber antes qual é.",
+   "atividade": "Caça em equipes: o professor monta posições no tabuleiro grande e as equipes disputam quem acha a tática primeiro. Depois, partidas.",
+   "abertura": "Hoje é caça às táticas: em cada posição tem uma escondida!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Hoje é **caça às táticas**! Em cada posição tem uma tática escondida, e você não sabe qual.",
+     "pose": "apresentando",
+     "ilustra": "alvo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "O método de sempre: primeiro os **xeques**, depois as **capturas**, depois as **ameaças**.",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "1q1k4/8/8/3r4/3N4/8/6K1/8 w - - 0 1",
+     "texto": "Sua vez: ache a tática do cavalo branco!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "d4c6",
+      "acerto": "Garfo!"
+     }
+    },
+    {
+     "fen": "8/8/4k2b/8/R7/8/2K5/8 w - - 0 1",
+     "texto": "Agora ache a tática da torre branca!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "a4a6",
+      "acerto": "Espeto!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: em toda posição, procure. Quem procura acha!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Caça às táticas",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/3qr2k/4N3/8/8/8/K7 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "e5f7"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/2k2b2/8/8/8/7K/R7 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "a1a6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "5q2/3k1N2/8/8/5R2/8/8/6K1 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "f7e5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "3k4/8/6q1/3N4/8/8/8/3R3K w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "d5f4"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Qual é a ordem para procurar táticas?",
+      "opcoes": [
+       "Xeques, capturas e ameaças",
+       "Ameaças, peões e roque"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "3k4/6N1/8/6r1/8/3q4/1K6/8 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "g7e6"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/7k/4r3/8/8/7N/7Q/3K4 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "h3g5"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "5k2/8/5b2/8/8/7n/8/1Q3K2 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "b1f5"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/5k2/8/3r4/5K2/7Q/8 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "h2h8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-16",
+   "semana": 16,
+   "bimestre": 2,
+   "titulo": "Revisão e torneio do 2º bimestre",
+   "icone": "🏆",
+   "ilustra": "coroa",
+   "objetivo": "Revisar espeto, ataque descoberto e xeque duplo, e jogar o torneio do bimestre.",
+   "atividade": "Torneio do bimestre em 4 rodadas (sistema suíço), com anotação dos lances. Táticas feitas na partida são mostradas no fim.",
+   "abertura": "Revisão rápida e depois: torneio!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Neste bimestre: **espeto**, **ataque descoberto** e **xeque duplo**.",
+     "pose": "apresentando",
+     "ilustra": "coroa"
+    },
+    {
+     "fen": "r7/1k6/4B3/8/8/8/8/3K4 w - - 0 1",
+     "texto": "Espeto: o bispo branco ataca o rei preto, e a torre preta, que está atrás, cai.",
+     "animacao": [
+      "e6d5"
+     ]
+    },
+    {
+     "fen": "8/8/3k4/8/8/3B4/2R3K1/1q6 w - - 0 1",
+     "texto": "Ataque descoberto: a torre branca sai dando xeque, e o bispo branco ataca a dama preta.",
+     "animacao": [
+      "c2c6"
+     ]
+    },
+    {
+     "fen": "1q6/4k3/8/4N3/8/4R3/8/5K2 w - - 0 1",
+     "texto": "Xeque duplo: o cavalo branco e a torre branca dão xeque juntos!",
+     "animacao": [
+      "e5c6"
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: procure as linhas e as peças escondidas. Bom torneio!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Revisão",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "3RN2k/8/8/8/2q5/5K2/8/8 w - - 0 1",
+      "pergunta": "Dê um xeque descoberto e ganhe a dama preta",
+      "solucao": [
+       "e8d6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/3k2n1/8/8/3b4/Q7/3K4/8 w - - 0 1",
+      "pergunta": "Faça o garfo com a dama branca",
+      "solucao": [
+       "a3a4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/2r5/3k4/8/8/8/3B4/K7 w - - 0 1",
+      "pergunta": "Faça o espeto com o bispo branco",
+      "solucao": [
+       "d2f4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/4k3/3r4/B7/8/8/7n/2K5 w - - 0 1",
+      "pergunta": "Crave a torre preta com o bispo branco",
+      "solucao": [
+       "a5b4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "3k1b2/8/7r/4N3/8/8/8/5K2 w - - 0 1",
+      "pergunta": "Faça o garfo com o cavalo branco",
+      "solucao": [
+       "e5f7"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/2k5/3N4/8/8/r5B1/8/2K5 w - - 0 1",
+     "pergunta": "Faça o xeque duplo com o cavalo branco",
+     "solucao": [
+      "d6b5"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/1k6/8/1N6/1R6/8/q7/6K1 w - - 0 1",
+     "pergunta": "Dê um xeque descoberto e ganhe a dama preta",
+     "solucao": [
+      "b5c3"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/2Q5/4k3/8/6r1/2K5/8/8 w - - 0 1",
+     "pergunta": "Faça o espeto com a dama branca",
+     "solucao": [
+      "c7c8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/1k6/8/8/8/1b6/4n3/1KQ5 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "c1b2"
+     ]
+    }
+   ]
   }
  ]
 };
