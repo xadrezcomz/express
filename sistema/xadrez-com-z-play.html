@@ -1554,6 +1554,7 @@ body.projector .t-steps,body.projector .next-step{display:none!important}
 .board-opt.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 .board-opt span{font-weight:700;font-size:13px}.board-opt small{font-size:11px;color:var(--txt3);text-align:center;line-height:1.3}
 .bprev{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);overflow:hidden;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+.shirt-opt img{width:104px;height:104px;object-fit:contain;border-radius:10px;background:radial-gradient(circle at 50% 40%,var(--bg3),transparent 70%)}
 .bprev>div{display:grid;place-items:center;min-width:0;min-height:0}.bprev img{width:88%;height:88%}
 </style>
 </head>
@@ -4914,7 +4915,7 @@ const ACCENTS = [['dourado','#f0a500'],['azul','#3b82f6'],['verde','#22c55e'],['
 function appearance() {
   // visual 3: o tema claro com cara de xadrez passa a ser o padrão (uma vez só; depois vale a escolha do professor)
   if (ST.settings && !ST.settings.visual3) { ST.settings.visual3 = true; if (ST.settings.appearance && ST.settings.appearance.theme === 'escuro') ST.settings.appearance.theme = 'claro'; }
-  return Object.assign({ theme: 'claro', accent: 'dourado', font: 'normal', board: 'express', pieces: 'express' }, ST.settings.appearance || {});
+  return Object.assign({ theme: 'claro', accent: 'dourado', font: 'normal', board: 'express', pieces: 'express', shirt: 'express' }, ST.settings.appearance || {});
 }
 function applyAppearance() {
   const a = appearance(), el = document.documentElement;
@@ -4947,7 +4948,8 @@ function renderAppearanceSettings() {
     <div class="flabel">Tamanho das letras</div>
     <div class="flex" style="gap:8px">${fonts.map(([v, l]) => `<button class="btn ${a.font === v ? 'btn-primary' : 'btn-sec'}" onclick="setAppearance('font','${v}')">${l}</button>`).join('')}</div>
   </div>
-  ${renderBoardSettings()}`;
+  ${renderBoardSettings()}
+  ${renderShirtSettings()}`;
 }
 const BOARD_THEMES = [
   ['express', 'Xadrez Express', '#ece7ff', '#7f6cf0'], ['madeira', 'Madeira', '#f0d9b5', '#b58863'],
@@ -4967,6 +4969,15 @@ function boardPreview(boardId, style, size) {
     h += `<div style="background:${bg};${round ? 'border-radius:22%' : ''}">${pcs[i] ? `<img src="${pp}${pcs[i]}.svg" alt="">` : ''}</div>`;
   }
   return h + '</div>';
+}
+const SHIRTS = [['express', 'Xadrez Express'], ['arena', 'Colégio Arena'], ['unus', 'Colégio Unus'], ['prevest', 'Colégio Prevest'], ['agostiniano', 'Colégio Agostiniano']];
+function renderShirtSettings() {
+  const a = appearance();
+  return `<div class="settings-section">
+    <h3>👕 Camiseta do professor nas aulas</h3>
+    <div class="txt-d mb12" style="font-size:13px">O professor que aparece nas aulas veste a camiseta que você escolher. Use a do colégio onde vai dar a aula.</div>
+    <div class="board-opts">${SHIRTS.map(([v, t]) => `<button type="button" class="board-opt shirt-opt ${a.shirt === v ? 'on' : ''}" onclick="setAppearance('shirt','${v}')"><img src="aulas/avatar/${v === 'express' ? '' : v + '/'}apresentando.webp" alt="" loading="lazy"><span>${t}</span></button>`).join('')}</div>
+  </div>`;
 }
 function renderBoardSettings() {
   const a = appearance();
@@ -9173,7 +9184,7 @@ function findPlanLesson(id){for(const s of Object.values(planSeries())){const a=
 function startPlanLesson(id,classId=''){
   const f=findPlanLesson(id);if(!f)return;
   const g=getClassGroup(classId);
-  AulaPlayer.abre(f.aula,{serie:f.serie.nome+(g?' · '+g.name:''),base:'aulas/',tabuleiro:appearance().board,pecas:appearance().pieces,aoRegistrar:()=>registerPlanLesson(id,classId)});
+  AulaPlayer.abre(f.aula,{serie:f.serie.nome+(g?' · '+g.name:''),base:'aulas/',tabuleiro:appearance().board,pecas:appearance().pieces,camiseta:appearance().shirt,aoRegistrar:()=>registerPlanLesson(id,classId)});
 }
 // conteúdo (com conquista) criado na primeira vez que a aula do plano é registrada
 function ensurePlanContent(a){
@@ -9248,6 +9259,7 @@ function deleteLesson(id){const l=(ST.lessons||[]).find(x=>x.id===id);if(!l)retu
    (os das conquistas, medalhas e aulas continuam como estão).
    ================================================================ */
 const ICON_PATHS = {
+  shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/>',
   trophy: '<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/>',
@@ -9309,6 +9321,7 @@ function ic(name) {
   return p ? `<span class="i"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span>` : '';
 }
 const EMOJI_ICON = {
+  '👕':'shirt',
   '👥':'users','👤':'user','🏆':'trophy','🏅':'medal','🎖':'medal','🥇':'medal','♟':'pawn','📚':'book','📖':'book','🏫':'school','🎓':'cap',
   '⚙':'gear','📤':'upload','📥':'download','✏':'edit','✎':'edit','🗑':'trash','🚫':'ban','⛔':'ban','🧹':'eraser','🖨':'print','📅':'calendar','🗓':'calendar',
   '🔒':'lock','🔓':'unlock','✅':'checkCircle','✔':'check','✓':'check','✕':'x','✖':'x','❌':'x','⚠':'alert','ℹ':'info','💡':'info','🏁':'flag','📋':'clipboard',

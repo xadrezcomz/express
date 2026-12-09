@@ -95,7 +95,7 @@
       (function tenta(k) {
         if (k >= lista.length) { img.onerror = null; img.src = base + 'avatar/placeholder.svg'; return; }
         img.onerror = function () { faltam[lista[k]] = true; tenta(k + 1); };
-        img.src = base + 'avatar/' + lista[k] + '.webp';
+        img.src = base + 'avatar/' + (op.camiseta && op.camiseta !== 'express' ? op.camiseta + '/' : '') + lista[k] + '.webp';
       })(0);
     }
     function professor() {
