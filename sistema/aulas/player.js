@@ -86,7 +86,7 @@
       if (teclaAtual) teclaAtual(ev);
     }
     document.addEventListener('keydown', tecla);
-    aberto = { fecha: function () { limpaTimers(); document.removeEventListener('keydown', tecla); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); raiz.remove(); document.documentElement.style.overflow = ''; } };
+    aberto = { fecha: function () { limpaTimers(); document.removeEventListener('keydown', tecla); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); raiz.remove(); document.documentElement.style.overflow = ''; if (op.aoFechar) op.aoFechar(); } };
 
     // ------------------------------------------------------------ peças da tela
     var faltam = {};
@@ -166,8 +166,17 @@
       bAjuda.addEventListener('click', function () { legenda.hidden = !legenda.hidden; });
       var bAnalisa = el('button', 'ap-ferr-bt ap-analisa', '🔍 Analisar'); bAnalisa.type = 'button';
       bAnalisa.title = 'Mexer as peças, jogar variantes e editar a posição';
+      bAnalisa.title = 'Abrir esta posição numa aba nova, para mexer as peças, jogar variantes e editar';
       bAnalisa.addEventListener('click', function () {
         if (P.analisando) return;
+        // como nos sites de xadrez: a posição da tela abre numa aba nova (analise.html, ao lado do sistema)
+        var url = (op.paginaAnalise || base.replace(/aulas\/?$/, '') + 'analise.html') + '#' + new URLSearchParams({
+          fen: T.fen(), lado: T.lado(), tabuleiro: op.tabuleiro || 'express', pecas: op.pecas || 'express',
+          titulo: aula.titulo + (aula.semana ? ' · Aula ' + aula.semana : '')
+        }).toString();
+        var aba = op.mesmaAba ? null : window.open(url, '_blank');
+        if (aba) return;
+        // sem aba nova (bloqueada pelo navegador): analisa aqui mesmo
         var volta = P.aoAnalisar ? P.aoAnalisar() : null;
         analise(P, T.fen(), volta);
       });
@@ -320,7 +329,7 @@
       else if (etapa === 'teoria') teoria();
       else if (etapa === 'exercicios') questoes((aula.exercicios || {}).itens || [], 'exercicios', (aula.exercicios || {}).instrucao);
       else if (etapa === 'desafio') questoes(aula.avaliacao || [], 'desafio');
-      else if (etapa === 'livre') { var P = palco(); analise(P, fen(op.fen || 'inicial'), null); }
+      else if (etapa === 'livre') { var P = palco(); if (op.lado) P.T.posicao(fen(op.fen || 'inicial'), op.lado); analise(P, fen(op.fen || 'inicial'), null); }
       else fim(etapa);
     }
 
@@ -611,7 +620,7 @@
     op = op || {};
     var o = {}; Object.keys(op).forEach(function (k) { o[k] = op[k]; });
     o.etapa = 'livre';
-    abre({ titulo: 'Tabuleiro livre', icone: '♟️' }, o);
+    abre({ titulo: op.titulo ? 'Análise · ' + op.titulo : 'Tabuleiro livre', icone: op.titulo ? '🔍' : '♟️' }, o);
   }
   window.AulaPlayer = { abre: abre, fecha: fecha, tabuleiro: tabuleiro, ilustracoes: Object.keys(ILUSTRA).concat('tres') };
 })();

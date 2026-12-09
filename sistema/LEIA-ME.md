@@ -30,10 +30,11 @@ Em qualquer tabuleiro das aulas:
   **Shift + Alt** roxo. O botão **?** embaixo do tabuleiro mostra a legenda.
 - No tablet ou na lousa digital, toque numa das bolinhas coloridas (a caneta): o dedo passa a desenhar.
   Toque de novo na bolinha para voltar a mexer as peças; 🧽 apaga as marcações.
-- **🔍 Analisar** sai do roteiro e deixa mexer brancas e pretas a partir da posição da tela: os lances ficam
-  numa lista (← → navegam), e jogar outro lance a partir de um lance anterior mostra uma variante.
-  **✎ Editar posição** monta qualquer posição (peças, apagar, arrastar, de quem é a vez). **↩ Voltar à aula**
-  devolve o passo ou o exercício como estava.
+- **🔍 Analisar** abre a posição da tela numa **aba nova** do navegador (`analise.html`, que precisa ficar ao
+  lado do sistema), como nos sites de xadrez; a aula continua na aba dela. Na análise, brancas e pretas mexem
+  à vontade: os lances ficam numa lista (← → navegam), e jogar outro lance a partir de um lance anterior mostra
+  uma variante. **✎ Editar posição** monta qualquer posição (peças, apagar, arrastar, de quem é a vez).
+  Se o navegador bloquear a aba nova, a análise abre na própria aula, e **↩ Voltar à aula** devolve o passo.
 - Em **Aulas › ♟️ Tabuleiro livre**, o mesmo tabuleiro abre fora de uma aula, começando da posição inicial.
 
 ## Turmas e progresso

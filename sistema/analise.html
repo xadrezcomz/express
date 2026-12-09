@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise — Xadrez Express</title>
+<!-- Aba de análise: abre com a posição da aula (#fen=...) para mexer, jogar variantes e editar. -->
+<link rel="stylesheet" href="aulas/aulas.css">
+<style>html,body{margin:0;background:#0d0730}</style>
+<script src="aulas/motor/xadrez.js"></script>
+<script src="aulas/motor/tabuleiro.js"></script>
+<script src="aulas/player.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  var q = new URLSearchParams(location.hash.slice(1));
+  var fen = q.get('fen');
+  try { if (!fen || !window.Xadrez.deFEN(fen).casas || window.Xadrez.deFEN(fen).casas.length !== 64) fen = null; } catch (e) { fen = null; }
+  AulaPlayer.tabuleiro({
+    base: 'aulas/', fen: fen || 'inicial', lado: q.get('lado') || '',
+    tabuleiro: q.get('tabuleiro') || 'express', pecas: q.get('pecas') || 'express',
+    titulo: q.get('titulo') || '',
+    // fechar a análise fecha a aba (se o navegador não deixar, a posição volta para a tela)
+    aoFechar: function () { window.close(); setTimeout(function () { location.reload(); }, 150); }
+  });
+})();
+</script>
+</body>
+</html>
