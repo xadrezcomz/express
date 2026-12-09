@@ -3891,7 +3891,7 @@ window.AULAS['4'] = {
     },
     {
      "tipo": "autoral",
-     "fen": "8/8/8/2k5/1p6/8/7K/6R1 w - - 0 1",
+     "fen": "8/8/8/2k5/1p6/3K4/8/6R1 w - - 0 1",
      "pergunta": "Leve a torre branca para a casa da promoção, b1",
      "solucao": [
       "g1b1"

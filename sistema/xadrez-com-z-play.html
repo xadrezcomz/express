@@ -789,6 +789,11 @@ body.projector .pair-list{grid-template-columns:repeat(auto-fill,minmax(min(100%
 .plan-ic{font-size:24px;line-height:1}
 .plan-wk{font-size:12px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:.05em}
 .plan-ok{margin-left:auto;font-size:11px;font-weight:700;color:var(--ok)}
+.plan-card.extra{border-color:color-mix(in srgb,var(--gold,#e0a800) 55%,var(--bdr))}
+.plan-add{align-items:flex-start;text-align:left;cursor:pointer;border-style:dashed!important;color:var(--txt);font:inherit}
+.plan-add:hover{border-color:var(--accent)!important}
+.plan-extra-n{font-size:12px;font-weight:700;color:var(--gold,#c99700);margin-left:6px}
+.extra-tipos{display:flex;flex-wrap:wrap;gap:6px}
 .plan-nx{margin-left:auto;font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase}
 .plan-title{font-weight:800;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
 .plan-obj{font-size:12.5px;color:var(--txt2);line-height:1.35;flex:1}
@@ -9010,7 +9015,7 @@ function renderClassesView() {
         <div class="meta">${ps.length} aluno(s)${top ? ` · 👑 ${esc(top.name)} (${top.currentRating})` : ''}</div>
         <div style="margin-top:10px">${ps.slice(0, 8).map(p => `<span class="student-chip">${esc(p.name)}</span>`).join('')}${ps.length > 8 ? `<span class="student-chip">+${ps.length - 8}</span>` : ''}</div>
         ${(() => { if (typeof classPlanProgress !== 'function') return ''; const pr = classPlanProgress(g); if (!pr.serie) return `<div class="class-plan muted">📚 ${pr.grade ? `Plano do ${pr.grade}º ano em preparação` : 'Defina a série da turma para seguir o plano de aulas'}</div>`;
-          return `<div class="class-plan"><div>📚 <b>${esc(pr.serie.nome)}</b> · ${pr.done.length} de ${pr.serie.aulas.length} aulas dadas</div><div class="plan-bar"><i style="width:${pr.done.length / pr.serie.aulas.length * 100}%"></i></div>${pr.next ? `<div class="cp-next">Próxima: <b>Aula ${pr.next.semana} · ${esc(pr.next.titulo)}</b></div>` : '<div class="cp-next">🏆 Ano completo!</div>'}</div>`; })()}
+          return `<div class="class-plan"><div>📚 <b>${esc(pr.serie.nome)}</b> · ${pr.done.length} de ${pr.serie.aulas.length} aulas dadas${extraLabel(pr.extras.length)}</div><div class="plan-bar"><i style="width:${pr.done.length / pr.serie.aulas.length * 100}%"></i></div>${pr.next ? `<div class="cp-next">Próxima: <b>Aula ${pr.next.semana} · ${esc(pr.next.titulo)}</b></div>` : '<div class="cp-next">🏆 Ano completo!</div>'}</div>`; })()}
         <div style="margin-top:13px;display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-sec btn-sm" onclick="ST.rankGroup='${g.id}';ST.rankSchool='';ST.rankGrade='';ST.rankClass='';navigate('ranking')">🏅 Ranking</button>
           <button class="btn btn-primary btn-sm" onclick="startClassToday('${g.id}')">▶ Dar aula de hoje</button>
@@ -9120,7 +9125,7 @@ function renderLessonsView(){
   const contents=ST.lessonContents||[], lessons=[...(ST.lessons||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const tab=ST.lessonTab||'plan';
   const t=(k,label)=>`<div class="tab ${tab===k?'active':''}" onclick="ST.lessonTab='${k}';render()">${label}</div>`;
-  return `<div class="view"><div class="ph"><div class="ph-left"><h1>📚 Aulas</h1><p>Plano de aulas pronto para o projetor, registro de presença e conquistas automáticas.</p></div><div class="ph-right"><button class="btn btn-sec" onclick="showLessonContentModal()">+ Conteúdo</button><button class="btn btn-primary" onclick="showRegisterLessonModal()">+ Registrar aula</button></div></div>
+  return `<div class="view"><div class="ph"><div class="ph-left"><h1>📚 Aulas</h1><p>Plano de aulas pronto para o projetor, registro de presença e conquistas automáticas.</p></div><div class="ph-right"><button class="btn btn-sec" onclick="showLessonContentModal()">+ Conteúdo</button><button class="btn btn-sec" onclick="showExtraLessonModal()">⭐ Aula extra</button><button class="btn btn-primary" onclick="showRegisterLessonModal()">+ Registrar aula</button></div></div>
     <div class="tabs">${t('plan','🎓 Plano de aulas')}${t('history','🗓️ Histórico')}${t('contents','📖 Conteúdos')}</div>
     ${tab==='contents'?renderLessonContents(contents):tab==='history'?renderLessonHistory(lessons):renderLessonPlan()}
   </div>`;
@@ -9142,10 +9147,47 @@ function classPlanGrade(g){
 // progresso da turma no plano: aulas dadas (com data) e a próxima
 function classPlanProgress(g){
   const grade=classPlanGrade(g),serie=planSeries()[grade];
-  if(!serie)return {grade,serie:null,done:[],next:null};
+  const extras=classExtras(g.id);
+  if(!serie)return {grade,serie:null,done:[],next:null,extras};
   const done=serie.aulas.map(a=>({aula:a,reg:planDone(a.id,g.id)})).filter(x=>x.reg.length);
   const next=serie.aulas.find(a=>!planDone(a.id,g.id).length)||null;
-  return {grade,serie,done,next};
+  return {grade,serie,done,next,extras};
+}
+// aulas extras (fora do plano): torneio interno, revisão, reposição...
+function classExtras(classId){return (ST.lessons||[]).filter(l=>l.extra&&(!classId||l.classId===classId)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));}
+const EXTRA_TIPOS=[['🏆','Torneio interno'],['🔁','Revisão'],['♟️','Partidas livres'],['🧩','Desafios e problemas'],['📅','Reposição de aula'],['🎉','Evento / simultânea']];
+function extraLabel(n){return n?` + ${n} extra${n>1?'s':''}`:'';}
+function showExtraLessonModal(preClassId='',id=''){
+ const l=id?(ST.lessons||[]).find(x=>x.id===id):null;
+ const classId=l?l.classId:(preClassId||currentPlanClass());
+ window._lessonSelected=new Set(l?(l.studentIds||[]):(classId?(getClassGroup(classId)?.studentIds||[]):[]));
+ const icon=l?.icon||'⭐';
+ showModal(`<div class="m-hdr"><span class="m-title">${l?'✏️ Editar aula extra':'⭐ Registrar aula extra'}</span><button class="m-close" onclick="hideModal()">×</button></div>
+ <div class="alert alert-info">Aula fora das 32 do plano (torneio, revisão, reposição...). Ela fica marcada junto com as aulas dadas da turma e não muda a próxima aula do plano.</div>
+ <div class="fg"><label class="flabel">Tipo</label><div class="extra-tipos">${EXTRA_TIPOS.map(([ic,t])=>`<button type="button" class="plan-chip" onclick="document.getElementById('ex-title').value='${t}';document.getElementById('ex-icon').value='${ic}'">${ic} ${t}</button>`).join('')}</div><input type="hidden" id="ex-icon" value="${esc(icon)}"></div>
+ <div class="frow"><div class="fg"><label class="flabel">Data *</label><input type="date" class="finp" id="ex-date" value="${l?.date||new Date().toISOString().slice(0,10)}"></div><div class="fg"><label class="flabel">Tema da aula *</label><input class="finp" id="ex-title" value="${esc(l?.contentTitle||'')}" placeholder="Ex: Torneio interno da turma" oninput="document.getElementById('ex-icon').value='⭐'"></div></div>
+ <div class="fg"><label class="flabel">Turma</label><select class="finp" id="lesson-class" onchange="loadLessonClass(this.value)"><option value="">Selecionar alunos manualmente</option>${(ST.classGroups||[]).map(g=>`<option value="${g.id}" ${classId===g.id?'selected':''}>${esc(g.name)} (${(g.studentIds||[]).length})</option>`).join('')}</select></div>
+ <div class="fg"><label class="flabel">Buscar aluno</label><input class="finp" id="lesson-player-search" oninput="filterLessonPlayers(this.value)" placeholder="Nome, série ou escola"></div>
+ <div class="fg"><label class="flabel">Presença — marque somente quem participou</label><div class="check-list" id="lesson-player-list">${renderLessonPlayerRows(window._lessonSelected,'',classId)}</div></div>
+ <div class="fg"><label class="flabel">O que foi feito (opcional)</label><textarea class="finp" id="ex-notes" rows="2" placeholder="Ex: 5 rodadas, campeão: ...">${esc(l?.notes||'')}</textarea></div><div id="ex-err" class="ferr" style="display:none"></div>
+ <div class="factions"><button class="btn btn-sec" onclick="hideModal()">Cancelar</button><button class="btn btn-primary" onclick="saveExtraLesson('${id}')">${l?'Salvar':'Registrar aula extra'}</button></div>`,'m-lg');
+}
+function saveExtraLesson(id){
+ const date=document.getElementById('ex-date').value,title=document.getElementById('ex-title').value.trim().replace(/\s+/g,' '),icon=document.getElementById('ex-icon').value||'⭐',classId=document.getElementById('lesson-class').value,notes=document.getElementById('ex-notes').value.trim(),studentIds=[...(window._lessonSelected||new Set())],err=document.getElementById('ex-err');
+ if(!date||!title){err.textContent='Preencha a data e o tema da aula.';err.style.display='block';return;}
+ if(!classId&&!studentIds.length){err.textContent='Escolha a turma ou marque os alunos.';err.style.display='block';return;}
+ const g=getClassGroup(classId),dados={date,contentTitle:title,icon,classId:classId||'',className:g?.name||'',studentIds,notes};
+ const l=id?(ST.lessons||[]).find(x=>x.id===id):null;
+ if(l)Object.assign(l,dados);else (ST.lessons||(ST.lessons=[])).push({id:uid(),extra:true,contentId:'',...dados,createdAt:new Date().toISOString()});
+ save();hideModal();toast(l?'Aula extra atualizada!':'Aula extra registrada!','ok');render();
+}
+function renderExtraLessons(classId){
+ const g=getClassGroup(classId);if(!g)return '';
+ const ex=classExtras(classId);
+ return `<div class="plan-bim"><h3><span>⭐ Aulas extras</span> ${ex.length?`${ex.length} registrada${ex.length>1?'s':''} para ${esc(g.name)}`:'torneios, revisões e reposições fora do plano'}</h3><div class="plan-grid">${ex.map(l=>`<div class="plan-card done extra"><div class="plan-top"><span class="plan-ic">${esc(l.icon||'⭐')}</span><span class="plan-wk">Aula extra</span><span class="plan-ok">✓ ${fmtDateBR(l.date)}</span></div>
+   <div class="plan-title">${esc(l.contentTitle||'Aula extra')}</div><div class="plan-obj">${esc(l.notes||'')}${l.notes?' · ':''}${(l.studentIds||[]).length} aluno(s)</div>
+   <div class="plan-act"><button class="btn btn-sec btn-sm" onclick="showExtraLessonModal('${classId}','${l.id}')">✏️ Editar</button><button class="btn btn-sec btn-sm" onclick="deleteLesson('${l.id}')">🗑️</button></div></div>`).join('')}
+   <button class="plan-card plan-add" onclick="showExtraLessonModal('${classId}')"><span class="plan-ic">＋</span><span class="plan-title">Registrar aula extra</span><span class="plan-obj">Torneio, revisão, reposição, partidas livres...</span></button></div></div>`;
 }
 function currentPlanClass(){const id=ST.planClass!==undefined?ST.planClass:(ST.settings?.planClass||'');return id&&getClassGroup(id)?id:'';}
 function setPlanClass(id){ST.planClass=id;if(ST.settings){ST.settings.planClass=id;save();}const g=getClassGroup(id),gr=classPlanGrade(g);if(gr&&planSeries()[gr])ST.planGrade=gr;render();}
@@ -9167,8 +9209,8 @@ function renderLessonPlan(){
         <div class="plan-obj">${esc(n.objetivo||'')}</div>
         <div class="plan-act"><button class="btn btn-primary" onclick="startPlanLesson('${n.id}','${g.id}')">▶ Dar a aula de hoje</button><button class="btn btn-sec" onclick="registerPlanLesson('${n.id}','${g.id}')">✔ Só registrar</button></div></div>`
       :`<div class="ph-now"><small>${esc(g.name)}</small><div class="ph-tt"><span class="plan-ic">🏆</span><span>A turma completou as ${tot} aulas do ${esc(prog.serie.nome)}!</span></div></div>`}
-      <div class="ph-prog"><b>${prog.done.length}</b> de ${tot} aulas dadas<div class="plan-bar"><i style="width:${prog.done.length/tot*100}%"></i></div>
-      ${prog.done.length?`<label class="flabel" style="margin-top:10px">Repetir uma aula anterior</label><select class="finp" onchange="if(this.value)startPlanLesson(this.value,'${g.id}')"><option value="">Escolha a aula…</option>${prog.done.slice().reverse().map(x=>`<option value="${x.aula.id}">Aula ${x.aula.semana} · ${esc(x.aula.titulo)} (${fmtDateBR(x.reg[0].date)})</option>`).join('')}</select>`:'<small class="txt-m">Nenhuma aula registrada ainda: comece pela aula 1.</small>'}</div></div>`;
+      <div class="ph-prog"><b>${prog.done.length}</b> de ${tot} aulas dadas${prog.extras.length?` <span class="plan-extra-n">⭐ + ${prog.extras.length} extra${prog.extras.length>1?'s':''}</span>`:''}<div class="plan-bar"><i style="width:${prog.done.length/tot*100}%"></i></div>
+      ${prog.done.length?`<label class="flabel" style="margin-top:10px">Repetir uma aula anterior</label><select class="finp" onchange="if(this.value)startPlanLesson(this.value,'${g.id}')"><option value="">Escolha a aula…</option>${prog.done.slice().reverse().map(x=>`<option value="${x.aula.id}">Aula ${x.aula.semana} · ${esc(x.aula.titulo)} (${fmtDateBR(x.reg[0].date)})</option>`).join('')}</select>`:'<small class="txt-m">Nenhuma aula registrada ainda: comece pela aula 1.</small>'}<button class="btn btn-sec btn-sm" style="margin-top:10px" onclick="showExtraLessonModal('${g.id}')">⭐ Registrar aula extra</button></div></div>`;
   }
   const next=g&&prog&&prog.serie&&prog.grade===grade?prog.next:null;
   const bims=[1,2,3,4].map(b=>{
@@ -9178,11 +9220,12 @@ function renderLessonPlan(){
       return `<div class="plan-card ${reg.length?'done':''} ${isNext?'next':''}"><div class="plan-top"><span class="plan-ic">${esc(a.icone||'♟️')}</span><span class="plan-wk">Aula ${a.semana}</span>${reg.length?`<span class="plan-ok" title="Dada ${reg.length}× · última em ${fmtDateBR(reg[0].date)}">✓ ${fmtDateBR(reg[0].date)}</span>`:isNext?'<span class="plan-nx">Hoje</span>':''}</div>
         <div class="plan-title">${esc(a.titulo)}</div><div class="plan-obj">${esc(a.objetivo||'')}</div>
         <div class="plan-act"><button class="btn ${isNext?'btn-primary':'btn-sec'} btn-sm" onclick="startPlanLesson('${a.id}','${classId}')">${reg.length?'↺ Repetir':'▶ Dar aula'}</button><button class="btn btn-sec btn-sm" onclick="registerPlanLesson('${a.id}','${classId}')">✔ Registrar</button></div></div>`;}).join('')}</div></div>`;}).join('');
-  return `<div class="plan-head"><div class="plan-tools"><label class="flabel" style="margin:0">Turma</label><select class="finp" onchange="setPlanClass(this.value)"><option value="">${groups.length?'Escolha a turma…':'Nenhuma turma cadastrada'}</option>${groups.map(x=>{const p=classPlanProgress(x);return `<option value="${x.id}" ${classId===x.id?'selected':''}>${esc(x.name)}${p.serie?` · ${p.done.length} de ${p.serie.aulas.length} aulas dadas`:''}</option>`;}).join('')}</select></div>
+  return `<div class="plan-head"><div class="plan-tools"><label class="flabel" style="margin:0">Turma</label><select class="finp" onchange="setPlanClass(this.value)"><option value="">${groups.length?'Escolha a turma…':'Nenhuma turma cadastrada'}</option>${groups.map(x=>{const p=classPlanProgress(x);return `<option value="${x.id}" ${classId===x.id?'selected':''}>${esc(x.name)}${p.serie?` · ${p.done.length} de ${p.serie.aulas.length} aulas dadas${extraLabel(p.extras.length)}`:''}</option>`;}).join('')}</select></div>
     <div class="plan-chips">${chips}</div></div>
     ${hero}
     <div class="plan-sum"><b>${esc(serie.nome)}</b> · ${esc(serie.idade)} · ${serie.aulas.length} aulas no ano letivo (1 por semana, 8 por bimestre)<small>${esc(serie.descricao||'')}</small></div>
-    ${bims}`;
+    ${bims}
+    ${g?renderExtraLessons(g.id):''}`;
 }
 function findPlanLesson(id){for(const s of Object.values(planSeries())){const a=(s.aulas||[]).find(x=>x.id===id);if(a)return {aula:a,serie:s};}return null;}
 function startPlanLesson(id,classId=''){
@@ -9209,7 +9252,7 @@ function startClassToday(classId){
   startPlanLesson(p.next.id,classId);
 }
 function renderLessonContents(contents){return contents.length?`<div class="lesson-grid">${contents.map(c=>`<div class="lesson-card"><div class="tcard-actions"><button class="btn btn-icon btn-xs" onclick="showLessonContentModal('${c.id}')">✏️</button><button class="btn btn-icon btn-xs" onclick="deleteLessonContent('${c.id}')">🗑️</button></div><h3>${esc(c.icon||'📘')} ${esc(c.title)}</h3><div class="txt-m" style="font-size:13px">${esc(c.description||'Sem descrição')}</div><div class="meta">Conquista: ${esc(getAchName(c.achievementId))}</div></div>`).join('')}</div>`:`<div class="empty"><div class="empty-ic">📖</div><div class="empty-txt">Nenhum conteúdo cadastrado</div><div class="empty-sub">Cada conteúdo gera uma conquista vinculada.</div></div>`;}
-function renderLessonHistory(lessons){return lessons.length?`<div class="tbox"><table><thead><tr><th>Data</th><th>Conteúdo</th><th>Turma</th><th>Alunos</th><th></th></tr></thead><tbody>${lessons.map(l=>{const c=getLessonContent(l.contentId),g=getClassGroup(l.classId);return `<tr><td>${fmtDateBR(l.date)}</td><td><strong>${esc(c?.title||l.contentTitle||'Conteúdo removido')}</strong>${l.notes?`<br><small class="txt-m">${esc(l.notes)}</small>`:''}</td><td>${esc(g?.name||l.className||'Individual')}</td><td>${(l.studentIds||[]).length}</td><td class="tr"><button class="btn btn-icon btn-xs" onclick="deleteLesson('${l.id}')">🗑️</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty"><div class="empty-ic">🗓️</div><div class="empty-txt">Nenhuma aula registrada</div><div class="empty-sub">Registre uma aula para alunos selecionados ou para uma turma inteira.</div></div>`;}
+function renderLessonHistory(lessons){return lessons.length?`<div class="tbox"><table><thead><tr><th>Data</th><th>Conteúdo</th><th>Turma</th><th>Alunos</th><th></th></tr></thead><tbody>${lessons.map(l=>{const c=getLessonContent(l.contentId),g=getClassGroup(l.classId);return `<tr><td>${fmtDateBR(l.date)}</td><td>${l.extra?`<span class="badge b-gold">⭐ Aula extra</span> `:''}<strong>${esc(c?.title||l.contentTitle||'Conteúdo removido')}</strong>${l.notes?`<br><small class="txt-m">${esc(l.notes)}</small>`:''}</td><td>${esc(g?.name||l.className||'Individual')}</td><td>${(l.studentIds||[]).length}</td><td class="tr"><button class="btn btn-icon btn-xs" onclick="deleteLesson('${l.id}')">🗑️</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty"><div class="empty-ic">🗓️</div><div class="empty-txt">Nenhuma aula registrada</div><div class="empty-sub">Registre uma aula para alunos selecionados ou para uma turma inteira.</div></div>`;}
 
 function showLessonContentModal(id){
  const c=id?getLessonContent(id):null;

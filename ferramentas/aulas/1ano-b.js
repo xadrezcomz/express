@@ -19,7 +19,7 @@ aula({ titulo: 'Xeque!', icone: '🚨', ilustra: 'perigo',
     passo(F('Ke1 kh8 re8'), 'Quando o rei está atacado, é **xeque**!', { pose: 'apresentando', ilustra: 'perigo', setas: [{ de: 'e8', para: 'e1', cor: 'vermelho' }] }),
     passo(F('Ke1 kh8 re8'), 'Xeque é um aviso: "cuidado, seu rei está em perigo!". A torre preta deu xeque no rei branco.', { pose: 'atencao' }),
     passo(F('Kh1 ke8 Ra1'), 'Você também pode dar xeque!', { animacao: ['a1a8'] }),
-    passo(F('Kg1 ke8 Rd2 pe7'), 'Sua vez: dê xeque no rei preto com a torre branca!', { pose: 'curioso', interativo: { lance: 'd2d8', acerto: 'Xeque! O rei preto está em perigo.' } }),
+    passo(F('Kg1 ke8 Rb2 pe7'), 'Sua vez: dê xeque no rei preto com a torre branca!', { pose: 'curioso', interativo: { lance: 'b2b8', acerto: 'Xeque! O rei preto está em perigo.' } }),
     passo(F('Kh1 ke8 Bb5', 'b'), 'Todas as peças podem dar xeque: até o bispo, pela diagonal.', { setas: [{ de: 'b5', para: 'e8', cor: 'vermelho' }] }),
     passo(ini, 'Resumo: rei atacado é xeque!', { pose: 'aprovando' })
   ],

@@ -269,7 +269,7 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
     teoria: [
       passo(T7, 'A torre branca chegou à **7ª fileira**: lá estão os peões pretos que ainda não andaram.', { pose: 'apresentando', ilustra: 'aguia', destaques: cor(['b7', 'f7'], 'vermelho') }),
       passo(T7, 'Ela ataca os peões pretos de b7 e f7, e o rei preto fica preso na última fileira.', { setas: [verm('d7', 'b7'), verm('d7', 'f7')] }),
-      passo(F('Kg1 Rd1 Pa2 Pb2 Pf2 Pg2 Ph2 kg8 rc8 pa7 pb7 pf7 pg7 ph7'), 'Sua vez: leve a torre branca para a 7ª fileira, em ==d7==!', { pose: 'curioso', interativo: { lance: 'd1d7', acerto: 'Invasão!' } }),
+      passo(F('Kg1 Rd1 Pa2 Pb2 Pf2 Pg2 Ph3 kg8 rc8 pa7 pb7 pf7 pg7 ph7'), 'Sua vez: leve a torre branca para a 7ª fileira, em ==d7==!', { pose: 'curioso', interativo: { lance: 'd1d7', acerto: 'Invasão!' } }),
       passo(ini, 'Duas torres na 7ª fileira são ainda mais fortes: muitas vezes dão até mate!', { pose: 'atencao' }),
       passo(ini, 'Resumo: coluna aberta é a estrada; a **7ª fileira** é o destino da torre.', { pose: 'aprovando' })
     ],

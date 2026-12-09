@@ -278,7 +278,7 @@ const M1 = 'Dê xeque-mate em 1 lance';
     ]),
     avaliacao: [
       lance(F('Ka2 ke5 pd4 Rh8'), 'Leve a torre branca para trás do peão preto, em d8', ['h8d8']),
-      lance(F('Kh2 kc5 pb4 Rg1'), 'Leve a torre branca para a casa da promoção, b1', ['g1b1']),
+      lance(F('Kd3 kc5 pb4 Rg1'), 'Leve a torre branca para a casa da promoção, b1', ['g1b1']),
       mc('Quem ajuda a torre a capturar o peão?', ['O rei branco', 'O peão preto'], 0),
       mc('Torre contra peão sem os reis por perto:', ['A torre para o peão', 'O peão sempre promove'], 0)
     ] });

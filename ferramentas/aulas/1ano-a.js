@@ -454,7 +454,7 @@ aula({ titulo: 'Gincana das peças', icone: '🎯', ilustra: 'festa',
 }
 
 {
-  const P2 = F('Ka1 kh8 Pe2'), P3 = F('Ka1 kh8 Pe4');
+  const P2 = F('Kd2 ka8 Pe2'), P3 = F('Kd2 ka8 Pe4');
   aula({ titulo: 'O peão', icone: '💂', ilustra: 'soldado', avatar: 'peca-peao',
     objetivo: 'Movimentar o peão: para a frente, uma casa (ou duas no primeiro lance).',
     atividade: 'Marcha dos soldadinhos: as crianças andam só para a frente; no primeiro passo podem dar dois.',

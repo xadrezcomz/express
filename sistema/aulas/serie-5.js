@@ -1359,7 +1359,7 @@ window.AULAS['5'] = {
      ]
     },
     {
-     "fen": "2r3k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+     "fen": "2r3k1/pp3ppp/8/8/8/7P/PP3PP1/3R2K1 w - - 0 1",
      "texto": "Sua vez: leve a torre branca para a 7ª fileira, em ==d7==!",
      "pose": "curioso",
      "interativo": {

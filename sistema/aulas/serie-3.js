@@ -2723,7 +2723,7 @@ window.AULAS['3'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "8/1q3Q2/2k5/8/8/8/3R4/3K4 w - - 0 1",
+      "fen": "8/1q5Q/2k5/8/8/8/3R4/3K4 w - - 0 1",
       "pergunta": "Desvie o rei preto e ganhe a dama preta",
       "solucao": [
        "d2d6"
@@ -2862,7 +2862,7 @@ window.AULAS['3'] = {
    "avaliacao": [
     {
      "tipo": "autoral",
-     "fen": "8/8/1k5q/8/6r1/2Q5/8/K4R2 w - - 0 1",
+     "fen": "8/8/3k3q/8/6r1/2Q5/8/K4R2 w - - 0 1",
      "pergunta": "Ache a tática das brancas",
      "solucao": [
       "f1f6"
@@ -3180,11 +3180,11 @@ window.AULAS['3'] = {
      "pose": "pensativo"
     },
     {
-     "fen": "5N2/8/3k4/2Rp4/2r4b/7K/8/8 w - - 0 1",
+     "fen": "6k1/3b1ppp/5n2/6B1/8/8/8/3R2K1 w - - 0 1",
      "texto": "Sua vez: ache a tática das brancas!",
      "pose": "curioso",
      "interativo": {
-      "lance": "c5c4",
+      "lance": "g5f6",
       "acerto": "Remoção do defensor!"
      }
     },

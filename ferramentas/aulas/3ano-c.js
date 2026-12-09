@@ -55,7 +55,7 @@ module.exports = aula => {
       lance(F('Ke2 kf7 Qh8 Bc8 qg8'), 'Desvie o rei preto e ganhe a dama preta', ['c8e6']),
       lance(F('Kh2 kd6 Qa7 Ba1 qc7'), 'Desvie o rei preto e ganhe a dama preta', ['a1e5']),
       mc('No desvio, o seu primeiro lance costuma ser…', ['Um sacrifício com xeque', 'Um lance de peão'], 0),
-      lance(F('Kd1 kc6 Qf7 Rd2 qb7'), 'Desvie o rei preto e ganhe a dama preta', ['d2d6'])
+      lance(F('Kd1 kc6 Qh7 Rd2 qb7'), 'Desvie o rei preto e ganhe a dama preta', ['d2d6'])
     ]),
     avaliacao: [
       lance(F('Kd1 kf7 Qd3 Bb5 rg6'), 'Desvie o rei preto e ganhe a torre preta', ['b5e8']),
@@ -85,7 +85,7 @@ module.exports = aula => {
       lance(F('Kf3 kd7 Qh5 Ba6 qa4'), ACHE, ['a6b5'])
     ]),
     avaliacao: [
-      lance(F('Ka1 kb6 Rf1 Qc3 rg4 qh6'), ACHE, ['f1f6']),
+      lance(F('Ka1 kd6 Rf1 Qc3 rg4 qh6'), ACHE, ['f1f6']),
       lance(F('Kb3 kh6 Qd8 Ba5 qc1'), ACHE, ['a5d2']),
       lance(F('Ke1 kb8 Rh4 Bd2 rf6 nf2'), ACHE, ['d2f4']),
       mc('Desvio e atração são parecidos porque…', ['Os dois obrigam uma peça dele a ir para onde você quer', 'Os dois são lances de rei'], 0)
@@ -151,7 +151,7 @@ module.exports = aula => {
     teoria: [
       passo(ini, 'Nova **caça às táticas**! Agora valem também remoção do defensor, desvio e atração.', { pose: 'apresentando', ilustra: 'alvo' }),
       passo(ini, 'O método continua: **xeques**, **capturas** e **ameaças**. E sempre confira o guarda-costas!', { pose: 'pensativo' }),
-      passo(F('Kh3 kd6 Nf8 Rc5 bh4 rc4 pd5'), 'Sua vez: ache a tática das brancas!', { pose: 'curioso', interativo: { lance: 'c5c4', acerto: 'Remoção do defensor!' } }),
+      passo(F('Kg1 kg8 Rd1 Bg5 bd7 nf6 pf7 pg7 ph7'), 'Sua vez: ache a tática das brancas!', { pose: 'curioso', interativo: { lance: 'g5f6', acerto: 'Remoção do defensor!' } }),
       passo(ini, 'Resumo: em toda posição, procure. Quem procura acha!', { pose: 'aprovando' })
     ],
     exercicios: ex('Caça', [

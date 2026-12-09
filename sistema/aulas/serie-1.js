@@ -1862,13 +1862,13 @@ window.AULAS['1'] = {
    "abertura": "O soldadinho corajoso tem um sonho: virar dama!",
    "teoria": [
     {
-     "fen": "7k/8/8/8/8/8/4P3/K7 w - - 0 1",
+     "fen": "k7/8/8/8/8/8/3KP3/8 w - - 0 1",
      "texto": "Este é o **peão**, o soldadinho corajoso. Ele só anda **para a frente**!",
      "pose": "apresentando",
      "ilustra": "soldado"
     },
     {
-     "fen": "7k/8/8/8/8/8/4P3/K7 w - - 0 1",
+     "fen": "k7/8/8/8/8/8/3KP3/8 w - - 0 1",
      "texto": "No primeiro passo, ele pode andar **2 casas** de uma vez!",
      "destaques": [
       {
@@ -1881,7 +1881,7 @@ window.AULAS['1'] = {
      ]
     },
     {
-     "fen": "7k/8/8/8/8/8/4P3/K7 w - - 0 1",
+     "fen": "k7/8/8/8/8/8/3KP3/8 w - - 0 1",
      "texto": "Sua vez: leve o peão branco duas casas, até ==e4==.",
      "pose": "curioso",
      "interativo": {
@@ -1890,7 +1890,7 @@ window.AULAS['1'] = {
      }
     },
     {
-     "fen": "7k/8/8/8/4P3/8/8/K7 w - - 0 1",
+     "fen": "k7/8/8/8/4P3/8/3K4/8 w - - 0 1",
      "texto": "O peão **nunca volta** para trás.",
      "pose": "atencao",
      "setas": [
@@ -2479,11 +2479,11 @@ window.AULAS['1'] = {
      ]
     },
     {
-     "fen": "4k3/4p3/8/8/8/8/3R4/6K1 w - - 0 1",
+     "fen": "4k3/4p3/8/8/8/8/1R6/6K1 w - - 0 1",
      "texto": "Sua vez: dê xeque no rei preto com a torre branca!",
      "pose": "curioso",
      "interativo": {
-      "lance": "d2d8",
+      "lance": "b2b8",
       "acerto": "Xeque! O rei preto está em perigo."
      }
     },
