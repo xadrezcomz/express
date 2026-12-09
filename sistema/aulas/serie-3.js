@@ -2468,6 +2468,2103 @@ window.AULAS['3'] = {
      ]
     }
    ]
+  },
+  {
+   "id": "3-17",
+   "semana": 17,
+   "bimestre": 3,
+   "titulo": "Remoção do defensor",
+   "icone": "🧹",
+   "ilustra": "escudo",
+   "objetivo": "Capturar (ou trocar) a peça que defende outra: sem a defensora, a outra peça fica pendurada.",
+   "atividade": "Partidas com a pergunta do guarda-costas: \"quem defende essa peça dele? Dá para tirar o guarda-costas?\"",
+   "abertura": "Toda peça defendida tem um guarda-costas. E se a gente tirar o guarda-costas?",
+   "teoria": [
+    {
+     "fen": "8/8/4k3/8/1p2b3/2n5/5K2/3NR3 w - - 0 1",
+     "texto": "A torre branca ataca o bispo preto, mas ele tem um guarda-costas: o cavalo preto.",
+     "pose": "apresentando",
+     "ilustra": "escudo",
+     "setas": [
+      {
+       "de": "e1",
+       "para": "e4",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "c3"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "8/8/4k3/8/1p2b3/2n5/5K2/3NR3 w - - 0 1",
+     "texto": "**Remoção do defensor**: o cavalo branco captura o guarda-costas, e o peão preto recaptura.",
+     "animacao": [
+      "d1c3",
+      "b4c3"
+     ]
+    },
+    {
+     "fen": "8/8/4k3/8/4b3/2p5/5K2/4R3 w - - 0 1",
+     "texto": "Agora o bispo preto ficou sem defesa, e a torre branca captura de graça!",
+     "animacao": [
+      "e1e4"
+     ]
+    },
+    {
+     "fen": "1B6/8/6k1/8/5np1/1R3r2/K7/8 w - - 0 1",
+     "texto": "Sua vez: o bispo branco ataca o cavalo preto, que é defendido pela torre preta. Tire o defensor!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "b3f3",
+      "acerto": "Guarda-costas removido!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "A troca do defensor é de igual para igual. O lucro vem no lance seguinte!",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: peça defendida por uma só? Capture a defensora, e depois a peça!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Tire o defensor",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "3k4/8/3p4/2n5/b5R1/8/K7/6B1 w - - 0 1",
+      "pergunta": "Tire o defensor do bispo preto e ganhe uma peça",
+      "solucao": [
+       "g1c5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "5k2/8/3p4/3br1R1/8/K3N3/8/8 w - - 0 1",
+      "pergunta": "Tire o defensor do bispo preto e ganhe uma peça",
+      "solucao": [
+       "g5e5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/4B1k1/4p3/3r2n1/3R4/K7/8/8 w - - 0 1",
+      "pergunta": "Tire o defensor do cavalo preto e ganhe uma peça",
+      "solucao": [
+       "d4d5"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Na remoção do defensor, o primeiro lance captura…",
+      "opcoes": [
+       "A peça que defende",
+       "A peça defendida"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/p1n4k/1bR5/8/8/8/1K3B2 w - - 0 1",
+      "pergunta": "Tire o defensor do cavalo preto e ganhe uma peça",
+      "solucao": [
+       "f1b5"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/k7/2B2p2/4r1R1/4n3/8/2K5/8 w - - 0 1",
+     "pergunta": "Tire o defensor do cavalo preto e ganhe uma peça",
+     "solucao": [
+      "g5e5"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/3B1k2/7p/5nr1/8/3K2R1/8 w - - 0 1",
+     "pergunta": "Tire o defensor do cavalo preto e ganhe uma peça",
+     "solucao": [
+      "g2g4"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "3k4/8/8/5p1N/R3rb2/8/6K1/8 w - - 0 1",
+     "pergunta": "Tire o defensor do bispo preto e ganhe uma peça",
+     "solucao": [
+      "a4e4"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Por que a remoção do defensor funciona?",
+     "opcoes": [
+      "A peça que estava protegida fica pendurada",
+      "Porque a torre vale mais"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-18",
+   "semana": 18,
+   "bimestre": 3,
+   "titulo": "Desvio: tire o defensor do lugar",
+   "icone": "↪️",
+   "ilustra": "escudo",
+   "objetivo": "Obrigar uma peça defensora (muitas vezes o rei) a sair do lugar com um xeque ou um sacrifício.",
+   "atividade": "Partidas com o desafio do \"puxa e empurra\": procurar um xeque que obriga o rei dele a sair de perto de uma peça.",
+   "abertura": "Se não dá para capturar o defensor, a gente obriga ele a sair do lugar!",
+   "teoria": [
+    {
+     "fen": "3nkr2/3R4/7B/8/8/8/6K1/8 w - - 0 1",
+     "texto": "O rei preto defende a torre preta de f8. O bispo branco ataca, mas o rei protege.",
+     "pose": "apresentando",
+     "ilustra": "escudo",
+     "setas": [
+      {
+       "de": "h6",
+       "para": "f8",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "e8"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "3nkr2/3R4/7B/8/8/8/6K1/8 w - - 0 1",
+     "texto": "**Desvio**: a torre branca captura em d8 com xeque, e o rei preto é obrigado a capturar.",
+     "animacao": [
+      "d7d8",
+      "e8d8"
+     ]
+    },
+    {
+     "fen": "3k1r2/8/7B/8/8/8/6K1/8 w - - 0 1",
+     "texto": "O rei saiu de perto da torre. Agora o bispo branco captura em f8!",
+     "animacao": [
+      "h6f8"
+     ]
+    },
+    {
+     "fen": "8/3q4/4k1B1/8/8/8/3Q4/7K w - - 0 1",
+     "texto": "Sua vez: o rei preto defende a dama preta. Desvie o rei com o bispo branco!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "g6f5",
+      "acerto": "Desvio!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "O desvio quase sempre é um **sacrifício**: você entrega uma peça, mas ganha uma maior.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: quem está defendendo? Dá para obrigar essa peça a sair do lugar com um xeque?",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Desvio",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/4q3/5k2/8/8/8/3B4/K3Q3 w - - 0 1",
+      "pergunta": "Desvie o rei preto e ganhe a dama preta",
+      "solucao": [
+       "d2g5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2B3qQ/5k2/8/8/8/8/4K3/8 w - - 0 1",
+      "pergunta": "Desvie o rei preto e ganhe a dama preta",
+      "solucao": [
+       "c8e6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/Q1q5/3k4/8/8/8/7K/B7 w - - 0 1",
+      "pergunta": "Desvie o rei preto e ganhe a dama preta",
+      "solucao": [
+       "a1e5"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "No desvio, o seu primeiro lance costuma ser…",
+      "opcoes": [
+       "Um sacrifício com xeque",
+       "Um lance de peão"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/1q3Q2/2k5/8/8/8/3R4/3K4 w - - 0 1",
+      "pergunta": "Desvie o rei preto e ganhe a dama preta",
+      "solucao": [
+       "d2d6"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/5k2/6r1/1B6/8/3Q4/8/3K4 w - - 0 1",
+     "pergunta": "Desvie o rei preto e ganhe a torre preta",
+     "solucao": [
+      "b5e8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/5R2/2k5/2q5/8/8/8/4K1Q1 w - - 0 1",
+     "pergunta": "Desvie o rei preto e ganhe a dama preta",
+     "solucao": [
+      "f7c7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/3k1B2/2r5/8/2Q5/6K1/8 w - - 0 1",
+     "pergunta": "Desvie o rei preto e ganhe a torre preta",
+     "solucao": [
+      "f6e7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/6q1/6k1/1R6/8/2Q4K/8/8 w - - 0 1",
+     "pergunta": "Desvie o rei preto e ganhe a dama preta",
+     "solucao": [
+      "b5g5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-19",
+   "semana": 19,
+   "bimestre": 3,
+   "titulo": "Atração: puxe a peça para a armadilha",
+   "icone": "🧲",
+   "ilustra": "alvo",
+   "objetivo": "Oferecer uma peça para atrair a dama (ou outra peça) do adversário para uma casa onde ela é capturada.",
+   "atividade": "Partidas com o \"ímã\": quando a dama dele estiver numa linha com o rei, a dupla procura um jeito de atraí-la.",
+   "abertura": "Hoje a gente usa um ímã: puxa a peça dele para a armadilha!",
+   "teoria": [
+    {
+     "fen": "q3k3/8/8/2R5/8/3K4/2Q5/r7 w - - 0 1",
+     "texto": "A dama preta está longe e segura. Será que dá para **atrair** ela para perto?",
+     "pose": "apresentando",
+     "ilustra": "alvo"
+    },
+    {
+     "fen": "q3k3/8/8/2R5/8/3K4/2Q5/r7 w - - 0 1",
+     "texto": "A torre branca dá xeque em c8. A dama preta captura… e cai na armadilha!",
+     "animacao": [
+      "c5c8",
+      "a8c8"
+     ]
+    },
+    {
+     "fen": "2q1k3/8/8/8/8/3K4/2Q5/r7 w - - 0 1",
+     "texto": "A dama branca captura a dama preta em c8 com xeque. Torre por dama: ótimo negócio!",
+     "animacao": [
+      "c2c8"
+     ]
+    },
+    {
+     "fen": "8/k7/8/4B3/4Q3/8/K7/6q1 w - - 0 1",
+     "texto": "Sua vez: ofereça o bispo branco com xeque e atraia a dama preta!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "e5d4",
+      "acerto": "Atraída!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: a peça dele está na linha da sua dama? Ofereça uma isca com xeque!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Atração",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "7k/4B3/8/8/3q4/1K6/8/5Q2 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "e7f6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "r6k/8/3R4/8/5Q2/3K4/8/7q w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "d6h6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/7Q/2k5/8/8/3BK3/6q1/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "d3e4"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Na atração, a isca é…",
+      "opcoes": [
+       "Uma peça que você oferece",
+       "O seu rei"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/3k4/B7/7Q/q7/5K2/8/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "a6b5"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/8/1k5q/8/6r1/2Q5/8/K4R2 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "f1f6"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "3Q4/8/7k/B7/8/1K6/8/2q5 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "a5d2"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "1k6/8/5r2/8/7R/8/3B1n2/4K3 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "d2f4"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Desvio e atração são parecidos porque…",
+     "opcoes": [
+      "Os dois obrigam uma peça dele a ir para onde você quer",
+      "Os dois são lances de rei"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-20",
+   "semana": 20,
+   "bimestre": 3,
+   "titulo": "Combinações: duas táticas juntas",
+   "icone": "🧩",
+   "ilustra": "tres",
+   "objetivo": "Reconhecer jogadas que juntam duas táticas, como garfo com ataque descoberto ou garfo com xeque duplo.",
+   "atividade": "Partidas com o \"combo\": quem fizer uma jogada com duas táticas juntas explica para a turma no fim.",
+   "abertura": "Uma tática é bom. Duas juntas é um combo!",
+   "teoria": [
+    {
+     "fen": "2q1k3/8/8/8/2N5/8/8/2R3K1 w - - 0 1",
+     "texto": "Às vezes uma jogada junta **duas táticas**. Isso é uma **combinação**!",
+     "pose": "apresentando",
+     "ilustra": "tres"
+    },
+    {
+     "fen": "2q1k3/8/8/8/2N5/8/8/2R3K1 w - - 0 1",
+     "texto": "O cavalo branco pula para d6: dá xeque, ataca a dama… e ainda descobre a torre branca!",
+     "animacao": [
+      "c4d6"
+     ]
+    },
+    {
+     "fen": "8/2k5/8/8/5r2/3KN3/3B4/8 w - - 0 1",
+     "texto": "Sua vez: ache o combo do cavalo branco!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "e3d5",
+      "acerto": "Combo!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: depois de achar uma tática, olhe de novo. Pode ter mais uma escondida!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Combos",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/2k1r3/5N2/8/7Q/8/3K4 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "f5d4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/3k1r2/8/3q4/4N3/8/6B1/4K3 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "e4f6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/6k1/7r/8/3q4/1K2N3/5B2/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "e3f5"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Uma combinação é…",
+      "opcoes": [
+       "Uma jogada (ou sequência) que junta táticas",
+       "Uma abertura famosa"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2B5/3N4/4k1r1/8/8/8/8/3K4 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "d7f8"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/8/3k1r2/2N5/1B6/1K6/8/8 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "c5e4"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "3R4/3N4/8/3k4/4q3/8/7K/8 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "d7f6"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "BR6/6k1/8/p7/1r2n3/8/8/7K w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "b8b4"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Achou uma tática. E agora?",
+     "opcoes": [
+      "Olhar de novo: pode ter outra melhor",
+      "Jogar na hora, sem pensar"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-21",
+   "semana": 21,
+   "bimestre": 3,
+   "titulo": "Confira antes de capturar",
+   "icone": "🔍",
+   "ilustra": "lupa",
+   "objetivo": "Antes de capturar, conferir se a peça está mesmo sem defesa, para não cair em armadilhas.",
+   "atividade": "Partidas com a \"conferência\": antes de toda captura, o aluno diz em voz alta quem defende a peça.",
+   "abertura": "Peça de graça? Confira antes: pode ser uma armadilha!",
+   "teoria": [
+    {
+     "fen": "8/k7/4p3/1n3b2/8/8/8/1Q2K3 w - - 0 1",
+     "texto": "A dama branca ataca o cavalo preto e o bispo preto. Qual capturar?",
+     "pose": "pensativo",
+     "ilustra": "lupa",
+     "setas": [
+      {
+       "de": "b1",
+       "para": "b5",
+       "cor": "vermelho"
+      },
+      {
+       "de": "b1",
+       "para": "f5",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/k7/4p3/1n3b2/8/8/8/1Q2K3 w - - 0 1",
+     "texto": "O bispo preto tem um guarda-costas: o peão preto de e6. Capturar ali perde a dama!",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "e6"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "8/k7/4p3/1n3b2/8/8/8/1Q2K3 w - - 0 1",
+     "texto": "Sua vez: capture a peça que está realmente sem defesa!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "b1b5",
+      "acerto": "Conferiu e acertou!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: antes de capturar, pergunte: **quem defende essa peça?**",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Confira",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "k7/3b4/p7/4nQ2/8/8/2K5/8 w - - 0 1",
+      "pergunta": "Ganhe uma peça: capture a que está sem defesa",
+      "solucao": [
+       "f5e5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/6k1/1n6/3p4/1Rb5/8/5K2 w - - 0 1",
+      "pergunta": "Ganhe uma peça: capture a que está sem defesa",
+      "solucao": [
+       "b3b5"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "A dama branca pode capturar o bispo preto de f5?",
+      "opcoes": [
+       "Não: o peão preto recaptura e eu perco a dama",
+       "Sim, o bispo está de graça"
+      ],
+      "correta": 0,
+      "fen": "8/k7/4p3/1n3b2/8/8/2Q5/2K5 w - - 0 1"
+     },
+     {
+      "tipo": "autoral",
+      "fen": "1k6/1p1r4/1n2Q3/8/8/1K6/8/8 w - - 0 1",
+      "pergunta": "Ganhe uma peça: capture a que está sem defesa",
+      "solucao": [
+       "e6b6"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Antes de capturar, a pergunta é…",
+      "opcoes": [
+       "Quem defende essa peça?",
+       "Quantos lances faltam?"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/6n1/1k6/8/1p6/8/1b4RK/8 w - - 0 1",
+     "pergunta": "Ganhe uma peça: capture a que está sem defesa",
+     "solucao": [
+      "g2b2"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/5p1k/8/4r2n/8/8/7Q/7K w - - 0 1",
+     "pergunta": "Ganhe uma peça: capture a que está sem defesa",
+     "solucao": [
+      "h2e5"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "2n1k3/1B2b3/4R3/8/6p1/8/8/4K3 w - - 0 1",
+     "pergunta": "Ganhe uma peça: capture a que está sem defesa",
+     "solucao": [
+      "b7c8"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Uma peça atacada e defendida por um peão…",
+     "opcoes": [
+      "Não está de graça",
+      "Está sempre de graça"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-22",
+   "semana": 22,
+   "bimestre": 3,
+   "titulo": "Caça às táticas 2",
+   "icone": "🎯",
+   "ilustra": "alvo",
+   "objetivo": "Achar táticas misturadas, agora com remoção do defensor, desvio e atração.",
+   "atividade": "Caça em equipes no tabuleiro grande, depois partidas. Quem achar a tática explica o nome dela.",
+   "abertura": "Nova caça às táticas, agora com as táticas do bimestre!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Nova **caça às táticas**! Agora valem também remoção do defensor, desvio e atração.",
+     "pose": "apresentando",
+     "ilustra": "alvo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "O método continua: **xeques**, **capturas** e **ameaças**. E sempre confira o guarda-costas!",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "5N2/8/3k4/2Rp4/2r4b/7K/8/8 w - - 0 1",
+     "texto": "Sua vez: ache a tática das brancas!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "c5c4",
+      "acerto": "Remoção do defensor!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: em toda posição, procure. Quem procura acha!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Caça",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "5k2/8/5p2/6n1/3Rb3/4B3/8/5K2 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "e3g5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/k7/8/4N3/3q4/7K/4r3/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "e5c6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "5k2/8/7R/8/5b2/8/6K1/n7 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "h6f6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "1r6/6Q1/3k4/8/8/8/2K5/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "g7g3"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "r3k3/8/8/3N4/8/8/5K2/2b5 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "d5c7"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "1b6/1R1n4/5k2/8/8/4B1p1/8/7K w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "b7d7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/B7/8/3n4/8/8/2K5/r7 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "a7d4"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "b2N4/8/7k/6r1/8/8/8/4K3 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "d8f7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "3Q4/8/4k3/8/8/8/r7/5K2 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "d8g8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-23",
+   "semana": 23,
+   "bimestre": 3,
+   "titulo": "O xeque que ganha peça",
+   "icone": "⚔️",
+   "ilustra": "coroa",
+   "objetivo": "Olhar todos os xeques da posição: muitos deles atacam outra peça ao mesmo tempo.",
+   "atividade": "Partidas com a \"lista de xeques\": antes de jogar, o aluno conta quantos xeques ele tem.",
+   "abertura": "Todo xeque merece uma olhada: alguns ganham peça!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Todo **xeque** merece uma olhada. Muitos xeques atacam outra peça ao mesmo tempo!",
+     "pose": "apresentando",
+     "ilustra": "coroa"
+    },
+    {
+     "fen": "8/k7/8/8/8/1n6/b7/4Q2K w - - 0 1",
+     "texto": "A dama branca dá xeque em f2 e, de lá, ataca o cavalo preto. Depois que o rei foge, ela captura.",
+     "animacao": [
+      "e1f2"
+     ]
+    },
+    {
+     "fen": "5k2/3Q4/8/8/8/n7/4K3/6b1 w - - 0 1",
+     "texto": "Sua vez: ache o xeque da dama branca que ganha uma peça!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "d7d6",
+      "acerto": "Xeque e ataque!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: liste os xeques. Algum deles ataca outra peça? Então ganhe!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Xeques que ganham",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/6k1/8/Q7/2b5/5K2/8/1n6 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "a5a1"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/6k1/8/8/3rn3/8/7B/4K3 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "h2e5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "1k4n1/8/8/8/5R2/3b4/K7/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "f4f8"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Por que um xeque com ataque a outra peça é tão forte?",
+      "opcoes": [
+       "O adversário precisa salvar o rei primeiro",
+       "Porque o xeque vale 10 pontos"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/7k/4r3/8/8/7N/7Q/3K4 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "h3g5"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "3q4/k3N3/4r3/6B1/8/8/8/1K6 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "e7c6"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "2k5/8/1nr5/3N4/4B3/8/K7/8 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "d5e7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "3k4/8/b7/4q1NR/8/K7/8/8 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "g5f7"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Qual é a primeira coisa a procurar numa posição?",
+     "opcoes": [
+      "Os xeques",
+      "Os lances de peão"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-24",
+   "semana": 24,
+   "bimestre": 3,
+   "titulo": "Revisão e torneio do 3º bimestre",
+   "icone": "🏆",
+   "ilustra": "coroa",
+   "objetivo": "Revisar remoção do defensor, desvio e atração, e jogar o torneio do bimestre.",
+   "atividade": "Torneio do bimestre em 4 rodadas (sistema suíço), com anotação. No fim, cada aluno mostra a melhor tática da sua partida.",
+   "abertura": "Revisão rápida e depois: torneio!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Neste bimestre: **remoção do defensor**, **desvio**, **atração** e **combinações**.",
+     "pose": "apresentando",
+     "ilustra": "coroa"
+    },
+    {
+     "fen": "8/3n2k1/8/8/3p4/4b3/6N1/3R3K w - - 0 1",
+     "texto": "O cavalo branco captura o bispo e o peão preto recaptura: a coluna d se abre para a torre branca!",
+     "animacao": [
+      "g2e3",
+      "d4e3",
+      "d1d7"
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: quem defende? Dá para capturar, desviar ou atrair? Bom torneio!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Revisão",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/6k1/1R6/1r2p3/3n4/8/5B1K w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "f1d3"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "4k3/4p2N/5b2/8/3n3R/K7/8/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "h7f6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/k7/2b2p2/4n3/2R5/3N4/7K/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "d3e5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/5k2/B3q3/8/8/2K4Q/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "a5c3"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "6k1/4n3/8/6b1/8/K5p1/8/4Q3 w - - 0 1",
+      "pergunta": "Ganhe uma peça: capture a que está sem defesa",
+      "solucao": [
+       "e1g3"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "4k3/8/8/4bR2/4p3/3n4/1N1K4/8 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "b2d3"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/1B5k/6q1/8/8/2K5/6Q1/8 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "b7e4"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/k7/p7/1n2Q3/8/6r1/8/K7 w - - 0 1",
+     "pergunta": "Ganhe uma peça: capture a que está sem defesa",
+     "solucao": [
+      "e5g3"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/2k5/3q4/8/6K1/8/3B3Q w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "d1f3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-25",
+   "semana": 25,
+   "bimestre": 4,
+   "titulo": "Mate em 1: olhe todos os xeques",
+   "icone": "👑",
+   "ilustra": "coroa",
+   "objetivo": "Achar o mate em 1 com um método: listar todos os xeques e conferir se o rei consegue fugir, tapar ou capturar.",
+   "atividade": "Partidas com o \"detetive do mate\": antes de cada lance, o aluno confere se tem algum xeque que é mate.",
+   "abertura": "Existe um lance que termina o jogo. Como achar?",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "No **mate em 1**, um único lance termina o jogo. Como achar esse lance?",
+     "pose": "apresentando",
+     "ilustra": "coroa"
+    },
+    {
+     "fen": "5N1k/2Q5/8/8/8/6K1/8/8 w - - 0 1",
+     "texto": "Primeiro, liste **todos os xeques**: os da dama branca e os do cavalo branco.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "c7",
+        "f8"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "5N1k/2Q5/8/8/8/6K1/8/8 w - - 0 1",
+     "texto": "Para cada xeque, pergunte: o rei preto pode **fugir**, **tapar** ou **capturar**? Se não pode nada, é mate!",
+     "pose": "atencao"
+    },
+    {
+     "fen": "5N1k/2Q5/8/8/8/6K1/8/8 w - - 0 1",
+     "texto": "Sua vez: ache o xeque que é mate!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "c7h7",
+      "acerto": "Xeque-mate!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: todos os xeques, um por um. Fugir, tapar ou capturar? Nada? Mate!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Mate em 1",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "k7/8/8/1N6/3Q4/8/2K5/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "d4a7"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "3N1k2/8/8/8/2Q5/8/8/K7 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "c4f7"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7k/Q7/8/5N2/8/K7/8/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "a7g7"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Para conferir se um xeque é mate, perguntamos se o rei pode…",
+      "opcoes": [
+       "Fugir, tapar ou capturar",
+       "Rocar ou promover"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "3N4/k7/8/8/1Q6/6K1/8/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "b4b7"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "4k3/2Q5/8/5N2/8/1K6/8/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "c7e7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/k7/8/N7/6K1/8/1Q6 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "b1b6"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/8/6Q1/7N/8/8/8/1K6 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "g6g7"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Qual é o primeiro passo para achar um mate em 1?",
+     "opcoes": [
+      "Listar todos os xeques",
+      "Capturar a peça mais perto"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-26",
+   "semana": 26,
+   "bimestre": 4,
+   "titulo": "Mate em 1 na última fileira",
+   "icone": "🚪",
+   "ilustra": "castelo",
+   "objetivo": "Reconhecer o mate do corredor: o rei preso atrás dos próprios peões leva mate na última fileira.",
+   "atividade": "Partidas com a \"porta fechada\": cada aluno confere, de tempos em tempos, se o próprio rei tem uma casa de fuga.",
+   "abertura": "O rei atrás dos peões pode ficar trancado. É o mate do corredor!",
+   "teoria": [
+    {
+     "fen": "6k1/5ppp/8/1n6/8/4K3/2R5/8 w - - 0 1",
+     "texto": "O rei preto está atrás dos próprios peões: ele não tem para onde ir.",
+     "pose": "apresentando",
+     "ilustra": "castelo",
+     "destaques": [
+      {
+       "casas": [
+        "f7",
+        "g7",
+        "h7"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/5ppp/8/1n6/8/4K3/2R5/8 w - - 0 1",
+     "texto": "Uma torre ou a dama na última fileira dá mate. É o **mate do corredor**!",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "c2",
+       "para": "c8",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/5ppp/8/1n6/8/4K3/2R5/8 w - - 0 1",
+     "texto": "Sua vez: dê o mate do corredor com a torre branca!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "c2c8",
+      "acerto": "Mate do corredor!"
+     }
+    },
+    {
+     "fen": "7k/6pp/8/8/1R6/8/1BK5/8 w - - 0 1",
+     "texto": "Com o rei no canto, até dois peões bastam para trancar a porta.",
+     "destaques": [
+      {
+       "casas": [
+        "g7",
+        "h7"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: rei trancado atrás dos peões? Procure a última fileira!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Mate do corredor",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "6k1/5ppp/8/8/8/R2n4/6K1/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "a3a8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "6k1/5ppp/8/8/8/1K2R3/1n6/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "e3e8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7k/6pp/8/1RB5/8/8/8/2K5 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "b5b8"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "No mate do corredor, quem tranca o rei?",
+      "opcoes": [
+       "Os próprios peões dele",
+       "Os peões do adversário"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "6k1/5ppp/8/8/1R6/6Kn/8/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "b4b8"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "6k1/5ppp/8/4R3/8/3K4/7n/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "e5e8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/3R2pp/8/8/8/8/8/3K3B w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "d7d8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "6k1/5ppp/R7/8/8/8/8/6Kn w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "a6a8"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Como evitar levar o mate do corredor?",
+     "opcoes": [
+      "Abrir uma casa de fuga para o rei",
+      "Avançar todos os peões do outro lado"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-27",
+   "semana": 27,
+   "bimestre": 4,
+   "titulo": "Mate com duas peças",
+   "icone": "🤝",
+   "ilustra": "tres",
+   "objetivo": "Dar mate com duas peças trabalhando juntas: dama e cavalo, torre e bispo, duas torres.",
+   "atividade": "Partidas em que cada aluno tenta levar duas peças para perto do rei adversário antes de atacar.",
+   "abertura": "Uma peça sozinha raramente dá mate. Duas juntas, sim!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Uma peça sozinha raramente dá mate. **Duas peças juntas** são muito mais fortes!",
+     "pose": "apresentando",
+     "ilustra": "tres"
+    },
+    {
+     "fen": "1k6/8/8/N7/8/8/2K5/7Q w - - 0 1",
+     "texto": "Dama e cavalo: o cavalo branco protege a casa, e a dama branca dá o mate colada no rei.",
+     "animacao": [
+      "h1b7"
+     ]
+    },
+    {
+     "fen": "k7/2R5/8/8/8/2K1R3/8/8 w - - 0 1",
+     "texto": "Duas torres: uma tranca a fileira, a outra dá o mate.",
+     "animacao": [
+      "e3e8"
+     ]
+    },
+    {
+     "fen": "5k2/2Q5/8/6N1/8/8/8/2K5 w - - 0 1",
+     "texto": "Sua vez: dê o mate com a dama branca, protegida pelo cavalo!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "c7f7",
+      "acerto": "Trabalho em equipe!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: traga duas peças para perto do rei. Uma protege, a outra dá o mate!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Duas peças",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/k7/8/1R6/4K3/8/5R2 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "f1a1"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/7k/8/7N/8/6K1/1Q6 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "b1g6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7k/6pp/2B1R3/8/8/8/8/1K6 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "e6e8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "k7/8/8/4R3/8/3K4/8/1R6 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "e5a5"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Por que a dama colada no rei não é capturada?",
+      "opcoes": [
+       "Outra peça protege a dama",
+       "O rei não pode capturar a dama"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "5k2/8/8/3Q2N1/8/8/8/1K6 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "d5f7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/k7/8/1R6/8/7K/8/6R1 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "g1a1"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/2B3pp/8/8/8/5R2/2K5/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "f3f8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/7k/4N3/8/8/8/K5Q1/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "g2g7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-28",
+   "semana": 28,
+   "bimestre": 4,
+   "titulo": "Mate em 2: xeque, resposta e mate",
+   "icone": "2️⃣",
+   "ilustra": "escada",
+   "objetivo": "Achar o mate em 2: um primeiro lance forte (quase sempre xeque), a resposta obrigatória e o mate.",
+   "atividade": "Partidas com o desafio do \"dois lances à frente\": antes de dar xeque, o aluno diz como o adversário vai responder.",
+   "abertura": "Agora a gente pensa dois lances à frente!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "No **mate em 2**, você joga, o adversário responde, e você dá o mate.",
+     "pose": "apresentando",
+     "ilustra": "escada"
+    },
+    {
+     "fen": "2k5/8/8/8/8/6R1/1R6/2K5 w - - 0 1",
+     "texto": "A torre branca dá xeque em g7. O rei preto só tem uma resposta: ir para a última fileira.",
+     "animacao": [
+      "g3g7",
+      "c8d8"
+     ]
+    },
+    {
+     "fen": "3k4/6R1/8/8/8/8/1R6/2K5 w - - 0 1",
+     "texto": "Agora a outra torre branca dá o mate em b8!",
+     "animacao": [
+      "b2b8"
+     ]
+    },
+    {
+     "fen": "1k6/8/8/8/8/1KR5/3R4/8 w - - 0 1",
+     "texto": "Sua vez: dê o mate em 2 com as torres brancas. Eu respondo pelas pretas!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "d2d7",
+      "acerto": "Primeiro lance certo! O mate vem a seguir."
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Dica: o melhor primeiro lance deixa o rei com uma resposta só, e aí o mate fica fácil.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: xeque, resposta, mate. Pense sempre na resposta do adversário!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Mate em 2",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/k7/2R5/8/8/6R1/K7/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "g3b3",
+       "a7a8",
+       "c6a6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2k5/8/8/8/8/8/1K1R4/5R2 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "f1f7",
+       "c8b8",
+       "d2d8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2k5/8/8/8/1R6/2K5/8/Q7 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "a1a7",
+       "c8d8",
+       "b4b8"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "No mate em 2, o primeiro lance quase sempre é…",
+      "opcoes": [
+       "Um xeque que deixa o rei com poucas casas",
+       "Um lance de peão"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "4k3/8/8/8/1R6/8/2K5/5R2 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "b4b7",
+       "e8d8",
+       "f1f8"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/k7/8/5Q2/8/1K6/8/4R3 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "f5b5",
+      "a7a8",
+      "e1a1"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "3k4/8/8/8/R7/8/2R5/3K4 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "a4a7",
+      "d8e8",
+      "c2c8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "6k1/8/8/8/1R6/5RK1/8/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "b4b7",
+      "g8h8",
+      "f3f8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/k7/5Q2/8/3K4/7R/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "h2b2",
+      "a6a7",
+      "f5a5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-29",
+   "semana": 29,
+   "bimestre": 4,
+   "titulo": "Mate em 2 na última fileira",
+   "icone": "🧱",
+   "ilustra": "castelo",
+   "objetivo": "Dar mate em 2 na última fileira quando o adversário consegue tapar o primeiro xeque.",
+   "atividade": "Partidas com a \"porta dupla\": quem tiver duas peças pesadas mirando a última fileira avisa a dupla e tenta o mate.",
+   "abertura": "Ele tapou o xeque? Então vem o segundo!",
+   "teoria": [
+    {
+     "fen": "6k1/2r2ppp/8/8/8/KRR5/8/8 w - - 0 1",
+     "texto": "O rei preto está trancado, mas a torre preta pode **tapar** o xeque na última fileira.",
+     "pose": "apresentando",
+     "ilustra": "castelo",
+     "destaques": [
+      {
+       "casas": [
+        "c7"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/2r2ppp/8/8/8/KRR5/8/8 w - - 0 1",
+     "texto": "A torre branca dá xeque em b8, e a torre preta tapa em c8.",
+     "animacao": [
+      "b3b8",
+      "c7c8"
+     ]
+    },
+    {
+     "fen": "1Rr3k1/5ppp/8/8/8/K1R5/8/8 w - - 0 1",
+     "texto": "Agora a outra torre branca captura em c8: é mate! Duas peças contra uma defensora.",
+     "animacao": [
+      "b8c8"
+     ]
+    },
+    {
+     "fen": "7k/6pp/8/8/8/8/7K/1Q2r2R w - - 0 1",
+     "texto": "Sua vez: dê o mate em 2 na última fileira. Eu respondo pelas pretas!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "b1b8",
+      "acerto": "Isso! Agora ele tapa e você dá o mate."
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: conte atacantes e defensores da última fileira. Se você tem mais, é mate!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Última fileira",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "6k1/R4ppp/8/2r5/8/8/7R/1K6 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "a7a8",
+       "c5c8",
+       "a8c8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7k/6pp/8/8/5r2/Q7/8/1K4R1 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "a3a8",
+       "f4f8",
+       "a8f8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "6k1/3r1ppp/8/7R/2R5/8/8/K7 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "c4c8",
+       "d7d8",
+       "c8d8"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Quando o adversário tapa o xeque, o que dá o mate?",
+      "opcoes": [
+       "A segunda peça, capturando quem tapou",
+       "O rei"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7k/6pp/8/8/8/K1Q5/2Rr4/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "c3c8",
+       "d2d8",
+       "c8d8"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "6k1/5ppp/4rR2/8/8/2R5/8/2K5 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "c3c8",
+      "e6e8",
+      "c8e8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/5rpp/6Q1/8/8/3R4/8/3K4 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "d3d8",
+      "f7f8",
+      "d8f8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "6k1/5ppp/8/3r4/8/2R5/8/1K1R4 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "c3c8",
+      "d5d8",
+      "c8d8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/6pp/2r5/8/8/1R6/8/5KQ1 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "b3b8",
+      "c6c8",
+      "b8c8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-30",
+   "semana": 30,
+   "bimestre": 4,
+   "titulo": "Defesa contra o mate",
+   "icone": "🛡️",
+   "ilustra": "escudo",
+   "objetivo": "Ver a ameaça de mate do adversário e se defender: abrir uma casa de fuga ou cobrir a última fileira.",
+   "atividade": "Partidas com o \"alarme do mate\": antes de cada lance, o aluno confere se o adversário ameaça mate em 1.",
+   "abertura": "Quem sabe dar mate também precisa saber se defender!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Quem sabe dar mate também precisa saber se **defender** do mate!",
+     "pose": "apresentando",
+     "ilustra": "escudo"
+    },
+    {
+     "fen": "3r2k1/5ppp/8/8/N7/8/5PPP/6K1 w - - 0 1",
+     "texto": "A torre preta ameaça ir para d1 e dar o mate do corredor no rei branco.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "d8",
+       "para": "d1",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "3r2k1/5ppp/8/8/N7/8/5PPP/6K1 w - - 0 1",
+     "texto": "Defesa 1: abra uma **janela**. Sua vez: leve o peão branco até ==h3==.",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "h2h3",
+      "acerto": "Agora o rei tem por onde fugir!"
+     }
+    },
+    {
+     "fen": "4r2k/R4ppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+     "texto": "Defesa 2: **cubra** a última fileira. Sua vez: leve a torre branca até ==a1==.",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "a7a1",
+      "acerto": "Fileira protegida!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: a cada lance dele, pergunte: ele ameaça mate? Se sim, abra a janela ou cubra a fileira!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Defenda-se",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "2r3k1/5ppp/8/8/1N6/8/5PPP/6K1 w - - 0 1",
+      "pergunta": "Defenda-se: abra uma janela com o peão branco até g3",
+      "solucao": [
+       "g2g3"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "3r2k1/R4ppp/8/8/8/8/5PPP/7K w - - 0 1",
+      "pergunta": "Defenda-se: leve a torre branca para a1",
+      "solucao": [
+       "a7a1"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "O que a torre preta ameaça?",
+      "opcoes": [
+       "Mate na primeira fileira",
+       "Capturar um peão branco"
+      ],
+      "correta": 0,
+      "fen": "4r1k1/5ppp/8/2N5/8/8/5PPP/6K1 w - - 0 1"
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Qual é a pergunta do alarme do mate?",
+      "opcoes": [
+       "Ele ameaça mate em 1?",
+       "Quantos peões ele tem?"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Uma \"janela\" para o rei é…",
+      "opcoes": [
+       "Uma casa de fuga aberta por um peão",
+       "Uma torre na última fileira"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "1r4k1/5ppp/8/8/3N4/8/5PPP/6K1 w - - 0 1",
+     "pergunta": "Defenda-se: abra uma janela com o peão branco até h3",
+     "solucao": [
+      "h2h3"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Qual destes lances NÃO evita o mate?",
+     "opcoes": [
+      "Bispo branco para f3",
+      "Peão branco para h3",
+      "Peão branco para g3"
+     ],
+     "correta": 0,
+     "explicacao": "Depois de Bf3, a torre preta dá xeque em e1 e o bispo não consegue tapar.",
+     "fen": "4r1k1/1B3ppp/8/8/8/8/5PPP/6K1 w - - 0 1"
+    },
+    {
+     "tipo": "autoral",
+     "fen": "2r4k/5ppp/1R6/8/8/8/5PPP/6K1 w - - 0 1",
+     "pergunta": "Defenda-se: leve a torre branca para b1",
+     "solucao": [
+      "b6b1"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Quando é bom abrir a janela do rei?",
+     "opcoes": [
+      "Quando der tempo, antes que o mate apareça",
+      "Só depois de levar xeque"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "3-31",
+   "semana": 31,
+   "bimestre": 4,
+   "titulo": "Revisão do ano: festival de táticas",
+   "icone": "🎉",
+   "ilustra": "festa",
+   "objetivo": "Revisar todas as táticas e mates do ano em um festival de problemas.",
+   "atividade": "Festival em equipes: cada equipe resolve problemas no tabuleiro grande e ganha pontos. Depois, partidas livres.",
+   "abertura": "Festival de táticas: garfo, cravada, espeto, descoberto, xeque duplo e mates!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Neste ano: **garfo**, **cravada**, **espeto**, **descoberto**, **xeque duplo**, **remoção do defensor**, **desvio** e **mates**!",
+     "pose": "apresentando",
+     "ilustra": "festa"
+    },
+    {
+     "fen": "inicial",
+     "texto": "O método vale para tudo: **xeques**, **capturas** e **ameaças**, nessa ordem.",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "5k2/8/3R4/6Q1/8/8/5K2/8 w - - 0 1",
+     "texto": "Sua vez: dê o mate em 2. Eu respondo pelas pretas!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "d6d7",
+      "acerto": "Primeiro lance certo!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: em toda posição tem uma ideia esperando. Procure!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Festival",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/7k/8/3R4/8/2K5/8/6R1 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "d5h5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "k7/8/1R6/2R5/8/8/1K6/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "c5a5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2n3k1/5ppp/8/8/8/8/2R4K/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "c2c8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/7k/1Q6/1R6/8/8/6K1 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "b4g4",
+       "h6h7",
+       "b5h5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "4k3/8/8/5R2/8/8/5K1R/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "h2h7",
+       "e8d8",
+       "f5f8"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "7N/5Q2/7k/8/8/8/8/4K3 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "f7g6"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/6pp/8/8/7B/4K3/8/3R4 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "d1d8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "4k3/8/R4R2/8/8/2K5/8/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "a6a7",
+      "e8d8",
+      "f6f8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/6pp/8/8/8/2K5/2R1r2Q/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "h2b8",
+      "e2e8",
+      "b8e8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-32",
+   "semana": 32,
+   "bimestre": 4,
+   "titulo": "Torneio de encerramento",
+   "icone": "🏆",
+   "ilustra": "coroa",
+   "objetivo": "Jogar o torneio de encerramento do ano usando tudo o que foi aprendido.",
+   "atividade": "Torneio de encerramento em 4 ou 5 rodadas (sistema suíço), com anotação e premiação no fim.",
+   "abertura": "Último dia do ano: torneio de encerramento!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Hoje é o **torneio de encerramento**! Antes, um aquecimento rápido.",
+     "pose": "apresentando",
+     "ilustra": "coroa"
+    },
+    {
+     "fen": "7k/6pp/8/6R1/4r3/1K6/7Q/8 w - - 0 1",
+     "texto": "Aquecimento: dê o mate em 2. Eu respondo pelas pretas!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "h2b8",
+      "acerto": "Aquecido!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Lembre: a cada lance, **o que ele ameaça?** e **tenho uma tática?** Bom torneio!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Aquecimento",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "1R6/8/k7/8/3R4/8/5K2/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "d4a4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7k/B5pp/8/8/8/8/8/2R2K2 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "c1c8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "3k4/1R6/8/8/8/8/1K4R1/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "g2g8"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "5k2/3Q4/8/6N1/8/8/8/1K6 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "d7f7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/6pp/8/8/R4r2/K7/Q7/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "a4a8",
+      "f4f8",
+      "a8f8"
+     ]
+    }
+   ]
   }
  ]
 };
