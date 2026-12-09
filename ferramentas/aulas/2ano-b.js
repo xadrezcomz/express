@@ -168,7 +168,7 @@ const ex = (instrucao, itens) => ({ instrucao, itens });
     ],
     exercicios: ex('Duas torres', [
       lance(F('Kh1 kd8 Rb7 Ra6'), 'Dê xeque-mate com a torre branca', ['a6a8']),
-      lance(F('Kh1 kd6 Ra5 Rb4'), 'Faça o rolo compressor até o xeque-mate', ['b4b6', 'd6d7', 'a5a7', 'd7d8', 'b6b8']),
+      lance(F('Kh1 kg6 Ra5 Rb4'), 'Faça o rolo compressor até o xeque-mate', ['b4b6', 'g6g7', 'a5a7', 'g7g8', 'b6b8']),
       mcEstado(F('Kh1 kd8 Ra7 Rh8', 'b'), XMA, EST3),
       mc('Uma torre segura a fileira e a outra…', ['Dá xeque na fileira seguinte', 'Fica parada'], 0),
       lance(F('Kh8 kd1 Ra3 Rb2'), 'Dê xeque-mate com a torre branca', ['a3a1'])
@@ -233,7 +233,7 @@ aula({ titulo: 'Caça ao mate', icone: '🏹', ilustra: 'alvo',
 
 // ================================================================ 4º BIMESTRE: primeiras táticas (ataque duplo e garfos)
 {
-  const D = F('Kg1 kh8 Qa2 nb7 bh5'), D2 = depoisDe(['a2d5'], D);
+  const D = F('Kc2 kb8 Qa2 ne4 bg5'), D2 = depoisDe(['a2d5'], D);
   aula({ titulo: 'Ataque duplo', icone: '✌️', ilustra: 'garfo',
     objetivo: 'Atacar duas peças de uma vez: o adversário só consegue salvar uma.',
     atividade: 'Partidas com caça ao ataque duplo: quem achar um, levanta a mão e mostra para a turma.',
@@ -241,21 +241,21 @@ aula({ titulo: 'Caça ao mate', icone: '🏹', ilustra: 'alvo',
     teoria: [
       passo(D, '**Ataque duplo**: uma peça ataca duas de uma vez!', { ilustra: 'garfo' }),
       passo(D, 'A dama branca vai para d5 e ataca o cavalo e o bispo pretos.', { animacao: ['a2d5'] }),
-      passo(D2, 'As pretas só conseguem salvar uma das duas peças!', { setas: [{ de: 'd5', para: 'b7', cor: 'vermelho' }, { de: 'd5', para: 'h5', cor: 'vermelho' }] }),
+      passo(D2, 'As pretas só conseguem salvar uma das duas peças!', { setas: [{ de: 'd5', para: 'e4', cor: 'vermelho' }, { de: 'd5', para: 'g5', cor: 'vermelho' }] }),
       passo(D, 'Sua vez: faça o ataque duplo com a dama branca!', { pose: 'curioso', interativo: { lance: 'a2d5', acerto: 'Dois alvos!' } }),
       passo(ini, 'Os melhores alvos são as peças sem proteção.', { pose: 'atencao' }),
       passo(ini, 'Resumo: procure uma casa de onde a sua peça ataca duas do adversário!', { pose: 'aprovando' })
     ],
     exercicios: ex('Ataque duplo', [
       lance(F('Kh1 kg8 Qd1 na6 bh6'), 'Faça o ataque duplo com a dama branca', ['d1d6']),
-      lance(F('Kh1 kg8 Rd1 na5 bh5'), 'Faça o ataque duplo com a torre branca', ['d1d5']),
+      lance(F('Kh2 kg8 Rd1 na5 bh5'), 'Faça o ataque duplo com a torre branca', ['d1d5']),
       mc('Num ataque duplo, quantas peças são atacadas?', ['Uma', 'Duas'], 1),
       mc('A dama branca está fazendo ataque duplo?', ['Sim', 'Não'], 0, 'Ela ataca a torre de a7 e o bispo de h8.', { fen: F('Kh1 kg8 Qd4 ra7 bh8') }),
       lance(F('Kh1 kh8 Pd4 nc6 ne6'), 'Faça o ataque duplo com o peão branco', ['d4d5'])
     ]),
     avaliacao: [
-      lance(F('Kh1 kg8 Qd1 na3 bh3'), 'Faça o ataque duplo com a dama branca', ['d1d3']),
-      lance(F('Kh1 kg8 Rc1 na6 bg6'), 'Faça o ataque duplo com a torre branca', ['c1c6']),
+      lance(F('Kb1 kh8 Qa3 ne1 be5'), 'Faça o ataque duplo com a dama branca', ['a3e3']),
+      lance(F('Kg2 kb8 Rd7 nb4 bg4'), 'Faça o ataque duplo com a torre branca', ['d7d4']),
       lance(F('Kh1 kh8 Pe4 nd6 nf6'), 'Faça o ataque duplo com o peão branco', ['e4e5']),
       mc('Qual é o melhor alvo para um ataque duplo?', ['Peças sem proteção', 'Peças bem protegidas'], 0)
     ] });
@@ -303,15 +303,15 @@ aula({ titulo: 'Caça ao mate', icone: '🏹', ilustra: 'alvo',
       passo(ini, 'Resumo: peão, dama, torre, bispo e até o rei podem fazer garfo. Fique de olho!', { pose: 'aprovando' })
     ],
     exercicios: ex('Garfos', [
-      lance(F('Kh1 kh8 Pc3 nb5 rd5'), 'Faça o garfo com o peão branco', ['c3c4']),
-      lance(F('Kh1 kh8 Pf2 ne4 ng4'), 'Faça o garfo com o peão branco', ['f2f3']),
-      lance(F('Kh1 ke8 ba5 Qb2'), 'Faça o garfo com a dama branca', ['b2e5']),
+      lance(F('Ka1 kb7 Pd2 ne4 nc4'), 'Faça o garfo com o peão branco', ['d2d3']),
+      lance(F('Ke3 kc8 Pf2 ng5 be5'), 'Faça o garfo com o peão branco', ['f2f4']),
+      lance(F('Kf1 kd8 Qc3 ba4'), 'Faça o garfo com a dama branca', ['c3a5']),
       mc('Quais peças podem fazer garfo?', ['Todas, até o peão e o rei', 'Só o cavalo'], 0),
       mc('O peão branco está fazendo garfo?', ['Sim', 'Não'], 0, 'Ele ataca o cavalo de d6 e o bispo de f6.', { fen: F('Kh1 kh8 Pe5 nd6 bf6', 'b') })
     ]),
     avaliacao: [
       lance(F('Kh1 kh8 Pb4 na6 nc6'), 'Faça o garfo com o peão branco', ['b4b5']),
-      lance(F('Kh1 kg8 ba5 Qd2'), 'Faça o garfo com a dama branca', ['d2d5']),
+      lance(F('Kf2 kh7 Qe5 bc6'), 'Faça o garfo com a dama branca', ['e5c7']),
       mc('No garfo de peão, o peão ataca…', ['Duas casas na diagonal da frente', 'Duas casas para trás'], 0),
       mc('O garfo da dama fica mais forte quando…', ['Um dos alvos é o rei (xeque)', 'A dama fica parada'], 0)
     ] });
@@ -330,14 +330,14 @@ aula({ titulo: 'Caça ao mate', icone: '🏹', ilustra: 'alvo',
       passo(ini, 'Resumo: veja onde o cavalo dele pode pular. Proteja a casa ou tire as peças de lá!', { pose: 'aprovando' })
     ],
     exercicios: ex('Defesa', [
-      lance(F('Ke1 kg8 Ra1 nd4'), 'Proteja a casa c2: leve o rei branco para d2', ['e1d2']),
-      lance(F('Ke1 kg8 Qb2 ne5'), 'Proteja a casa d3: leve a dama branca para d2', ['b2d2']),
+      lance(F('Ke1 kg8 Ra1 nd4'), 'Proteja a casa c2: leve o rei branco para d1', ['e1d1']),
+      lance(F('Ke1 kh6 Qb2 nf4'), 'Proteja a casa d3: leve a dama branca para d2', ['b2d2']),
       mc('Contra um garfo, o melhor é…', ['Ver antes e proteger a casa', 'Esperar o garfo acontecer'], 0),
       mc('Qual é a ameaça do cavalo preto?', ['Garfo no rei e na torre brancos', 'Nenhuma'], 0, 'Em c2, o cavalo ataca o rei de e1 e a torre de a1.', { fen: F('Ke1 kg8 Ra1 ne3') }),
-      lance(F('Kh1 kg8 Rd1 Rf1 ng4'), 'Proteja a casa e3: leve a torre branca de d1 para d3', ['d1d3'])
+      lance(F('Kh1 kh8 Rd1 Rf1 ng4'), 'Proteja a casa e3: leve a torre branca de d1 para d3', ['d1d3'])
     ]),
     avaliacao: [
-      lance(F('Ke1 kg8 Qb2 nf4'), 'Proteja a casa d3: leve a dama branca para d2', ['b2d2']),
+      lance(F('Kg1 kh8 Rc1 Re1 nf4'), 'Proteja a casa d3: leve a torre branca de c1 para c3', ['c1c3']),
       mc('O que fazer quando o adversário ameaça um garfo?', ['Proteger a casa ou tirar as peças do lugar', 'Nada'], 0),
       lance(F('Kh1 kc8 rg8 Nf5', 'b'), 'Tire a torre preta da casa do garfo: leve ela para h8', ['g8h8']),
       mc('Ver o garfo antes fica mais fácil quando você…', ['Olha para onde o cavalo dele pode pular', 'Joga bem rápido'], 0)
@@ -384,7 +384,7 @@ aula({ titulo: 'Caça às táticas', icone: '🏹', ilustra: 'alvo',
     lance(F('Kh1 kg8 qe8 Nd5'), 'Faça o garfo com o cavalo branco', ['d5f6']),
     lance(F('Kh1 kh8 Pb3 na5 nc5'), 'Faça o garfo com o peão branco', ['b3b4']),
     lance(F('Kh1 kg8 pf7 pg7 ph7 Rd2'), 'Dê xeque-mate com a torre branca', ['d2d8']),
-    lance(F('Kh1 kg8 bb5 Qd3'), 'Faça o garfo com a dama branca', ['d3d5']),
+    lance(F('Kh3 kd7 Qc5 bb3'), 'Faça o garfo com a dama branca', ['c5b5']),
     mc('Qual tática ataca duas peças de uma vez?', ['Ataque duplo', 'Roque'], 0)
   ]),
   avaliacao: [

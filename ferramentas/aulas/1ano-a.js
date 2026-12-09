@@ -272,7 +272,7 @@ aula({ titulo: 'Conhecendo o exército', icone: '🛡️', ilustra: 'escudo',
 }
 
 {
-  const T = F('Kh2 kb8 Bd4'), B = F('Kh1 ka8 Bd4 Pe3 pb6');
+  const T = F('Kh2 ke8 Bd4'), B = F('Kh1 ka8 Bd4 Pe3 pb6');
   aula({ titulo: 'O bispo', icone: '🛝', ilustra: 'escorregador', avatar: 'peca-bispo',
     objetivo: 'Movimentar o bispo na diagonal e entender que ele nunca muda de cor.',
     atividade: 'Brincadeira do bispo: só pisar nas casas da mesma cor, andando inclinado.',
@@ -688,8 +688,8 @@ aula({ titulo: 'Protegendo as peças', icone: '🛡️', ilustra: 'escudo',
   exercicios: { instrucao: 'Guarda-costas', itens: [
     mc('Quem protege o cavalo branco?', ['O peão branco', 'O rei branco', 'Ninguém'], 0, null, { fen: F('Kh1 kh8 Nd4 Pe3 bb6') }),
     mc('O cavalo branco está protegido?', ['Sim', 'Não'], 1, null, { fen: F('Kh1 kh8 Nd4 bb6') }),
-    lance(F('Kh1 kh8 Ra4 Pb2 bd7'), 'Proteja a torre branca com o peão branco', ['b2b3']),
-    casaAtacada(F('Kh1 kh8 Ra4 Pb2 bd7'), 'Toque na peça branca que está atacada'),
+    lance(F('Kh1 kh8 Ba4 Pb2 rd4'), 'Proteja o bispo branco com o peão branco', ['b2b3']),
+    casaAtacada(F('Kh1 kh8 Ba4 Pb2 rd4'), 'Toque na peça branca que está atacada'),
     mc('Proteger uma peça é…', ['Deixar um amigo cuidando dela', 'Esconder a peça no bolso'], 0)
   ] },
   avaliacao: [

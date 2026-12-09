@@ -79,14 +79,14 @@ aula({ titulo: 'Tapando o xeque', icone: '🧱', ilustra: 'muro',
     passo(ini, 'Resumo: dá para fugir ou tapar o xeque.', { pose: 'aprovando' })
   ],
   exercicios: { instrucao: 'Muro!', itens: [
-    lance(F('Kg1 kh8 Rb3 rg8'), 'Tape o xeque com a torre branca', ['b3g3']),
+    lance(F('Kg1 kh8 Rb2 rg8'), 'Tape o xeque com a torre branca', ['b2g2']),
     lance(F('Ke1 kh8 Nf3 qa5'), 'Tape o xeque com o cavalo branco', ['f3d2']),
     mc('Tapar o xeque é…', ['Colocar uma peça na frente', 'Tirar o rei do tabuleiro'], 0),
     mc('Qual peça branca pode tapar o xeque?', ['O peão branco', 'O rei branco'], 0, null, { fen: F('Ke1 kh8 Pc2 bb4') }),
     mc('Dá para tapar o xeque de um cavalo?', ['Sim', 'Não, o cavalo pula'], 1)
   ] },
   avaliacao: [
-    lance(F('Ka1 kh8 Rc2 rh1'), 'Tape o xeque com a torre branca', ['c2c1']),
+    lance(F('Ka1 kh8 Rb2 rh1'), 'Tape o xeque com a torre branca', ['b2b1']),
     lance(F('Ke1 kh8 Bc1 qe5'), 'Tape o xeque com o bispo branco', ['c1e3']),
     mc('Quantos jeitos de sair do xeque aprendemos até agora?', ['1: fugir', '2: fugir e tapar'], 1),
     mc('O muro fica…', ['Entre o rei e quem dá xeque', 'Atrás do rei'], 0)
@@ -493,7 +493,7 @@ aula({ titulo: 'Começando a partida: o centro', icone: '🎯', ilustra: 'alvo',
       mc('Quantas peças pretas o cavalo branco está atacando?', ['1', '2', '3'], 1, null, { fen: F('Kh1 ke8 Nc7 ra8', 'b') }),
       lance(F('Kh1 kd7 Nc7 ra8'), 'Capture a torre preta com o cavalo branco', ['c7a8']),
       mc('O que é um garfo?', ['Atacar duas peças de uma vez', 'Proteger uma peça'], 0),
-      lance(F('Kh1 kh8 Nc3 qe7 rc7'), 'Faça o garfo com o cavalo branco', ['c3d5'])
+      lance(F('Kg1 ke7 Na5 qb8'), 'Faça o garfo com o cavalo branco', ['a5c6'])
     ] },
     avaliacao: [
       lance(F('Kh1 kc8 Nf5 re8'), 'Faça o garfo com o cavalo branco', ['f5d6']),
@@ -511,19 +511,19 @@ aula({ titulo: 'Garfo de peão e de dama', icone: '🍴', ilustra: 'garfo',
     passo(F('Kh1 kh8 Pd4 nc6 ne6'), 'Não é só o cavalo que faz garfo. O **peão** também faz!', { pose: 'apresentando', ilustra: 'garfo' }),
     passo(F('Kh1 kh8 Pd4 nc6 ne6'), 'O peão branco avança e ataca dois cavalos pretos de uma vez!', { animacao: ['d4d5'] }),
     passo(F('Kh1 kh8 Pd4 nc6 ne6'), 'Faça o garfo com o peão branco!', { pose: 'curioso', interativo: { lance: 'd4d5', acerto: 'Garfo de peão!' } }),
-    passo(F('Kg1 ke8 Qd1 bh4'), 'A **dama** também faz garfos, porque anda para todo lado.', { animacao: ['d1a4'] }),
-    passo(F('Kg1 ke8 Qd1 bh4'), 'Faça o garfo com a dama branca: xeque e ataque ao bispo!', { pose: 'curioso', interativo: { lance: 'd1a4', acerto: 'Garfo de dama!' } }),
+    passo(F('Kg1 ke8 Qd1 bh4 pf7'), 'A **dama** também faz garfos, porque anda para todo lado.', { animacao: ['d1a4'] }),
+    passo(F('Kg1 ke8 Qd1 bh4 pf7'), 'Faça o garfo com a dama branca: xeque e ataque ao bispo!', { pose: 'curioso', interativo: { lance: 'd1a4', acerto: 'Garfo de dama!' } }),
     passo(ini, 'Resumo: toda peça pode fazer garfo. Procure sempre duas peças na mira!', { pose: 'aprovando' })
   ],
   exercicios: { instrucao: 'Garfos', itens: [
-    lance(F('Kh1 kh8 Pe4 rd6 bf6'), 'Faça o garfo com o peão branco', ['e4e5']),
+    lance(F('Kh1 kb8 Pd3 ne5 nc5'), 'Faça o garfo com o peão branco', ['d3d4']),
     mc('Quantas peças pretas o peão branco ataca?', ['1', '2'], 1, null, { fen: F('Kh1 kh8 Pd5 nc6 ne6', 'b') }),
     mc('Quais peças podem fazer garfo?', ['Todas as peças', 'Só o cavalo'], 0),
-    lance(F('Kh1 kh8 Pb3 na5 rc5'), 'Faça o garfo com o peão branco', ['b3b4'])
+    lance(F('Kf3 ka7 Pb2 na5 nc5'), 'Faça o garfo com o peão branco', ['b2b4'])
   ] },
   avaliacao: [
-    lance(F('Kh1 kg8 Qe1 nb6'), 'Faça o garfo com a dama branca', ['e1e6']),
-    mc('O que a dama branca está atacando?', ['O rei e o bispo pretos', 'Só a torre preta'], 0, null, { fen: F('Kg1 ke8 Qa4 bh4', 'b') }),
+    lance(F('Kg1 kh7 Qe1 nb6'), 'Faça o garfo com a dama branca', ['e1b1']),
+    mc('O que a dama branca está atacando?', ['O rei e o bispo pretos', 'Só a torre preta'], 0, null, { fen: F('Kg1 ke8 Qa4 bh4 pf7', 'b') }),
     lance(F('Kh1 kh8 Pd4 nc6 ne6'), 'Faça o garfo com o peão branco', ['d4d5']),
     mc('O garfo de peão é muito bom porque…', ['O peão vale pouco e ataca peças que valem mais', 'O peão anda para trás'], 0)
   ] });

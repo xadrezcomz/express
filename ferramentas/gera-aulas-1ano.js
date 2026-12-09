@@ -15,6 +15,9 @@ const serie = {
   bimestres: ['O tabuleiro e todas as peças', 'Xeque, mate e a primeira partida', 'Mates e segurança das peças', 'Táticas e finais'],
   aulas: aulas.map((a, i) => Object.assign({ id: '1-' + String(i + 1).padStart(2, '0'), semana: i + 1, bimestre: Math.floor(i / POR_BIMESTRE) + 1 }, a))
 };
+// nenhum lance pedido pode ter outra resposta tão boa quanto a da solução (veja confere-taticas.js)
+const taticas = require('./confere-taticas').confereSerie(serie);
+if (taticas.length) { console.error(taticas.join('\n')); process.exit(1); }
 const out = path.join(__dirname, '..', 'sistema', 'aulas', 'serie-1.js');
 fs.writeFileSync(out, '// Gerado por ferramentas/gera-aulas-1ano.js — não edite à mão.\nwindow.AULAS = window.AULAS || {};\nwindow.AULAS[\'1\'] = ' + JSON.stringify(serie, null, 1) + ';\n');
 console.log('ok:', serie.aulas.length, 'aulas →', path.relative(process.cwd(), out));

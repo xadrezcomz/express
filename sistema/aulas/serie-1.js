@@ -1247,13 +1247,13 @@ window.AULAS['1'] = {
    "abertura": "Hoje tem escorregador e super-heroína: o bispo e a dama!",
    "teoria": [
     {
-     "fen": "1k6/8/8/8/3B4/8/7K/8 w - - 0 1",
+     "fen": "4k3/8/8/8/3B4/8/7K/8 w - - 0 1",
      "texto": "Este é o **bispo**. Ele adora **escorregador**: só anda na diagonal!",
      "pose": "apresentando",
      "ilustra": "escorregador"
     },
     {
-     "fen": "1k6/8/8/8/3B4/8/7K/8 w - - 0 1",
+     "fen": "4k3/8/8/8/3B4/8/7K/8 w - - 0 1",
      "texto": "Para cima, para baixo, para um lado e para o outro: parece um **X**!",
      "setas": [
       {
@@ -1279,7 +1279,7 @@ window.AULAS['1'] = {
      ]
     },
     {
-     "fen": "1k6/8/8/8/3B4/8/7K/8 w - - 0 1",
+     "fen": "4k3/8/8/8/3B4/8/7K/8 w - - 0 1",
      "texto": "Segredo do bispo: ele **nunca muda de cor**. Este aqui vive nas casas escuras.",
      "pose": "surpreso",
      "destaques": [
@@ -1304,7 +1304,7 @@ window.AULAS['1'] = {
      ]
     },
     {
-     "fen": "1k6/8/8/8/3B4/8/7K/8 w - - 0 1",
+     "fen": "4k3/8/8/8/3B4/8/7K/8 w - - 0 1",
      "texto": "Sua vez: leve o bispo branco até ==a7==.",
      "pose": "curioso",
      "interativo": {
@@ -2733,10 +2733,10 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "6rk/8/8/8/8/1R6/8/6K1 w - - 0 1",
+      "fen": "6rk/8/8/8/8/8/1R6/6K1 w - - 0 1",
       "pergunta": "Tape o xeque com a torre branca",
       "solucao": [
-       "b3g3"
+       "b2g2"
       ]
      },
      {
@@ -2787,10 +2787,10 @@ window.AULAS['1'] = {
     },
     {
      "tipo": "autoral",
-     "fen": "7k/8/8/8/8/8/2R5/K6r w - - 0 1",
+     "fen": "7k/8/8/8/8/8/1R6/K6r w - - 0 1",
      "pergunta": "Tape o xeque com a torre branca",
      "solucao": [
-      "c2c1"
+      "b2b1"
      ]
     },
     {
@@ -4649,8 +4649,8 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "7k/3b4/8/8/R7/8/1P6/7K w - - 0 1",
-      "pergunta": "Proteja a torre branca com o peão branco",
+      "fen": "7k/8/8/8/B2r4/8/1P6/7K w - - 0 1",
+      "pergunta": "Proteja o bispo branco com o peão branco",
       "solucao": [
        "b2b3"
       ]
@@ -5277,10 +5277,10 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "7k/2r1q3/8/8/8/2N5/8/7K w - - 0 1",
+      "fen": "1q6/4k3/8/N7/8/8/8/6K1 w - - 0 1",
       "pergunta": "Faça o garfo com o cavalo branco",
       "solucao": [
-       "c3d5"
+       "a5c6"
       ]
      }
     ]
@@ -5357,14 +5357,14 @@ window.AULAS['1'] = {
      }
     },
     {
-     "fen": "4k3/8/8/8/7b/8/8/3Q2K1 w - - 0 1",
+     "fen": "4k3/5p2/8/8/7b/8/8/3Q2K1 w - - 0 1",
      "texto": "A **dama** também faz garfos, porque anda para todo lado.",
      "animacao": [
       "d1a4"
      ]
     },
     {
-     "fen": "4k3/8/8/8/7b/8/8/3Q2K1 w - - 0 1",
+     "fen": "4k3/5p2/8/8/7b/8/8/3Q2K1 w - - 0 1",
      "texto": "Faça o garfo com a dama branca: xeque e ataque ao bispo!",
      "pose": "curioso",
      "interativo": {
@@ -5383,10 +5383,10 @@ window.AULAS['1'] = {
     "itens": [
      {
       "tipo": "autoral",
-      "fen": "7k/8/3r1b2/8/4P3/8/8/7K w - - 0 1",
+      "fen": "1k6/8/8/2n1n3/8/3P4/8/7K w - - 0 1",
       "pergunta": "Faça o garfo com o peão branco",
       "solucao": [
-       "e4e5"
+       "d3d4"
       ]
      },
      {
@@ -5410,10 +5410,10 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "7k/8/8/n1r5/8/1P6/8/7K w - - 0 1",
+      "fen": "8/k7/8/n1n5/8/5K2/1P6/8 w - - 0 1",
       "pergunta": "Faça o garfo com o peão branco",
       "solucao": [
-       "b3b4"
+       "b2b4"
       ]
      }
     ]
@@ -5421,10 +5421,10 @@ window.AULAS['1'] = {
    "avaliacao": [
     {
      "tipo": "autoral",
-     "fen": "6k1/8/1n6/8/8/8/8/4Q2K w - - 0 1",
+     "fen": "8/7k/1n6/8/8/8/8/4Q1K1 w - - 0 1",
      "pergunta": "Faça o garfo com a dama branca",
      "solucao": [
-      "e1e6"
+      "e1b1"
      ]
     },
     {
@@ -5435,14 +5435,14 @@ window.AULAS['1'] = {
       "Só a torre preta"
      ],
      "correta": 0,
-     "fen": "4k3/8/8/8/Q6b/8/8/6K1 b - - 0 1"
+     "fen": "4k3/5p2/8/8/Q6b/8/8/6K1 b - - 0 1"
     },
     {
      "tipo": "autoral",
-     "fen": "7k/8/1n1r4/8/2P5/8/8/7K w - - 0 1",
+     "fen": "8/8/7k/4n1n1/8/1K3P2/8/8 w - - 0 1",
      "pergunta": "Faça o garfo com o peão branco",
      "solucao": [
-      "c4c5"
+      "f3f4"
      ]
     },
     {
@@ -5967,18 +5967,18 @@ window.AULAS['1'] = {
     "itens": [
      {
       "tipo": "autoral",
-      "fen": "7k/2r1q3/8/8/8/2N5/8/7K w - - 0 1",
+      "fen": "1q6/4k3/8/N7/8/8/8/6K1 w - - 0 1",
       "pergunta": "Faça o garfo com o cavalo branco",
       "solucao": [
-       "c3d5"
+       "a5c6"
       ]
      },
      {
       "tipo": "autoral",
-      "fen": "7k/8/8/n1r5/8/1P6/8/7K w - - 0 1",
+      "fen": "8/k7/8/n1n5/8/5K2/1P6/8 w - - 0 1",
       "pergunta": "Faça o garfo com o peão branco",
       "solucao": [
-       "b3b4"
+       "b2b4"
       ]
      },
      {
@@ -6034,10 +6034,10 @@ window.AULAS['1'] = {
     },
     {
      "tipo": "autoral",
-     "fen": "6k1/8/1n6/8/8/8/8/4Q2K w - - 0 1",
+     "fen": "8/7k/1n6/8/8/8/8/4Q1K1 w - - 0 1",
      "pergunta": "Faça o garfo com a dama branca",
      "solucao": [
-      "e1e6"
+      "e1b1"
      ]
     },
     {

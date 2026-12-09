@@ -734,12 +734,12 @@ window.AULAS['2'] = {
    "abertura": "Antes de capturar, a gente conta!",
    "teoria": [
     {
-     "fen": "6k1/8/4p3/3p4/8/2N5/8/3R2K1 w - - 0 1",
+     "fen": "6k1/8/5n2/3p4/8/2N5/8/3R2K1 w - - 0 1",
      "texto": "Antes de capturar, **conte**: quantas peças atacam e quantas defendem?",
      "pose": "pensativo"
     },
     {
-     "fen": "6k1/8/4p3/3p4/8/2N5/8/3R2K1 w - - 0 1",
+     "fen": "6k1/8/5n2/3p4/8/2N5/8/3R2K1 w - - 0 1",
      "texto": "Atacam o peão preto de d5: o cavalo e a torre brancos. São **2 atacantes**.",
      "setas": [
       {
@@ -755,23 +755,23 @@ window.AULAS['2'] = {
      ]
     },
     {
-     "fen": "6k1/8/4p3/3p4/8/2N5/8/3R2K1 w - - 0 1",
-     "texto": "Defende o peão: o peão preto de e6. É **1 defensor**.",
+     "fen": "6k1/8/5n2/3p4/8/2N5/8/3R2K1 w - - 0 1",
+     "texto": "Defende o peão: o cavalo preto de f6. É **1 defensor**.",
      "destaques": [
       {
        "casas": [
-        "e6"
+        "f6"
        ],
        "cor": "azul"
       }
      ]
     },
     {
-     "fen": "6k1/8/4p3/3p4/8/2N5/8/3R2K1 w - - 0 1",
+     "fen": "6k1/8/5n2/3p4/8/2N5/8/3R2K1 w - - 0 1",
      "texto": "2 contra 1: quem tem mais, ganha! Olha a troca:",
      "animacao": [
       "c3d5",
-      "e6d5",
+      "f6d5",
       "d1d5"
      ]
     },
@@ -842,7 +842,7 @@ window.AULAS['2'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "6k1/8/8/1p6/2p5/8/3N4/2R3K1 w - - 0 1",
+      "fen": "6k1/8/4b3/8/2p5/8/3N4/2R3K1 w - - 0 1",
       "pergunta": "Ganhe o peão preto: comece capturando com o cavalo branco",
       "solucao": [
        "d2c4"
@@ -873,7 +873,7 @@ window.AULAS['2'] = {
     },
     {
      "tipo": "autoral",
-     "fen": "6k1/8/3p4/4p3/2N5/8/1B6/6K1 w - - 0 1",
+     "fen": "6k1/3n4/8/4p3/2N5/8/1B6/6K1 w - - 0 1",
      "pergunta": "Ganhe o peão de e5: comece capturando com o bispo branco",
      "solucao": [
       "b2e5"
@@ -2432,7 +2432,7 @@ window.AULAS['2'] = {
      }
     },
     {
-     "fen": "6k1/5ppp/1q6/8/8/R7/5PPP/6K1 w - - 0 1",
+     "fen": "6k1/5ppp/1q6/8/8/8/5PPP/6K1 w - - 0 1",
      "texto": "E aqui? A dama preta ameaça ir para ==b1== e dar **xeque-mate**!",
      "pose": "atencao",
      "setas": [
@@ -2444,7 +2444,7 @@ window.AULAS['2'] = {
      ]
     },
     {
-     "fen": "6k1/5ppp/1q6/8/8/R7/5PPP/6K1 w - - 0 1",
+     "fen": "6k1/5ppp/1q6/8/8/8/5PPP/6K1 w - - 0 1",
      "texto": "Sua vez: abra uma janela para o rei branco. Jogue o peão branco até ==h3==.",
      "interativo": {
       "lance": "h2h3",
@@ -3659,13 +3659,13 @@ window.AULAS['2'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "8/8/3k4/R7/1R6/8/8/7K w - - 0 1",
+      "fen": "8/8/6k1/R7/1R6/8/8/7K w - - 0 1",
       "pergunta": "Faça o rolo compressor até o xeque-mate",
       "solucao": [
        "b4b6",
-       "d6d7",
+       "g6g7",
        "a5a7",
-       "d7d8",
+       "g7g8",
        "b6b8"
       ]
      },
@@ -4029,35 +4029,35 @@ window.AULAS['2'] = {
    "abertura": "Um ataque, dois alvos!",
    "teoria": [
     {
-     "fen": "7k/1n6/8/7b/8/8/Q7/6K1 w - - 0 1",
+     "fen": "1k6/8/8/6b1/4n3/8/Q1K5/8 w - - 0 1",
      "texto": "**Ataque duplo**: uma peça ataca duas de uma vez!",
      "ilustra": "garfo"
     },
     {
-     "fen": "7k/1n6/8/7b/8/8/Q7/6K1 w - - 0 1",
+     "fen": "1k6/8/8/6b1/4n3/8/Q1K5/8 w - - 0 1",
      "texto": "A dama branca vai para d5 e ataca o cavalo e o bispo pretos.",
      "animacao": [
       "a2d5"
      ]
     },
     {
-     "fen": "7k/1n6/8/3Q3b/8/8/8/6K1 b - - 0 1",
+     "fen": "1k6/8/8/3Q2b1/4n3/8/2K5/8 b - - 0 1",
      "texto": "As pretas só conseguem salvar uma das duas peças!",
      "setas": [
       {
        "de": "d5",
-       "para": "b7",
+       "para": "e4",
        "cor": "vermelho"
       },
       {
        "de": "d5",
-       "para": "h5",
+       "para": "g5",
        "cor": "vermelho"
       }
      ]
     },
     {
-     "fen": "7k/1n6/8/7b/8/8/Q7/6K1 w - - 0 1",
+     "fen": "1k6/8/8/6b1/4n3/8/Q1K5/8 w - - 0 1",
      "texto": "Sua vez: faça o ataque duplo com a dama branca!",
      "pose": "curioso",
      "interativo": {
@@ -4089,7 +4089,7 @@ window.AULAS['2'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "6k1/8/8/n6b/8/8/8/3R3K w - - 0 1",
+      "fen": "6k1/8/8/n6b/8/8/7K/3R4 w - - 0 1",
       "pergunta": "Faça o ataque duplo com a torre branca",
       "solucao": [
        "d1d5"
@@ -4128,18 +4128,18 @@ window.AULAS['2'] = {
    "avaliacao": [
     {
      "tipo": "autoral",
-     "fen": "6k1/8/8/8/8/n6b/8/3Q3K w - - 0 1",
+     "fen": "7k/8/8/4b3/8/Q7/8/1K2n3 w - - 0 1",
      "pergunta": "Faça o ataque duplo com a dama branca",
      "solucao": [
-      "d1d3"
+      "a3e3"
      ]
     },
     {
      "tipo": "autoral",
-     "fen": "6k1/8/n5b1/8/8/8/8/2R4K w - - 0 1",
+     "fen": "1k6/3R4/8/8/1n4b1/8/6K1/8 w - - 0 1",
      "pergunta": "Faça o ataque duplo com a torre branca",
      "solucao": [
-      "c1c6"
+      "d7d4"
      ]
     },
     {
@@ -4360,26 +4360,26 @@ window.AULAS['2'] = {
     "itens": [
      {
       "tipo": "autoral",
-      "fen": "7k/8/8/1n1r4/8/2P5/8/7K w - - 0 1",
+      "fen": "8/1k6/8/8/2n1n3/8/3P4/K7 w - - 0 1",
       "pergunta": "Faça o garfo com o peão branco",
       "solucao": [
-       "c3c4"
+       "d2d3"
       ]
      },
      {
       "tipo": "autoral",
-      "fen": "7k/8/8/8/4n1n1/8/5P2/7K w - - 0 1",
+      "fen": "2k5/8/8/4b1n1/8/4K3/5P2/8 w - - 0 1",
       "pergunta": "Faça o garfo com o peão branco",
       "solucao": [
-       "f2f3"
+       "f2f4"
       ]
      },
      {
       "tipo": "autoral",
-      "fen": "4k3/8/8/b7/8/8/1Q6/7K w - - 0 1",
+      "fen": "3k4/8/8/8/b7/2Q5/8/5K2 w - - 0 1",
       "pergunta": "Faça o garfo com a dama branca",
       "solucao": [
-       "b2e5"
+       "c3a5"
       ]
      },
      {
@@ -4415,10 +4415,10 @@ window.AULAS['2'] = {
     },
     {
      "tipo": "autoral",
-     "fen": "6k1/8/8/b7/8/8/3Q4/7K w - - 0 1",
+     "fen": "8/7k/2b5/4Q3/8/8/5K2/8 w - - 0 1",
      "pergunta": "Faça o garfo com a dama branca",
      "solucao": [
-      "d2d5"
+      "e5c7"
      ]
     },
     {
@@ -4497,14 +4497,14 @@ window.AULAS['2'] = {
      {
       "tipo": "autoral",
       "fen": "6k1/8/8/8/3n4/8/8/R3K3 w - - 0 1",
-      "pergunta": "Proteja a casa c2: leve o rei branco para d2",
+      "pergunta": "Proteja a casa c2: leve o rei branco para d1",
       "solucao": [
-       "e1d2"
+       "e1d1"
       ]
      },
      {
       "tipo": "autoral",
-      "fen": "6k1/8/8/4n3/8/8/1Q6/4K3 w - - 0 1",
+      "fen": "8/8/7k/8/5n2/8/1Q6/4K3 w - - 0 1",
       "pergunta": "Proteja a casa d3: leve a dama branca para d2",
       "solucao": [
        "b2d2"
@@ -4532,7 +4532,7 @@ window.AULAS['2'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "6k1/8/8/8/6n1/8/8/3R1R1K w - - 0 1",
+      "fen": "7k/8/8/8/6n1/8/8/3R1R1K w - - 0 1",
       "pergunta": "Proteja a casa e3: leve a torre branca de d1 para d3",
       "solucao": [
        "d1d3"
@@ -4543,10 +4543,10 @@ window.AULAS['2'] = {
    "avaliacao": [
     {
      "tipo": "autoral",
-     "fen": "6k1/8/8/8/5n2/8/1Q6/4K3 w - - 0 1",
-     "pergunta": "Proteja a casa d3: leve a dama branca para d2",
+     "fen": "7k/8/8/8/5n2/8/8/2R1R1K1 w - - 0 1",
+     "pergunta": "Proteja a casa d3: leve a torre branca de c1 para c3",
      "solucao": [
-      "b2d2"
+      "c1c3"
      ]
     },
     {
@@ -4777,10 +4777,10 @@ window.AULAS['2'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "6k1/8/8/1b6/8/3Q4/8/7K w - - 0 1",
+      "fen": "8/3k4/8/2Q5/8/1b5K/8/8 w - - 0 1",
       "pergunta": "Faça o garfo com a dama branca",
       "solucao": [
-       "d3d5"
+       "c5b5"
       ]
      },
      {

@@ -105,7 +105,7 @@ const ex = (instrucao, itens) => ({ instrucao, itens });
     ] });
 }
 {
-  const P = F('Kg1 kg8 Nc3 Rd1 pd5 pe6'), P2 = F('Kg1 kg8 Nc3 pd5 pe6 pc6'), P3 = F('Kg1 kg8 Ne3 pf5 ph7');
+  const P = F('Kg1 kg8 Nc3 Rd1 pd5 nf6'), P2 = F('Kg1 kg8 Nc3 pd5 pe6 pc6'), P3 = F('Kg1 kg8 Ne3 pf5 ph7');
   aula({ titulo: 'Contando atacantes e defensores', icone: '🧮', ilustra: 'moedas',
     objetivo: 'Antes de capturar, contar quantas peças atacam e quantas defendem.',
     atividade: 'Partidas com a "conta em voz alta": antes de capturar, o aluno diz "atacam 2, defendem 1".',
@@ -113,8 +113,8 @@ const ex = (instrucao, itens) => ({ instrucao, itens });
     teoria: [
       passo(P, 'Antes de capturar, **conte**: quantas peças atacam e quantas defendem?', { pose: 'pensativo' }),
       passo(P, 'Atacam o peão preto de d5: o cavalo e a torre brancos. São **2 atacantes**.', { setas: [{ de: 'c3', para: 'd5', cor: 'verde' }, { de: 'd1', para: 'd5', cor: 'verde' }] }),
-      passo(P, 'Defende o peão: o peão preto de e6. É **1 defensor**.', { destaques: cor(['e6'], 'azul') }),
-      passo(P, '2 contra 1: quem tem mais, ganha! Olha a troca:', { animacao: ['c3d5', 'e6d5', 'd1d5'] }),
+      passo(P, 'Defende o peão: o cavalo preto de f6. É **1 defensor**.', { destaques: cor(['f6'], 'azul') }),
+      passo(P, '2 contra 1: quem tem mais, ganha! Olha a troca:', { animacao: ['c3d5', 'f6d5', 'd1d5'] }),
       passo(P2, 'Agora é 1 contra 2: se o cavalo branco capturar, ele se perde. Melhor esperar!', { pose: 'atencao', destaques: cor(['c6', 'e6'], 'azul') }),
       passo(P3, 'Sua vez: ninguém defende este peão preto. Capture com o cavalo branco!', { pose: 'curioso', interativo: { lance: 'e3f5', acerto: 'Peão de graça!' } }),
       passo(ini, 'Resumo: conte atacantes e defensores. Mais atacantes? Pode capturar!', { pose: 'aprovando' })
@@ -123,12 +123,12 @@ const ex = (instrucao, itens) => ({ instrucao, itens });
       mc('Quantas peças brancas atacam o peão preto de e5?', ['1', '2', '3'], 1, 'O cavalo de f3 e a torre de e1.', { fen: F('Kg1 kg8 Nf3 Re1 pe5 pd6') }),
       mc('Quantas peças pretas defendem o peão preto de e5?', ['1', '2'], 1, 'Os peões de d6 e de f6.', { fen: F('Kg1 kg8 Nf3 Re1 pe5 pd6 pf6') }),
       mc('O cavalo branco pode capturar o peão preto de d5 sem perder nada?', ['Sim', 'Não, o peão está defendido'], 1, null, { fen: F('Kg1 kg8 Nb4 pd5 pc6') }),
-      lance(F('Kg1 kg8 Nd2 Rc1 pc4 pb5'), 'Ganhe o peão preto: comece capturando com o cavalo branco', ['d2c4']),
+      lance(F('Kg1 kg8 Nd2 Rc1 pc4 be6'), 'Ganhe o peão preto: comece capturando com o cavalo branco', ['d2c4']),
       mc('2 atacantes contra 1 defensor: vale capturar?', ['Sim', 'Não'], 0)
     ]),
     avaliacao: [
       mc('Quantas peças brancas atacam o cavalo preto de d5?', ['1', '2', '3'], 2, null, { fen: F('Kh1 kg8 Nb4 Bf3 Rd1 nd5 pe6') }),
-      lance(F('Kg1 kg8 Bb2 Nc4 pe5 pd6'), 'Ganhe o peão de e5: comece capturando com o bispo branco', ['b2e5']),
+      lance(F('Kg1 kg8 Bb2 Nc4 pe5 nd7'), 'Ganhe o peão de e5: comece capturando com o bispo branco', ['b2e5']),
       mc('1 atacante contra 2 defensores: o que fazer?', ['Capturar mesmo assim', 'Esperar e trazer mais atacantes'], 1),
       mc('Quantas peças pretas defendem o bispo preto de c5?', ['Nenhuma', '1', '2'], 2, null, { fen: F('Kh1 kg8 Nd3 bc5 pb6 pd6') })
     ] });
@@ -392,7 +392,7 @@ aula({ titulo: 'Revisão e mini-torneio do 1º bimestre', icone: '🏆', ilustra
     ] });
 }
 {
-  const T1 = F('Kg1 kg8 Re1 bb4'), T2 = F('Kg1 kg8 Pf2 Pg2 Ph2 Ra3 qb6 pf7 pg7 ph7');
+  const T1 = F('Kg1 kg8 Re1 bb4'), T2 = F('Kg1 kg8 Pf2 Pg2 Ph2 qb6 pf7 pg7 ph7');
   aula({ titulo: 'Por que ele jogou ali?', icone: '🕵️', ilustra: 'lupa',
     objetivo: 'Depois de cada lance do adversário, perguntar: o que ele ameaça? E só depois fazer o seu lance.',
     atividade: 'Partidas com a "pergunta mágica": antes de jogar, o aluno diz em voz alta o que o outro ameaça.',

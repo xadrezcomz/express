@@ -177,7 +177,7 @@ inteira(39);
 
 // ================================================================ 4º BIMESTRE: táticas e finais
 inteira(44, { trocaDes: { 3: lance(F('Ka1 kd8 rh8 Ng5'), 'Faça o garfo com o cavalo branco', ['g5f7']) } });
-inteira(45, { trocaDes: { 2: lance(F('Kh1 kh8 nb6 rd6 Pc4'), 'Faça o garfo com o peão branco', ['c4c5']) } });
+inteira(45, { trocaDes: { 2: lance(F('Kb3 kh6 Pf3 ne5 ng5'), 'Faça o garfo com o peão branco', ['f3f4']) } });
 inteira(46, {
   trocaEx: {
     0: mc('O cavalo preto pode se mexer?', ['Sim', 'Não, ele está cravado'], 1, 'Se o cavalo sair, a torre branca ataca o rei preto.', { fen: F('Kh1 ke8 ne5 Re1', 'b') }),
