@@ -33,13 +33,17 @@ function forca(dep, n) {                         // depois do lance, toda defesa
   return rs.every(r => mateEm(X.joga(dep, r), n));
 }
 const PROF = +process.env.PROF || 3;
+// Pergunta que já diz o lance ("leve a dama para d2", "Promova", "Jogue Cf3") ou que pede uma defesa.
+const EXPLICITA = /==[a-h][1-8]==|\b(para|até|em) (a casa )?[a-h][1-8]\b|comece|crave|roque|^(Sua vez: )?(promova|avance|jogue|no final|corra|capture en passant|leve)|fuja|salve|defenda|proteja|evite|tire|tape/i;
 const MAXPECAS = 12;   // posições de abertura (tabuleiro cheio) não são táticas de material
 function confere(it, onde) {
   if (!/\//.test(it.fen || '')) return [];                 // 'inicial' e 'vazio' não são táticas
   const pos = X.deFEN(it.fen), sol = it.solucao, out = [];
   if (pos.casas.filter(Boolean).length > MAXPECAS) return out;
   const primeiro = X.deUCI(pos, sol[0]);
-  if (F.ehKPK(it.fen)) return confereKPK(it, onde, pos);
+  const final = !/==[a-h][1-8]==/.test(it.pergunta) && it.fen.split(' ')[3] === '-';   // exercício de movimento ou en passant: só material
+  if (final && F.ehKPK(it.fen)) return confereKPK(it, onde, pos);
+  if (final && F.soPeoes(it.fen)) return conferePeoes(it, onde);
   if (/mate/i.test(it.pergunta)) {
     const n = Math.ceil(sol.length / 2);
     if (n < 2) return out;
@@ -55,7 +59,7 @@ function confere(it, onde) {
   // basta não existir lance claramente melhor.
   // "Dê xeque" e "Capture o/a ..." já são conferidos em base.js e valida-aprender.js (alvo único).
   if (/^(Sua vez: )?(dê xeque|capture (?!en passant))/i.test(it.pergunta)) return out;
-  if (/==[a-h][1-8]==|\b(para|até|em) (a casa )?[a-h][1-8]\b|comece|crave|roque|^(Sua vez: )?(promova|avance|jogue|no final|corra|capture en passant|leve)|fuja|salve|defenda|proteja|evite|tire|tape/i.test(it.pergunta)) {
+  if (EXPLICITA.test(it.pergunta)) {
     if (s.v < notas[0].v - 0.5) out.push(`${onde}: "${it.pergunta}" — ${sol[0]} vale ${s.v - base}, mas ${notas[0].u} vale ${notas[0].v - base}`);
     return out;
   }
@@ -67,7 +71,7 @@ function confere(it, onde) {
 // Final de rei e peão contra rei: resultado exato pela tabela (finais.js). O lance pedido precisa
 // manter o melhor resultado (vitória para o lado do peão, empate para o outro) e, se a pergunta não
 // disser o lance, ser o único que mantém.
-const EXPLICITA = /==[a-h][1-8]==|\b(para|até|em) (a casa )?[a-h][1-8]\b|^(Sua vez: )?(promova|avance|jogue|leve)/i;
+
 function confereKPK(it, onde, pos) {
   const peao = pos.casas.some(p => p === 'P') ? 'w' : 'b', meu = pos.vez === peao, out = [];
   const nota = l => {                                       // 1 = bom para quem joga
@@ -86,6 +90,28 @@ function confereKPK(it, onde, pos) {
   else if (!EXPLICITA.test(it.pergunta)) {
     const rivais = notas.filter(x => x.v === melhor && x.u !== s.u).map(x => x.u);
     if (rivais.length) out.push(`${onde}: "${it.pergunta}" — ${s.u} ${alvo}, mas também ${alvo}: ${rivais.join(' ')}`);
+  }
+  return out;
+}
+// Finais só de reis e peões (mais de um peão): busca exata limitada (finais.js), guardada em
+// ferramentas/finais-cache.json porque é lenta. O lance pedido precisa ter o melhor resultado
+// e, se a pergunta não disser o lance, ser o único com esse resultado (dentro do horizonte da busca).
+const CACHE = path.join(__dirname, 'finais-cache.json');
+let cache = null;
+function notasCache(fen) {
+  if (!cache) cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : {};
+  if (!cache[fen]) { F.limpa(); cache[fen] = F.notasPeoes(fen, 12); fs.writeFileSync(CACHE, JSON.stringify(cache, null, 0).replace(/},"/g, '},\n"')); }
+  return cache[fen];
+}
+function conferePeoes(it, onde) {
+  const notas = notasCache(it.fen), u = it.solucao[0], out = [];
+  if (!(u in notas)) return [`${onde}: lance ${u} não conferido`];
+  const vals = Object.values(notas).filter(v => v !== null), melhor = Math.max(...vals), nome = { 1: 'vence', 0: 'empata', '-1': 'perde' };
+  if (notas[u] !== melhor) out.push(`${onde}: "${it.pergunta}" — ${u} ${nome[notas[u]]}, mas ${Object.keys(notas).filter(k => notas[k] === melhor).join(' ')} ${nome[melhor]}`);
+  else if (!EXPLICITA.test(it.pergunta) && !/^(Sua vez: )?capture/i.test(it.pergunta)) {
+    const rivais = Object.keys(notas).filter(k => k !== u && notas[k] === melhor);
+    if (melhor < 1) out.push(`${onde}: "${it.pergunta}" — nenhum lance vence (na busca)`);
+    else if (rivais.length) out.push(`${onde}: "${it.pergunta}" — ${u} vence, mas também vencem: ${rivais.join(' ')}`);
   }
   return out;
 }

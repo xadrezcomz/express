@@ -17,7 +17,7 @@ const ex = (instrucao, itens) => ({ instrucao, itens });
 const verm = (de, para) => ({ de, para, cor: 'vermelho' });
 const M1 = 'Dê xeque-mate em 1 lance', M2 = 'Dê xeque-mate em 2 lances';
 const XMA = 'Xeque, mate ou afogamento?', EST3 = ['Xeque', 'Xeque-mate', 'Empate por afogamento'];
-const VENCE = 'Jogue o único lance que vence', EMPATA = 'Jogue o único lance que empata';
+const VENCE = 'Ache o único lance que vence', EMPATA = 'Ache o único lance que empata';
 // as casas de um quadrado (colunas c1..c2, fileiras f1..f2)
 const quadrado = (c1, c2, f1, f2) => { const o = []; for (let c = c1; c <= c2; c++) for (let f = f1; f <= f2; f++) o.push('abcdefgh'[c] + f); return o; };
 

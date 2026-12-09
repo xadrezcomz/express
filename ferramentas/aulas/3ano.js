@@ -468,4 +468,4 @@ const verm = (de, para) => ({ de, para, cor: 'vermelho' });
     ] });
 }
 
-module.exports = A;
+module.exports = [...A, ...require('./3ano-b')];

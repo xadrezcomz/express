@@ -8,7 +8,7 @@ const A = [];
 const aula = a => A.push(a);
 const ini = 'inicial';
 const ex = (instrucao, itens) => ({ instrucao, itens });
-const VENCE = 'Jogue o único lance que vence', EMPATA = 'Jogue o único lance que empata';
+const VENCE = 'Ache o único lance que vence', EMPATA = 'Ache o único lance que empata';
 // "quem ganha?" com a resposta tirada da tabela exata
 const RES = ['As brancas vencem', 'Empate'];
 function quem(spec, vez, pergunta, explicacao) {

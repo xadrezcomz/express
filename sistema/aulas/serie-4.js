@@ -886,7 +886,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "3k4/8/8/8/6K1/3p4/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "g4f3"
       ]
@@ -894,7 +894,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "2k5/8/8/8/7P/8/8/7K w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "h4h5"
       ]
@@ -902,7 +902,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "5k2/8/8/6K1/2p5/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "g5f4"
       ]
@@ -920,7 +920,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/8/4K3/p7/8/8/4k3 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "e5d4"
       ]
@@ -931,7 +931,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "2k5/8/8/6P1/8/1K6/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "g5g6"
      ]
@@ -939,7 +939,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/7K/4p3/8/8/8/2k5 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "h6g5"
      ]
@@ -947,7 +947,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/4K3/p7/8/8/4k3/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "e6d5"
      ]
@@ -1025,7 +1025,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/2k5/8/8/2PK4/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "d4c5"
       ]
@@ -1033,7 +1033,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/5k2/8/8/4KP2/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "e4f5"
       ]
@@ -1041,7 +1041,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/5k2/8/8/5PK1/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "g3f4"
       ]
@@ -1058,7 +1058,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "4k3/8/3P4/5K2/8/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "f5e6"
       ]
@@ -1069,7 +1069,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/8/8/8/3Pk3/1K6/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "b2c3"
      ]
@@ -1077,7 +1077,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/kP6/3K4/8/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "d5c6"
      ]
@@ -1085,7 +1085,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "5k2/8/4K3/6P1/8/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "e6f6"
      ]
@@ -1310,7 +1310,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "6k1/8/8/8/1P6/8/8/6K1 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "b4b5"
       ]
@@ -1318,7 +1318,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/6p1/8/8/2K5/8/6k1 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "c3d4"
       ]
@@ -1345,7 +1345,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/8/k3P3/8/8/8/2K5 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "e5e6"
      ]
@@ -1353,7 +1353,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/7K/3p4/8/7k/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "h6g5"
      ]
@@ -1444,7 +1444,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/3k4/8/8/3KP3/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "d3d4"
       ]
@@ -1452,7 +1452,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/6k1/8/5K2/6P1/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "f4g4"
       ]
@@ -1470,7 +1470,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/2k5/8/3K4/2P5/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "d4c4"
       ]
@@ -1490,7 +1490,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/2k5/8/1K6/2P5/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "b5c5"
      ]
@@ -1508,7 +1508,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/1k6/8/8/K1P5/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "a3b4"
      ]
@@ -1638,7 +1638,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/5k2/8/8/4P1K1/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "g3f4"
       ]
@@ -1646,7 +1646,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/2k5/8/8/1P1K4/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "d4c5"
       ]
@@ -1676,7 +1676,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/8/3Pk3/2K5/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "c4c5"
      ]
@@ -1684,7 +1684,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/5k2/8/8/4K1P1/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "e3f4"
      ]
@@ -1759,7 +1759,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/8/2pk4/8/4K3/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "e3d3"
       ]
@@ -1767,7 +1767,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/2pk4/8/4K3/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "e4d4"
       ]
@@ -1775,7 +1775,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/6pk/8/6K1/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "g4h4"
       ]
@@ -1792,7 +1792,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/8/8/3kp3/8/2K5/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "c2d2"
       ]
@@ -1803,7 +1803,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/8/4pk2/8/4K3/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "e3f3"
      ]
@@ -1811,7 +1811,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/8/8/8/4kp2/8/3K4 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "d1e1"
      ]
@@ -1819,7 +1819,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/3pk3/8/3K4/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "d4e4"
      ]
@@ -1914,7 +1914,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/8/8/3K4/p7/8/7k w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "d4c3"
       ]
@@ -1922,7 +1922,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "6k1/8/8/8/8/8/5K1p/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "f2g2"
       ]
@@ -1939,7 +1939,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/8/8/K7/P7/1k6/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "a4b4"
       ]
@@ -1950,7 +1950,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/5k2/8/8/8/p1K5/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "c2b2"
      ]
@@ -1958,7 +1958,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/K7/P7/k7/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "a6b6"
      ]
@@ -1966,7 +1966,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "7k/8/8/8/4K3/7p/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "e4f3"
      ]
@@ -2050,7 +2050,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "4k3/8/3KP3/8/8/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "e6e7"
       ]
@@ -2058,7 +2058,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "1k6/8/1PK5/8/8/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "b6b7"
       ]
@@ -2098,7 +2098,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "5k2/8/5PK1/8/8/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "f6f7"
      ]
@@ -2106,7 +2106,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "2k5/8/1KP5/8/8/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "c6c7"
      ]
@@ -2207,7 +2207,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "5k2/8/6K1/4P3/8/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "g6f6"
       ]
@@ -2215,7 +2215,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "2k5/8/1P1K4/8/8/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "d6c6"
       ]
@@ -2233,7 +2233,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "6k1/8/5K2/6P1/8/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "f6g6"
       ]
@@ -2244,7 +2244,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "2k5/8/1K6/3P4/8/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "b6c6"
      ]
@@ -2262,7 +2262,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "4k3/8/3P1K2/8/8/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "f6e6"
      ]
@@ -2321,7 +2321,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/2k5/8/8/1KP5/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "b4c5"
       ]
@@ -2329,7 +2329,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/4kp2/8/3K4/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "d4e4"
       ]
@@ -2337,7 +2337,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "4K3/8/8/8/3k4/7P/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "e8f7"
       ]
@@ -2345,7 +2345,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/7k/8/8/6PK/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "h3h4"
       ]
@@ -2353,7 +2353,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/8/8/3k4/8/4p3/2K5 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "c1d2"
       ]
@@ -2364,7 +2364,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/8/4Pk2/3K4/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "d4d5"
      ]
@@ -2372,7 +2372,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "3k4/1K6/7p/8/8/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "b7c6"
      ]
@@ -2380,7 +2380,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/6k1/8/7K/6P1/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "h4g4"
      ]
@@ -2388,7 +2388,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/8/8/3kp3/8/4K3/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "e2d2"
      ]
@@ -2437,7 +2437,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/8/8/4kP2/7K/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "h3g4"
       ]
@@ -2445,7 +2445,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/8/8/8/8/5kp1/8/4K3 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "e1f1"
       ]
@@ -2463,7 +2463,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "6k1/8/5KP1/8/8/8/8/8 w - - 0 1",
-      "pergunta": "Jogue o único lance que vence",
+      "pergunta": "Ache o único lance que vence",
       "solucao": [
        "g6g7"
       ]
@@ -2471,7 +2471,7 @@ window.AULAS['4'] = {
      {
       "tipo": "autoral",
       "fen": "8/2K5/7p/8/8/8/8/3k4 w - - 0 1",
-      "pergunta": "Jogue o único lance que empata",
+      "pergunta": "Ache o único lance que empata",
       "solucao": [
        "c7d6"
       ]
@@ -2482,7 +2482,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/4k3/8/8/3K1P2/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "d4e5"
      ]
@@ -2490,7 +2490,7 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "8/8/8/2pk4/8/2K5/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que empata",
+     "pergunta": "Ache o único lance que empata",
      "solucao": [
       "c3d3"
      ]
@@ -2508,7 +2508,2152 @@ window.AULAS['4'] = {
     {
      "tipo": "autoral",
      "fen": "3k4/8/3PK3/8/8/8/8/8 w - - 0 1",
-     "pergunta": "Jogue o único lance que vence",
+     "pergunta": "Ache o único lance que vence",
+     "solucao": [
+      "d6d7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-17",
+   "semana": 17,
+   "bimestre": 3,
+   "titulo": "O rei ativo",
+   "icone": "🤴",
+   "ilustra": "coroa",
+   "objetivo": "Entender que no final o rei vira uma peça de ataque: vai para o centro, para perto dos peões, e captura os que estiverem sem defesa.",
+   "atividade": "Partidas que começam só com reis e peões. Regra da aula: nos primeiros 5 lances, cada jogador precisa mexer o rei pelo menos 2 vezes, rumo ao centro.",
+   "abertura": "No começo da partida o rei se esconde. No final, ele sai para lutar!",
+   "teoria": [
+    {
+     "fen": "4k3/pp4p1/8/8/8/8/PP4P1/4K3 w - - 0 1",
+     "texto": "Sem damas e torres no tabuleiro, o rei não corre perigo. Então ele **sai para lutar**!",
+     "pose": "apresentando",
+     "ilustra": "coroa"
+    },
+    {
+     "fen": "4k3/pp4p1/8/8/8/8/PP4P1/4K3 w - - 0 1",
+     "texto": "O primeiro passo é ir para o **centro**: de lá, o rei chega rápido a qualquer lado.",
+     "destaques": [
+      {
+       "casas": [
+        "d4",
+        "e4",
+        "d5",
+        "e5"
+       ],
+       "cor": "verde"
+      }
+     ],
+     "setas": [
+      {
+       "de": "e1",
+       "para": "d2",
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "8/8/8/2PpK3/8/8/8/k7 w - - 0 1",
+     "texto": "Sua vez: capture o peão preto com o rei branco! Rei ativo captura peões.",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "e5d5",
+      "acerto": "O rei comeu o peão!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Quem chega primeiro com o rei perto dos peões quase sempre vence o final.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: no final, **ative o rei**: centro primeiro, depois os peões!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Rei ativo",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/8/2P5/1K3k2/2p5/8 w - - 0 1",
+      "pergunta": "Capture o peão preto com o rei branco",
+      "solucao": [
+       "b3c2"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/8/8/4KpP1/8/1k6 w - - 0 1",
+      "pergunta": "Capture o peão preto com o rei branco",
+      "solucao": [
+       "e3f3"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "No final, sem damas, o rei deve ficar…",
+      "opcoes": [
+       "Ativo, no centro e perto dos peões",
+       "Escondido no canto"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/3K4/3p4/1P6/8/6k1/8 w - - 0 1",
+      "pergunta": "Capture o peão preto com o rei branco",
+      "solucao": [
+       "d6d5"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Por que o rei vai para o centro no final?",
+      "opcoes": [
+       "De lá ele chega rápido a qualquer lado",
+       "Porque o centro dá xeque"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/8/8/4K2k/2P2p2/8 w - - 0 1",
+     "pergunta": "Capture o peão preto com o rei branco",
+     "solucao": [
+      "e3f2"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/1p4P1/1K6/6k1/8/8 w - - 0 1",
+     "pergunta": "Capture o peão preto com o rei branco",
+     "solucao": [
+      "b4b5"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Na abertura o rei se esconde. No final ele…",
+     "opcoes": [
+      "Sai para lutar",
+      "Continua escondido"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Quem costuma vencer um final de peões?",
+     "opcoes": [
+      "Quem chega primeiro com o rei perto dos peões",
+      "Quem tem o rei mais longe"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-18",
+   "semana": 18,
+   "bimestre": 3,
+   "titulo": "O peão passado afastado",
+   "icone": "🎈",
+   "ilustra": "foguete",
+   "objetivo": "Usar um peão passado longe dos outros para puxar o rei adversário e, enquanto isso, capturar os peões do outro lado.",
+   "atividade": "Partidas com reis e peões em que um dos lados começa com um peão passado na coluna a ou h. Depois troca quem tem o peão.",
+   "abertura": "Um peão bem longe dos outros funciona como uma isca!",
+   "teoria": [
+    {
+     "fen": "8/5pp1/3k4/8/P2K4/8/5PP1/8 w - - 0 1",
+     "texto": "O peão branco de a4 é um **peão passado afastado**: está longe dos outros peões.",
+     "pose": "apresentando",
+     "ilustra": "foguete",
+     "destaques": [
+      {
+       "casas": [
+        "a4"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "8/5pp1/3k4/8/P2K4/8/5PP1/8 w - - 0 1",
+     "texto": "Ele corre para a promoção. O rei preto é obrigado a ir atrás dele, para a coluna a…",
+     "setas": [
+      {
+       "de": "d6",
+       "para": "c6",
+       "cor": "azul"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "a8"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/5pp1/3k4/8/P2K4/8/5PP1/8 w - - 0 1",
+     "texto": "…e enquanto isso o rei branco vai para o outro lado e captura os peões pretos!",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "f7",
+        "g7"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "O peão afastado é uma **isca**: puxa o rei adversário para longe da batalha.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: tem um peão passado afastado? Use como isca e ataque com o rei do outro lado!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Peão afastado",
+    "itens": [
+     {
+      "tipo": "casa",
+      "fen": "8/5p2/3k2p1/8/8/P2K2P1/5P2/8 w - - 0 1",
+      "pergunta": "Toque no peão passado afastado das brancas",
+      "resposta": [
+       "a3"
+      ]
+     },
+     {
+      "tipo": "casa",
+      "fen": "8/1pp1k3/8/8/7P/8/1PP1K3/8 w - - 0 1",
+      "pergunta": "Toque no peão passado afastado das brancas",
+      "resposta": [
+       "h4"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Para que serve o peão passado afastado?",
+      "opcoes": [
+       "Puxar o rei adversário para longe",
+       "Proteger o rei"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Enquanto o rei preto corre atrás do peão afastado, o rei branco…",
+      "opcoes": [
+       "Vai capturar os peões do outro lado",
+       "Fica parado esperando"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "casa",
+      "fen": "8/pp6/2k5/8/6P1/2K5/PP6/8 w - - 0 1",
+      "pergunta": "Toque no peão passado afastado das brancas",
+      "resposta": [
+       "g4"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "casa",
+     "fen": "8/8/3kpp2/8/P2K4/4PP2/8/8 w - - 0 1",
+     "pergunta": "Toque no peão passado afastado das brancas",
+     "resposta": [
+      "a4"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "O peão passado afastado fica…",
+     "opcoes": [
+      "Longe dos outros peões",
+      "Bem no meio dos outros peões"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Qual lado costuma vencer: quem tem o peão passado afastado ou o outro?",
+     "opcoes": [
+      "Quem tem o peão passado afastado",
+      "O outro"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "O rei preto foi atrás do peão afastado. E agora?",
+     "opcoes": [
+      "O rei branco ataca os peões pretos do outro lado",
+      "O rei branco também vai para a coluna a"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-19",
+   "semana": 19,
+   "bimestre": 3,
+   "titulo": "Peões unidos",
+   "icone": "🤝",
+   "ilustra": "tres",
+   "objetivo": "Ver que dois peões unidos (lado a lado) se protegem e são muito difíceis de parar.",
+   "atividade": "Partidas de rei e dois peões unidos contra rei: quem tem os peões precisa promover sem ajuda do rei. Depois troca.",
+   "abertura": "Um peão sozinho é fraco. Dois peões juntos são uma equipe!",
+   "teoria": [
+    {
+     "fen": "8/5k2/8/4P3/5P2/8/8/K7 w - - 0 1",
+     "texto": "Dois peões em colunas vizinhas são **peões unidos**: um protege o outro.",
+     "pose": "apresentando",
+     "ilustra": "tres",
+     "destaques": [
+      {
+       "casas": [
+        "e5",
+        "f4"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "8/5k2/8/4P3/5P2/8/8/K7 w - - 0 1",
+     "texto": "O rei preto não pode capturar o peão de e5: o peão de f4 o protege.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "f4",
+       "para": "e5",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/5k2/8/4P3/5P2/8/8/K7 w - - 0 1",
+     "texto": "Sua vez: avance o peão branco de f4 e deixe os dois peões lado a lado!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "f4f5",
+      "acerto": "Equipe unida!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Peões unidos andam **juntos**: quando um avança, o outro vem logo atrás para protegê-lo.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: mantenha os peões **unidos** e eles chegam à promoção, mesmo sem o rei.",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Peões unidos",
+    "itens": [
+     {
+      "tipo": "multipla",
+      "pergunta": "Os peões brancos de d4 e e4 são…",
+      "opcoes": [
+       "Unidos: estão em colunas vizinhas",
+       "Dobrados"
+      ],
+      "correta": 0,
+      "fen": "7k/8/8/8/3PP3/8/8/7K w - - 0 1"
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "O rei preto pode capturar o peão branco de d5?",
+      "opcoes": [
+       "Não: o peão de c4 o protege",
+       "Sim"
+      ],
+      "correta": 0,
+      "fen": "8/8/3k4/3P4/2P5/8/8/7K w - - 0 1"
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Peões unidos são fortes porque…",
+      "opcoes": [
+       "Um protege o outro",
+       "Andam duas casas"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Qual par de peões brancos é unido?",
+      "opcoes": [
+       "b3 e c4",
+       "b3 e e4"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Dois peões unidos na 6ª fileira contra o rei sozinho:",
+      "opcoes": [
+       "Um deles promove",
+       "O rei captura os dois"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "multipla",
+     "pergunta": "O rei preto pode capturar o peão branco de g5?",
+     "opcoes": [
+      "Não: o peão de f4 o protege",
+      "Sim"
+     ],
+     "correta": 0,
+     "fen": "8/8/8/6Pk/5P2/8/8/K7 w - - 0 1"
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Quando um peão unido avança, o outro…",
+     "opcoes": [
+      "Vem logo atrás para protegê-lo",
+      "Fica parado para sempre"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Peões em a2 e h2 são unidos?",
+     "opcoes": [
+      "Não: estão longe um do outro",
+      "Sim"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "O que é melhor no final: dois peões unidos ou dois peões separados?",
+     "opcoes": [
+      "Unidos",
+      "Separados"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-20",
+   "semana": 20,
+   "bimestre": 3,
+   "titulo": "Ruptura: o peão que abre caminho",
+   "icone": "💥",
+   "ilustra": "raio",
+   "objetivo": "Conhecer a ruptura: sacrificar peões para abrir caminho e criar um peão passado.",
+   "atividade": "Treino da ruptura em duplas: três peões contra três peões, sem reis por perto. Quem achar a ruptura primeiro vence a rodada.",
+   "abertura": "Três peões contra três, frente a frente. Parece empate… mas não é!",
+   "teoria": [
+    {
+     "fen": "6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
+     "texto": "Três peões contra três, e os reis estão longe. Quem jogar primeiro pode fazer uma **ruptura**!",
+     "pose": "apresentando",
+     "ilustra": "raio"
+    },
+    {
+     "fen": "6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
+     "texto": "A ideia: sacrificar um peão para abrir caminho, e outro peão passa direto para a promoção.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "b6"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
+     "texto": "Sua vez: ache a ruptura!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "b5b6",
+      "acerto": "Ruptura!"
+     }
+    },
+    {
+     "fen": "6k1/pp6/Pp6/2P5/8/8/8/6K1 b - - 0 1",
+     "texto": "Se as pretas capturam, o peão do lado avança, e um dos peões brancos vai promover!",
+     "pose": "surpreso",
+     "destaques": [
+      {
+       "casas": [
+        "a6",
+        "c5"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: peões frente a frente? Procure a **ruptura**: entregar um peão para outro passar.",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Ruptura",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "1k6/5ppp/8/5PPP/8/8/8/1K6 w - - 0 1",
+      "pergunta": "Ache a ruptura das brancas",
+      "solucao": [
+       "g5g6"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Ruptura é…",
+      "opcoes": [
+       "Sacrificar peões para criar um peão passado",
+       "Trocar as damas"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Depois da ruptura, o que acontece?",
+      "opcoes": [
+       "Um peão branco passa e promove",
+       "Os reis se encontram no meio"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Para a ruptura funcionar, os reis precisam estar…",
+      "opcoes": [
+       "Longe dos peões",
+       "Colados nos peões"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Na ruptura com três peões, qual peão avança primeiro?",
+      "opcoes": [
+       "O do meio",
+       "O da ponta"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "multipla",
+     "pergunta": "Brancas jogam. A ruptura funciona aqui?",
+     "opcoes": [
+      "Sim: b6 cria um peão passado",
+      "Não"
+     ],
+     "correta": 0,
+     "fen": "8/ppp4k/8/PPP5/8/8/7K/8 w - - 0 1"
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "O peão que faz a ruptura…",
+     "opcoes": [
+      "É sacrificado para abrir caminho",
+      "Sempre promove"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Ruptura serve para…",
+     "opcoes": [
+      "Criar um peão passado",
+      "Proteger o rei"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Quem tem a vez numa posição de ruptura…",
+     "opcoes": [
+      "Pode ganhar fazendo a ruptura primeiro",
+      "Tem que esperar"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-21",
+   "semana": 21,
+   "bimestre": 3,
+   "titulo": "Corrida de peões: conte os lances",
+   "icone": "🏁",
+   "ilustra": "corrida",
+   "objetivo": "Contar quantos lances cada peão precisa para promover e descobrir quem chega primeiro.",
+   "atividade": "Corridas de peões em duplas: antes de jogar, cada um conta os lances que o seu peão precisa. Quem acertar a conta ganha um ponto.",
+   "abertura": "Dois peões correndo para virar dama. Quem chega primeiro? Vamos contar!",
+   "teoria": [
+    {
+     "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
+     "texto": "Os dois peões correm. O peão branco precisa de **4 lances** para chegar a b8.",
+     "pose": "apresentando",
+     "ilustra": "corrida",
+     "destaques": [
+      {
+       "casas": [
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
+     "texto": "O peão preto também precisa de **4 lances** para chegar a g1.",
+     "destaques": [
+      {
+       "casas": [
+        "g4",
+        "g3",
+        "g2",
+        "g1"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
+     "texto": "Empate na conta? Então ganha quem **joga primeiro**. Aqui as brancas jogam e promovem antes!",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Atenção: a dama nova pode dar **xeque** ou capturar o outro peão. Conte e depois confira!",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: conte os lances de cada peão. Mesmo número? Quem joga primeiro chega primeiro.",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Corrida",
+    "itens": [
+     {
+      "tipo": "multipla",
+      "pergunta": "Quantos lances o peão branco precisa para promover?",
+      "opcoes": [
+       "3",
+       "4",
+       "5"
+      ],
+      "correta": 0,
+      "fen": "k7/8/8/4P3/3p4/8/8/7K w - - 0 1"
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Brancas jogam. Quem promove primeiro?",
+      "opcoes": [
+       "As brancas",
+       "As pretas"
+      ],
+      "correta": 0,
+      "fen": "k7/8/8/2P5/5p2/8/8/7K w - - 0 1"
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Brancas jogam. Quem promove primeiro?",
+      "opcoes": [
+       "As pretas",
+       "As brancas"
+      ],
+      "correta": 0,
+      "fen": "k7/8/8/8/2P5/5p2/8/7K w - - 0 1"
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "O peão branco está em d2. Quantos lances até d8?",
+      "opcoes": [
+       "5: o primeiro lance pode andar duas casas",
+       "6"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Os dois peões precisam do mesmo número de lances. Quem chega primeiro?",
+      "opcoes": [
+       "Quem joga primeiro",
+       "Quem tem o peão mais perto do centro"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "multipla",
+     "pergunta": "Pretas jogam. Quem promove primeiro?",
+     "opcoes": [
+      "As pretas",
+      "As brancas"
+     ],
+     "correta": 0,
+     "fen": "k7/8/8/6p1/1P6/8/8/7K b - - 0 1"
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Quantos lances o peão preto precisa para promover?",
+     "opcoes": [
+      "4",
+      "3",
+      "5"
+     ],
+     "correta": 0,
+     "fen": "k7/8/8/4p3/8/2P5/8/7K w - - 0 1"
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Brancas jogam. Quem promove primeiro?",
+     "opcoes": [
+      "As brancas",
+      "As pretas"
+     ],
+     "correta": 0,
+     "fen": "k7/8/6P1/8/1p6/8/8/7K w - - 0 1"
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Depois de contar, o que mais você confere?",
+     "opcoes": [
+      "Se a dama nova dá xeque ou captura o outro peão",
+      "A cor das casas"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-22",
+   "semana": 22,
+   "bimestre": 3,
+   "titulo": "Trocar para o final de peões",
+   "icone": "🔄",
+   "ilustra": "balanca",
+   "objetivo": "Saber quando trocar as últimas peças: se o final de peões é ganho, a troca simplifica a vitória.",
+   "atividade": "Partidas que começam com torre e peões de cada lado. Antes de trocar as torres, o aluno precisa dizer se o final de peões é ganho.",
+   "abertura": "Trocar ou não trocar? Se o final de peões é ganho, troque!",
+   "teoria": [
+    {
+     "fen": "3rk3/8/4K3/4P3/8/8/8/3R4 w - - 0 1",
+     "texto": "As brancas têm um peão a mais. Se as torres saírem, fica um final de **rei e peão contra rei**.",
+     "pose": "apresentando",
+     "ilustra": "balanca"
+    },
+    {
+     "fen": "3rk3/8/4K3/4P3/8/8/8/3R4 w - - 0 1",
+     "texto": "E esse final é ganho: o rei branco está na **6ª fileira**, na frente do peão!",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "e6"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "3rk3/8/4K3/4P3/8/8/8/3R4 w - - 0 1",
+     "texto": "Sua vez: troque as torres! Capture a torre preta.",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "d1d8",
+      "acerto": "Troca boa: agora o peão promove!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Mas cuidado: se o final de peões for **empate**, não troque! Pense antes.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: antes de trocar a última peça, pergunte: **o final de peões é ganho?**",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Trocar ou não?",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "1rk5/8/2K5/2P5/8/8/8/1R6 w - - 0 1",
+      "pergunta": "Capture a torre preta: o final de peões é ganho",
+      "solucao": [
+       "b1b8",
+       "c8b8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "5kr1/8/5K2/5P2/8/8/8/6R1 w - - 0 1",
+      "pergunta": "Capture a torre preta: o final de peões é ganho",
+      "solucao": [
+       "g1g8",
+       "f8g8"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Com um peão a mais, trocar as torres é bom quando…",
+      "opcoes": [
+       "O final de peões é ganho",
+       "Sempre"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/3kr3/8/3K4/3P4/8/8/4R3 w - - 0 1",
+      "pergunta": "Capture a torre preta: o final de peões é ganho",
+      "solucao": [
+       "e1e7",
+       "d7e7"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Se as torres saírem, o peão branco de a5 fica sozinho contra o rei preto. Vale trocar?",
+      "opcoes": [
+       "Não: o rei preto chega ao canto e empata",
+       "Sim, sempre"
+      ],
+      "correta": 0,
+      "fen": "3r4/1k6/8/PK6/8/8/8/3R4 w - - 0 1"
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "2rk4/8/3K4/3P4/8/8/8/2R5 w - - 0 1",
+     "pergunta": "Capture a torre preta: o final de peões é ganho",
+     "solucao": [
+      "c1c8",
+      "d8c8"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Antes de trocar a última peça, você pergunta…",
+     "opcoes": [
+      "O final de peões é ganho?",
+      "Quantos lances já foram jogados?"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Final de peões ganho: trocar as peças torna a vitória…",
+     "opcoes": [
+      "Mais fácil",
+      "Mais difícil"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Quem tem material a mais geralmente quer…",
+     "opcoes": [
+      "Trocar peças",
+      "Evitar trocas"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-23",
+   "semana": 23,
+   "bimestre": 3,
+   "titulo": "Caça aos finais 2",
+   "icone": "🎯",
+   "ilustra": "alvo",
+   "objetivo": "Usar tudo do bimestre: rei ativo, peões unidos, ruptura, corrida e trocas.",
+   "atividade": "Gincana de finais em equipes, no tabuleiro grande. Depois, partidas começando de finais de peões sorteados.",
+   "abertura": "Nova caça aos finais, agora com o rei ativo e as rupturas!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Nova **caça aos finais**! Valem rei ativo, peões unidos, ruptura, corrida e trocas.",
+     "pose": "apresentando",
+     "ilustra": "alvo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "O método: **rei para o centro**, conte os lances, procure rupturas e pense antes de trocar.",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "8/8/8/3Kp3/6P1/8/8/7k w - - 0 1",
+     "texto": "Sua vez: capture o peão preto com o rei branco!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "d5e5",
+      "acerto": "Rei ativo!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: no final, cada lance de rei conta. Pense antes de mexer!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Caça",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/ppp4k/8/PPP5/8/8/7K/8 w - - 0 1",
+      "pergunta": "Ache a ruptura das brancas",
+      "solucao": [
+       "b5b6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/k7/8/1PK5/8/8/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que vence",
+      "solucao": [
+       "c5c6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/2k5/8/1K6/4P3/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que vence",
+      "solucao": [
+       "b4c4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/2pk4/8/2K5/8/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que empata",
+      "solucao": [
+       "c4d4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/2pk4/8/2K5/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que empata",
+      "solucao": [
+       "c3d3"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/5p2/2k5/8/8/1K6 w - - 0 1",
+     "pergunta": "Ache o único lance que empata",
+     "solucao": [
+      "b1c2"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/2Pk4/1K6/8/8/8/8 w - - 0 1",
+     "pergunta": "Ache o único lance que vence",
+     "solucao": [
+      "b5b6"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/3Kp3/8/8/8/8/6P1/3k4 w - - 0 1",
+     "pergunta": "Capture o peão preto com o rei branco",
+     "solucao": [
+      "d7e7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/4k3/8/5K2/3P4/8/8/8 w - - 0 1",
+     "pergunta": "Ache o único lance que vence",
+     "solucao": [
+      "f5e5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-24",
+   "semana": 24,
+   "bimestre": 3,
+   "titulo": "Revisão e torneio do 3º bimestre",
+   "icone": "🏆",
+   "ilustra": "trofeu",
+   "objetivo": "Revisar rei ativo, peão passado afastado, peões unidos, ruptura, corrida e trocas, e jogar o torneio do bimestre.",
+   "atividade": "Torneio do bimestre em 4 rodadas (sistema suíço). No fim, cada aluno mostra um final da sua partida e diz qual ideia usou.",
+   "abertura": "Revisão rápida e depois: torneio!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Neste bimestre: **rei ativo**, **peão passado afastado**, **peões unidos**, **ruptura**, **corrida** e **trocas**.",
+     "pose": "apresentando",
+     "ilustra": "trofeu"
+    },
+    {
+     "fen": "8/k4ppp/8/5PPP/8/8/K7/8 w - - 0 1",
+     "texto": "Lembra da ruptura? Qual peão branco começa? Sua vez!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "g5g6",
+      "acerto": "Ruptura!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: no final, o rei luta e os peões viram damas. Bom torneio!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Revisão",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "4k3/8/5P2/4K3/8/8/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que vence",
+      "solucao": [
+       "e5e6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "5K2/6p1/2P5/8/8/8/8/2k5 w - - 0 1",
+      "pergunta": "Capture o peão preto com o rei branco",
+      "solucao": [
+       "f8g7"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Brancas jogam. Quem promove primeiro?",
+      "opcoes": [
+       "As brancas",
+       "As pretas"
+      ],
+      "correta": 0,
+      "fen": "K7/8/8/4p3/3P4/8/8/7k w - - 0 1"
+     },
+     {
+      "tipo": "autoral",
+      "fen": "4rk2/8/5K2/5P2/8/8/8/4R3 w - - 0 1",
+      "pergunta": "Capture a torre preta: o final de peões é ganho",
+      "solucao": [
+       "e1e8",
+       "f8e8"
+      ]
+     },
+     {
+      "tipo": "casa",
+      "fen": "8/8/4kpp1/8/8/1P2KPP1/8/8 w - - 0 1",
+      "pergunta": "Toque no peão passado afastado das brancas",
+      "resposta": [
+       "b3"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/8/1K2P3/1p5k/8/8/8/8 w - - 0 1",
+     "pergunta": "Capture o peão preto com o rei branco",
+     "solucao": [
+      "b6b5"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/8/2k5/8/1p1K4/8 w - - 0 1",
+     "pergunta": "Ache o único lance que empata",
+     "solucao": [
+      "d2c2"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Ruptura é…",
+     "opcoes": [
+      "Entregar peões para criar um peão passado",
+      "Trocar as torres"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/kP6/2K5/8/8/8/8 w - - 0 1",
+     "pergunta": "Ache o único lance que vence",
+     "solucao": [
+      "c5c6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-25",
+   "semana": 25,
+   "bimestre": 4,
+   "titulo": "Dama contra peão",
+   "icone": "👸",
+   "ilustra": "coroa",
+   "objetivo": "Parar um peão perto da promoção com a dama: ocupar ou vigiar a casa da promoção e trazer o rei.",
+   "atividade": "Treino em duplas: dama contra peão na 2ª fileira (do lado dele). Quem tem a dama tenta capturar o peão; o outro tenta promover.",
+   "abertura": "O peão está quase virando dama. A sua dama consegue parar?",
+   "teoria": [
+    {
+     "fen": "7K/8/8/8/6Q1/2k5/3p4/8 w - - 0 1",
+     "texto": "O peão preto quer virar dama em d1. A dama branca precisa **vigiar** essa casa.",
+     "pose": "apresentando",
+     "ilustra": "coroa",
+     "destaques": [
+      {
+       "casas": [
+        "d1"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "7K/8/8/8/6Q1/2k5/3p4/8 w - - 0 1",
+     "texto": "Sua vez: leve a dama branca para d1 e bloqueie o peão!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "g4d1",
+      "acerto": "Bloqueado!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Com o peão bloqueado, o **rei branco** vem chegando, e juntos eles capturam o peão.",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Se não dá para bloquear, a dama dá **xeques** até o rei preto ficar na frente do próprio peão. Aí sobra tempo para o rei branco chegar.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: dama contra peão: **vigie a casa da promoção** e traga o rei!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Dama contra peão",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "K7/8/8/8/1Q6/5k2/4p3/8 w - - 0 1",
+      "pergunta": "Pare o peão preto: leve a dama branca para e1",
+      "solucao": [
+       "b4e1"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/7K/6Q1/8/8/2k5/1p6/8 w - - 0 1",
+      "pergunta": "Pare o peão preto: leve a dama branca para b1",
+      "solucao": [
+       "g6b1"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Para parar o peão preto em d2, a dama branca vigia…",
+      "opcoes": [
+       "A casa d1",
+       "A casa d8"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/K7/8/8/2Q5/4k3/5p2/8 w - - 0 1",
+      "pergunta": "Pare o peão preto: leve a dama branca para f1",
+      "solucao": [
+       "c4f1"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Depois de bloquear o peão, quem vem ajudar a capturá-lo?",
+      "opcoes": [
+       "O rei branco",
+       "Ninguém"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "7K/8/8/6Q1/8/1k6/2p5/8 w - - 0 1",
+     "pergunta": "Pare o peão preto: leve a dama branca para c1",
+     "solucao": [
+      "g5c1"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/K7/8/3Q4/6k1/6p1/8 w - - 0 1",
+     "pergunta": "Pare o peão preto: leve a dama branca para g1",
+     "solucao": [
+      "d4g1"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "A dama dá xeques para quê?",
+     "opcoes": [
+      "Para obrigar o rei preto a ficar na frente do peão",
+      "Só para fazer barulho"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Dama contra peão quase sempre…",
+     "opcoes": [
+      "Vence a dama",
+      "Vence o peão"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-26",
+   "semana": 26,
+   "bimestre": 4,
+   "titulo": "Torre contra peão",
+   "icone": "🏰",
+   "ilustra": "castelo",
+   "objetivo": "Parar um peão com a torre: ficar atrás dele ou na frente, e cortar o rei adversário.",
+   "atividade": "Treino em duplas: torre contra peão com os reis em lugares diferentes. Quem tem a torre tenta capturar o peão.",
+   "abertura": "A torre é forte contra o peão, mas o rei dele ajuda. Vamos ver como parar!",
+   "teoria": [
+    {
+     "fen": "5R2/7K/8/2k5/2p5/8/8/8 w - - 0 1",
+     "texto": "A torre branca é mais forte **atrás** do peão: ela vigia todas as casas por onde ele passa.",
+     "pose": "apresentando",
+     "ilustra": "castelo",
+     "destaques": [
+      {
+       "casas": [
+        "c3",
+        "c2",
+        "c1"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "5R2/7K/8/2k5/2p5/8/8/8 w - - 0 1",
+     "texto": "Sua vez: leve a torre branca para c8, atrás do peão preto!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "f8c8",
+      "acerto": "Atrás do peão!"
+     }
+    },
+    {
+     "fen": "7K/8/8/8/3k4/3p4/8/R7 w - - 0 1",
+     "texto": "Outra ideia: ficar **na frente** do peão, na casa da promoção.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "d1"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Se o rei branco estiver longe, a torre também pode **cortar** o rei preto numa coluna ou fileira.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: torre contra peão: **atrás do peão** ou na casa da promoção, e corte o rei!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Torre contra peão",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "1R6/8/8/8/5k2/4p3/8/K7 w - - 0 1",
+      "pergunta": "Leve a torre branca para trás do peão preto, em e8",
+      "solucao": [
+       "b8e8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7K/8/8/8/1k6/2p5/8/6R1 w - - 0 1",
+      "pergunta": "Leve a torre branca para a casa da promoção, c1",
+      "solucao": [
+       "g1c1"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "A torre contra o peão é mais forte…",
+      "opcoes": [
+       "Atrás do peão",
+       "Do lado do peão"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "K7/8/8/8/6k1/5p2/1R6/8 w - - 0 1",
+      "pergunta": "Leve a torre branca para f2 e bloqueie o peão preto",
+      "solucao": [
+       "b2f2"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Cortar o rei com a torre quer dizer…",
+      "opcoes": [
+       "Não deixar o rei passar de uma coluna ou fileira",
+       "Dar xeque toda hora"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "7R/8/8/4k3/3p4/8/K7/8 w - - 0 1",
+     "pergunta": "Leve a torre branca para trás do peão preto, em d8",
+     "solucao": [
+      "h8d8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/2k5/1p6/8/7K/6R1 w - - 0 1",
+     "pergunta": "Leve a torre branca para a casa da promoção, b1",
+     "solucao": [
+      "g1b1"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Quem ajuda a torre a capturar o peão?",
+     "opcoes": [
+      "O rei branco",
+      "O peão preto"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Torre contra peão sem os reis por perto:",
+     "opcoes": [
+      "A torre para o peão",
+      "O peão sempre promove"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-27",
+   "semana": 27,
+   "bimestre": 4,
+   "titulo": "Afogamento: a armadilha do final",
+   "icone": "🪤",
+   "ilustra": "perigo",
+   "objetivo": "Usar o afogamento para salvar uma posição perdida e, do outro lado, não cair nessa armadilha.",
+   "atividade": "Partidas com dama contra torre (ou dama contra peões). Quem está perdendo procura um afogamento; quem está ganhando confere a cada lance se o rei do outro ainda tem lance.",
+   "abertura": "Perdendo? Ainda dá para empatar com uma armadilha: o afogamento!",
+   "teoria": [
+    {
+     "fen": "8/8/8/8/8/3q4/7R/k1K5 w - - 0 1",
+     "texto": "As brancas estão perdendo. O rei branco quase não tem casas: só falta sumir a torre…",
+     "pose": "apresentando",
+     "ilustra": "perigo",
+     "destaques": [
+      {
+       "casas": [
+        "b1",
+        "b2",
+        "c2",
+        "d1",
+        "d2"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/8/8/8/8/3q4/7R/k1K5 w - - 0 1",
+     "texto": "A torre branca se **sacrifica** com xeque em a2. O rei preto é obrigado a capturar…",
+     "pose": "surpreso",
+     "animacao": [
+      "h2a2",
+      "a1a2"
+     ]
+    },
+    {
+     "fen": "8/8/8/8/8/3q4/k7/2K5 w - - 0 1",
+     "texto": "…e o rei branco não tem lance nenhum, sem estar em xeque. **Afogamento: empate!**",
+     "pose": "atencao"
+    },
+    {
+     "fen": "k7/8/K7/2q5/8/1R6/8/8 w - - 0 1",
+     "texto": "Sua vez: salve o empate com um afogamento!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "b3b8",
+      "acerto": "Afogado: empate!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: perdendo, procure o afogamento. Ganhando, confira sempre: **o rei dele ainda tem lance?**",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Afogamento",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/8/2q5/K7/1R6/k7 w - - 0 1",
+      "pergunta": "Salve o empate: deixe o rei branco afogado",
+      "solucao": [
+       "b2b1",
+       "a1b1"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7K/8/6q1/6Pk/8/8/5Q2/8 w - - 0 1",
+      "pergunta": "Salve o empate: deixe o rei branco afogado",
+      "solucao": [
+       "f2h4",
+       "h5h4"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Qual lance da dama branca afoga o rei preto?",
+      "opcoes": [
+       "Dama para c7",
+       "Dama para c8"
+      ],
+      "correta": 0,
+      "fen": "k7/7Q/1K6/8/8/8/8/8 w - - 0 1"
+     },
+     {
+      "tipo": "autoral",
+      "fen": "7k/8/6RK/5q2/5P2/p7/8/8 w - - 0 1",
+      "pergunta": "Salve o empate: deixe o rei branco afogado",
+      "solucao": [
+       "g6g8",
+       "h8g8"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Quem está ganhando precisa conferir…",
+      "opcoes": [
+       "Se o rei adversário ainda tem lance",
+       "Se a dama está bonita"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "multipla",
+     "pergunta": "Afogamento é…",
+     "opcoes": [
+      "Empate: o rei não está em xeque e não há lance",
+      "Vitória de quem afogou"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Brancas jogam. Qual lance afoga o rei preto (e empata)?",
+     "opcoes": [
+      "Torre para g7",
+      "Torre para h7"
+     ],
+     "correta": 0,
+     "explicacao": "Com a torre em g7 o rei preto não tem lance e não está em xeque.",
+     "fen": "7k/R7/5K2/8/8/8/8/8 w - - 0 1"
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Por que a torre branca se sacrifica com xeque?",
+     "opcoes": [
+      "Para obrigar a captura e ficar sem lances",
+      "Para ganhar a dama"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Ganhando com dama contra rei, o perigo é…",
+     "opcoes": [
+      "Afogar o rei adversário",
+      "Dar mate rápido demais"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-28",
+   "semana": 28,
+   "bimestre": 4,
+   "titulo": "Torre atrás do peão passado",
+   "icone": "🚂",
+   "ilustra": "trem",
+   "objetivo": "Colocar a torre atrás do peão passado: ela empurra o peão e fica cada vez mais forte.",
+   "atividade": "Partidas com torre e peões de cada lado, com um peão passado. Regra da aula: a torre fica atrás do peão passado (o seu ou o do adversário).",
+   "abertura": "A torre e o peão passado: lugar de torre é atrás dele!",
+   "teoria": [
+    {
+     "fen": "r7/6k1/8/P7/8/8/6K1/7R w - - 0 1",
+     "texto": "O peão branco de a5 é passado. Onde a torre branca fica melhor? **Atrás dele!**",
+     "pose": "apresentando",
+     "ilustra": "trem",
+     "destaques": [
+      {
+       "casas": [
+        "a1"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "r7/6k1/8/P7/8/8/6K1/7R w - - 0 1",
+     "texto": "Sua vez: leve a torre branca para a1, atrás do peão!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "h1a1",
+      "acerto": "A torre empurra o peão!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Atrás do peão, a torre ganha **mais casas** a cada passo dele. Na frente, ela perde casas.",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "E contra o peão passado do adversário? Também atrás dele: a torre o persegue.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: peão passado, seu ou dele? **Torre atrás!**",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Torre atrás",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "1r4k1/8/8/1P6/8/8/6K1/7R w - - 0 1",
+      "pergunta": "Leve a torre branca para b1, atrás do peão branco",
+      "solucao": [
+       "h1b1"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Onde a torre fica melhor, junto ao peão passado?",
+      "opcoes": [
+       "Atrás dele",
+       "Na frente dele"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2R5/6k1/8/8/3p4/7K/3r4/8 w - - 0 1",
+      "pergunta": "Leve a torre branca para d8, atrás do peão preto",
+      "solucao": [
+       "c8d8"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Por que a torre atrás do peão fica mais forte?",
+      "opcoes": [
+       "Ganha mais casas a cada passo do peão",
+       "Porque ela vale mais"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/2r3k1/8/8/2P5/8/8/4R1K1 w - - 0 1",
+      "pergunta": "Leve a torre branca para c1, atrás do peão branco",
+      "solucao": [
+       "e1c1"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/r5k1/8/8/P7/8/8/5R1K w - - 0 1",
+     "pergunta": "Leve a torre branca para a1, atrás do peão branco",
+     "solucao": [
+      "f1a1"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "7k/5R2/8/8/4p3/7K/4r3/8 w - - 0 1",
+     "pergunta": "Leve a torre branca para e7, atrás do peão preto",
+     "solucao": [
+      "f7e7"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Contra o peão passado do adversário, a torre fica…",
+     "opcoes": [
+      "Atrás dele também",
+      "Longe dele"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Torre na frente do próprio peão passado…",
+     "opcoes": [
+      "Atrapalha o peão",
+      "Ajuda o peão"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-29",
+   "semana": 29,
+   "bimestre": 4,
+   "titulo": "Finais de torre: corte o rei",
+   "icone": "✂️",
+   "ilustra": "muro",
+   "objetivo": "Usar a torre para cortar o rei adversário longe do peão passado.",
+   "atividade": "Partidas de torre e peão contra torre. Quem tem o peão tenta cortar o rei adversário antes de avançar.",
+   "abertura": "Uma muralha invisível: a torre corta o rei dele!",
+   "teoria": [
+    {
+     "fen": "8/8/6k1/8/3P4/3K4/8/R7 w - - 0 1",
+     "texto": "O rei preto quer chegar perto do peão branco. A torre branca pode **cortá-lo**.",
+     "pose": "apresentando",
+     "ilustra": "muro"
+    },
+    {
+     "fen": "8/8/6k1/8/3P4/3K4/8/R7 w - - 0 1",
+     "texto": "Sua vez: leve a torre branca para f1. O rei preto não poderá passar da coluna f!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "a1f1",
+      "acerto": "Rei cortado!"
+     }
+    },
+    {
+     "fen": "8/8/6k1/8/3P4/3K4/8/5R2 b - - 0 1",
+     "texto": "Agora o rei branco e o peão avançam juntos, e o rei preto fica do outro lado.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Quanto **mais longe** o rei dele ficar cortado, mais fácil é vencer.",
+     "pose": "atencao"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: antes de avançar o peão, **corte o rei** adversário com a torre.",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Corte o rei",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/7k/4P3/4K3/8/1R6 w - - 0 1",
+      "pergunta": "Corte o rei preto: leve a torre branca para g1",
+      "solucao": [
+       "b1g1"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/6k1/8/8/2P5/2K5/R7/8 w - - 0 1",
+      "pergunta": "Corte o rei preto: leve a torre branca para e2",
+      "solucao": [
+       "a2e2"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Cortar o rei serve para…",
+      "opcoes": [
+       "Manter o rei dele longe do peão",
+       "Dar mate na hora"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/1k6/8/5P2/5K2/8/7R w - - 0 1",
+      "pergunta": "Corte o rei preto: leve a torre branca para d1",
+      "solucao": [
+       "h1d1"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "A torre corta o rei numa…",
+      "opcoes": [
+       "Coluna ou fileira",
+       "Diagonal"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/8/7k/8/8/3P4/3K4/1R6 w - - 0 1",
+     "pergunta": "Corte o rei preto: leve a torre branca para f1",
+     "solucao": [
+      "b1f1"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/k7/8/4P3/4K3/7R w - - 0 1",
+     "pergunta": "Corte o rei preto: leve a torre branca para c1",
+     "solucao": [
+      "h1c1"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Rei cortado longe do peão: vencer fica…",
+     "opcoes": [
+      "Mais fácil",
+      "Mais difícil"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Antes de avançar o peão, o melhor é…",
+     "opcoes": [
+      "Cortar o rei adversário",
+      "Trocar as torres sempre"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-30",
+   "semana": 30,
+   "bimestre": 4,
+   "titulo": "Pense no final: o plano",
+   "icone": "🧠",
+   "ilustra": "mapa",
+   "objetivo": "Montar um plano para o final: ativar o rei, criar um peão passado, trocar as peças certas e não afogar.",
+   "atividade": "Partidas a partir de finais sorteados. Antes do primeiro lance, cada aluno escreve o seu plano em uma frase.",
+   "abertura": "No final, quem tem um plano ganha. Vamos montar o nosso!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Todo final tem um **plano**. Quatro perguntas ajudam a achar o seu.",
+     "pose": "apresentando",
+     "ilustra": "mapa"
+    },
+    {
+     "fen": "inicial",
+     "texto": "1) Meu rei está **ativo**? 2) Tenho ou posso criar um **peão passado**?",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "3) Vale **trocar** peças? 4) Cuidado com o **afogamento**!",
+     "pose": "atencao"
+    },
+    {
+     "fen": "8/8/8/P3k3/8/8/4K3/8 w - - 0 1",
+     "texto": "Sua vez: o rei preto está longe do peão. Ache o lance que vence!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "a5a6",
+      "acerto": "Plano certo: o peão corre!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: rei ativo, peão passado, trocas certas e nada de afogar!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Plano",
+    "itens": [
+     {
+      "tipo": "multipla",
+      "pergunta": "Qual é a primeira pergunta do plano no final?",
+      "opcoes": [
+       "Meu rei está ativo?",
+       "Quantas peças eu já capturei?"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/4k3/P7/8/8/1K6/8 w - - 0 1",
+      "pergunta": "Ache o único lance que vence",
+      "solucao": [
+       "a5a6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "4k3/8/8/K7/4p3/8/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que empata",
+      "solucao": [
+       "a5b4"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Com um peão a mais e só as torres, o plano é…",
+      "opcoes": [
+       "Trocar as torres se o final de peões for ganho",
+       "Nunca trocar nada"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Com dama contra rei, o maior cuidado é…",
+      "opcoes": [
+       "Não afogar",
+       "Não dar xeque"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/7P/3k4/8/8/K7 w - - 0 1",
+     "pergunta": "Ache o único lance que vence",
+     "solucao": [
+      "h5h6"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Um peão passado afastado serve como…",
+     "opcoes": [
+      "Isca para puxar o rei adversário",
+      "Escudo do rei"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "No final, o rei deve…",
+     "opcoes": [
+      "Ir para o centro e lutar",
+      "Ficar no canto"
+     ],
+     "correta": 0
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Qual destas NÃO é uma pergunta do plano?",
+     "opcoes": [
+      "Qual é a cor do meu tabuleiro?",
+      "Posso criar um peão passado?"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-31",
+   "semana": 31,
+   "bimestre": 4,
+   "titulo": "Revisão do ano: festival de finais",
+   "icone": "🎉",
+   "ilustra": "festa",
+   "objetivo": "Revisar os finais do ano: mates básicos, quadrado, oposição, casas-chave, peão de torre, ruptura e afogamento.",
+   "atividade": "Festival de finais: estações pela sala, cada uma com uma posição. Os alunos passam em duplas e anotam o lance.",
+   "abertura": "Festival de finais: tudo o que a gente aprendeu no ano!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Neste ano: **mates básicos**, **quadrado**, **oposição**, **casas-chave**, **peão de torre**, **ruptura** e **afogamento**.",
+     "pose": "apresentando",
+     "ilustra": "festa"
+    },
+    {
+     "fen": "8/8/8/1kP5/4K3/8/8/8 w - - 0 1",
+     "texto": "Lembra? O rei branco vai na frente do peão branco. Sua vez: ache o lance que vence!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "e4d5",
+      "acerto": "Oposição!"
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: no final, o rei luta, o peão vira dama e o afogamento é a última esperança!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Festival",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/4Q3/8/8/8/1K6/8/k7 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "e7e1"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/1p4K1/8/8/5k2/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que empata",
+      "solucao": [
+       "g6f5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "1k6/1P6/3K4/8/8/8/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que vence",
+      "solucao": [
+       "d6c6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "3k4/8/8/7P/2K5/8/8/8 w - - 0 1",
+      "pergunta": "Ache o único lance que vence",
+      "solucao": [
+       "h5h6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/8/2q5/K7/1R6/k7 w - - 0 1",
+      "pergunta": "Salve o empate: deixe o rei branco afogado",
+      "solucao": [
+       "b2b1",
+       "a1b1"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "4k3/8/4K3/8/8/8/8/R7 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "a1a8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/8/8/2K3k1/p7/8 w - - 0 1",
+     "pergunta": "Ache o único lance que empata",
+     "solucao": [
+      "c3b2"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "2k5/8/8/8/3K4/7P/8/8 w - - 0 1",
+     "pergunta": "Ache o único lance que vence",
+     "solucao": [
+      "d4e5"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Peão de torre com o rei adversário no canto:",
+     "opcoes": [
+      "Empate",
+      "Vitória de quem tem o peão"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "4-32",
+   "semana": 32,
+   "bimestre": 4,
+   "titulo": "Torneio de encerramento",
+   "icone": "🏆",
+   "ilustra": "trofeu",
+   "objetivo": "Encerrar o ano com um torneio e uma última olhada nos finais.",
+   "atividade": "Torneio de encerramento em 5 rodadas (sistema suíço) e entrega dos certificados do ano.",
+   "abertura": "Último dia do ano: torneio e festa!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Último dia: **torneio de encerramento**! Lembre: no final, o rei luta.",
+     "pose": "apresentando",
+     "ilustra": "trofeu"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Antes de cada lance no final, conte: oposição, quadrado, casas-chave. E não afogue!",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Parabéns pelo ano! Agora vocês sabem ganhar os finais. Bom torneio!",
+     "pose": "comemorando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Aquecimento",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/R7/8/7K/8/7k w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "a5a1"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/8/8/P5k1/8/3K4 w - - 0 1",
+      "pergunta": "Ache o único lance que vence",
+      "solucao": [
+       "a3a4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/5p2/8/8/8/3k4/6K1 w - - 0 1",
+      "pergunta": "Ache o único lance que empata",
+      "solucao": [
+       "g1f2"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "3K4/4p3/8/8/8/8/4P3/2k5 w - - 0 1",
+     "pergunta": "Capture o peão preto com o rei branco",
+     "solucao": [
+      "d8e7"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "3k4/8/2KP4/8/8/8/8/8 w - - 0 1",
+     "pergunta": "Ache o único lance que vence",
      "solucao": [
       "d6d7"
      ]
