@@ -16,8 +16,25 @@ mas a aba **Aulas › Plano de aulas** avisa que não encontrou as aulas.
 - Toda aula passa pelo verificador do site: `node ferramentas/valida-aprender.js`.
 - `aulas/player.js` e `aulas/aulas.css`: a aula em tela cheia (projetor, tablet ou celular).
   Teclas: → avança, ← volta, F tela cheia, Esc fecha.
-- `aulas/motor/` são cópias de `js/xadrez.js` e `js/tabuleiro.js`; `aulas/pecas/` e `aulas/avatar/`
-  são cópias das imagens do site. Se o original mudar, copie de novo.
+- `aulas/motor/xadrez.js` é cópia de `js/xadrez.js`; `aulas/motor/tabuleiro.js` partiu de `js/tabuleiro.js` e
+  ganhou as marcações do professor e o editor de posição (não copie o do site por cima). `aulas/pecas/` e
+  `aulas/avatar/` são cópias das imagens do site.
+
+## Marcar o tabuleiro e analisar
+
+Em qualquer tabuleiro das aulas:
+
+- **Botão direito** numa casa pinta a casa; **botão direito arrastando** faz uma seta (o salto do cavalo sai em L).
+  Fazer a mesma marca de novo apaga; um clique esquerdo limpa tudo.
+- A cor vem da tecla segurada: sem tecla **laranja**, **Shift** verde, **Ctrl** vermelho, **Alt** azul,
+  **Shift + Alt** roxo. O botão **?** embaixo do tabuleiro mostra a legenda.
+- No tablet ou na lousa digital, toque numa das bolinhas coloridas (a caneta): o dedo passa a desenhar.
+  Toque de novo na bolinha para voltar a mexer as peças; 🧽 apaga as marcações.
+- **🔍 Analisar** sai do roteiro e deixa mexer brancas e pretas a partir da posição da tela: os lances ficam
+  numa lista (← → navegam), e jogar outro lance a partir de um lance anterior mostra uma variante.
+  **✎ Editar posição** monta qualquer posição (peças, apagar, arrastar, de quem é a vez). **↩ Voltar à aula**
+  devolve o passo ou o exercício como estava.
+- Em **Aulas › ♟️ Tabuleiro livre**, o mesmo tabuleiro abre fora de uma aula, começando da posição inicial.
 
 ## Turmas e progresso
 

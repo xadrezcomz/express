@@ -64,7 +64,7 @@
       b.addEventListener('click', function () { vai(n[0]); });
       botoesEtapa[n[0]] = b; etapas.appendChild(b);
     });
-    topo.appendChild(etapas);
+    if (op.etapa !== 'livre') topo.appendChild(etapas);
     var bTela = el('button', 'ap-x', '⛶'); bTela.type = 'button'; bTela.title = 'Tela cheia (F)';
     bTela.addEventListener('click', telaCheia);
     var bFecha = el('button', 'ap-x', '✕'); bFecha.type = 'button'; bFecha.title = 'Fechar (Esc)';
@@ -133,7 +133,170 @@
       var tab = el('div', 'ap-tab'), moldura = el('div'), lado = el('div', 'ap-lado');
       tab.appendChild(moldura); corpo.appendChild(tab); corpo.appendChild(lado);
       var T = new window.Tabuleiro(moldura, { pecas: base + (op.pecas && op.pecas !== 'express' ? 'pecas-' + op.pecas + '/' : 'pecas/') });
-      return { T: T, tab: tab, moldura: moldura, lado: lado };
+      var P = { T: T, tab: tab, moldura: moldura, lado: lado, aoAnalisar: null };
+      tab.appendChild(ferramentas(P));
+      return P;
+    }
+
+    // ------------------------------------------------------------ barra do tabuleiro: caneta e análise
+    // As marcações funcionam sempre com o botão direito (cor pela tecla segurada). A caneta serve
+    // para o toque (tablet, lousa digital): com uma cor escolhida, o dedo desenha em vez de mexer.
+    var COR_MARCA = window.Tabuleiro.CORES_MARCA;
+    function ferramentas(P) {
+      var T = P.T, barra = el('div', 'ap-ferr'), cores = el('div', 'ap-canetas'), legenda = el('div', 'ap-legenda');
+      legenda.hidden = true;
+      legenda.innerHTML = '<b>Marcar o tabuleiro</b>' +
+        '<p>Botão direito numa casa: pinta a casa. Botão direito arrastando: faz uma seta. Fazer de novo apaga. Clique esquerdo limpa tudo.</p>' +
+        '<ul>' + Object.keys(COR_MARCA).map(function (c) { return '<li><i style="--rgb:' + COR_MARCA[c].rgb + '"></i>' + COR_MARCA[c].tecla + '</li>'; }).join('') + '</ul>' +
+        '<p>No tablet: escolha uma cor da caneta e toque ou arraste com o dedo.</p>';
+      Object.keys(COR_MARCA).forEach(function (c) {
+        var b = el('button', 'ap-cor'); b.type = 'button'; b.dataset.cor = c;
+        b.style.setProperty('--rgb', COR_MARCA[c].rgb);
+        b.title = 'Caneta ' + c + ' (no mouse: botão direito + ' + COR_MARCA[c].tecla + ')';
+        b.setAttribute('aria-label', b.title);
+        b.addEventListener('click', function () {
+          T.caneta(T.caneta() === c ? null : c);
+          Array.prototype.forEach.call(cores.children, function (o) { o.classList.toggle('on', o.dataset.cor === T.caneta()); });
+        });
+        cores.appendChild(b);
+      });
+      var bLimpa = el('button', 'ap-ferr-bt', '🧽'); bLimpa.type = 'button'; bLimpa.title = 'Apagar as marcações';
+      bLimpa.addEventListener('click', function () { T.limpaMarcas(); });
+      var bAjuda = el('button', 'ap-ferr-bt', '?'); bAjuda.type = 'button'; bAjuda.title = 'Como marcar o tabuleiro';
+      bAjuda.addEventListener('click', function () { legenda.hidden = !legenda.hidden; });
+      var bAnalisa = el('button', 'ap-ferr-bt ap-analisa', '🔍 Analisar'); bAnalisa.type = 'button';
+      bAnalisa.title = 'Mexer as peças, jogar variantes e editar a posição';
+      bAnalisa.addEventListener('click', function () {
+        if (P.analisando) return;
+        var volta = P.aoAnalisar ? P.aoAnalisar() : null;
+        analise(P, T.fen(), volta);
+      });
+      [cores, bLimpa, bAjuda, bAnalisa].forEach(function (e) { barra.appendChild(e); });
+      barra.appendChild(legenda);
+      return barra;
+    }
+
+    // ------------------------------------------------------------ análise livre
+    // Joga brancas e pretas a partir da posição da tela, guarda os lances (dá para voltar e seguir
+    // outra variante) e monta posições novas. "Voltar à aula" devolve o passo como estava.
+    var PALETA = ['K', 'Q', 'R', 'B', 'N', 'P', 'k', 'q', 'r', 'b', 'n', 'p'];
+    function analise(P, inicio, volta) {
+      var T = P.T, salvo = Array.prototype.slice.call(P.lado.childNodes), teclaSalva = teclaAtual;
+      var hist = [{ fen: inicio }], idx = 0, pecasBase = base + (op.pecas && op.pecas !== 'express' ? 'pecas-' + op.pecas + '/' : 'pecas/');
+      P.analisando = true;
+      salvo.forEach(function (n) { n.remove(); });
+      P.tab.classList.add('analisando');
+      var painel = el('div', 'ap-analise');
+      var quem = el('p', 'ap-vez'), lista = el('div', 'ap-lances');
+      var nav = el('div', 'ap-an-nav');
+      [['⏮', function () { mostraPos(0); }, 'Começo'], ['◀', function () { mostraPos(idx - 1); }, 'Voltar um lance (←)'],
+        ['▶', function () { mostraPos(idx + 1); }, 'Avançar um lance (→)'], ['⏭', function () { mostraPos(hist.length - 1); }, 'Último lance']].forEach(function (d) {
+        var b = botao(d[0], '', d[1]); b.title = d[2]; nav.appendChild(b);
+      });
+      var acoes = el('div', 'ap-an-acoes');
+      acoes.appendChild(botao('✎ Editar posição', '', editar));
+      acoes.appendChild(botao('⇅ Girar', '', function () { T.posicao(T.fen(), T.lado() === 'w' ? 'b' : 'w'); marcaUltimo(); }));
+      acoes.appendChild(botao(volta ? '↩ Voltar à aula' : '✕ Fechar', 'ouro', sair));
+      // editor de posição
+      var editor = el('div', 'ap-editor'); editor.hidden = true;
+      editor.appendChild(el('div', 'ap-an-tit', '<b>✎ Editar posição</b><span>Escolha uma peça e toque nas casas. Tocar de novo tira. Com ✋, arraste as peças (para fora do tabuleiro, ela sai).</span>'));
+      var paleta = el('div', 'ap-paleta');
+      var NOMES_PECA = { k: 'rei', q: 'dama', r: 'torre', b: 'bispo', n: 'cavalo', p: 'peão' };
+      PALETA.map(function (p) { return [p, '', NOMES_PECA[p.toLowerCase()] + (p === p.toUpperCase() ? ' branco' : ' preto').replace(/o$/, /[aer]$/.test(NOMES_PECA[p.toLowerCase()]) && p.toLowerCase() !== 'p' ? 'a' : 'o')]; })
+        .concat([['', '✋ Mover', 'Arrastar as peças'], ['x', '🗑 Apagar', 'Apagar peças']]).forEach(function (d) {
+        var b = el('button', 'ap-pal' + (d[1] ? ' ferr' : '') + (d[0] === '' ? ' on' : ''), d[1]); b.type = 'button'; b.title = d[2]; b.dataset.p = d[0];
+        if (d[1] === '') b.style.backgroundImage = 'url(' + pecasBase + (d[0] === d[0].toUpperCase() ? 'w' : 'b') + d[0].toLowerCase() + '.svg)';
+        b.addEventListener('click', function () {
+          T.editaPeca(d[0] || null);
+          Array.prototype.forEach.call(paleta.children, function (o) { o.classList.toggle('on', o === b); });
+        });
+        paleta.appendChild(b);
+      });
+      editor.appendChild(paleta);
+      var vezes = el('div', 'ap-an-acoes'), bW = botao(vez('w'), '', function () { T.vez('w'); }), bB = botao(vez('b'), '', function () { T.vez('b'); });
+      vezes.appendChild(bW); vezes.appendChild(bB); editor.appendChild(vezes);
+      var aviso = el('p', 'ap-aviso');
+      var ed2 = el('div', 'ap-an-acoes');
+      ed2.appendChild(botao('Posição inicial', '', function () { T.posicao(X.INICIO, T.lado()); conferePos(); }));
+      ed2.appendChild(botao('Tabuleiro vazio', '', function () { T.posicao(FEN.vazio, T.lado()); conferePos(); }));
+      ed2.appendChild(botao('✔ Pronto', 'ouro', pronto));
+      editor.appendChild(ed2); editor.appendChild(aviso);
+      var jogo = el('div', 'ap-an-jogo');
+      jogo.appendChild(el('div', 'ap-an-tit', '<b>🔍 Análise livre</b><span>Mexam brancas e pretas à vontade. Voltem um lance e joguem outro para ver uma variante.</span>'));
+      [quem, lista, nav, acoes].forEach(function (e) { jogo.appendChild(e); });
+      painel.appendChild(jogo); painel.appendChild(editor);
+      P.lado.appendChild(painel);
+
+      function marcaUltimo() { var h = hist[idx]; if (h.uci) { T.marcaCasas('veio', [h.uci.slice(0, 2)]); T.marcaCasas('foi', [h.uci.slice(2, 4)]); } }
+      function mostraPos(k) {
+        if (k < 0 || k >= hist.length) return;
+        idx = k; T.posicao(hist[k].fen, T.lado()); marcaUltimo(); livre(); desenha();
+      }
+      function livre() {
+        T.modo('lance', { aoTentar: function (l) {
+          var antes = T.estado(), san = window.Tabuleiro.lancePT(antes, l);
+          T.aplica(l);
+          hist = hist.slice(0, idx + 1);
+          hist.push({ fen: T.fen(), uci: X.uci(l), san: san, vez: antes.vez });
+          idx++; desenha();
+        } });
+      }
+      function desenha() {
+        var pos = T.estado(), html = '', num = Number((hist[0].fen.split(' ')[5]) || 1);
+        if (X.ehMate(pos)) quem.innerHTML = '🏁 Xeque-mate! ' + (pos.vez === 'w' ? 'As pretas' : 'As brancas') + ' venceram.';
+        else if (!X.lances(pos).length) quem.innerHTML = '🤝 Afogado: empate.';
+        else quem.innerHTML = vez(pos.vez) + (X.emXeque(pos) ? ' · <b>xeque!</b>' : '');
+        for (var k = 1; k < hist.length; k++) {
+          var h = hist[k];
+          if (h.vez === 'w') html += '<span class="n">' + num + '.</span>';
+          else if (k === 1) html += '<span class="n">' + num + '...</span>';
+          html += '<button type="button" data-k="' + k + '"' + (k === idx ? ' class="atual"' : '') + '>' + esc(h.san) + '</button>';
+          if (h.vez === 'b') num++;
+        }
+        lista.innerHTML = html || '<span class="vazio">Os lances jogados aparecem aqui.</span>';
+        Array.prototype.forEach.call(lista.querySelectorAll('button'), function (b) { b.addEventListener('click', function () { mostraPos(Number(b.dataset.k)); }); });
+        var at = lista.querySelector('.atual'); if (at) at.scrollIntoView({ block: 'nearest' });
+        nav.children[0].disabled = nav.children[1].disabled = idx === 0;
+        nav.children[2].disabled = nav.children[3].disabled = idx === hist.length - 1;
+      }
+      function editar() {
+        jogo.hidden = true; editor.hidden = false; aviso.textContent = '';
+        Array.prototype.forEach.call(paleta.children, function (o) { o.classList.toggle('on', o.dataset.p === ''); });
+        T.modo('editar', { peca: null, aoMudar: conferePos });
+        conferePos();
+      }
+      function problema() {
+        var pos = T.estado(), c = pos.casas.join('');
+        if ((c.match(/K/g) || []).length !== 1 || (c.match(/k/g) || []).length !== 1) return 'Ponha um rei branco e um rei preto.';
+        if (X.emXeque(pos, pos.vez === 'w' ? 'b' : 'w')) return 'O rei de quem não joga não pode estar em xeque: troque a vez ou mexa uma peça.';
+        return '';
+      }
+      function conferePos() {
+        var v = T.vez();
+        bW.classList.toggle('on', v === 'w'); bB.classList.toggle('on', v === 'b');
+        aviso.textContent = problema();
+      }
+      function pronto() {
+        var p = problema();
+        if (p) { aviso.textContent = p; return; }
+        editor.hidden = true; jogo.hidden = false;
+        hist = [{ fen: T.fen() }]; mostraPos(0);
+      }
+      function sair() {
+        P.analisando = false;
+        painel.remove(); P.tab.classList.remove('analisando');
+        salvo.forEach(function (n) { P.lado.appendChild(n); });
+        teclaAtual = teclaSalva;
+        if (volta) volta(); else fecha();
+      }
+      teclaAtual = function (ev) {
+        if (!editor.hidden) return;
+        if (ev.key === 'ArrowLeft') mostraPos(idx - 1);
+        else if (ev.key === 'ArrowRight') mostraPos(idx + 1);
+        else if (ev.key === 'Home') mostraPos(0);
+        else if (ev.key === 'End') mostraPos(hist.length - 1);
+      };
+      mostraPos(0);
     }
     function selo(moldura) { var s = el('div', 'tab-certo', '✓'); moldura.appendChild(s); depois(function () { s.remove(); }, 1300); }
     function confete() {
@@ -157,6 +320,7 @@
       else if (etapa === 'teoria') teoria();
       else if (etapa === 'exercicios') questoes((aula.exercicios || {}).itens || [], 'exercicios', (aula.exercicios || {}).instrucao);
       else if (etapa === 'desafio') questoes(aula.avaliacao || [], 'desafio');
+      else if (etapa === 'livre') { var P = palco(); analise(P, fen(op.fen || 'inicial'), null); }
       else fim(etapa);
     }
 
@@ -198,6 +362,7 @@
       });
       nav.appendChild(antes); nav.appendChild(segue);
       [cont, il.el, quem, prof.el, nav].forEach(function (e) { P.lado.appendChild(e); });
+      P.aoAnalisar = function () { vezDoPasso++; limpaTimers(); return function () { mostra(i); }; };
       function libera(sim) { segue.disabled = !sim; segue.classList.toggle('pulsa', !!(sim && passos[i].interativo && feitos[i])); }
       function mostra(k) {
         if (k < 0 || k >= passos.length) return;
@@ -280,6 +445,7 @@
       var bDica = botao('💡 Dica', '', dica), bSol = botao('Ver solução', '', verSolucao), bProx = botao('Próximo ›', 'ouro', proximo);
       [bDica, bSol, bProx].forEach(function (b) { acoes.appendChild(b); });
       [rotulo, trilha, faixa, prof.el, opcoes, acoes].forEach(function (e) { P.lado.appendChild(e); });
+      P.aoAnalisar = function () { vezDoItem++; limpaTimers(); return function () { carrega(j); }; };
 
       function marcaTrilha() {
         var nCertos = Object.keys(res).filter(function (k) { return res[k] === 'certo'; }).length;
@@ -440,5 +606,12 @@
   }
   function fecha() { if (aberto) { aberto.fecha(); aberto = null; } }
 
-  window.AulaPlayer = { abre: abre, fecha: fecha, ilustracoes: Object.keys(ILUSTRA).concat('tres') };
+  // Tabuleiro livre, fora de uma aula: análise, variantes e montagem de posições.
+  function tabuleiro(op) {
+    op = op || {};
+    var o = {}; Object.keys(op).forEach(function (k) { o[k] = op[k]; });
+    o.etapa = 'livre';
+    abre({ titulo: 'Tabuleiro livre', icone: '♟️' }, o);
+  }
+  window.AulaPlayer = { abre: abre, fecha: fecha, tabuleiro: tabuleiro, ilustracoes: Object.keys(ILUSTRA).concat('tres') };
 })();

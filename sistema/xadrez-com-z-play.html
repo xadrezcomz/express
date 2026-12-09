@@ -9122,11 +9122,15 @@ function saveClassGroup(id) {
 }
 function deleteClassGroup(id) { const g = getClassGroup(id); if (!g) return; showConfirm(`Excluir a turma "${g.name}"? O histórico de aulas será mantido.`, () => { ST.classGroups = ST.classGroups.filter(x => x.id !== id); save(); toast('Turma excluída.', 'warn'); render(); }); }
 
+function openFreeBoard(){
+  if(!window.AulaPlayer||!AulaPlayer.tabuleiro){toast('A pasta aulas/ precisa ficar ao lado deste arquivo.','err');return;}
+  AulaPlayer.tabuleiro({base:'aulas/',tabuleiro:appearance().board,pecas:appearance().pieces,camiseta:appearance().shirt});
+}
 function renderLessonsView(){
   const contents=ST.lessonContents||[], lessons=[...(ST.lessons||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const tab=ST.lessonTab||'plan';
   const t=(k,label)=>`<div class="tab ${tab===k?'active':''}" onclick="ST.lessonTab='${k}';render()">${label}</div>`;
-  return `<div class="view"><div class="ph"><div class="ph-left"><h1>📚 Aulas</h1><p>Plano de aulas pronto para o projetor, registro de presença e conquistas automáticas.</p></div><div class="ph-right"><button class="btn btn-sec" onclick="showLessonContentModal()">+ Conteúdo</button><button class="btn btn-sec" onclick="showExtraLessonModal()">⭐ Aula extra</button><button class="btn btn-primary" onclick="showRegisterLessonModal()">+ Registrar aula</button></div></div>
+  return `<div class="view"><div class="ph"><div class="ph-left"><h1>📚 Aulas</h1><p>Plano de aulas pronto para o projetor, registro de presença e conquistas automáticas.</p></div><div class="ph-right"><button class="btn btn-sec" onclick="showLessonContentModal()">+ Conteúdo</button><button class="btn btn-sec" onclick="openFreeBoard()" title="Mexer as peças, montar posições, jogar variantes e marcar setas">♟️ Tabuleiro livre</button><button class="btn btn-sec" onclick="showExtraLessonModal()">⭐ Aula extra</button><button class="btn btn-primary" onclick="showRegisterLessonModal()">+ Registrar aula</button></div></div>
     <div class="tabs">${t('plan','🎓 Plano de aulas')}${t('history','🗓️ Histórico')}${t('contents','📖 Conteúdos')}</div>
     ${tab==='contents'?renderLessonContents(contents):tab==='history'?renderLessonHistory(lessons):renderLessonPlan()}
   </div>`;
