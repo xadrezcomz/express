@@ -17,7 +17,10 @@ const SERIES = {
     bimestres: ['Revisão, mates básicos e o peão que vira dama', 'Oposição, casas-chave e zugzwang', 'Finais de peões e rei ativo', 'Peças contra peões e afogamento'] },
   5: { idade: '10 e 11 anos',
     descricao: 'Aula 1 de revisão geral para os alunos novos. O ano da estratégia e dos torneios: anotação, relógio, empates e regras de torneio no 1º bimestre; peças no lugar certo (colunas abertas, 7ª fileira, bispo bom e ruim, casas fortes) no 2º; estrutura de peões no 3º; plano, trocas e análise no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.',
-    bimestres: ['Revisão e regras de torneio', 'As peças no lugar certo', 'Estrutura de peões', 'O plano e a partida inteira'] }
+    bimestres: ['Revisão e regras de torneio', 'As peças no lugar certo', 'Estrutura de peões', 'O plano e a partida inteira'] },
+  6: { idade: '11 e 12 anos',
+    descricao: 'Aula 1 de revisão geral para os alunos novos. O ano das combinações: táticas, sacrifícios, eliminação do defensor, desvio e atração no 1º bimestre; mates em 2 (corredor, sufocado, baterias, torre e cavalo, sacrifício de dama, dois bispos) no 2º; mates em 3, caça ao rei, f7, h7 e sacrifícios para abrir o rei no 3º; o ataque ao rei rocado e a defesa no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.',
+    bimestres: ['Revisão e combinações', 'Mates em 2', 'Mates em 3 e sacrifícios clássicos', 'O ataque ao rei rocado'] }
 };
 if (!SERIES[N]) { console.error('uso: node ferramentas/gera-aulas.js <ano>  (anos prontos: ' + Object.keys(SERIES).join(', ') + ')'); process.exit(1); }
 const POR_BIMESTRE = 8;

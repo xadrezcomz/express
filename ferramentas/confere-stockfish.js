@@ -20,15 +20,15 @@ function motor(bin) {
   const manda = c => p.stdin.write(c + '\n');
   manda('uci'); manda('setoption name Threads value 2');
   return {
-    analisa(fen, so) {
+    analisa(fen, so, multi) {
       return new Promise(ok => {
         const linhas = {};
         espera = l => {
-          const m = /score (cp|mate) (-?\d+).* pv (\S+)/.exec(l);
-          if (m && !/ (lower|upper)bound/.test(l)) linhas[1] = { tipo: m[1], v: +m[2], lance: m[3] };
-          if (l.startsWith('bestmove')) { espera = null; ok([linhas[1]].filter(Boolean)); }
+          const m = /score (cp|mate) (-?\d+).* pv (\S+)/.exec(l), k = (/ multipv (\d+)/.exec(l) || [0, 1])[1];
+          if (m && !/ (lower|upper)bound/.test(l)) linhas[k] = { tipo: m[1], v: +m[2], lance: m[3] };
+          if (l.startsWith('bestmove')) { espera = null; ok([linhas[1], linhas[2]].filter(Boolean)); }
         };
-        manda('ucinewgame'); manda('position fen ' + fen); manda('go depth ' + PROF + (so ? ' searchmoves ' + so : ''));
+        manda('ucinewgame'); manda('setoption name MultiPV value ' + (multi || 1)); manda('position fen ' + fen); manda('go depth ' + PROF + (so ? ' searchmoves ' + so : ''));
       });
     },
     fim() { manda('quit'); }
@@ -39,6 +39,26 @@ const cp = l => !l ? -99999 : l.tipo === 'mate' ? (l.v > 0 ? 100000 - l.v : -100
 // resultado: 1 ganho, 0 equilibrado, -1 perdido
 const res = v => v > 300 ? 1 : v < -300 ? -1 : 0;
 
+// mate em 2 ou 3: em cada vez das brancas, o lance da solução é o único que mantém o mate no prazo
+// (no último lance o player aceita qualquer mate); as respostas pretas precisam ser defesas legais
+async function confereMate(m, it, onde) {
+  const out = [], sol = it.solucao;
+  let pos = X.deFEN(it.fen);
+  for (let i = 0; i < sol.length; i++) {
+    const resta = Math.ceil((sol.length - i) / 2), l = X.deUCI(pos, sol[i]);
+    if (!l) { out.push(`${onde}: lance ilegal ${sol[i]}`); break; }
+    if (i % 2 === 0 && resta > 1) {
+      const [l1, l2] = await m.analisa(X.paraFEN(pos), null, 2);
+      const mate = x => x && x.tipo === 'mate' && x.v > 0 && x.v <= resta;
+      if (!l1 || l1.lance !== sol[i] || !mate(l1)) out.push(`${onde}: "${it.pergunta}" — no lance ${i / 2 + 1}, o Stockfish joga ${l1 && l1.lance} (${l1 && l1.tipo} ${l1 && l1.v}), não ${sol[i]}`);
+      else if (mate(l2)) out.push(`${onde}: "${it.pergunta}" — no lance ${i / 2 + 1}, ${l2.lance} também dá mate em ${l2.v}`);
+    }
+    pos = X.joga(pos, l);
+  }
+  if (!X.ehMate(pos)) out.push(`${onde}: "${it.pergunta}" — a linha não termina em mate`);
+  return out;
+}
+
 async function confereSerie(S, bin) {
   const m = motor(bin), out = [];
   for (const a of S.aulas) {
@@ -48,6 +68,7 @@ async function confereSerie(S, bin) {
       if (it.tipo !== 'autoral' || !/\//.test(it.fen || '')) continue;
       const pos = X.deFEN(it.fen), sol = it.solucao[0];
       if (/mate/i.test(it.pergunta) && it.solucao.length === 1) continue;     // mate em 1: o player aceita qualquer mate
+      if (/mate/i.test(it.pergunta)) { out.push(...await confereMate(m, it, `${a.id} ${k}`)); continue; }
       const [l1] = await m.analisa(it.fen);
       if (!l1 || l1.lance === sol) continue;
       const [ls] = await m.analisa(it.fen, sol);
