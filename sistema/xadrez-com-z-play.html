@@ -1548,6 +1548,13 @@ body.projector .t-steps,body.projector .next-step{display:none!important}
   .h-act,.h-act .btn{width:100%;justify-content:center}
   .filters:has(+ .tbox){padding:12px}
 }
+.board-opts{display:flex;flex-wrap:wrap;gap:12px}
+.board-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;width:132px;border-radius:14px;border:2px solid var(--bdr);background:var(--bg2);color:var(--txt1);cursor:pointer;font:inherit;transition:border-color .15s,transform .15s}
+.board-opt:hover{transform:translateY(-2px);border-color:var(--accent)}
+.board-opt.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.board-opt span{font-weight:700;font-size:13px}.board-opt small{font-size:11px;color:var(--txt3);text-align:center;line-height:1.3}
+.bprev{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);overflow:hidden;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+.bprev>div{display:grid;place-items:center;min-width:0;min-height:0}.bprev img{width:88%;height:88%}
 </style>
 </head>
 <body>
@@ -4907,7 +4914,7 @@ const ACCENTS = [['dourado','#f0a500'],['azul','#3b82f6'],['verde','#22c55e'],['
 function appearance() {
   // visual 3: o tema claro com cara de xadrez passa a ser o padrão (uma vez só; depois vale a escolha do professor)
   if (ST.settings && !ST.settings.visual3) { ST.settings.visual3 = true; if (ST.settings.appearance && ST.settings.appearance.theme === 'escuro') ST.settings.appearance.theme = 'claro'; }
-  return Object.assign({ theme: 'claro', accent: 'dourado', font: 'normal' }, ST.settings.appearance || {});
+  return Object.assign({ theme: 'claro', accent: 'dourado', font: 'normal', board: 'express', pieces: 'express' }, ST.settings.appearance || {});
 }
 function applyAppearance() {
   const a = appearance(), el = document.documentElement;
@@ -4939,6 +4946,37 @@ function renderAppearanceSettings() {
     <div class="swatches mb18">${ACCENTS.map(([n, c]) => `<div class="swatch ${a.accent === n ? 'on' : ''}" title="${n}" style="background:${c}" onclick="setAppearance('accent','${n}')"></div>`).join('')}</div>
     <div class="flabel">Tamanho das letras</div>
     <div class="flex" style="gap:8px">${fonts.map(([v, l]) => `<button class="btn ${a.font === v ? 'btn-primary' : 'btn-sec'}" onclick="setAppearance('font','${v}')">${l}</button>`).join('')}</div>
+  </div>
+  ${renderBoardSettings()}`;
+}
+const BOARD_THEMES = [
+  ['express', 'Xadrez Express', '#ece7ff', '#7f6cf0'], ['madeira', 'Madeira', '#f0d9b5', '#b58863'],
+  ['verde', 'Verde torneio', '#eeeed2', '#769656'], ['azul', 'Azul', '#dee3e6', '#8ca2ad'],
+  ['marmore', 'Mármore', '#e8e6e1', '#9a9893'], ['coral', 'Coral', '#f3e0d0', '#d08770'],
+];
+const PIECE_STYLES = [['express', 'Xadrez Express', 'Desenhadas e coloridas, feitas para as crianças.'], ['classico', 'Clássico', 'O desenho de torneio, preto e branco.'], ['madeira', 'Madeira', 'O clássico em marfim e nogueira.']];
+function piecesPath(style) { return 'aulas/' + (style && style !== 'express' ? 'pecas-' + style : 'pecas') + '/'; }
+function boardPreview(boardId, style, size) {
+  const t = BOARD_THEMES.find(b => b[0] === boardId) || BOARD_THEMES[0], pp = piecesPath(style);
+  const pcs = { 0: 'bk', 1: 'bq', 2: 'bn', 3: 'wk', 6: 'wn', 7: 'wr', 9: 'bp', 13: 'wb', 14: 'wp' };
+  const round = boardId === 'express';
+  let h = `<div class="bprev" style="width:${size}px;height:${size}px;${round ? 'background:#171042;padding:3px;gap:2px;border-radius:10px' : 'border-radius:6px'}">`;
+  for (let i = 0; i < 16; i++) {
+    const light = ((i >> 2) + i) % 2 === 0;
+    const bg = round ? `linear-gradient(145deg,${light ? '#ece7ff,#c5baff' : '#7f6cf0,#5a45c9'})` : (light ? t[2] : t[3]);
+    h += `<div style="background:${bg};${round ? 'border-radius:22%' : ''}">${pcs[i] ? `<img src="${pp}${pcs[i]}.svg" alt="">` : ''}</div>`;
+  }
+  return h + '</div>';
+}
+function renderBoardSettings() {
+  const a = appearance();
+  return `<div class="settings-section">
+    <h3>♟️ Tabuleiro e peças das aulas</h3>
+    <div class="txt-d mb12" style="font-size:13px">Vale para o tabuleiro do plano de aulas, o que vai no projetor.</div>
+    <div class="flabel">Cores do tabuleiro</div>
+    <div class="board-opts mb18">${BOARD_THEMES.map(([v, t]) => `<button type="button" class="board-opt ${a.board === v ? 'on' : ''}" onclick="setAppearance('board','${v}')">${boardPreview(v, a.pieces, 92)}<span>${t}</span></button>`).join('')}</div>
+    <div class="flabel">Estilo das peças</div>
+    <div class="board-opts">${PIECE_STYLES.map(([v, t, d]) => `<button type="button" class="board-opt ${a.pieces === v ? 'on' : ''}" onclick="setAppearance('pieces','${v}')">${boardPreview(a.board, v, 92)}<span>${t}</span><small>${d}</small></button>`).join('')}</div>
   </div>`;
 }
 
@@ -9135,7 +9173,7 @@ function findPlanLesson(id){for(const s of Object.values(planSeries())){const a=
 function startPlanLesson(id,classId=''){
   const f=findPlanLesson(id);if(!f)return;
   const g=getClassGroup(classId);
-  AulaPlayer.abre(f.aula,{serie:f.serie.nome+(g?' · '+g.name:''),base:'aulas/',aoRegistrar:()=>registerPlanLesson(id,classId)});
+  AulaPlayer.abre(f.aula,{serie:f.serie.nome+(g?' · '+g.name:''),base:'aulas/',tabuleiro:appearance().board,pecas:appearance().pieces,aoRegistrar:()=>registerPlanLesson(id,classId)});
 }
 // conteúdo (com conquista) criado na primeira vez que a aula do plano é registrada
 function ensurePlanContent(a){

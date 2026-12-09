@@ -265,3 +265,21 @@
   background:rgba(13,7,48,.95);box-shadow:0 10px 30px -6px #000}
 .tab-promo-peca{aspect-ratio:1;border:0;border-radius:8px;cursor:pointer;background:center/84% no-repeat rgba(255,255,255,.1)}
 .tab-promo-peca:hover{background-color:rgba(46,230,255,.3)}
+
+/* ---- temas do tabuleiro (Configurações > Tabuleiro e peças) ---- */
+.aula-player:not(.tt-express) .casa{padding:0;border-radius:0;background:var(--tt-esc)}
+.aula-player:not(.tt-express) .casa.clara{background:var(--tt-cla)}
+.aula-player:not(.tt-express) .casa::after,.aula-player:not(.tt-express) .tab-destaque::after{inset:0;border-radius:0}
+.aula-player:not(.tt-express) .tab-destaque{padding:0}
+.aula-player:not(.tt-express) .tabuleiro{border-radius:4px;background:var(--tt-esc)}
+.aula-player:not(.tt-express) .tab-moldura{border-radius:12px;background:var(--tt-mold);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 60px -24px rgba(0,0,0,.8)}
+.aula-player:not(.tt-express) .casa .coord{color:var(--tt-cla)}
+.aula-player:not(.tt-express) .casa.clara .coord{color:var(--tt-esc)}
+.aula-player:not(.tt-express) .tab-rastro{filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.aula-player:not(.pc-express) .peca.preta{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.aula-player:not(.pc-express) .peca{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.tt-madeira{--tt-cla:#f0d9b5;--tt-esc:#b58863;--tt-mold:linear-gradient(145deg,#6b4423,#3d2512)}
+.tt-verde{--tt-cla:#eeeed2;--tt-esc:#769656;--tt-mold:linear-gradient(145deg,#3d5a2a,#1f3315)}
+.tt-azul{--tt-cla:#dee3e6;--tt-esc:#8ca2ad;--tt-mold:linear-gradient(145deg,#3c5664,#1e2d35)}
+.tt-marmore{--tt-cla:#e8e6e1;--tt-esc:#9a9893;--tt-mold:linear-gradient(145deg,#55534f,#2b2a28)}
+.tt-coral{--tt-cla:#f3e0d0;--tt-esc:#d08770;--tt-mold:linear-gradient(145deg,#8a4a35,#4a2419)}

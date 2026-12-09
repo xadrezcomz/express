@@ -51,7 +51,7 @@
     function depois(f, ms) { var t = setTimeout(f, ms); timers.push(t); return t; }
     function limpaTimers() { timers.splice(0).forEach(clearTimeout); }
 
-    var raiz = el('div', 'aula-player');
+    var raiz = el('div', 'aula-player tt-' + (op.tabuleiro || 'express') + ' pc-' + (op.pecas || 'express'));
     raiz.setAttribute('role', 'dialog');
     raiz.setAttribute('aria-label', aula.titulo);
     var topo = el('div', 'ap-topo');
@@ -132,7 +132,7 @@
       corpo.innerHTML = ''; corpo.classList.remove('com-opcoes', 'questao');
       var tab = el('div', 'ap-tab'), moldura = el('div'), lado = el('div', 'ap-lado');
       tab.appendChild(moldura); corpo.appendChild(tab); corpo.appendChild(lado);
-      var T = new window.Tabuleiro(moldura, { pecas: base + 'pecas/' });
+      var T = new window.Tabuleiro(moldura, { pecas: base + (op.pecas && op.pecas !== 'express' ? 'pecas-' + op.pecas + '/' : 'pecas/') });
       return { T: T, tab: tab, moldura: moldura, lado: lado };
     }
     function selo(moldura) { var s = el('div', 'tab-certo', '✓'); moldura.appendChild(s); depois(function () { s.remove(); }, 1300); }
