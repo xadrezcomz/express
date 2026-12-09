@@ -9,10 +9,13 @@
 // já conferidas pelas regras): { de: [[aula do banco, [passos]], ...] }. Cada passo continua sendo
 // conferido no gerador e no verificador do site.
 'use strict';
-const { passo } = require('./base');
+const { passo, F, depoisDe, mc, mcEstado, casa, casaPeca, casaAtacada, lance, raios, setasPara, verde, cor, vai } = require('./base');
 const BANCO = [...require('./1ano-a'), ...require('./1ano-b')];
 const b = n => { const a = BANCO[n - 1]; if (!a) throw new Error('aula do banco inexistente: ' + n); return a; };
-const pega = (lista, campo) => lista.flatMap(([n, idx]) => {
+// um item da lista pode ser [aula do banco, [índices]] ou um exercício novo escrito aqui mesmo
+const pega = (lista, campo) => lista.flatMap(el => {
+  if (!Array.isArray(el)) return [el];
+  const [n, idx] = el;
   const fonte = campo === 'teoria' ? b(n).teoria : campo === 'exercicios' ? b(n).exercicios.itens : b(n).avaliacao;
   return (idx === 'todos' ? fonte.map((_, i) => i) : idx).map(i => {
     if (!fonte[i]) throw new Error('aula ' + n + ': ' + campo + ' ' + i + ' não existe');
@@ -22,7 +25,12 @@ const pega = (lista, campo) => lista.flatMap(([n, idx]) => {
 
 const A = [];
 // aula inteira do banco (com ajustes opcionais)
-const inteira = (n, extra) => A.push(Object.assign({}, b(n), extra || {}));
+const inteira = (n, extra) => {
+  const a = Object.assign({}, b(n), extra || {});
+  if (extra && extra.trocaEx) { a.exercicios = Object.assign({}, a.exercicios, { itens: a.exercicios.itens.map((x, i) => extra.trocaEx[i] || x) }); delete a.trocaEx; }
+  if (extra && extra.trocaDes) { a.avaliacao = a.avaliacao.map((x, i) => extra.trocaDes[i] || x); delete a.trocaDes; }
+  A.push(a);
+};
 // aula juntando partes do banco
 function junta(a) {
   const teoria = pega(a.teoria, 'teoria');
@@ -97,25 +105,38 @@ junta({ titulo: 'Gincana das peças', icone: '🏃', ilustra: 'corrida',
   exercicios: [[13, [0, 1, 2, 3, 4]], [26, [0, 2]]], avaliacao: [[13, [0, 1, 2]], [26, [0]]] });
 
 // ================================================================ 2º BIMESTRE: xeque, mate e a primeira partida
-inteira(27);
+inteira(27, {
+  trocaEx: {
+    0: mc('O rei branco está em xeque?', ['Sim', 'Não'], 0, 'O bispo preto ataca o rei pela diagonal.', { fen: F('Kd1 kh8 bg4') }),
+    4: mc('O rei preto está em xeque?', ['Sim', 'Não'], 0, 'O cavalo branco pula e ataca o rei preto.', { fen: F('Kh1 kc8 Nb6', 'b') }) } });
 junta({ titulo: 'Saindo do xeque: fugir, tapar ou capturar', icone: '🧱', ilustra: 'muro',
   objetivo: 'Sair do xeque dos três jeitos: fugir com o rei, tapar com uma peça ou capturar quem deu xeque.',
   atividade: 'Três dedinhos: 1 fugir, 2 tapar, 3 capturar. A turma mostra a resposta em cada posição.',
   abertura: 'Levou xeque? Tem três jeitos de escapar!',
   teoria: [[28, [0, 1, 3]], [29, [0, 1, 4]], [30, [0, 1, 3, 4]]],
   fim: 'Resumo: em todo xeque, procure os três jeitos: fugir, tapar ou capturar!',
-  exercicios: [[28, [0, 4]], [29, [0, 4]], [30, [0, 3]]], avaliacao: [[28, [1, 2]], [29, [0]], [30, [1]]] });
-inteira(31);
-inteira(32);
-inteira(37);
-inteira(38);
+  exercicios: [casaPeca(F('Kd1 ka8 rd8'), 'Toque numa casa onde o rei pode ir', 'd1', 'A casa da frente está na linha da torre.'), [28, [4]], [29, [0, 4]], [30, [0, 3]]], avaliacao: [[28, [1, 2]], [29, [0]], [30, [1]]] });
+inteira(31, {
+  trocaEx: {
+    2: mcEstado(F('Kf7 kh8 Rh1', 'b'), 'Xeque, mate ou afogamento?', ['Xeque', 'Xeque-mate', 'Empate por afogamento'], 'O rei preto não tem para onde ir.'),
+    3: mcEstado(F('Kc3 ka1 Ra8', 'b'), 'Xeque, mate ou afogamento?', ['Xeque', 'Xeque-mate', 'Empate por afogamento'], 'O rei preto ainda pode fugir para b1.') } });
+inteira(32, {
+  trocaEx: { 4: mcEstado(F('Kg6 kh8 Re8 nf6', 'b'), 'É xeque ou xeque-mate?', ['Xeque', 'Xeque-mate'], 'O cavalo preto captura a torre.') },
+  trocaDes: { 2: mcEstado(F('Kg6 kh8 Ra8 bc6', 'b'), 'É xeque ou xeque-mate?', ['Xeque', 'Xeque-mate'], 'O bispo preto captura a torre ou tapa o xeque.') } });
+inteira(37, {
+  trocaEx: {
+    0: mcEstado(F('Kh8 ka1 Qc2', 'b'), 'Xeque, mate ou afogamento?', ['Xeque', 'Xeque-mate', 'Empate por afogamento'], 'O rei preto não está em xeque e não tem nenhum lance.'),
+    4: lance(F('Kb6 ka8 Qh2'), 'Dê xeque-mate com a dama branca', ['h2h8'], 'Leve a dama até a última fileira.') } });
+inteira(38, {
+  trocaEx: { 4: casaPeca(F('Ke1 kh8 Ra1', 'w', 'Q'), 'Toque numa casa onde o rei pode ir', 'e1', 'Não se esqueça do roque grande!') },
+  trocaDes: { 1: mc('O rei branco pode fazer o roque?', ['Sim', 'Não, ele está em xeque'], 1, 'O bispo preto dá xeque: primeiro é preciso sair do xeque.', { fen: F('Ke1 ka8 Rh1 bb4', 'w', 'K') }) } });
 junta({ titulo: 'Começando a partida', icone: '🚀', ilustra: 'foguete',
   objetivo: 'Começar bem: peão no centro, tirar cavalos e bispos e fazer o roque cedo.',
   atividade: 'Jogar só os 6 primeiros lances: vale ponto quem ocupar o centro, tirar 2 peças e rocar.',
   abertura: 'Como começar bem uma partida? Centro, peças para fora e roque!',
   teoria: [[40, [0, 1, 2, 4]], [41, [0, 1, 2, 3, 4]], [42, [1, 3]]],
   fim: 'Resumo: peão no centro, cavalos e bispos para fora e roque cedo!',
-  exercicios: [[40, [1, 3]], [41, [0, 2]], [42, [0, 2]]], avaliacao: [[40, [1]], [41, [3]], [42, [0, 1]]] });
+  exercicios: [[40, [1, 3]], lance(depoisDe(['d2d4', 'd7d5']), 'Tire o cavalo branco para c3', ['b1c3']), [41, [2]], [42, [0, 2]]], avaliacao: [[40, [1]], [41, [3]], [42, [0, 1]]] });
 inteira(50, { titulo: 'Boas maneiras e o primeiro torneio',
   objetivo: 'Conhecer as regras de conduta (cumprimentar, "toquei, mexi", silêncio) e jogar a primeira partida completa.',
   atividade: 'Primeiro torneio da turma, lançado no sistema: aperto de mão, silêncio e o professor como árbitro.' });
@@ -135,22 +156,33 @@ junta({ titulo: 'Quanto vale cada peça', icone: '🪙', ilustra: 'moedas',
   abertura: 'Cada peça vale um tanto de moedinhas. Vamos ver quem vale mais!',
   teoria: [[21, [0, 1, 2, 3, 4, 5, 6, 7]], [22, [0, 2, 3, 4]]],
   fim: 'Resumo: peão 1, cavalo 3, bispo 3, torre 5 e dama 9. Peça sozinha é presente!',
-  exercicios: [[21, [0, 1, 2, 4]], [22, [0, 3]]], avaliacao: [[21, [0, 1]], [22, [1, 3]]] });
+  exercicios: [[21, [0, 1, 2, 4]], [22, [0]], mc('O bispo preto está protegido?', ['Sim, pelo peão preto', 'Não, está sozinho'], 0, 'O peão preto de d6 protege o bispo.', { fen: F('Kh1 kh8 Rc1 bc5 pd6') })], avaliacao: [[21, [0, 1]], [22, [1, 3]]] });
 junta({ titulo: 'Peça em perigo: fugir, proteger ou capturar', icone: '🛡️', ilustra: 'escudo',
   objetivo: 'Ver quando uma peça está atacada e salvá-la: fugir, proteger ou capturar quem ataca.',
   atividade: 'Em cada lance das partidas, a dupla pergunta em voz baixa: "quem está em perigo?".',
   abertura: 'Peça atacada? Tem três jeitos de salvar!',
   teoria: [[23, [0, 1, 3]], [24, [0, 2, 3]], [25, [0, 2, 4]]],
-  exercicios: [[23, [0, 4]], [24, [0, 2]], [25, [0, 2]]], avaliacao: [[23, [0]], [24, [0]], [25, [1, 3]]] });
-inteira(43);
-inteira(47);
+  exercicios: [
+    casaAtacada(F('Kh1 ka8 Bf4 nd5'), 'Toque na peça branca que está atacada'),
+    lance(F('Kh1 ka8 Rd4 bf6'), 'Salve a torre branca: fuja para a casa d1', ['d4d1']),
+    mc('Quem protege o cavalo branco?', ['O peão branco', 'O rei branco', 'Ninguém'], 0, 'O peão de d4 protege o cavalo.', { fen: F('Kh1 ka8 Ne5 rc5 Pd4') }),
+    [24, [2]], [25, [0, 2]]],
+  avaliacao: [[23, [0]], [24, [0]], [25, [1]], lance(F('Kh1 ka8 Nc3 bf6'), 'Salve o cavalo branco: fuja para a casa e4', ['c3e4'])] });
+inteira(43, {
+  trocaEx: {
+    1: lance(depoisDe(['e2e4', 'e7e5', 'd1f3', 'b8c6', 'f1c4']), 'Defenda-se: jogue o cavalo preto até f6', ['g8f6'], 'O cavalo tapa o caminho da dama até f7.'),
+    2: mc('Qual casa a dama branca e o bispo branco estão atacando juntos?', ['f7', 'a7', 'e8'], 0, null, { fen: depoisDe(['e2e4', 'e7e5', 'f1c4', 'f8c5', 'd1f3']) }) } });
+inteira(47, { trocaEx: { 2: casaAtacada(F('Kg1 kg8 Pf2 Pg2 Ph2 pf7 pg7 ph7 Rd1 Ba3 nc4'), 'Toque na peça branca que está atacada') } });
 inteira(39);
 
 // ================================================================ 4º BIMESTRE: táticas e finais
-inteira(44);
-inteira(45);
-inteira(46);
-inteira(48);
+inteira(44, { trocaDes: { 3: lance(F('Ka1 kd8 rh8 Ng5'), 'Faça o garfo com o cavalo branco', ['g5f7']) } });
+inteira(45, { trocaDes: { 2: lance(F('Kh1 kh8 nb6 rd6 Pc4'), 'Faça o garfo com o peão branco', ['c4c5']) } });
+inteira(46, {
+  trocaEx: {
+    0: mc('O cavalo preto pode se mexer?', ['Sim', 'Não, ele está cravado'], 1, 'Se o cavalo sair, a torre branca ataca o rei preto.', { fen: F('Kh1 ke8 ne5 Re1', 'b') }),
+    2: mc('Qual peça preta está cravada?', ['O bispo preto', 'O rei preto'], 0, null, { fen: F('Kh1 kh8 bg7 Ba1', 'b') }) } });
+inteira(48, { trocaEx: { 1: lance(F('Kf6 kh8 Qa7'), 'Dê xeque-mate com a dama branca', ['a7g7']) } });
 inteira(49);
 junta({ titulo: 'Caça às táticas', icone: '🏹', ilustra: 'alvo',
   objetivo: 'Revisar garfo, cravada e os mates com rei e dama e com rei e torre.', instrucao: 'Caça às táticas',

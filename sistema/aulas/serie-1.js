@@ -2891,8 +2891,8 @@ window.AULAS['1'] = {
        "Não"
       ],
       "correta": 0,
-      "explicacao": "A torre preta ataca o rei pela coluna.",
-      "fen": "4r2k/8/8/8/8/8/8/4K3 w - - 0 1"
+      "explicacao": "O bispo preto ataca o rei pela diagonal.",
+      "fen": "7k/8/8/8/6b1/8/8/3K4 w - - 0 1"
      },
      {
       "tipo": "multipla",
@@ -2931,7 +2931,8 @@ window.AULAS['1'] = {
        "Não"
       ],
       "correta": 0,
-      "fen": "4k3/8/8/1B6/8/8/8/7K b - - 0 1"
+      "explicacao": "O cavalo branco pula e ataca o rei preto.",
+      "fen": "2k5/8/1N6/8/8/8/8/7K b - - 0 1"
      }
     ]
    },
@@ -3102,15 +3103,16 @@ window.AULAS['1'] = {
     "itens": [
      {
       "tipo": "casa",
-      "fen": "4r2k/8/8/8/8/8/8/4K3 w - - 0 1",
+      "fen": "k2r4/8/8/8/8/8/8/3K4 w - - 0 1",
       "pergunta": "Toque numa casa onde o rei branco pode ir",
       "resposta": [
-       "f1",
-       "d1",
-       "f2",
-       "d2"
+       "e1",
+       "c1",
+       "e2",
+       "c2"
       ],
-      "origem": "e1"
+      "dica": "A casa da frente está na linha da torre.",
+      "origem": "d1"
      },
      {
       "tipo": "autoral",
@@ -3294,7 +3296,8 @@ window.AULAS['1'] = {
        "Empate por afogamento"
       ],
       "correta": 1,
-      "fen": "R6k/8/6K1/8/8/8/8/8 b - - 0 1"
+      "explicacao": "O rei preto não tem para onde ir.",
+      "fen": "7k/5K2/8/8/8/8/8/7R b - - 0 1"
      },
      {
       "tipo": "multipla",
@@ -3305,8 +3308,8 @@ window.AULAS['1'] = {
        "Empate por afogamento"
       ],
       "correta": 0,
-      "explicacao": "O rei preto ainda pode fugir.",
-      "fen": "R6k/8/8/8/8/8/2K5/8 b - - 0 1"
+      "explicacao": "O rei preto ainda pode fugir para b1.",
+      "fen": "R7/8/8/8/8/2K5/8/k7 b - - 0 1"
      },
      {
       "tipo": "autoral",
@@ -3480,8 +3483,8 @@ window.AULAS['1'] = {
        "Xeque-mate"
       ],
       "correta": 0,
-      "explicacao": "O bispo preto captura a torre.",
-      "fen": "R6k/8/6K1/8/8/5b2/8/8 b - - 0 1"
+      "explicacao": "O cavalo preto captura a torre.",
+      "fen": "4R2k/8/5nK1/8/8/8/8/8 b - - 0 1"
      }
     ]
    },
@@ -3514,7 +3517,8 @@ window.AULAS['1'] = {
       "Xeque-mate"
      ],
      "correta": 0,
-     "fen": "R6k/3r4/6K1/8/8/8/8/8 b - - 0 1"
+     "explicacao": "O bispo preto captura a torre ou tapa o xeque.",
+     "fen": "R6k/8/2b3K1/8/8/8/8/8 b - - 0 1"
     },
     {
      "tipo": "autoral",
@@ -3592,7 +3596,8 @@ window.AULAS['1'] = {
        "Empate por afogamento"
       ],
       "correta": 2,
-      "fen": "k7/8/1Q6/8/8/8/8/2K5 b - - 0 1"
+      "explicacao": "O rei preto não está em xeque e não tem nenhum lance.",
+      "fen": "7K/8/8/8/8/8/2Q5/k7 b - - 0 1"
      },
      {
       "tipo": "multipla",
@@ -3628,11 +3633,12 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+      "fen": "k7/8/1K6/8/8/8/7Q/8 w - - 0 1",
       "pergunta": "Dê xeque-mate com a dama branca",
       "solucao": [
-       "c1c8"
-      ]
+       "h2h8"
+      ],
+      "dica": "Leve a dama até a última fileira."
      }
     ]
    },
@@ -3794,7 +3800,7 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "casa",
-      "fen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1",
+      "fen": "7k/8/8/8/8/8/8/R3K3 w Q - 0 1",
       "pergunta": "Toque numa casa onde o rei branco pode ir",
       "resposta": [
        "f1",
@@ -3802,9 +3808,9 @@ window.AULAS['1'] = {
        "e2",
        "f2",
        "d2",
-       "g1"
+       "c1"
       ],
-      "dica": "Não se esqueça do roque!",
+      "dica": "Não se esqueça do roque grande!",
       "origem": "e1"
      }
     ]
@@ -3826,7 +3832,8 @@ window.AULAS['1'] = {
       "Não, ele está em xeque"
      ],
      "correta": 1,
-     "fen": "4r2k/7p/8/8/8/8/8/4K2R w K - 0 1"
+     "explicacao": "O bispo preto dá xeque: primeiro é preciso sair do xeque.",
+     "fen": "k7/8/8/8/1b6/8/8/4K2R w K - 0 1"
     },
     {
      "tipo": "multipla",
@@ -4016,10 +4023,10 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 1",
-      "pergunta": "Tire o cavalo branco para f3",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6 0 1",
+      "pergunta": "Tire o cavalo branco para c3",
       "solucao": [
-       "g1f3"
+       "b1c3"
       ]
      },
      {
@@ -4921,13 +4928,14 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "multipla",
-      "pergunta": "O cavalo preto está protegido?",
+      "pergunta": "O bispo preto está protegido?",
       "opcoes": [
        "Sim, pelo peão preto",
        "Não, está sozinho"
       ],
       "correta": 0,
-      "fen": "7k/8/4p3/3n4/8/8/8/3R3K w - - 0 1"
+      "explicacao": "O peão preto de d6 protege o bispo.",
+      "fen": "7k/8/3p4/2b5/8/8/8/2R4K w - - 0 1"
      }
     ]
    },
@@ -5075,18 +5083,18 @@ window.AULAS['1'] = {
     "itens": [
      {
       "tipo": "casa",
-      "fen": "7k/8/1b6/8/3N4/8/8/7K w - - 0 1",
+      "fen": "k7/8/8/3n4/5B2/8/8/7K w - - 0 1",
       "pergunta": "Toque na peça branca que está atacada",
       "resposta": [
-       "d4"
+       "f4"
       ]
      },
      {
       "tipo": "autoral",
-      "fen": "7k/8/1b6/8/3N4/8/8/7K w - - 0 1",
-      "pergunta": "Salve o cavalo branco: fuja para a casa e6",
+      "fen": "k7/8/5b2/8/3R4/8/8/7K w - - 0 1",
+      "pergunta": "Salve a torre branca: fuja para a casa d1",
       "solucao": [
-       "d4e6"
+       "d4d1"
       ]
      },
      {
@@ -5098,7 +5106,8 @@ window.AULAS['1'] = {
        "Ninguém"
       ],
       "correta": 0,
-      "fen": "7k/8/1b6/8/3N4/4P3/8/7K w - - 0 1"
+      "explicacao": "O peão de d4 protege o cavalo.",
+      "fen": "k7/8/8/2r1N3/3P4/8/8/7K w - - 0 1"
      },
      {
       "tipo": "autoral",
@@ -5158,10 +5167,10 @@ window.AULAS['1'] = {
     },
     {
      "tipo": "autoral",
-     "fen": "7k/8/1b6/8/3N4/8/8/7K w - - 0 1",
-     "pergunta": "Salve o cavalo branco: fuja para a casa f5",
+     "fen": "k7/8/5b2/8/8/2N5/8/7K w - - 0 1",
+     "pergunta": "Salve o cavalo branco: fuja para a casa e4",
      "solucao": [
-      "d4f5"
+      "c3e4"
      ]
     }
    ]
@@ -5258,11 +5267,12 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1",
-      "pergunta": "Defenda-se: jogue o peão preto até g6",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 0 1",
+      "pergunta": "Defenda-se: jogue o cavalo preto até f6",
       "solucao": [
-       "g7g6"
-      ]
+       "g8f6"
+      ],
+      "dica": "O cavalo tapa o caminho da dama até f7."
      },
      {
       "tipo": "multipla",
@@ -5273,7 +5283,7 @@ window.AULAS['1'] = {
        "e8"
       ],
       "correta": 0,
-      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1"
+      "fen": "rnbqk1nr/pppp1ppp/8/2b1p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 0 1"
      },
      {
       "tipo": "autoral",
@@ -5416,10 +5426,10 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "casa",
-      "fen": "6k1/5ppp/1n6/8/2B5/8/5PPP/3R2K1 w - - 0 1",
+      "fen": "6k1/5ppp/8/8/2n5/B7/5PPP/3R2K1 w - - 0 1",
       "pergunta": "Toque na peça branca que está atacada",
       "resposta": [
-       "c4"
+       "a3"
       ]
      },
      {
@@ -5778,10 +5788,10 @@ window.AULAS['1'] = {
     },
     {
      "tipo": "autoral",
-     "fen": "r3k3/8/8/1N6/8/8/8/7K w - - 0 1",
+     "fen": "3k3r/8/8/6N1/8/8/8/K7 w - - 0 1",
      "pergunta": "Faça o garfo com o cavalo branco",
      "solucao": [
-      "b5c7"
+      "g5f7"
      ]
     }
    ]
@@ -5902,10 +5912,10 @@ window.AULAS['1'] = {
     },
     {
      "tipo": "autoral",
-     "fen": "7k/8/2n1n3/8/3P4/8/8/7K w - - 0 1",
+     "fen": "7k/8/1n1r4/8/2P5/8/8/7K w - - 0 1",
      "pergunta": "Faça o garfo com o peão branco",
      "solucao": [
-      "d4d5"
+      "c4c5"
      ]
     },
     {
@@ -5989,7 +5999,8 @@ window.AULAS['1'] = {
        "Não, ele está cravado"
       ],
       "correta": 1,
-      "fen": "4k3/8/2n5/1B6/8/8/8/7K b - - 0 1"
+      "explicacao": "Se o cavalo sair, a torre branca ataca o rei preto.",
+      "fen": "4k3/8/8/4n3/8/8/8/4R2K b - - 0 1"
      },
      {
       "tipo": "autoral",
@@ -6007,7 +6018,7 @@ window.AULAS['1'] = {
        "O rei preto"
       ],
       "correta": 0,
-      "fen": "4k3/8/8/4b3/8/8/8/4R2K b - - 0 1"
+      "fen": "7k/6b1/8/8/8/8/8/B6K b - - 0 1"
      },
      {
       "tipo": "autoral",
@@ -6150,10 +6161,10 @@ window.AULAS['1'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "k7/8/2K5/8/8/8/8/1Q6 w - - 0 1",
+      "fen": "7k/Q7/5K2/8/8/8/8/8 w - - 0 1",
       "pergunta": "Dê xeque-mate com a dama branca",
       "solucao": [
-       "b1b7"
+       "a7g7"
       ]
      },
      {

@@ -1838,7 +1838,35 @@ let ST = {
   _statMoreWon: false,
 };
 
+// Turmas automáticas: alunos com a mesma escola + série + turma no cadastro formam uma turma das aulas.
+// A lista de alunos dessas turmas acompanha o cadastro (mudou a turma do aluno, ele muda de turma aqui).
+function autoClassKey(p) {
+  const gs = String(p.gradeStep || '').trim();
+  if (!gs) return '';
+  return [String(p.school || '').trim(), gs, String(p.classLetter || '').trim().toUpperCase()].join('|');
+}
+function autoClassName(k) { const [school, gs, cl] = k.split('|'); return `${gs}${cl ? ' ' + cl : ''}${school ? ' — ' + school : ''}`; }
+function syncAutoClassGroups() {
+  const groups = ST.classGroups || (ST.classGroups = []);
+  const map = new Map();
+  (ST.players || []).forEach(p => { if (p.active === false) return; const k = autoClassKey(p); if (!k) return; if (!map.has(k)) map.set(k, []); map.get(k).push(p.id); });
+  const byKey = new Map(groups.filter(g => g.auto).map(g => [g.autoKey, g]));
+  map.forEach((ids, k) => {
+    let g = byKey.get(k);
+    if (!g) {
+      let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      g = { id: 'auto-' + h.toString(36), auto: true, autoKey: k, name: autoClassName(k), school: k.split('|')[0], studentIds: [], planGrade: '', createdAt: new Date().toISOString().slice(0, 10) };
+      groups.push(g);
+    }
+    g.studentIds = ids;
+    if (!g.customName) g.name = autoClassName(k);
+  });
+  const used = new Set((ST.lessons || []).map(l => l.classId));
+  ST.classGroups = groups.filter(g => !g.auto || map.has(g.autoKey) || used.has(g.id));
+}
+
 function save() {
+  try { syncAutoClassGroups(); } catch (e) {}
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     players: ST.players,
     tournaments: ST.tournaments,
@@ -1919,6 +1947,7 @@ function load() {
       save();
     }
   } catch(e) { console.error('Erro ao carregar dados:', e); }
+  try { syncAutoClassGroups(); } catch (e) {}
 }
 
 const DATA_VERSION = 2;
@@ -8914,7 +8943,7 @@ function renderClassesView() {
   const q = ST._classSearch || '';
   const shown = groups.filter(g => matchQuery(`${g.name} ${g.school || ''}`, q));
   return `<div class="view">
-    <div class="ph"><div class="ph-left"><h1>🏫 Turmas</h1><p>Monte grupos com alunos de qualquer série ou escola. Cada turma tem ranking próprio.</p></div>
+    <div class="ph"><div class="ph-left"><h1>🏫 Turmas</h1><p>As turmas do cadastro dos alunos aparecem aqui sozinhas. Você também pode montar grupos com alunos de séries ou escolas diferentes.</p></div>
       <div class="ph-right"><button class="btn btn-primary" onclick="showClassGroupModal()">+ Nova turma</button></div></div>
     ${groups.length > 6 ? `<div class="filters"><input class="finput" placeholder="🔍 Buscar turma..." value="${esc(q)}" oninput="ST._classSearch=this.value;render();keepFocus(this)" id="class-search"></div>` : ''}
     ${shown.length ? `<div class="lesson-grid">${shown.map(g => {
@@ -8923,12 +8952,12 @@ function renderClassesView() {
       return `<div class="lesson-card class-card">
         <div class="tcard-actions">
           <button class="btn btn-icon btn-xs" onclick="showClassGroupModal('${g.id}')" title="Editar">✏️</button>
-          <button class="btn btn-icon btn-xs" onclick="deleteClassGroup('${g.id}')" title="Excluir">🗑️</button></div>
-        <h3>${esc(g.name)}</h3>${g.school ? `<span class="badge b-gold">${esc(g.school)}</span>` : ''}
+          ${g.auto ? '' : `<button class="btn btn-icon btn-xs" onclick="deleteClassGroup('${g.id}')" title="Excluir">🗑️</button>`}</div>
+        <h3>${esc(g.name)}</h3>${g.auto ? `<span class="badge b-active" title="Criada a partir do cadastro dos alunos (escola + série + turma)">Automática</span> ` : ''}${g.school && !g.auto ? `<span class="badge b-gold">${esc(g.school)}</span>` : ''}
         <div class="meta">${ps.length} aluno(s)${top ? ` · 👑 ${esc(top.name)} (${top.currentRating})` : ''}</div>
         <div style="margin-top:10px">${ps.slice(0, 8).map(p => `<span class="student-chip">${esc(p.name)}</span>`).join('')}${ps.length > 8 ? `<span class="student-chip">+${ps.length - 8}</span>` : ''}</div>
         ${(() => { if (typeof classPlanProgress !== 'function') return ''; const pr = classPlanProgress(g); if (!pr.serie) return `<div class="class-plan muted">📚 ${pr.grade ? `Plano do ${pr.grade}º ano em preparação` : 'Defina a série da turma para seguir o plano de aulas'}</div>`;
-          return `<div class="class-plan"><div>📚 <b>${esc(pr.serie.nome)}</b> · ${pr.done.length}/${pr.serie.aulas.length} aulas</div><div class="plan-bar"><i style="width:${pr.done.length / pr.serie.aulas.length * 100}%"></i></div>${pr.next ? `<div class="cp-next">Próxima: <b>Aula ${pr.next.semana} · ${esc(pr.next.titulo)}</b></div>` : '<div class="cp-next">🏆 Ano completo!</div>'}</div>`; })()}
+          return `<div class="class-plan"><div>📚 <b>${esc(pr.serie.nome)}</b> · ${pr.done.length} de ${pr.serie.aulas.length} aulas dadas</div><div class="plan-bar"><i style="width:${pr.done.length / pr.serie.aulas.length * 100}%"></i></div>${pr.next ? `<div class="cp-next">Próxima: <b>Aula ${pr.next.semana} · ${esc(pr.next.titulo)}</b></div>` : '<div class="cp-next">🏆 Ano completo!</div>'}</div>`; })()}
         <div style="margin-top:13px;display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-sec btn-sm" onclick="ST.rankGroup='${g.id}';ST.rankSchool='';ST.rankGrade='';ST.rankClass='';navigate('ranking')">🏅 Ranking</button>
           <button class="btn btn-primary btn-sm" onclick="startClassToday('${g.id}')">▶ Dar aula de hoje</button>
@@ -8956,6 +8985,7 @@ function showClassGroupModal(id) {
       <div class="fg"><label class="flabel">Escola (opcional)</label><select class="finp" id="cg-school"><option value="">Várias / não informar</option>${schools.map(x => `<option ${g?.school === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
     </div>
     <div class="fg"><label class="flabel">Plano de aulas da turma</label><select class="finp" id="cg-grade"><option value="">Automático (pela série da maioria dos alunos)</option>${['1','2','3','4','5','6','7','8','9'].map(x => `<option value="${x}" ${g?.planGrade === x ? 'selected' : ''}>${x}º ano${(window.AULAS || {})[x] ? '' : ' (em preparação)'}</option>`).join('')}</select></div>
+    ${g && g.auto ? `<div class="alert alert-info">ℹ️ Turma automática: ela junta os alunos cadastrados como <b>${esc(autoClassName(g.autoKey))}</b> (${(g.studentIds || []).length} aluno(s)). Para mudar quem está nela, mude a escola, a série ou a turma no cadastro do aluno.</div>` : `
     <div class="modal-shared-filter">
       <input class="finp" id="cg-search" placeholder="🔍 Buscar por nome, série ou escola" oninput="updateClassGroupFilters()" style="flex:2;min-width:200px">
       <select class="finp" id="cg-f-school" onchange="document.getElementById('cg-f-grade').value='';document.getElementById('cg-f-class').value='';updateClassGroupFilters()"><option value="">Todas as escolas</option>${schools.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>
@@ -8968,7 +8998,7 @@ function showClassGroupModal(id) {
       <label class="flex" style="font-size:14px;cursor:pointer"><input type="checkbox" onchange="window._cgOnlySel=this.checked;updateClassGroupFilters()"> mostrar só os escolhidos</label>
       <span id="cg-count" class="badge b-gold" style="margin-left:auto;font-size:14px"></span>
     </div>
-    <div class="check-list" id="cg-list"></div>
+    <div class="check-list" id="cg-list"></div>`}
     <div id="cg-err" class="ferr" style="display:none"></div>
     <div class="factions"><button class="btn btn-sec" onclick="hideModal()">Cancelar</button><button class="btn btn-primary" onclick="saveClassGroup('${id || ''}')">Salvar turma</button></div>`, 'm-lg');
   updateClassGroupFilters();
@@ -9027,7 +9057,7 @@ function saveClassGroup(id) {
   const err = document.getElementById('cg-err');
   if (!name) { err.textContent = 'Informe o nome da turma.'; err.style.display = 'block'; return; }
   const studentIds = [...(window._classSelected || new Set())];
-  if (id) { const g = getClassGroup(id); if (g) Object.assign(g, { name, school, studentIds, planGrade }); }
+  if (id) { const g = getClassGroup(id); if (g && g.auto) Object.assign(g, { name, planGrade, customName: name !== autoClassName(g.autoKey) }); else if (g) Object.assign(g, { name, school, studentIds, planGrade }); }
   else (ST.classGroups || (ST.classGroups = [])).push({ id: uid(), name, school, studentIds, planGrade, createdAt: new Date().toISOString().slice(0, 10) });
   save(); hideModal(); toast('Turma salva!', 'ok'); render();
 }
@@ -9095,7 +9125,7 @@ function renderLessonPlan(){
       return `<div class="plan-card ${reg.length?'done':''} ${isNext?'next':''}"><div class="plan-top"><span class="plan-ic">${esc(a.icone||'♟️')}</span><span class="plan-wk">Aula ${a.semana}</span>${reg.length?`<span class="plan-ok" title="Dada ${reg.length}× · última em ${fmtDateBR(reg[0].date)}">✓ ${fmtDateBR(reg[0].date)}</span>`:isNext?'<span class="plan-nx">Hoje</span>':''}</div>
         <div class="plan-title">${esc(a.titulo)}</div><div class="plan-obj">${esc(a.objetivo||'')}</div>
         <div class="plan-act"><button class="btn ${isNext?'btn-primary':'btn-sec'} btn-sm" onclick="startPlanLesson('${a.id}','${classId}')">${reg.length?'↺ Repetir':'▶ Dar aula'}</button><button class="btn btn-sec btn-sm" onclick="registerPlanLesson('${a.id}','${classId}')">✔ Registrar</button></div></div>`;}).join('')}</div></div>`;}).join('');
-  return `<div class="plan-head"><div class="plan-tools"><label class="flabel" style="margin:0">Turma</label><select class="finp" onchange="setPlanClass(this.value)"><option value="">${groups.length?'Escolha a turma…':'Nenhuma turma cadastrada'}</option>${groups.map(x=>{const p=classPlanProgress(x);return `<option value="${x.id}" ${classId===x.id?'selected':''}>${esc(x.name)}${p.serie?` · ${p.done.length}/${p.serie.aulas.length} aulas`:''}</option>`;}).join('')}</select></div>
+  return `<div class="plan-head"><div class="plan-tools"><label class="flabel" style="margin:0">Turma</label><select class="finp" onchange="setPlanClass(this.value)"><option value="">${groups.length?'Escolha a turma…':'Nenhuma turma cadastrada'}</option>${groups.map(x=>{const p=classPlanProgress(x);return `<option value="${x.id}" ${classId===x.id?'selected':''}>${esc(x.name)}${p.serie?` · ${p.done.length} de ${p.serie.aulas.length} aulas dadas`:''}</option>`;}).join('')}</select></div>
     <div class="plan-chips">${chips}</div></div>
     ${hero}
     <div class="plan-sum"><b>${esc(serie.nome)}</b> · ${esc(serie.idade)} · ${serie.aulas.length} aulas no ano letivo (1 por semana, 8 por bimestre)<small>${esc(serie.descricao||'')}</small></div>

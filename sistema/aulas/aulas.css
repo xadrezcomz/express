@@ -93,6 +93,9 @@
 .ap-opcao.certa{background:rgba(47,154,74,.4);border-color:var(--verde)}
 .ap-opcao.certa b{background:var(--verde);color:#0b2a12}
 .ap-opcao.errada{background:rgba(140,42,69,.5);border-color:#ff4f78;opacity:.75}
+.ap-rotulo{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--titulo);color:var(--suave);font-size:16px}
+.ap-rotulo b{color:#fff;font-size:20px}
+.ap-rotulo span{font-size:14px;opacity:.85}
 .ap-trilha{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .ap-trilha li{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--linha2);font-family:var(--titulo);font-weight:700;color:var(--suave);font-size:18px}
 .ap-trilha li.atual{border-color:var(--ouro);color:#fff;box-shadow:0 0 14px rgba(255,211,107,.6)}
@@ -105,7 +108,8 @@
 .ap-capa h1{margin:0;font-family:var(--titulo);font-size:clamp(40px,5.5vw,88px);line-height:1.05;background:linear-gradient(92deg,#fff,var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ap-capa .sem{font-family:var(--titulo);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ciano);font-size:clamp(16px,1.5vw,24px)}
 .ap-capa .prof{max-width:900px;text-align:left}
-.ap-capa .nota{font-family:var(--titulo);font-weight:700;font-size:clamp(70px,12vh,130px);line-height:1;color:var(--ouro)}
+.ap-capa .nota{font-family:var(--titulo);font-weight:700;font-size:clamp(24px,4vh,40px);line-height:1.2;color:var(--suave)}
+.ap-capa .nota b{display:block;font-size:clamp(56px,10vh,110px);color:var(--ouro)}
 .ap-capa .botoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .ap-plano{display:grid;gap:12px;max-width:900px;text-align:left;font-size:19px}
 .ap-plano div{padding:14px 18px;border-radius:16px;background:rgba(23,16,66,.85);border:1px solid var(--linha)}
@@ -150,7 +154,10 @@
   .ap-capa .grande{font-size:clamp(40px,12vh,80px)}
   .ap-capa h1{font-size:clamp(26px,8vh,48px)}
   .ap-capa .sem{font-size:13px}
-  .ap-capa .nota{font-size:clamp(40px,11vh,70px)}
+  .ap-capa .nota{font-size:clamp(18px,3.5vh,26px)}
+  .ap-capa .nota b{font-size:clamp(40px,9vh,64px)}
+  .ap-rotulo b{font-size:16px}
+  .ap-rotulo span{font-size:12px}
   .ap-plano{font-size:15px;gap:6px}
   .ap-plano div{padding:8px 12px}
 }

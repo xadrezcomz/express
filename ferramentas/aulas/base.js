@@ -145,5 +145,33 @@ function lance(fen, pergunta, solucao, dica, explicacao) {
   return Object.assign({ tipo: 'autoral', fen, pergunta, solucao }, dica ? { dica } : {}, explicacao ? { explicacao } : {});
 }
 
-module.exports = { X, F, depoisDe, confere, vai, raios, setasPara, atacadas, estado, legal, lancesQueDaoXeque, daMate,
+// Exercício e desafio precisam ser posições NOVAS: não podem repetir uma posição que a explicação
+// já mostrou com setas, destaques, lance ou pergunta, nem repetir outro exercício da mesma aula.
+// (Tabuleiro vazio e posição inicial valem só se a pergunta e a resposta forem diferentes.)
+function repeticoes(a, nome) {
+  const out = [], pos = f => String(f || '').split(' ')[0];
+  const generico = f => !f || f === 'vazio' || f === 'inicial' || pos(f) === pos(X.INICIO) || pos(f) === '8/8/8/8/8/8/8/8';
+  const resp = it => JSON.stringify([it.pergunta, [].concat(it.resposta || it.solucao || []).slice().sort(), it.correta, it.setas, it.destaques]);
+  const mostrados = (a.teoria || []).map((p, i) => ({ k: pos(p.fen), i: i + 1, mostrou: !!(p.setas || p.destaques || p.animacao || p.interativo || p.rotulos), r: p.interativo ? JSON.stringify([].concat(p.interativo.lance || p.interativo.casa || [])) : '' }));
+  const ex = (a.exercicios && a.exercicios.itens) || [], des = a.avaliacao || [];
+  const todos = ex.map((x, i) => ['exercício ' + (i + 1), x]).concat(des.map((x, i) => ['desafio ' + (i + 1), x]));
+  const vistos = new Map();
+  for (const [lab, it] of todos) {
+    if (!it.fen) continue;
+    const k = pos(it.fen);
+    if (!generico(it.fen)) {
+      const t = mostrados.find(m => m.k === k && m.mostrou);
+      if (t) out.push(`${nome}: ${lab} repete a posição do passo ${t.i} da explicação`);
+    } else {
+      const t = mostrados.find(m => m.k === k && m.r && m.r === JSON.stringify([].concat(it.resposta || it.solucao || [])));
+      if (t) out.push(`${nome}: ${lab} repete a pergunta do passo ${t.i} da explicação`);
+    }
+    const kk = generico(it.fen) ? k + resp(it) : k;
+    if (vistos.has(kk)) out.push(`${nome}: ${lab} repete a posição do ${vistos.get(kk)}`);
+    else vistos.set(kk, lab);
+  }
+  return out;
+}
+
+module.exports = { repeticoes, X, F, depoisDe, confere, vai, raios, setasPara, atacadas, estado, legal, lancesQueDaoXeque, daMate,
   PROBLEMAS, claras: LINHA.claras, escuras: LINHA.escuras, fileira, coluna, passo, cor, verde, mc, mcEstado, casa, casaPeca, casaAtacada, lance, falha };

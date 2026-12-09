@@ -203,7 +203,7 @@
         if (k < 0 || k >= passos.length) return;
         i = k; vezDoPasso++; errosNoPasso = 0;
         var meu = vezDoPasso, passo = passos[i];
-        cont.firstChild.textContent = 'Passo ' + (i + 1) + ' / ' + passos.length;
+        cont.firstChild.textContent = 'Explicação · passo ' + (i + 1) + ' de ' + passos.length;
         cont.querySelector('i').style.width = ((i + 1) / passos.length * 100) + '%';
         antes.disabled = i === 0;
         segue.textContent = i === passos.length - 1 ? 'Exercícios ›' : 'Próximo ›';
@@ -270,6 +270,7 @@
       var res = {}, j = 0, item, linha, passo, erros, viu, dicas, terminou, vezDoItem = 0;
       var P = palco(), T = P.T, prof = professor();
       corpo.classList.add('questao');
+      var rotulo = el('div', 'ap-rotulo');
       var trilha = el('ol', 'ap-trilha');
       itens.forEach(function (_, k) { trilha.appendChild(el('li', '', String(k + 1))); });
       var faixa = el('div', 'ap-faixa'), perg = el('div', 'ap-pergunta'), quem = el('p', 'ap-vez');
@@ -278,9 +279,12 @@
       var acoes = el('div', 'ap-acoes');
       var bDica = botao('💡 Dica', '', dica), bSol = botao('Ver solução', '', verSolucao), bProx = botao('Próximo ›', 'ouro', proximo);
       [bDica, bSol, bProx].forEach(function (b) { acoes.appendChild(b); });
-      [trilha, faixa, prof.el, opcoes, acoes].forEach(function (e) { P.lado.appendChild(e); });
+      [rotulo, trilha, faixa, prof.el, opcoes, acoes].forEach(function (e) { P.lado.appendChild(e); });
 
       function marcaTrilha() {
+        var nCertos = Object.keys(res).filter(function (k) { return res[k] === 'certo'; }).length;
+        rotulo.innerHTML = '<b>' + (etapa === 'desafio' ? 'Desafio' : 'Exercício') + ' ' + (j + 1) + ' de ' + itens.length + '</b>' +
+          (etapa === 'desafio' ? '<span>' + nCertos + (nCertos === 1 ? ' acerto' : ' acertos') + ' até agora</span>' : '<span>sem nota: é para treinar</span>');
         Array.prototype.forEach.call(trilha.children, function (b, k) {
           var r = res[k];
           b.className = (k === j ? 'atual' : '') + (r === 'certo' ? ' certo' : r === 'errado' ? ' errado' : '');
@@ -420,7 +424,7 @@
       var c = el('div', 'ap-capa');
       c.appendChild(el('div', 'grande', '🏆'));
       c.appendChild(el('h1', '', 'Aula concluída!'));
-      if (total) c.appendChild(el('div', 'nota', certos + ' / ' + total));
+      if (total) c.appendChild(el('div', 'nota', 'A turma acertou <b>' + certos + ' de ' + total + '</b> desafios'));
       var prof = professor(); c.appendChild(prof.el);
       prof.fala(total && certos === total ? 'Gabaritou o desafio! Que turma campeã!' : 'Parabéns, turma! Na próxima semana tem mais.', 'comemorando');
       var bs = el('div', 'botoes');
