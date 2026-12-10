@@ -3842,5 +3842,318 @@ window.AULAS['9'] = {
     }
    ]
   }
+ ],
+ "extras": [
+  {
+   "id": "9-x01",
+   "extra": true,
+   "titulo": "Mate de bispo e cavalo",
+   "icone": "♞",
+   "ilustra": "quebracabeca",
+   "objetivo": "Conhecer o mate mais difícil dos básicos: rei, bispo e cavalo contra o rei sozinho, levando o rei preto para o canto da cor do bispo.",
+   "atividade": "Duplas: um joga com rei, bispo e cavalo, o outro só com o rei. Começando do centro, quem consegue dar o mate? Troquem os lados e contem os lances (o limite é 50).",
+   "abertura": "Hoje é o desafio dos finais básicos: o mate de bispo e cavalo.",
+   "teoria": [
+    {
+     "fen": "8/8/4k3/8/3KN3/3B4/8/8 w - - 0 1",
+     "texto": "Rei, bispo e cavalo dão mate no rei sozinho. Mas é o mate básico **mais difícil**: pode levar mais de 30 lances!",
+     "pose": "apresentando",
+     "ilustra": "quebracabeca"
+    },
+    {
+     "fen": "8/8/2k5/4B3/8/3NK3/8/8 w - - 0 1",
+     "texto": "O segredo: o mate só sai no **canto da cor do bispo**. Este bispo branco anda nas casas escuras: os cantos certos são a1 e h8.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "a1",
+        "h8"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "a8",
+        "h1"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/8/2k5/4B3/8/3NK3/8/8 w - - 0 1",
+     "texto": "No canto de outra cor o rei preto escapa. Por isso o plano tem três partes: levar o rei preto para a borda, depois para o canto certo, e então dar o mate.",
+     "destaques": [
+      {
+       "casas": [
+        "a1",
+        "h8"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "7k/4N3/6K1/8/7B/8/8/8 w - - 0 1",
+     "texto": "O mate no canto: o rei branco segura g7 e h7 de longe, o cavalo branco cobre g8 e o bispo branco dá o xeque.",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "h4f6",
+      "acerto": "Xeque-mate! Bispo, cavalo e rei trabalhando juntos."
+     }
+    },
+    {
+     "fen": "8/8/8/8/8/B1N5/2K5/k7 w - - 0 1",
+     "texto": "No outro canto escuro é igual: o bispo branco dá o xeque na diagonal e o cavalo branco e o rei branco fecham as fugas.",
+     "animacao": [
+      "a3b2"
+     ]
+    },
+    {
+     "fen": "8/8/2k5/4B3/8/3NK3/8/8 w - - 0 1",
+     "texto": "Resumo: **canto da cor do bispo**, rei branco perto, o cavalo branco tapa as casas da outra cor. E atenção ao limite de 50 lances!",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Bispo e cavalo",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/B7/8/1K6/3N4/k7 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "a5c3"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/8/8/8/8/5N1B/5K2/7k w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "h3g2"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "k7/2K5/B1N5/8/8/8/8/8 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "a6b7"
+      ]
+     },
+     {
+      "tipo": "casa",
+      "fen": "8/4k3/8/3B4/5N2/3K4/8/8 w - - 0 1",
+      "pergunta": "Toque num canto onde as brancas podem dar o mate",
+      "resposta": [
+       "a8",
+       "h1"
+      ],
+      "dica": "O bispo branco anda em casas claras."
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Em qual canto sai o mate de bispo e cavalo?",
+      "opcoes": [
+       "No canto da cor do bispo",
+       "Em qualquer canto",
+       "No canto da cor do cavalo"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "8/8/8/7B/8/6K1/4N3/7k w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "h5f3"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "k7/3N4/1K6/8/B7/8/8/8 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 1 lance",
+     "solucao": [
+      "a4c6"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "Com o rei preto no centro e jogo perfeito, o mate de bispo e cavalo pode levar…",
+     "opcoes": [
+      "Até 33 lances",
+      "Sempre 3 lances",
+      "Mais de 100 lances"
+     ],
+     "correta": 0
+    }
+   ]
+  },
+  {
+   "id": "9-x02",
+   "extra": true,
+   "titulo": "Dama contra torre e a fortaleza",
+   "icone": "🏰",
+   "ilustra": "castelo",
+   "objetivo": "Ganhar a torre com a dama usando garfo e espeto, e conhecer a fortaleza: uma posição em que o lado mais fraco segura o empate.",
+   "atividade": "Duplas: dama e rei contra torre e rei. Quem tem a dama tenta ganhar a torre em até 20 lances; depois testem a fortaleza da torre com o peão.",
+   "abertura": "Hoje é dama contra torre: táticas para ganhar e uma fortaleza para empatar.",
+   "teoria": [
+    {
+     "fen": "4k3/8/8/1r6/8/8/8/K6Q w - - 0 1",
+     "texto": "Dama contra torre normalmente vence: a dama dá xeques e procura um **garfo** no rei preto e na torre preta.",
+     "pose": "apresentando",
+     "ilustra": "garfo"
+    },
+    {
+     "fen": "4k3/8/8/1r6/8/8/8/K6Q w - - 0 1",
+     "texto": "Sua vez: um xeque que ataca também a torre preta!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "h1c6",
+      "acerto": "Garfo! Xeque no rei preto e ataque na torre preta."
+     }
+    },
+    {
+     "fen": "6r1/8/4k3/8/8/8/8/K1Q5 w - - 0 1",
+     "texto": "Outra arma é o **espeto**: o xeque obriga o rei preto a sair e a dama captura a torre preta que estava atrás.",
+     "pose": "pensativo",
+     "ilustra": "alfinete"
+    },
+    {
+     "fen": "6r1/8/4k3/8/8/8/8/K1Q5 w - - 0 1",
+     "texto": "Sua vez: ache o espeto!",
+     "interativo": {
+      "lance": "c1c4",
+      "acerto": "Espeto! O rei preto sai e a torre preta cai."
+     }
+    },
+    {
+     "fen": "6k1/6p1/5r2/8/8/8/3Q4/2K5 w - - 0 1",
+     "texto": "Mas cuidado: com um peão a torre preta pode montar uma **fortaleza**. O peão de g7 protege a torre, que fica indo e voltando entre f6 e h6.",
+     "pose": "pensativo",
+     "ilustra": "castelo",
+     "destaques": [
+      {
+       "casas": [
+        "f6",
+        "h6"
+       ],
+       "cor": "azul"
+      },
+      {
+       "casas": [
+        "g7"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/6p1/5r2/8/8/8/3Q4/2K5 w - - 0 1",
+     "texto": "O rei branco não consegue passar da 6ª fileira, e o rei preto fica escondido atrás. É empate!",
+     "destaques": [
+      {
+       "casas": [
+        "a6",
+        "b6",
+        "c6",
+        "d6",
+        "e6",
+        "f6",
+        "g6",
+        "h6"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/6p1/5r2/8/8/8/3Q4/2K5 w - - 0 1",
+     "texto": "Resumo: dama contra torre se ganha com **garfo** e **espeto**; mas, numa **fortaleza**, até a dama pode não vencer.",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Dama contra torre",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "3k4/8/8/6r1/8/8/8/Q6K w - - 0 1",
+      "pergunta": "Ache o garfo da dama branca",
+      "solucao": [
+       "a1f6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "K6Q/8/8/8/1r6/8/8/4k3 w - - 0 1",
+      "pergunta": "Ache o garfo da dama branca",
+      "solucao": [
+       "h8c3"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "1r6/8/3k4/8/8/8/8/5Q1K w - - 0 1",
+      "pergunta": "Ache o espeto da dama branca",
+      "solucao": [
+       "f1f4"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "K1Q5/8/8/8/8/4k3/8/6r1 w - - 0 1",
+      "pergunta": "Ache o espeto da dama branca",
+      "solucao": [
+       "c8c5"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Na fortaleza do peão em g7 e da torre em f6, o que acontece com jogo certo?",
+      "opcoes": [
+       "Empate",
+       "As brancas vencem",
+       "As pretas vencem"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "Q6K/8/8/8/6r1/8/8/3k4 w - - 0 1",
+     "pergunta": "Ache o garfo da dama branca",
+     "solucao": [
+      "a8f3"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "5Q1K/8/8/8/8/3k4/8/1r6 w - - 0 1",
+     "pergunta": "Ache o espeto da dama branca",
+     "solucao": [
+      "f8f5"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "O que é uma fortaleza?",
+     "opcoes": [
+      "Uma posição em que o lado mais fraco segura o empate",
+      "Um roque grande",
+      "Um ataque com a dama e a torre juntas"
+     ],
+     "correta": 0
+    }
+   ]
+  }
  ]
 };

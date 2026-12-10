@@ -4660,5 +4660,177 @@ window.AULAS['4'] = {
     }
    ]
   }
+ ],
+ "extras": [
+  {
+   "id": "4-x01",
+   "extra": true,
+   "titulo": "Visualização: xadrez de olhos fechados",
+   "icone": "🙈",
+   "ilustra": "lupa",
+   "objetivo": "Treinar a visualização: acompanhar lances ditados e ver a posição na cabeça, sem mexer nas peças.",
+   "atividade": "Xadrez às cegas em duplas: um aluno joga de costas para o tabuleiro e dita os lances em voz alta; o colega mexe as peças. Comecem com 5 lances e aumentem a cada rodada.",
+   "abertura": "Hoje vamos jogar xadrez com a cabeça: de olhos fechados!",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "**Visualizar** é ver o tabuleiro na cabeça. Os bons jogadores imaginam vários lances antes de mexer uma peça.",
+     "pose": "apresentando",
+     "ilustra": "lupa"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Para isso, cada casa tem um nome: a **coluna** (letra) e a **fileira** (número). Esta é a casa e4.",
+     "destaques": [
+      {
+       "casas": [
+        "e4"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Truque: a casa do canto à direita de cada jogador é **clara** (h1 e a8). A dama começa na casa da sua cor: a dama branca em d1, a dama preta em d8.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "h1",
+        "a8"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "d1",
+        "d8"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Sua vez: jogue o lance que eu ditar. **1.e4**: o peão branco do rei anda duas casas.",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "e2e4",
+      "acerto": "Isso! O peão branco foi para e4."
+     }
+    },
+    {
+     "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 1",
+     "texto": "Agora acompanhe: **2.Cf3 Cc6 3.Bc4**. Primeiro com os olhos, depois tente repetir de cabeça.",
+     "animacao": [
+      "g1f3",
+      "b8c6",
+      "f1c4"
+     ]
+    },
+    {
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1",
+     "texto": "Feche os olhos: onde está o bispo branco? Em c4! Ele olha para f7, a casa fraca perto do rei preto.",
+     "destaques": [
+      {
+       "casas": [
+        "c4"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "f7"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "No **xadrez às cegas**, um jogador fica de costas e dita os lances em voz alta. Comece com poucos lances e vá aumentando.",
+     "pose": "aprovando",
+     "ilustra": "silencio"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Siga os lances de cabeça",
+    "itens": [
+     {
+      "tipo": "casa",
+      "fen": "inicial",
+      "pergunta": "De cabeça, sem mexer: 1.e4 e5 2.Cf3 Cc6 3.Bc4. Toque na casa onde está agora o bispo branco que saiu de f1.",
+      "resposta": [
+       "c4"
+      ]
+     },
+     {
+      "tipo": "casa",
+      "fen": "inicial",
+      "pergunta": "De cabeça, sem mexer: 1.d4 d5 2.c4 e6 3.Cc3 Cf6 4.Bg5. Toque na casa onde está agora o bispo branco que saiu de c1.",
+      "resposta": [
+       "g5"
+      ]
+     },
+     {
+      "tipo": "casa",
+      "fen": "inicial",
+      "pergunta": "De cabeça, sem mexer: 1.e4 c5 2.Cf3 d6 3.d4 cxd4 4.Cxd4. Toque na casa onde está agora o cavalo branco que saiu de g1.",
+      "resposta": [
+       "d4"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "De cabeça: 1.e4 e5 2.Bc4 Cc6 3.Dh5 Cf6 4.Dxf7. O que aconteceu?",
+      "opcoes": [
+       "Xeque",
+       "Xeque-mate",
+       "Empate por afogamento"
+      ],
+      "correta": 1,
+      "explicacao": "É o mate do pastor: a dama branca captura em f7, protegida pelo bispo branco de c4.",
+      "fen": "inicial"
+     },
+     {
+      "tipo": "casa",
+      "fen": "6k1/2r1q1pp/8/8/8/8/6PP/1N4K1 w - - 0 1",
+      "pergunta": "Imagine o cavalo branco indo de b1 para c3 e depois para d5. Toque numa peça preta que ele atacaria em d5.",
+      "resposta": [
+       "e7",
+       "c7"
+      ]
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "casa",
+     "fen": "inicial",
+     "pergunta": "De cabeça, sem mexer: 1.e4 e5 2.Cf3 Cc6 3.Bb5 a6 4.Bxc6 dxc6. Toque na casa onde está agora o peão preto que capturou o bispo branco.",
+     "resposta": [
+      "c6"
+     ]
+    },
+    {
+     "tipo": "casa",
+     "fen": "inicial",
+     "pergunta": "De cabeça, sem mexer: 1.d4 Cf6 2.c4 g6 3.Cc3 Bg7 4.e4 d6 5.Cf3 O-O. Toque na casa onde está agora o rei preto.",
+     "resposta": [
+      "g8"
+     ]
+    },
+    {
+     "tipo": "casa",
+     "fen": "2k5/pp3p1p/8/8/8/8/PP6/2K3N1 w - - 0 1",
+     "pergunta": "Imagine o cavalo branco indo de g1 para f3 e depois para g5. Toque numa peça preta que ele atacaria em g5.",
+     "resposta": [
+      "h7",
+      "f7"
+     ]
+    }
+   ]
+  }
  ]
 };

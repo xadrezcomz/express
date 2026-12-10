@@ -5009,5 +5009,209 @@ window.AULAS['6'] = {
     }
    ]
   }
+ ],
+ "extras": [
+  {
+   "id": "6-x01",
+   "extra": true,
+   "titulo": "Raio-X e interferência",
+   "icone": "🩻",
+   "ilustra": "raio",
+   "objetivo": "Conhecer duas táticas de linha: o raio-X (a peça defende ou ataca através de uma peça do adversário) e a interferência (uma peça entra no meio da linha de defesa do adversário).",
+   "atividade": "Caça em duplas: em cada partida, procurem linhas (colunas, fileiras e diagonais) com duas peças. Tem raio-X? Dá para entrar no meio da linha de defesa?",
+   "abertura": "Hoje são duas táticas de linha: o raio-X e a interferência.",
+   "teoria": [
+    {
+     "fen": "inicial",
+     "texto": "Duas táticas de **linha**: o **raio-X** e a **interferência**. As duas acontecem em colunas, fileiras e diagonais.",
+     "pose": "apresentando",
+     "ilustra": "raio"
+    },
+    {
+     "fen": "3R4/5pkp/6p1/3r4/8/8/3q1PPP/2Q3K1 w - - 0 1",
+     "texto": "**Raio-X**: a torre branca de d8 enxerga d2 **através** da torre preta de d5, como num raio-X.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "d8"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "d5"
+       ],
+       "cor": "azul"
+      },
+      {
+       "casas": [
+        "d2"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "3R4/5pkp/6p1/3r4/8/8/3q1PPP/2Q3K1 w - - 0 1",
+     "texto": "A dama branca captura a dama preta. A torre preta recaptura, sai do caminho… e a torre branca de d8 captura de volta!",
+     "animacao": [
+      "c1d2",
+      "d5d2",
+      "d8d2"
+     ]
+    },
+    {
+     "fen": "Q2q2k1/5ppp/8/2p5/3r4/7P/PP4P1/3R2K1 w - - 0 1",
+     "texto": "Sua vez: a torre branca de d1 enxerga d8 através da torre preta. Mate em 2!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "a8d8",
+      "acerto": "A torre preta recaptura e a torre branca dá o mate em d8!"
+     }
+    },
+    {
+     "fen": "4r2n/6RP/8/8/4k1K1/8/8/8 w - - 0 1",
+     "texto": "**Interferência**: a torre preta de e8 defende o cavalo preto de h8 pela 8ª fileira.",
+     "destaques": [
+      {
+       "casas": [
+        "e8"
+       ],
+       "cor": "azul"
+      },
+      {
+       "casas": [
+        "h8"
+       ],
+       "cor": "vermelho"
+      },
+      {
+       "casas": [
+        "g8"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "4r2n/6RP/8/8/4k1K1/8/8/8 w - - 0 1",
+     "texto": "A torre branca entra em g8, no meio do caminho. Se a torre preta capturar, o peão branco captura e vira dama. Se não capturar, a torre branca captura o cavalo!",
+     "animacao": [
+      "g7g8",
+      "e8e7",
+      "g8h8"
+     ]
+    },
+    {
+     "fen": "r2n4/2RP4/p2k4/3p4/5PP1/2P5/P7/4K3 w - - 0 1",
+     "texto": "Sua vez: a torre preta de a8 defende o cavalo preto de d8. Ponha a torre branca no meio do caminho!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "c7c8",
+      "acerto": "Interferência! O cavalo preto perdeu o defensor."
+     }
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: **raio-X** é ver através de uma peça; **interferência** é cortar a linha de defesa do adversário.",
+     "pose": "aprovando"
+    }
+   ],
+   "exercicios": {
+    "instrucao": "Raio-X e interferência",
+    "itens": [
+     {
+      "tipo": "autoral",
+      "fen": "r2n1k2/PR3p1p/2p3p1/2Pp2P1/3P3P/4KP2/8/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "b7b8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "6k1/5ppp/3q4/8/1Q6/6b1/PP5B/2K5 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "b4d6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2Qq3k/6pp/8/4p3/3r4/6K1/PP5P/3R4 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "c8d8",
+       "d4d8",
+       "d1d8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "r4n1k/4RP1p/8/6P1/p5KP/8/P7/8 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "e7e8"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "4R3/pkp5/1p6/4r3/8/8/PPP1q3/1K3Q2 w - - 0 1",
+      "pergunta": "Ache a tática das brancas",
+      "solucao": [
+       "f1e2"
+      ]
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Na interferência, a peça branca…",
+      "opcoes": [
+       "Entra no meio da linha entre a peça preta e a peça que ela defende",
+       "Captura o rei preto",
+       "Volta para a casa de saída"
+      ],
+      "correta": 0
+     }
+    ]
+   },
+   "avaliacao": [
+    {
+     "tipo": "autoral",
+     "fen": "r2r4/2RP1pp1/4pk1p/8/8/5P2/5PKP/2R5 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "c7c8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "2Rr3k/p2r2pp/6p1/8/8/4PP2/P7/3R1K2 w - - 0 1",
+     "pergunta": "Dê xeque-mate em 2 lances",
+     "solucao": [
+      "c8d8",
+      "d7d8",
+      "d1d8"
+     ]
+    },
+    {
+     "tipo": "autoral",
+     "fen": "1k6/ppp5/4q3/8/6Q1/1b6/B5PP/5K2 w - - 0 1",
+     "pergunta": "Ache a tática das brancas",
+     "solucao": [
+      "g4e6"
+     ]
+    },
+    {
+     "tipo": "multipla",
+     "pergunta": "No raio-X, a peça…",
+     "opcoes": [
+      "Ataca ou defende através de uma peça do adversário",
+      "Pula por cima das peças, como o cavalo"
+     ],
+     "correta": 0
+    }
+   ]
+  }
  ]
 };
