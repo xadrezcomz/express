@@ -1,4 +1,4 @@
-// 3º ano, 3º bimestre (aulas 17 a 24): remoção do defensor, desvio, atração e combinações.
+// 3º ano, 3º bimestre (aulas 17 a 24): remoção do defensor, desvio, atração, combinações e sobrecarga.
 'use strict';
 const { F, depoisDe, passo, cor, mc, lance } = require('./base');
 
@@ -144,28 +144,33 @@ module.exports = aula => {
     ] });
 }
 {
-  aula({ titulo: 'Caça às táticas 2', icone: '🎯', ilustra: 'alvo',
-    objetivo: 'Achar táticas misturadas, agora com remoção do defensor, desvio e atração.',
-    atividade: 'Caça em equipes no tabuleiro grande, depois partidas. Quem achar a tática explica o nome dela.',
-    abertura: 'Nova caça às táticas, agora com as táticas do bimestre!',
+  const S = F('Kg1 kg8 Rb1 Nc3 nb8 re8 be4 pg7 ph7 Pg2 Ph2'), Z = F('Kg1 Qd1 Pb2 Pg2 Ph2 kg8 bc3 ra8 pg7 ph7');
+  aula({ titulo: 'Sobrecarga e lance intermediário', icone: '🏋️', ilustra: 'alvo',
+    objetivo: 'Reconhecer a peça sobrecarregada (que defende duas coisas ao mesmo tempo) e, antes de recapturar, procurar um lance mais forte.',
+    atividade: 'Partidas com duas perguntas antes de cada lance: "tem peça dele fazendo dois trabalhos?" e "antes de recapturar, tenho um xeque?"',
+    abertura: 'Uma peça que faz dois trabalhos ao mesmo tempo acaba não fazendo nenhum!',
     teoria: [
-      passo(ini, 'Nova **caça às táticas**! Agora valem também remoção do defensor, desvio e atração.', { pose: 'apresentando', ilustra: 'alvo' }),
-      passo(ini, 'O método continua: **xeques**, **capturas** e **ameaças**. E sempre confira o guarda-costas!', { pose: 'pensativo' }),
-      passo(F('Kg1 kg8 Rd1 Bg5 bd7 nf6 pf7 pg7 ph7'), 'Sua vez: ache a tática das brancas!', { pose: 'curioso', interativo: { lance: 'g5f6', acerto: 'Remoção do defensor!' } }),
-      passo(ini, 'Resumo: em toda posição, procure. Quem procura acha!', { pose: 'aprovando' })
+      passo(ini, 'Duas táticas novas: a **sobrecarga** e o **lance intermediário**.', { pose: 'apresentando', ilustra: 'alvo' }),
+      passo(S, 'A torre preta faz **dois trabalhos**: defende o cavalo preto de b8 e o bispo preto de e4. Ela está **sobrecarregada**.', { pose: 'pensativo', destaques: [...cor(['e8'], 'amarelo'), ...cor(['b8', 'e4'], 'azul')] }),
+      passo(S, 'O cavalo branco captura o bispo. Se a torre preta recaptura, abandona o cavalo, e a torre branca captura em b8 com xeque!', { animacao: ['c3e4', 'e8e4', 'b1b8'] }),
+      passo(F('Kg1 kg8 Rd1 Nh4 nd5 bf5 pe6 pg7 ph7 Pg2 Ph2'), 'Sua vez: o peão preto de e6 defende o cavalo e o bispo. Sobrecarregue o peão e ganhe uma peça!', { pose: 'curioso', interativo: { lance: 'h4f5', acerto: 'Sobrecarga!' } }),
+      passo(Z, 'Agora o **lance intermediário**. O bispo preto acabou de capturar o cavalo branco em c3. Recapturar com o peão é o lance "automático"…', { pose: 'pensativo', setas: [{ de: 'b2', para: 'c3', cor: 'azul' }] }),
+      passo(Z, '…mas antes vem um xeque que ataca a torre preta! A dama branca captura a torre, e o bispo de c3 continua lá para depois.', { animacao: ['d1d5', 'g8h8', 'd5a8'] }),
+      passo(F('Kg1 Nb5 Pf3 Pg2 Ph2 ke8 ne4 ra8 pf7 pg7 ph7'), 'Sua vez: o cavalo preto acabou de capturar em e4. Antes de recapturar, ache o xeque que ganha a torre!', { pose: 'curioso', interativo: { lance: 'b5c7', acerto: 'Lance intermediário!' } }),
+      passo(ini, 'Resumo: procure a peça que faz dois trabalhos. E antes de recapturar, olhe os xeques!', { pose: 'aprovando' })
     ],
-    exercicios: ex('Caça', [
-      lance(F('Kf1 kf8 Be3 Rd4 ng5 be4 pf6'), ACHE, ['e3g5']),
-      lance(F('Kh3 ka7 Ne5 qd4 re2'), ACHE, ['e5c6']),
-      lance(F('Kg2 kf8 Rh6 na1 bf4'), ACHE, ['h6f6']),
-      lance(F('Kc2 kd6 Qg7 rb8'), ACHE, ['g7g3']),
-      lance(F('Kf2 ke8 Nd5 ra8 bc1'), ACHE, ['d5c7'])
+    exercicios: ex('Sobrecarga e lance intermediário', [
+      lance(F('Kb1 kb8 Rg1 Nf3 ng8 rd8 bd4 pb7 pa7 Pb2 Pa2'), 'A torre preta defende duas peças. Ache a tática das brancas', ['f3d4']),
+      lance(F('Kg1 Ra1 Bg4 ra8 na5 bc8 Pg2 Ph2 pg7 ph7 kg8'), 'A torre preta defende duas peças. Ache a tática das brancas', ['g4c8']),
+      lance(F('Kg1 Nf5 Pb2 Pg2 Ph2 Pf2 kg8 bc3 rc8 pf7 pg7 ph7'), 'O bispo preto acabou de capturar em c3. Ache o lance mais forte das brancas', ['f5e7']),
+      mc('Uma peça sobrecarregada é a que…', ['Defende duas coisas ao mesmo tempo', 'Já foi capturada', 'Está no canto do tabuleiro'], 0),
+      lance(F('Kb1 kb8 Re1 Na4 ne5 bc5 pd6 pb7 pa7 Pb2 Pa2'), 'O peão preto defende duas peças. Ache a tática das brancas', ['a4c5'])
     ]),
     avaliacao: [
-      lance(F('Kh1 kf6 Be3 Rb7 nd7 bb8 pg3'), ACHE, ['b7d7']),
-      lance(F('Kc2 kh8 Ba7 ra1 nd5'), ACHE, ['a7d4']),
-      lance(F('Ke1 kh6 Nd8 rg5 ba8'), ACHE, ['d8f7']),
-      lance(F('Kf1 ke6 Qd8 ra2'), ACHE, ['d8g8'])
+      lance(F('Kb1 Rh1 Bb4 rh8 nh5 bf8 Pb2 Pa2 pb7 pa7 kb8'), 'A torre preta defende duas peças. Ache a tática das brancas', ['b4f8']),
+      lance(F('Kg1 Nd5 Pb2 Pg2 Ph2 Pf2 kg8 bc3 rc8 pf7 pg7 ph7'), 'O bispo preto acabou de capturar em c3. Ache o lance mais forte das brancas', ['d5e7']),
+      mc('O adversário capturou uma peça sua. Antes de recapturar, o que você olha?', ['Se existe um xeque ou uma ameaça mais forte', 'Nada: recapturar é sempre o melhor'], 0),
+      mc('Na sobrecarga, qual peça você captura primeiro?', ['Uma das peças que a sobrecarregada defende', 'O rei'], 0)
     ] });
 }
 {

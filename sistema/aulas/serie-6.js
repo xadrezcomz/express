@@ -4,7 +4,7 @@ window.AULAS['6'] = {
  "serie": "6",
  "nome": "6º ano",
  "idade": "11 e 12 anos",
- "descricao": "Aula 1 de revisão geral para os alunos novos. O ano das combinações: táticas, sacrifícios, eliminação do defensor, desvio e atração no 1º bimestre; mates em 2 (corredor, sufocado, baterias, torre e cavalo, sacrifício de dama, dois bispos) no 2º; mates em 3, caça ao rei, f7, h7 e sacrifícios para abrir o rei no 3º; o ataque ao rei rocado e a defesa no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.",
+ "descricao": "Aula 1 de revisão geral para os alunos novos. O ano das combinações: táticas, sacrifícios, eliminação do defensor, desvio e atração no 1º bimestre; mates em 2 (corredor, sufocado, baterias, torre e cavalo, sacrifício de dama, dois bispos e os mates clássicos de Greco, Damiano, dragona e Lolli) no 2º; mates em 3, caça ao rei, f7, h7 e sacrifícios para abrir o rei no 3º; o ataque ao rei rocado e a defesa no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.",
  "bimestres": [
   "Revisão e combinações",
   "Mates em 2",
@@ -2407,32 +2407,61 @@ window.AULAS['6'] = {
    "id": "6-16",
    "semana": 16,
    "bimestre": 2,
-   "titulo": "Festival de mates em 2",
+   "titulo": "Festival de mates em 2 e os mates clássicos",
    "icone": "🎉",
    "ilustra": "festa",
-   "objetivo": "Revisar o bimestre: corredor, sufocado, baterias, torre e cavalo, sacrifício de dama e os dois bispos.",
-   "atividade": "Festival em estações: cada mesa tem um tipo de mate em 2; as duplas passam por todas e depois jogam partidas.",
-   "abertura": "Fim do bimestre: festival de mates em 2!",
+   "objetivo": "Revisar o bimestre (corredor, sufocado, baterias, sacrifício de dama, dois bispos) e conhecer quatro mates clássicos com nome: Greco, Damiano, dragona e Lolli.",
+   "atividade": "Festival em estações: cada mesa tem um mate (os do bimestre e os quatro clássicos); as duplas passam por todas e depois jogam partidas.",
+   "abertura": "Fim do bimestre: festival de mates em 2, com quatro mates clássicos novos!",
    "teoria": [
     {
      "fen": "inicial",
-     "texto": "Fim do bimestre: **festival de mates em 2**! Corredor, sufocado, baterias, torre e cavalo, sacrifício de dama e os dois bispos.",
+     "texto": "Fim do bimestre: **festival de mates em 2**! E hoje entram quatro mates clássicos com nome: **Greco**, **Damiano**, **dragona** e **Lolli**.",
      "pose": "apresentando",
      "ilustra": "festa"
+    },
+    {
+     "fen": "1r5k/pp4p1/8/8/2B5/R7/6PP/6K1 w - - 0 1",
+     "texto": "Mate de **Greco**: o bispo branco tira a casa g8 do rei preto, e a torre branca fecha a coluna h.",
+     "destaques": [
+      {
+       "casas": [
+        "g8"
+       ],
+       "cor": "vermelho"
+      }
+     ],
+     "animacao": [
+      "a3h3"
+     ]
+    },
+    {
+     "fen": "5rk1/pp3p2/6P1/8/8/8/PP6/1K5Q w - - 0 1",
+     "texto": "Mate de **Damiano**: o peão branco de g6 protege a dama branca em h7, colada no rei preto.",
+     "animacao": [
+      "h1h7"
+     ]
+    },
+    {
+     "fen": "3rkr2/pp4pp/8/8/8/1Q6/6PP/6K1 w - - 0 1",
+     "texto": "Mate da **dragona**: o rei preto fica preso entre as próprias torres, como as dragonas no ombro de um uniforme.",
+     "animacao": [
+      "b3e6"
+     ]
+    },
+    {
+     "fen": "r4rk1/pp3p1p/5Pp1/8/8/4Q3/5PPP/6K1 w - - 0 1",
+     "texto": "Mate de **Lolli**: o peão branco de f6 protege a dama branca em g7. Sua vez: mate em 2!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "e3h6",
+      "acerto": "A dama ameaça g7, e as pretas não conseguem defender!"
+     }
     },
     {
      "fen": "inicial",
      "texto": "Lembre o método: o primeiro lance forte, **todas** as respostas, o mate para cada uma.",
      "pose": "pensativo"
-    },
-    {
-     "fen": "7k/5ppp/8/3N1Q2/8/b7/3r1PPP/1b5K w - - 0 1",
-     "texto": "Sua vez: um sacrifício de dama abre o caminho. Eu respondo pelas pretas!",
-     "pose": "curioso",
-     "interativo": {
-      "lance": "f5c8",
-      "acerto": "O bispo preto tapa, e a dama branca captura com mate!"
-     }
     },
     {
      "fen": "inicial",
@@ -2445,6 +2474,40 @@ window.AULAS['6'] = {
     "itens": [
      {
       "tipo": "autoral",
+      "fen": "k5r1/1p4pp/8/8/5B2/7R/PP6/1K6 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "h3a3"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "1kr5/2p3pp/1P6/8/8/8/6PP/Q5K1 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "a1a7"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "2rkr3/pp4pp/8/8/8/6Q1/PP6/1K6 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 1 lance",
+      "solucao": [
+       "g3d6"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "rn3rk1/pp3p1p/5Pp1/8/8/8/3Q1PPP/6K1 w - - 0 1",
+      "pergunta": "Dê xeque-mate em 2 lances",
+      "solucao": [
+       "d2h6",
+       "g6g5",
+       "h6g7"
+      ]
+     },
+     {
+      "tipo": "autoral",
       "fen": "k7/ppp1R2n/8/2r5/4r3/P5R1/1PP5/1K6 w - - 0 1",
       "pergunta": "Dê xeque-mate em 2 lances",
       "solucao": [
@@ -2454,51 +2517,12 @@ window.AULAS['6'] = {
       ]
      },
      {
-      "tipo": "autoral",
-      "fen": "5rk1/5ppp/5BR1/4Q2r/4q3/6P1/5P1P/6K1 w - - 0 1",
-      "pergunta": "Dê xeque-mate em 2 lances",
-      "solucao": [
-       "g6g7",
-       "g8h8",
-       "g7g5"
-      ]
-     },
-     {
-      "tipo": "autoral",
-      "fen": "5r1k/p5pp/7N/3Q4/8/8/6PP/6K1 w - - 0 1",
-      "pergunta": "Dê xeque-mate em 2 lances",
-      "solucao": [
-       "d5g8",
-       "f8g8",
-       "h6f7"
-      ]
-     },
-     {
-      "tipo": "autoral",
-      "fen": "1b2B1k1/Q4p1p/6p1/6r1/8/7P/5PP1/5bK1 w - - 0 1",
-      "pergunta": "Dê xeque-mate em 2 lances",
-      "solucao": [
-       "a7f7",
-       "g8h8",
-       "f7f8"
-      ]
-     },
-     {
-      "tipo": "autoral",
-      "fen": "3r3k/p3Nppp/8/7Q/8/4R3/5PP1/6K1 w - - 0 1",
-      "pergunta": "Dê xeque-mate em 2 lances",
-      "solucao": [
-       "h5h7",
-       "h8h7",
-       "e3h3"
-      ]
-     },
-     {
       "tipo": "multipla",
-      "pergunta": "No mate sufocado, quem dá o mate?",
+      "pergunta": "No mate de Lolli, quem protege a dama branca em g7?",
       "opcoes": [
-       "O cavalo",
-       "O bispo"
+       "O peão branco de f6",
+       "O rei branco",
+       "Ninguém"
       ],
       "correta": 0
      }
@@ -2507,12 +2531,12 @@ window.AULAS['6'] = {
    "avaliacao": [
     {
      "tipo": "autoral",
-     "fen": "6k1/5ppp/8/7r/7B/1r6/R4PPP/7K w - - 0 1",
+     "fen": "1kr4r/p1p3pp/1pP5/8/8/3Q4/PPP5/1K6 w - - 0 1",
      "pergunta": "Dê xeque-mate em 2 lances",
      "solucao": [
-      "a2a8",
-      "b3b8",
-      "a8b8"
+      "d3a6",
+      "h8g8",
+      "a6b7"
      ]
     },
     {
@@ -2536,14 +2560,13 @@ window.AULAS['6'] = {
      ]
     },
     {
-     "tipo": "autoral",
-     "fen": "7k/1R3ppp/1q6/8/8/7P/1R3PP1/6K1 w - - 0 1",
-     "pergunta": "Dê xeque-mate em 2 lances",
-     "solucao": [
-      "b7b8",
-      "b6b8",
-      "b2b8"
-     ]
+     "tipo": "multipla",
+     "pergunta": "No mate da dragona, o que prende o rei preto?",
+     "opcoes": [
+      "As próprias peças pretas, dos dois lados",
+      "Os peões brancos"
+     ],
+     "correta": 0
     }
    ]
   },

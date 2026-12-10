@@ -194,7 +194,7 @@ let aulasVistas = 0;
 if (fs.existsSync(PASTA_AULAS)) for (const arq of fs.readdirSync(PASTA_AULAS).filter(f => /^serie-\d+\.js$/.test(f)).sort()) {
   const ctx = { window: {} };
   try { vm.runInNewContext(fs.readFileSync(path.join(PASTA_AULAS, arq), 'utf8'), ctx); } catch (e) { erros.push('sistema/aulas/' + arq + ': não carrega (' + e.message + ')'); continue; }
-  for (const serie of Object.values(ctx.window.AULAS || {})) for (const L of serie.aulas || []) {
+  for (const serie of Object.values(ctx.window.AULAS || {})) for (const L of (serie.aulas || []).concat(serie.extras || [])) {
     aulasVistas++;
     if (!L.id || !L.titulo) erros.push(arq + ': aula sem id ou título');
     confereLicao(L, 'aula ' + L.id);

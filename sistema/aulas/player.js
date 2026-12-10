@@ -64,11 +64,34 @@
       b.addEventListener('click', function () { vai(n[0]); });
       botoesEtapa[n[0]] = b; etapas.appendChild(b);
     });
-    if (op.etapa !== 'livre') topo.appendChild(etapas);
+    var soQuestoes = op.etapa === 'livre' || !!op.prova;   // tabuleiro livre, prova e desafio do dia: sem etapas nem cronômetro
+    if (!soQuestoes) topo.appendChild(etapas);
     var bTela = el('button', 'ap-x', '⛶'); bTela.type = 'button'; bTela.title = 'Tela cheia (F)';
     bTela.addEventListener('click', telaCheia);
     var bFecha = el('button', 'ap-x', '✕'); bFecha.type = 'button'; bFecha.title = 'Fechar (Esc)';
     bFecha.addEventListener('click', fecha);
+    // cronômetro da teoria (uns 20 minutos; o resto da aula é partida): começa ao entrar na teoria
+    var relogio = el('button', 'ap-relogio'); relogio.type = 'button'; relogio.title = 'Tempo de teoria: clique (ou T) para pausar';
+    var minutos = op.minutosTeoria || 20, resta = minutos * 60, rodando = false, tique = null;
+    function mostraRelogio() {
+      var m = Math.floor(Math.max(resta, 0) / 60), s2 = Math.max(resta, 0) % 60;
+      relogio.innerHTML = resta > 0 ? '⏱ ' + m + ':' + (s2 < 10 ? '0' : '') + s2 + (rodando ? '' : ' <small>pausado</small>') : '⏰ Hora das partidas!';
+      relogio.classList.toggle('pouco', resta > 0 && resta <= 120);
+      relogio.classList.toggle('acabou', resta <= 0);
+      relogio.classList.toggle('pausado', !rodando && resta > 0);
+    }
+    function liga(sim) {
+      if (resta <= 0) return;
+      rodando = sim; clearInterval(tique);
+      if (sim) tique = setInterval(function () { resta--; if (resta <= 0) { rodando = false; clearInterval(tique); } mostraRelogio(); }, 1000);
+      mostraRelogio();
+    }
+    relogio.addEventListener('click', function () { liga(!rodando); });
+    mostraRelogio(); relogio.hidden = true;
+    if (!soQuestoes) topo.appendChild(relogio);
+    var bAjuda = el('button', 'ap-x', '?'); bAjuda.type = 'button'; bAjuda.title = 'Atalhos do teclado (?)';
+    bAjuda.addEventListener('click', ajuda);
+    if (op.etapa !== 'livre') topo.appendChild(bAjuda);
     topo.appendChild(bTela); topo.appendChild(bFecha);
     var corpo = el('div', 'ap-corpo');
     raiz.appendChild(topo); raiz.appendChild(corpo);
@@ -79,14 +102,31 @@
       if (document.fullscreenElement) document.exitFullscreen();
       else if (raiz.requestFullscreen) raiz.requestFullscreen().catch(function () {});
     }
-    var teclaAtual = null;
+    var teclaAtual = null, analisando = false;
+    function ajuda() {
+      var velho = raiz.querySelector('.ap-ajuda'); if (velho) { velho.remove(); return; }
+      var a = el('div', 'ap-ajuda', '<div class="ap-ajuda-c"><b>Atalhos do teclado</b><dl>' +
+        [['→ ou Enter', 'avança (próximo passo, próxima questão)'], ['←', 'volta um passo da teoria'], ['1 2 3 4', 'Início, Teoria, Exercícios, Desafio'],
+          ['T', 'pausa ou continua o cronômetro da teoria'], ['F', 'tela cheia'], ['?', 'mostra ou esconde esta ajuda'], ['Esc', 'fecha a aula']]
+          .map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl><small>Clique em qualquer lugar para fechar.</small></div>');
+      a.addEventListener('click', function () { a.remove(); });
+      raiz.appendChild(a);
+    }
     function tecla(ev) {
-      if (ev.key === 'Escape' && !document.fullscreenElement) { fecha(); return; }
+      if (ev.target && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
+      if (ev.key === 'Escape' && !document.fullscreenElement) { var h = raiz.querySelector('.ap-ajuda'); if (h) h.remove(); else fecha(); return; }
       if (ev.key === 'f' || ev.key === 'F') { telaCheia(); return; }
+      if (op.etapa !== 'livre' && !analisando) {
+        if (ev.key === '?') { ajuda(); return; }
+        if (op.prova) { if (teclaAtual) teclaAtual(ev); return; }
+        if ((ev.key === 't' || ev.key === 'T') && !relogio.hidden) { liga(!rodando); return; }
+        var n = ['1', '2', '3', '4'].indexOf(ev.key);
+        if (n >= 0) { vai(NOMES[n][0]); return; }
+      }
       if (teclaAtual) teclaAtual(ev);
     }
     document.addEventListener('keydown', tecla);
-    aberto = { fecha: function () { limpaTimers(); document.removeEventListener('keydown', tecla); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); raiz.remove(); document.documentElement.style.overflow = ''; if (op.aoFechar) op.aoFechar(); } };
+    aberto = { fecha: function () { limpaTimers(); clearInterval(tique); document.removeEventListener('keydown', tecla); if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); raiz.remove(); document.documentElement.style.overflow = ''; if (op.aoFechar) op.aoFechar(); } };
 
     // ------------------------------------------------------------ peças da tela
     var faltam = {};
@@ -192,7 +232,7 @@
     function analise(P, inicio, volta) {
       var T = P.T, salvo = Array.prototype.slice.call(P.lado.childNodes), teclaSalva = teclaAtual;
       var hist = [{ fen: inicio }], idx = 0, pecasBase = base + (op.pecas && op.pecas !== 'express' ? 'pecas-' + op.pecas + '/' : 'pecas/');
-      P.analisando = true;
+      P.analisando = true; analisando = true;
       salvo.forEach(function (n) { n.remove(); });
       P.tab.classList.add('analisando');
       var painel = el('div', 'ap-analise');
@@ -292,7 +332,7 @@
         hist = [{ fen: T.fen() }]; mostraPos(0);
       }
       function sair() {
-        P.analisando = false;
+        P.analisando = false; analisando = false;
         painel.remove(); P.tab.classList.remove('analisando');
         salvo.forEach(function (n) { P.lado.appendChild(n); });
         teclaAtual = teclaSalva;
@@ -326,7 +366,7 @@
       limpaTimers(); vezDaTela++; teclaAtual = null;
       Object.keys(botoesEtapa).forEach(function (k) { botoesEtapa[k].classList.toggle('atual', k === etapa); botoesEtapa[k].classList.toggle('feita', !!feitas[k] && k !== etapa); });
       if (etapa === 'capa') capa();
-      else if (etapa === 'teoria') teoria();
+      else if (etapa === 'teoria') { if (relogio.hidden) { relogio.hidden = false; liga(true); } teoria(); }
       else if (etapa === 'exercicios') questoes((aula.exercicios || {}).itens || [], 'exercicios', (aula.exercicios || {}).instrucao);
       else if (etapa === 'desafio') questoes(aula.avaliacao || [], 'desafio');
       else if (etapa === 'livre') { var P = palco(); if (op.lado) P.T.posicao(fen(op.fen || 'inicial'), op.lado); analise(P, fen(op.fen || 'inicial'), null); }
@@ -598,13 +638,13 @@
       Object.keys(botoesEtapa).forEach(function (k) { botoesEtapa[k].classList.remove('atual'); botoesEtapa[k].classList.toggle('feita', !!feitas[k]); });
       var c = el('div', 'ap-capa');
       c.appendChild(el('div', 'grande', '🏆'));
-      c.appendChild(el('h1', '', 'Aula concluída!'));
-      if (total) c.appendChild(el('div', 'nota', 'A turma acertou <b>' + certos + ' de ' + total + '</b> desafios'));
+      c.appendChild(el('h1', '', esc(op.fimTitulo || 'Aula concluída!')));
+      if (total) c.appendChild(el('div', 'nota', 'A turma acertou <b>' + certos + ' de ' + total + '</b> ' + (op.prova ? (total > 1 ? 'questões' : 'questão') : 'desafios')));
       var prof = professor(); c.appendChild(prof.el);
-      prof.fala(total && certos === total ? 'Gabaritou o desafio! Que turma campeã!' : 'Parabéns, turma! Na próxima semana tem mais.', 'comemorando');
+      prof.fala(total && certos === total ? (op.prova ? 'Gabaritou! Que turma campeã!' : 'Gabaritou o desafio! Que turma campeã!') : (op.prova ? 'Parabéns, turma! Errar também ensina: vamos rever as que ficaram.' : 'Parabéns, turma! Na próxima semana tem mais.'), 'comemorando');
       var bs = el('div', 'botoes');
       if (op.aoRegistrar) bs.appendChild(botao('✔ Registrar aula e liberar conquista', 'ouro', function () { fecha(); op.aoRegistrar(); }));
-      bs.appendChild(botao('↺ Rever a teoria', '', function () { vai('teoria'); }));
+      if ((aula.teoria || []).length) bs.appendChild(botao('↺ Rever a teoria', '', function () { vai('teoria'); }));
       bs.appendChild(botao('Fechar', '', fecha));
       c.appendChild(bs);
       corpo.appendChild(c);

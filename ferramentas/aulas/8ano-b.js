@@ -1,6 +1,6 @@
 // 8º ano, aulas 17 a 32: peças menores e dama nos finais (bispo de cor errada, cavalo contra peão,
 // bispos de cores opostas, dama contra peão, mate de dois bispos, afogamento) e a técnica com os
-// estudos famosos (Réti e Saavedra). As posições foram conferidas com o Stockfish e, nas de rei e
+// estudos famosos (Réti e Saavedra) e a triangulação. As posições foram conferidas com o Stockfish e, nas de rei e
 // peão contra rei, com a tabela exata (ferramentas/finais.js).
 'use strict';
 const { F, depoisDe, passo, mc, mcEstado, lance, cor } = require('./base');
@@ -347,27 +347,32 @@ const verd = (de, para) => ({ de, para, cor: 'verde' });
     ] });
 }
 {
-  const CF = F('Ke4 ke6 Pd4');
-  aula({ titulo: 'Caça aos finais', icone: '🎯', ilustra: 'alvo',
-    objetivo: 'Resolver finais variados do ano todo: peões, torre, peças menores e dama.',
-    atividade: 'Maratona de finais: o professor monta uma posição por mesa; as duplas giram de mesa a cada 5 minutos e anotam a solução.',
-    abertura: 'Hoje é dia de caça: um final em cada mesa!',
+  // conferido pela busca exata de finais de peões (ferramentas/finais.js) e pelo Stockfish:
+  // Kb5 × Kb7 é zugzwang mútuo; de b4 (rei preto em c7) só Ka5 vence, Kb5 empata
+  const Z = F('Kb5 kb7 Pd5 pd6', 'b'), ZB = F('Kb5 kb7 Pd5 pd6'), T = F('Kb4 kc7 Pd5 pd6');
+  aula({ titulo: 'Triangulação: perder um tempo', icone: '🔺', ilustra: 'tres',
+    objetivo: 'Reconhecer o zugzwang mútuo (quem tem a vez perde) e usar a triangulação: o rei faz um caminho de dois lances em vez de um para passar a vez ao adversário.',
+    atividade: 'Duplas: montem a posição dos peões de d5 e d6 com o rei branco em b4 e o rei preto em c7. Um tenta vencer com as brancas, o outro defende; depois troquem.',
+    abertura: 'Às vezes, no final, quem tem a vez perde. E se desse para passar a vez?',
     teoria: [
-      passo(CF, 'Hoje juntamos tudo: **oposição**, **ruptura**, **Lucena**, **Philidor**, **cor errada**, **espeto**, **Réti** e **Saavedra**.', { pose: 'apresentando', ilustra: 'alvo' }),
-      passo(ini, 'Em cada final, pergunte: quem quer vencer? Qual é o plano conhecido para esta posição?', { pose: 'pensativo' }),
-      passo(ini, 'Resumo: reconheça o tipo de final e use a técnica certa.', { pose: 'aprovando' })
+      passo(Z, 'Peões travados em d5 e d6. Rei branco em b5, rei preto em b7, e as **pretas jogam**: qualquer lance do rei preto abre caminho para o rei branco entrar, ganhar o peão de d6 e vencer.', { pose: 'apresentando', ilustra: 'tres', destaques: cor(['d6'], 'vermelho') }),
+      passo(ZB, 'A mesma posição com as **brancas** jogando é empate: o rei branco precisa sair de b5 e o preto se ajeita. Quem tem a vez perde: é o **zugzwang mútuo**.', { pose: 'pensativo', destaques: cor(['b5', 'b7'], 'amarelo') }),
+      passo(T, 'Agora o rei branco está em b4. O lance direto, rei em b5, é um erro: o rei preto responde b7 e a vez fica com as brancas. Empate!', { setas: [verm('b4', 'b5'), { de: 'c7', para: 'b7', cor: 'azul' }] }),
+      passo(T, '**Triangulação**: o rei branco vai a a5 e só depois a b5. Gasta dois lances em vez de um, e chega a b5 com as **pretas** jogando!', { destaques: cor(['b4', 'a5', 'b5'], 'amarelo'), animacao: ['b4a5', 'c7b7', 'a5b5'] }),
+      passo(F('Kg4 kf7 Pe5 pe6'), 'Sua vez: o mesmo do outro lado do tabuleiro. Faça a triangulação!', { pose: 'curioso', interativo: { lance: 'g4h5', acerto: 'Triângulo! Agora quem fica sem lance bom é o rei preto.' } }),
+      passo(ini, 'Resumo: se a posição boa precisa das **pretas** jogando, faça o rei dar a volta por um triângulo para passar a vez.', { pose: 'aprovando' })
     ],
-    exercicios: ex('Caça aos finais', [
-      lance(F('Kg2 kg8 Pa5 Pb5 Pc5 pa7 pb7 pc7'), 'As brancas jogam e vencem. Qual é o lance?', ['b5b6']),
-      lance(F('Kb8 kd7 Pb7 Rc2 ra1'), 'Afaste o rei preto: leve a torre branca para d2, com xeque', ['c2d2']),
-      lance(F('Kd5 ke7 Pe4'), VENCE, ['d5e5']),
-      livre(lance(F('Kh2 kf7 Ra8 Pa7 ra1'), 'Ache o truque da torre branca', ['a8h8'])),
-      mc('Peão de a, bispo branco de casas escuras, rei preto em a8. É…', ['Empate', 'Vitória das brancas'], 0)
+    exercicios: ex('Triangulação', [
+      lance(F('Ka4 kc7 Pd5 pd6'), VENCE, ['a4a5']),
+      lance(F('Kh4 kf7 Pe5 pe6'), VENCE, ['h4h5']),
+      lance(F('Kb5 kc7 Pd5 pd6', 'b'), SALVA, ['c7b7']),
+      mc('O que é zugzwang mútuo?', ['Uma posição em que quem tem a vez perde', 'Uma posição em que os dois reis estão em xeque', 'Um empate por afogamento'], 0),
+      mc('Para que serve a triangulação?', ['Para passar a vez ao adversário', 'Para ganhar um peão a mais', 'Para dar xeque'], 0)
     ]),
     avaliacao: [
-      lance(F('Kc3 kd5 Qa3 qh1'), 'Ache o espeto da dama branca', ['a3a8']),
-      lance(F('Kd5 ke8 Pe4', 'b'), SALVA, ['e8d7']),
-      mc('Lucena é para…', ['Vencer', 'Empatar'], 0)
+      lance(F('Kg5 kf7 Pe5 pe6', 'b'), SALVA, ['f7g7']),
+      lance(F('Ka5 kc7 Pd5 pd6'), VENCE, ['a5a6']),
+      mc('No triângulo b4, a5, b5, quantos lances o rei branco gasta para chegar a b5?', ['Dois', 'Um', 'Três'], 0)
     ] });
 }
 {

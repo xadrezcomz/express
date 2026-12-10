@@ -4,7 +4,7 @@ window.AULAS['3'] = {
  "serie": "3",
  "nome": "3º ano",
  "idade": "8 e 9 anos",
- "descricao": "Aula 1 de revisão geral para os alunos novos. O ano das táticas: garfo e cravada no 1º bimestre; espeto, ataque descoberto e xeque duplo no 2º; remoção do defensor e desvio no 3º; mates em 1 e em 2 no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.",
+ "descricao": "Aula 1 de revisão geral para os alunos novos. O ano das táticas: garfo e cravada no 1º bimestre; espeto, ataque descoberto e xeque duplo no 2º; remoção do defensor, desvio, atração e sobrecarga no 3º; mates em 1 e em 2 no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.",
  "bimestres": [
   "Revisão, garfos e cravadas",
   "Espeto, ataque descoberto e xeque duplo",
@@ -3161,80 +3161,136 @@ window.AULAS['3'] = {
    "id": "3-22",
    "semana": 22,
    "bimestre": 3,
-   "titulo": "Caça às táticas 2",
-   "icone": "🎯",
+   "titulo": "Sobrecarga e lance intermediário",
+   "icone": "🏋️",
    "ilustra": "alvo",
-   "objetivo": "Achar táticas misturadas, agora com remoção do defensor, desvio e atração.",
-   "atividade": "Caça em equipes no tabuleiro grande, depois partidas. Quem achar a tática explica o nome dela.",
-   "abertura": "Nova caça às táticas, agora com as táticas do bimestre!",
+   "objetivo": "Reconhecer a peça sobrecarregada (que defende duas coisas ao mesmo tempo) e, antes de recapturar, procurar um lance mais forte.",
+   "atividade": "Partidas com duas perguntas antes de cada lance: \"tem peça dele fazendo dois trabalhos?\" e \"antes de recapturar, tenho um xeque?\"",
+   "abertura": "Uma peça que faz dois trabalhos ao mesmo tempo acaba não fazendo nenhum!",
    "teoria": [
     {
      "fen": "inicial",
-     "texto": "Nova **caça às táticas**! Agora valem também remoção do defensor, desvio e atração.",
+     "texto": "Duas táticas novas: a **sobrecarga** e o **lance intermediário**.",
      "pose": "apresentando",
      "ilustra": "alvo"
     },
     {
-     "fen": "inicial",
-     "texto": "O método continua: **xeques**, **capturas** e **ameaças**. E sempre confira o guarda-costas!",
-     "pose": "pensativo"
+     "fen": "1n2r1k1/6pp/8/8/4b3/2N5/6PP/1R4K1 w - - 0 1",
+     "texto": "A torre preta faz **dois trabalhos**: defende o cavalo preto de b8 e o bispo preto de e4. Ela está **sobrecarregada**.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "e8"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "b8",
+        "e4"
+       ],
+       "cor": "azul"
+      }
+     ]
     },
     {
-     "fen": "6k1/3b1ppp/5n2/6B1/8/8/8/3R2K1 w - - 0 1",
-     "texto": "Sua vez: ache a tática das brancas!",
+     "fen": "1n2r1k1/6pp/8/8/4b3/2N5/6PP/1R4K1 w - - 0 1",
+     "texto": "O cavalo branco captura o bispo. Se a torre preta recaptura, abandona o cavalo, e a torre branca captura em b8 com xeque!",
+     "animacao": [
+      "c3e4",
+      "e8e4",
+      "b1b8"
+     ]
+    },
+    {
+     "fen": "6k1/6pp/4p3/3n1b2/7N/8/6PP/3R2K1 w - - 0 1",
+     "texto": "Sua vez: o peão preto de e6 defende o cavalo e o bispo. Sobrecarregue o peão e ganhe uma peça!",
      "pose": "curioso",
      "interativo": {
-      "lance": "g5f6",
-      "acerto": "Remoção do defensor!"
+      "lance": "h4f5",
+      "acerto": "Sobrecarga!"
+     }
+    },
+    {
+     "fen": "r5k1/6pp/8/8/8/2b5/1P4PP/3Q2K1 w - - 0 1",
+     "texto": "Agora o **lance intermediário**. O bispo preto acabou de capturar o cavalo branco em c3. Recapturar com o peão é o lance \"automático\"…",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "b2",
+       "para": "c3",
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "r5k1/6pp/8/8/8/2b5/1P4PP/3Q2K1 w - - 0 1",
+     "texto": "…mas antes vem um xeque que ataca a torre preta! A dama branca captura a torre, e o bispo de c3 continua lá para depois.",
+     "animacao": [
+      "d1d5",
+      "g8h8",
+      "d5a8"
+     ]
+    },
+    {
+     "fen": "r3k3/5ppp/8/1N6/4n3/5P2/6PP/6K1 w - - 0 1",
+     "texto": "Sua vez: o cavalo preto acabou de capturar em e4. Antes de recapturar, ache o xeque que ganha a torre!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "b5c7",
+      "acerto": "Lance intermediário!"
      }
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: em toda posição, procure. Quem procura acha!",
+     "texto": "Resumo: procure a peça que faz dois trabalhos. E antes de recapturar, olhe os xeques!",
      "pose": "aprovando"
     }
    ],
    "exercicios": {
-    "instrucao": "Caça",
+    "instrucao": "Sobrecarga e lance intermediário",
     "itens": [
      {
       "tipo": "autoral",
-      "fen": "5k2/8/5p2/6n1/3Rb3/4B3/8/5K2 w - - 0 1",
-      "pergunta": "Ache a tática das brancas",
+      "fen": "1k1r2n1/pp6/8/8/3b4/5N2/PP6/1K4R1 w - - 0 1",
+      "pergunta": "A torre preta defende duas peças. Ache a tática das brancas",
       "solucao": [
-       "e3g5"
+       "f3d4"
       ]
      },
      {
       "tipo": "autoral",
-      "fen": "8/k7/8/4N3/3q4/7K/4r3/8 w - - 0 1",
-      "pergunta": "Ache a tática das brancas",
+      "fen": "r1b3k1/6pp/8/n7/6B1/8/6PP/R5K1 w - - 0 1",
+      "pergunta": "A torre preta defende duas peças. Ache a tática das brancas",
       "solucao": [
-       "e5c6"
+       "g4c8"
       ]
      },
      {
       "tipo": "autoral",
-      "fen": "5k2/8/7R/8/5b2/8/6K1/n7 w - - 0 1",
-      "pergunta": "Ache a tática das brancas",
+      "fen": "2r3k1/5ppp/8/5N2/8/2b5/1P3PPP/6K1 w - - 0 1",
+      "pergunta": "O bispo preto acabou de capturar em c3. Ache o lance mais forte das brancas",
       "solucao": [
-       "h6f6"
+       "f5e7"
       ]
      },
      {
-      "tipo": "autoral",
-      "fen": "1r6/6Q1/3k4/8/8/8/2K5/8 w - - 0 1",
-      "pergunta": "Ache a tática das brancas",
-      "solucao": [
-       "g7g3"
-      ]
+      "tipo": "multipla",
+      "pergunta": "Uma peça sobrecarregada é a que…",
+      "opcoes": [
+       "Defende duas coisas ao mesmo tempo",
+       "Já foi capturada",
+       "Está no canto do tabuleiro"
+      ],
+      "correta": 0
      },
      {
       "tipo": "autoral",
-      "fen": "r3k3/8/8/3N4/8/8/5K2/2b5 w - - 0 1",
-      "pergunta": "Ache a tática das brancas",
+      "fen": "1k6/pp6/3p4/2b1n3/N7/8/PP6/1K2R3 w - - 0 1",
+      "pergunta": "O peão preto defende duas peças. Ache a tática das brancas",
       "solucao": [
-       "d5c7"
+       "a4c5"
       ]
      }
     ]
@@ -3242,35 +3298,37 @@ window.AULAS['3'] = {
    "avaliacao": [
     {
      "tipo": "autoral",
-     "fen": "1b6/1R1n4/5k2/8/8/4B1p1/8/7K w - - 0 1",
-     "pergunta": "Ache a tática das brancas",
+     "fen": "1k3b1r/pp6/8/7n/1B6/8/PP6/1K5R w - - 0 1",
+     "pergunta": "A torre preta defende duas peças. Ache a tática das brancas",
      "solucao": [
-      "b7d7"
+      "b4f8"
      ]
     },
     {
      "tipo": "autoral",
-     "fen": "7k/B7/8/3n4/8/8/2K5/r7 w - - 0 1",
-     "pergunta": "Ache a tática das brancas",
+     "fen": "2r3k1/5ppp/8/3N4/8/2b5/1P3PPP/6K1 w - - 0 1",
+     "pergunta": "O bispo preto acabou de capturar em c3. Ache o lance mais forte das brancas",
      "solucao": [
-      "a7d4"
+      "d5e7"
      ]
     },
     {
-     "tipo": "autoral",
-     "fen": "b2N4/8/7k/6r1/8/8/8/4K3 w - - 0 1",
-     "pergunta": "Ache a tática das brancas",
-     "solucao": [
-      "d8f7"
-     ]
+     "tipo": "multipla",
+     "pergunta": "O adversário capturou uma peça sua. Antes de recapturar, o que você olha?",
+     "opcoes": [
+      "Se existe um xeque ou uma ameaça mais forte",
+      "Nada: recapturar é sempre o melhor"
+     ],
+     "correta": 0
     },
     {
-     "tipo": "autoral",
-     "fen": "3Q4/8/4k3/8/8/8/r7/5K2 w - - 0 1",
-     "pergunta": "Ache a tática das brancas",
-     "solucao": [
-      "d8g8"
-     ]
+     "tipo": "multipla",
+     "pergunta": "Na sobrecarga, qual peça você captura primeiro?",
+     "opcoes": [
+      "Uma das peças que a sobrecarregada defende",
+      "O rei"
+     ],
+     "correta": 0
     }
    ]
   },

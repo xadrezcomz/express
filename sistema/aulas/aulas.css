@@ -21,6 +21,19 @@
 .ap-etapa.feita::after{content:' ✓'}
 .ap-x{width:46px;height:46px;border-radius:12px;border:1px solid var(--linha2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer}
 .ap-x:hover,.ap-etapa:hover{filter:brightness(1.2)}
+.ap-relogio{height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--linha2);background:rgba(255,255,255,.06);color:#fff;font:700 18px/1 inherit;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.ap-relogio[hidden]{display:none}
+.ap-relogio small{font-size:11px;opacity:.7;font-weight:600}
+.ap-relogio.pausado{opacity:.75}
+.ap-relogio.pouco{border-color:#ffd36b;color:#ffd36b}
+.ap-relogio.acabou{background:#ff4f6d;border-color:#ff4f6d;color:#fff;animation:ap-pisca 1.2s ease-in-out infinite}
+@keyframes ap-pisca{50%{opacity:.55}}
+.ap-ajuda{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,3,20,.72)}
+.ap-ajuda-c{background:#170e46;border:1px solid var(--linha2);border-radius:18px;padding:22px 28px;color:#fff;max-width:520px;font-size:17px}
+.ap-ajuda-c dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:14px 0}
+.ap-ajuda-c dt{font-weight:800;color:#ffd36b;white-space:nowrap}
+.ap-ajuda-c dd{margin:0}
+.ap-ajuda-c small{opacity:.7}
 .ap-corpo{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px 22px;gap:28px}
 .ap-tab{flex:none}
 .ap-tab .tab-moldura{width:min(calc(100vh - 164px),56vw)}

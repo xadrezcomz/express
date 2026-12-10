@@ -501,29 +501,37 @@ const MATE2 = ['kg8 pf7 pg7 ph7 rf8 Kh1 Pg2 Ph2 Pf2 Nc6 Rd8 ba4 | w | c6e7 g8h8 
     ] });
 }
 {
-  aula({ titulo: 'Festival de mates em 2', icone: '🎉', ilustra: 'festa',
-    objetivo: 'Revisar o bimestre: corredor, sufocado, baterias, torre e cavalo, sacrifício de dama e os dois bispos.',
-    atividade: 'Festival em estações: cada mesa tem um tipo de mate em 2; as duplas passam por todas e depois jogam partidas.',
-    abertura: 'Fim do bimestre: festival de mates em 2!',
+  const GRECO = 'Kg1 Pg2 Ph2 Bc4 Ra3 kh8 pg7 pa7 pb7 rb8 | w | a3h3',
+    DAMIANO = 'Kb1 Pa2 Pb2 Qh1 Pg6 kg8 rf8 pf7 pa7 pb7 | w | h1h7',
+    DRAGONA = 'Kg1 Pg2 Ph2 Qb3 ke8 rd8 rf8 pa7 pb7 pg7 ph7 | w | b3e6',
+    LOLLI = 'Kg1 Pf6 Qe3 Pg2 Ph2 Pf2 kg8 rf8 pf7 pg6 ph7 pa7 pb7 ra8 | w | e3h6 a8b8 h6g7';
+  const pos = l => F(l.split('|')[0].trim()), lan = l => l.split('|')[2].trim().split(/\s+/);
+  aula({ titulo: 'Festival de mates em 2 e os mates clássicos', icone: '🎉', ilustra: 'festa',
+    objetivo: 'Revisar o bimestre (corredor, sufocado, baterias, sacrifício de dama, dois bispos) e conhecer quatro mates clássicos com nome: Greco, Damiano, dragona e Lolli.',
+    atividade: 'Festival em estações: cada mesa tem um mate (os do bimestre e os quatro clássicos); as duplas passam por todas e depois jogam partidas.',
+    abertura: 'Fim do bimestre: festival de mates em 2, com quatro mates clássicos novos!',
     teoria: [
-      passo(ini, 'Fim do bimestre: **festival de mates em 2**! Corredor, sufocado, baterias, torre e cavalo, sacrifício de dama e os dois bispos.', { pose: 'apresentando', ilustra: 'festa' }),
+      passo(ini, 'Fim do bimestre: **festival de mates em 2**! E hoje entram quatro mates clássicos com nome: **Greco**, **Damiano**, **dragona** e **Lolli**.', { pose: 'apresentando', ilustra: 'festa' }),
+      passo(pos(GRECO), 'Mate de **Greco**: o bispo branco tira a casa g8 do rei preto, e a torre branca fecha a coluna h.', { destaques: cor(['g8'], 'vermelho'), animacao: lan(GRECO) }),
+      passo(pos(DAMIANO), 'Mate de **Damiano**: o peão branco de g6 protege a dama branca em h7, colada no rei preto.', { animacao: lan(DAMIANO) }),
+      passo(pos(DRAGONA), 'Mate da **dragona**: o rei preto fica preso entre as próprias torres, como as dragonas no ombro de um uniforme.', { animacao: lan(DRAGONA) }),
+      passo(pos(LOLLI), 'Mate de **Lolli**: o peão branco de f6 protege a dama branca em g7. Sua vez: mate em 2!', { pose: 'curioso', interativo: { lance: 'e3h6', acerto: 'A dama ameaça g7, e as pretas não conseguem defender!' } }),
       passo(ini, 'Lembre o método: o primeiro lance forte, **todas** as respostas, o mate para cada uma.', { pose: 'pensativo' }),
-      passo(F('Kh1 Pg2 Ph2 Pf2 Qf5 Nd5 rd2 ba3 bb1 kh8 pf7 pg7 ph7'), 'Sua vez: um sacrifício de dama abre o caminho. Eu respondo pelas pretas!', { pose: 'curioso', interativo: { lance: 'f5c8', acerto: 'O bispo preto tapa, e a dama branca captura com mate!' } }),
       passo(ini, 'Resumo: quem conhece os padrões acha o mate mais rápido. Bom festival!', { pose: 'aprovando' })
     ],
     exercicios: ex('Festival', [
+      G(GRECO, M1, true),
+      G(DAMIANO, M1, true),
+      G(DRAGONA, M1, true),
+      G('Kg1 Pg2 Ph2 Pf2 Qd2 Pf6 kg8 rf8 pf7 pg6 ph7 pa7 pb7 ra8 nb8 | w | d2h6 g6g5 h6g7', M2),
       G(CORREDOR[8], M2, true),
-      G(MATE2[4], M2),
-      G('Kg1 Pg2 Ph2 Qd5 Nh6 kh8 rf8 pg7 ph7 pa7 | w | d5g8 f8g8 h6f7', M2),
-      G(MATE2[2], M2),
-      G('Kg1 Pf2 Pg2 Ne7 Qh5 Re3 kh8 pg7 ph7 pf7 pa7 rd8 | w | h5h7 h8h7 e3h3', M2),
-      mc('No mate sufocado, quem dá o mate?', ['O cavalo', 'O bispo'], 0)
+      mc('No mate de Lolli, quem protege a dama branca em g7?', ['O peão branco de f6', 'O rei branco', 'Ninguém'], 0)
     ]),
     avaliacao: [
-      G(CORREDOR[1], M2),
+      G(LOLLI, M2, true),
       G(MATE2[5], M2, true),
       G('Kg1 Pf2 Pg2 Ph2 Qf3 Be2 Bf4 kc8 rd8 nd7 pa7 pb7 pc6 pf7 pg7 ph7 rh8 | w | f3c6 b7c6 e2a6', M2),
-      G(CORREDOR[0], M2)
+      mc('No mate da dragona, o que prende o rei preto?', ['As próprias peças pretas, dos dois lados', 'Os peões brancos'], 0)
     ] });
 }
 

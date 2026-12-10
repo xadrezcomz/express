@@ -1344,6 +1344,15 @@ table.standings th,table.standings td.tc{white-space:nowrap}
 /* plano de aulas */
 .plan-hero{border:1px solid color-mix(in srgb,var(--accent) 55%,var(--bdr));box-shadow:0 0 0 3px var(--accent-soft),var(--sh-2);border-radius:var(--r-lg);padding:20px 22px}
 .plan-bim h3 span{background:var(--accent-soft);color:var(--accent);border-radius:6px}
+.plan-test{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.ph-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.backup-alert{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;margin-bottom:16px;border-radius:14px;border:1px solid #e8b84a;background:#fff7e0;color:#5b4300}
+.backup-alert>div{flex:1;min-width:240px}.backup-alert b{display:block}.backup-alert small{display:block;opacity:.85;margin-top:2px}.ba-ic{font-size:26px}
+.daily .dc-body{display:flex;gap:14px;align-items:flex-start;padding:4px 0}.daily .dc-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.daily .dc-txt small{color:var(--txt3);font-size:12px}.daily .dc-txt .btn{align-self:flex-start}
+.dg{display:inline-block;flex:none}.dg-b{display:grid;grid-template-columns:repeat(8,1fr);border:1.5px solid #6b5a3a;aspect-ratio:1;border-radius:3px;overflow:hidden}
+.dg-b i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;line-height:1;aspect-ratio:1;color:#111}.dg-b i.l{background:#f0d9b5}.dg-b i.d{background:#b58863}
+.dg-v{font-size:10px;color:var(--txt3);text-align:center;margin-top:2px}
 .plan-card{padding:14px 16px;transition:border-color .15s,box-shadow .2s}
 .plan-card:hover{box-shadow:var(--sh-2)}
 .plan-chip.active{color:var(--accent-ink)}
@@ -8586,7 +8595,9 @@ function exportBackup() {
   a.download = `xadrez-backup-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
+  ST.settings.lastBackup = new Date().toISOString().slice(0,10); delete ST.settings.backupSnoozeUntil; save();
   toast('Backup exportado!','ok');
+  if (ST.view === 'home') render();
 }
 
 function importBackup(input) {
@@ -9023,6 +9034,7 @@ function renderClassesView() {
         <div style="margin-top:13px;display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-sec btn-sm" onclick="ST.rankGroup='${g.id}';ST.rankSchool='';ST.rankGrade='';ST.rankClass='';navigate('ranking')">🏅 Ranking</button>
           <button class="btn btn-primary btn-sm" onclick="startClassToday('${g.id}')">▶ Dar aula de hoje</button>
+          <button class="btn btn-sec btn-sm" onclick="showReportModal('${g.id}')" title="Boletim do bimestre para imprimir ou salvar em PDF">📄 Boletim</button>
           <button class="btn btn-sec btn-sm" onclick="setPlanClass('${g.id}');ST.lessonTab='plan';navigate('lessons')">📚 Plano da turma</button>
         </div>
       </div>`;
@@ -9218,12 +9230,12 @@ function renderLessonPlan(){
         <div class="plan-act"><button class="btn btn-primary" onclick="startPlanLesson('${n.id}','${g.id}')">▶ Dar a aula de hoje</button><button class="btn btn-sec" onclick="registerPlanLesson('${n.id}','${g.id}')">✔ Só registrar</button></div></div>`
       :`<div class="ph-now"><small>${esc(g.name)}</small><div class="ph-tt"><span class="plan-ic">🏆</span><span>A turma completou as ${tot} aulas do ${esc(prog.serie.nome)}!</span></div></div>`}
       <div class="ph-prog"><b>${prog.done.length}</b> de ${tot} aulas dadas${prog.extras.length?` <span class="plan-extra-n">⭐ + ${prog.extras.length} extra${prog.extras.length>1?'s':''}</span>`:''}<div class="plan-bar"><i style="width:${prog.done.length/tot*100}%"></i></div>
-      ${prog.done.length?`<label class="flabel" style="margin-top:10px">Repetir uma aula anterior</label><select class="finp" onchange="if(this.value)startPlanLesson(this.value,'${g.id}')"><option value="">Escolha a aula…</option>${prog.done.slice().reverse().map(x=>`<option value="${x.aula.id}">Aula ${x.aula.semana} · ${esc(x.aula.titulo)} (${fmtDateBR(x.reg[0].date)})</option>`).join('')}</select>`:'<small class="txt-m">Nenhuma aula registrada ainda: comece pela aula 1.</small>'}<button class="btn btn-sec btn-sm" style="margin-top:10px" onclick="showExtraLessonModal('${g.id}')">⭐ Registrar aula extra</button></div></div>`;
+      ${prog.done.length?`<label class="flabel" style="margin-top:10px">Repetir uma aula anterior</label><select class="finp" onchange="if(this.value)startPlanLesson(this.value,'${g.id}')"><option value="">Escolha a aula…</option>${prog.done.slice().reverse().map(x=>`<option value="${x.aula.id}">Aula ${x.aula.semana} · ${esc(x.aula.titulo)} (${fmtDateBR(x.reg[0].date)})</option>`).join('')}</select>`:'<small class="txt-m">Nenhuma aula registrada ainda: comece pela aula 1.</small>'}<div class="ph-btns"><button class="btn btn-sec btn-sm" onclick="showExtraLessonModal('${g.id}')">⭐ Registrar aula extra</button><button class="btn btn-sec btn-sm" onclick="showReportModal('${g.id}')">📄 Boletim</button></div></div></div>`;
   }
   const next=g&&prog&&prog.serie&&prog.grade===grade?prog.next:null;
   const bims=[1,2,3,4].map(b=>{
     const list=serie.aulas.filter(a=>a.bimestre===b);
-    return `<div class="plan-bim"><h3><span>${b}º bimestre</span> ${esc(serie.bimestres[b-1]||'')}</h3><div class="plan-grid">${list.map(a=>{
+    return `<div class="plan-bim"><h3><span>${b}º bimestre</span> ${esc(serie.bimestres[b-1]||'')}<div class="plan-test"><button class="btn btn-sec btn-sm" onclick="startBimesterTest('${grade}',${b},'${classId}')" title="10 questões das aulas do bimestre, para a turma resolver no projetor">📝 Prova no projetor</button><button class="btn btn-sec btn-sm" onclick="printBimesterTest('${grade}',${b})" title="Folha para imprimir, com gabarito">🖨️ Imprimir prova</button></div></h3><div class="plan-grid">${list.map(a=>{
       const reg=planDone(a.id,classId), isNext=next&&next.id===a.id;
       return `<div class="plan-card ${reg.length?'done':''} ${isNext?'next':''}"><div class="plan-top"><span class="plan-ic">${esc(a.icone||'♟️')}</span><span class="plan-wk">Aula ${a.semana}</span>${reg.length?`<span class="plan-ok" title="Dada ${reg.length}× · última em ${fmtDateBR(reg[0].date)}">✓ ${fmtDateBR(reg[0].date)}</span>`:isNext?'<span class="plan-nx">Hoje</span>':''}</div>
         <div class="plan-title">${esc(a.titulo)}</div><div class="plan-obj">${esc(a.objetivo||'')}</div>
@@ -9233,9 +9245,19 @@ function renderLessonPlan(){
     ${hero}
     <div class="plan-sum"><b>${esc(serie.nome)}</b> · ${esc(serie.idade)} · ${serie.aulas.length} aulas no ano letivo (1 por semana, 8 por bimestre)<small>${esc(serie.descricao||'')}</small></div>
     ${bims}
+    ${renderReadyExtras(serie,classId)}
     ${g?renderExtraLessons(g.id):''}`;
 }
-function findPlanLesson(id){for(const s of Object.values(planSeries())){const a=(s.aulas||[]).find(x=>x.id===id);if(a)return {aula:a,serie:s};}return null;}
+// aulas extras prontas da série (temas a mais, fora das 32 do ano): não contam no progresso da turma
+function renderReadyExtras(serie,classId){
+  const list=serie.extras||[];if(!list.length)return '';
+  return `<div class="plan-bim"><h3><span>📦 Aulas extras prontas</span> temas a mais para usar quando sobrar tempo, numa reposição ou num aprofundamento</h3><div class="plan-grid">${list.map(a=>{
+    const reg=planDone(a.id,classId);
+    return `<div class="plan-card ${reg.length?'done':''}"><div class="plan-top"><span class="plan-ic">${esc(a.icone||'♟️')}</span><span class="plan-wk">Extra</span>${reg.length?`<span class="plan-ok">✓ ${fmtDateBR(reg[0].date)}</span>`:''}</div>
+      <div class="plan-title">${esc(a.titulo)}</div><div class="plan-obj">${esc(a.objetivo||'')}</div>
+      <div class="plan-act"><button class="btn btn-sec btn-sm" onclick="startPlanLesson('${a.id}','${classId}')">${reg.length?'↺ Repetir':'▶ Dar aula'}</button><button class="btn btn-sec btn-sm" onclick="registerPlanLesson('${a.id}','${classId}')">✔ Registrar</button></div></div>`;}).join('')}</div></div>`;
+}
+function findPlanLesson(id){for(const s of Object.values(planSeries())){const a=(s.aulas||[]).concat(s.extras||[]).find(x=>x.id===id);if(a)return {aula:a,serie:s};}return null;}
 function startPlanLesson(id,classId=''){
   const f=findPlanLesson(id);if(!f)return;
   const g=getClassGroup(classId);
@@ -9602,6 +9624,7 @@ function renderHomeView() {
         <button class="btn btn-sec" onclick="showNewTournamentModal()">🏆 Novo torneio</button>
       </div>
     </div>
+    ${backupReminderHtml()}
     <div class="kpis">
       ${kpi('users', players.length, 'Alunos', `${(ST.classGroups || []).length} turma${(ST.classGroups || []).length === 1 ? '' : 's'}`)}
       ${kpi('pawn', gamesMonth, 'Partidas no mês', `${games.length} no total`, 'info')}
@@ -9610,9 +9633,131 @@ function renderHomeView() {
     </div>
     <div class="home-grid">
       <div class="hg-main">${lessonsCard}${tourCard}</div>
-      <div class="hg-side">${topCard}${gamesCard}</div>
+      <div class="hg-side">${dailyChallengeCard()}${topCard}${gamesCard}</div>
     </div>
   </div>`;
+}
+
+/* ================================================================
+   PROVA DO BIMESTRE, DESAFIO DO DIA, BOLETIM E LEMBRETE DE BACKUP
+   ================================================================ */
+const PIECE_GLYPH={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const PIECE_PT={k:'R',q:'D',r:'T',b:'B',n:'C',p:''};
+function itemFen(it){const f=it&&it.fen;return f==='inicial'?(window.Xadrez?Xadrez.INICIO:''):f&&f!=='vazio'?f:'';}
+// diagrama simples para imprimir (as brancas embaixo)
+function fenDiagram(fen,size=176){
+  if(!fen)return '';
+  const rows=fen.split(' ')[0].split('/'),vez=fen.split(' ')[1]==='b'?'Pretas jogam':'Brancas jogam';let cells='';
+  rows.forEach((r,y)=>{let x=0;for(const ch of r){if(/\d/.test(ch)){for(let k=0;k<+ch;k++){cells+=`<i class="${(x+y)%2?'d':'l'}"></i>`;x++;}}else{cells+=`<i class="${(x+y)%2?'d':'l'}">${PIECE_GLYPH[ch]||''}</i>`;x++;}}});
+  return `<div class="dg" style="width:${size}px"><div class="dg-b">${cells}</div><div class="dg-v">${vez}</div></div>`;
+}
+const DIAGRAM_CSS=`.dg{display:inline-block}.dg-b{display:grid;grid-template-columns:repeat(8,1fr);border:1.5px solid #333;aspect-ratio:1}
+.dg-b i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;line-height:1;aspect-ratio:1}.dg-b i.l{background:#fff}.dg-b i.d{background:#c9c9c9}
+.dg-v{font-size:10px;color:#555;text-align:center;margin-top:2px}`;
+// solução em texto: "Dd1-d5, Rh8, Dd5xa8"
+function solutionText(it){
+  if(it.tipo==='multipla')return (it.opcoes||[])[it.correta]||'';
+  if(it.tipo==='casa')return [].concat(it.resposta||[]).join(', ');
+  if(it.tipo!=='autoral'||!window.Xadrez)return '';
+  let pos=Xadrez.deFEN(itemFen(it));const out=[];
+  for(const u of it.solucao||[]){const l=Xadrez.deUCI(pos,u);if(!l)break;const p=pos.casas[l.de]||'';
+    out.push((PIECE_PT[p.toLowerCase()]||'')+u.slice(0,2)+(l.captura||l.enPassant?'x':'-')+u.slice(2,4)+(u[4]?'='+u[4].toUpperCase():''));pos=Xadrez.joga(pos,l);}
+  return out.join(', ');
+}
+function lessonItems(a){return [...(a.avaliacao||[]),...((a.exercicios||{}).itens||[])].filter(it=>it&&it.pergunta);}
+// 10 questões das 8 aulas do bimestre: uma de cada aula por rodada (primeiro os desafios), sem repetir
+function bimesterTestItems(serie,b,n=10){
+  const aulas=serie.aulas.filter(a=>a.bimestre===b),listas=aulas.map(a=>lessonItems(a).map(it=>Object.assign({_aula:a},it))),out=[];
+  for(let r=0;out.length<n&&listas.some(l=>l.length>r);r++)for(const l of listas){if(out.length>=n)break;if(l[r])out.push(l[r]);}
+  return out;
+}
+function playerOpts(extra){const ap=appearance();return Object.assign({base:'aulas/',tabuleiro:ap.board,pecas:ap.pieces,camiseta:ap.shirt},extra||{});}
+function startBimesterTest(grade,b,classId=''){
+  const serie=planSeries()[grade];if(!serie)return;const itens=bimesterTestItems(serie,b),g=getClassGroup(classId);
+  if(!itens.length){toast('Este bimestre ainda não tem questões.','warn');return;}
+  AulaPlayer.abre({titulo:`Prova do ${b}º bimestre`,icone:'📝',avaliacao:itens.map(({_aula,...it})=>it)},playerOpts({serie:serie.nome+(g?' · '+g.name:''),etapa:'desafio',prova:true,fimTitulo:'Prova concluída!'}));
+}
+function printBimesterTest(grade,b){
+  const serie=planSeries()[grade];if(!serie)return;const itens=bimesterTestItems(serie,b);
+  const q=itens.map((it,k)=>`<div class="pq"><div class="pq-n">${k+1}</div><div class="pq-c"><div class="pq-t">${esc(it.pergunta)}</div>
+    ${fenDiagram(itemFen(it))}${it.tipo==='multipla'?`<ol class="pq-op">${(it.opcoes||[]).map(o=>`<li>${esc(o)}</li>`).join('')}</ol>`:`<div class="pq-r">Resposta: ______________________</div>`}</div></div>`).join('');
+  const gab=itens.map((it,k)=>`<li><b>${k+1}.</b> ${esc(solutionText(it))} <small>(Aula ${it._aula.semana} · ${esc(it._aula.titulo)})</small></li>`).join('');
+  const body=`<div class="pg">${printHeader(`Prova do ${b}º bimestre · ${esc(serie.nome)}`,esc(serie.bimestres[b-1]||''))}
+    <div class="pn">Nome: ________________________________________ Turma: __________ Data: ___/___/______</div><div class="pqs">${q}</div></div>
+    <div class="pg gab" style="break-before:page"><h3>Gabarito do professor</h3><ol class="pg-g">${gab}</ol></div>`;
+  openPrintWindow(`Prova ${b}º bimestre ${serie.nome}`,body,{css:DIAGRAM_CSS+`.pn{margin:10px 0 14px;font-size:13px}.pqs{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+    .pq{display:flex;gap:8px;break-inside:avoid}.pq-n{font-weight:800;font-size:15px;min-width:20px}.pq-t{font-size:12.5px;font-weight:600;margin-bottom:6px}
+    .pq-op{margin:6px 0 0 18px;padding:0;font-size:12px;list-style:upper-alpha}.pq-r{margin-top:6px;font-size:12px}.pg-g{font-size:13px;line-height:1.7;padding-left:0;list-style:none}.gab h3{margin:0 0 10px}`,
+    toolbar:`<label style="margin-left:10px;font-size:13px"><input type="checkbox" checked onchange="document.querySelector('.gab').classList.toggle('hide',!this.checked)"> imprimir o gabarito</label>`});
+}
+// Desafio do dia: uma questão das aulas já dadas (muda a cada dia)
+function dailyChallenge(){
+  const S=planSeries(),pool=[];
+  Object.values(S).forEach(s=>(s.aulas||[]).concat(s.extras||[]).forEach(a=>{if(planDone(a.id,'').length)lessonItems(a).filter(it=>itemFen(it)).forEach(it=>pool.push({it,a,s}));}));
+  if(!pool.length)return null;
+  const key=new Date().toISOString().slice(0,10);let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;
+  return pool[h%pool.length];
+}
+function startDailyChallenge(){
+  const d=dailyChallenge();if(!d)return;
+  AulaPlayer.abre({titulo:'Desafio do dia',icone:'🧩',avaliacao:[d.it]},playerOpts({serie:`${d.s.nome} · Aula ${d.a.semana||'extra'}`,etapa:'desafio',prova:true,fimTitulo:'Desafio do dia resolvido!'}));
+}
+function dailyChallengeCard(){
+  if(!window.AULAS||!window.AulaPlayer)return '';
+  const d=dailyChallenge();
+  return `<section class="panel daily"><header class="panel-h"><div><h2>🧩 Desafio do dia</h2><p>Para a turma resolver ao chegar</p></div></header>
+    ${d?`<div class="dc-body">${fenDiagram(itemFen(d.it),132)}<div class="dc-txt"><b>${esc(d.it.pergunta)}</b><small>${esc(d.s.nome)} · ${d.a.semana?'Aula '+d.a.semana:'Extra'} · ${esc(d.a.titulo)}</small>
+      <button class="btn btn-primary btn-sm" onclick="startDailyChallenge()">▶ Resolver no projetor</button></div></div>`
+    :`<div class="panel-empty">Assim que você registrar a primeira aula do plano, aparece aqui todo dia uma posição das aulas já dadas.</div>`}</section>`;
+}
+// Lembrete de cópia de segurança: os dados ficam só neste navegador
+function backupReminderHtml(){
+  const s=ST.settings||{},today=new Date().toISOString().slice(0,10);
+  if(!(ST.players||[]).length&&!(ST.lessons||[]).length)return '';
+  if(s.backupSnoozeUntil&&s.backupSnoozeUntil>today)return '';
+  const days=s.lastBackup?Math.floor((Date.parse(today)-Date.parse(s.lastBackup))/864e5):null;
+  if(days!==null&&days<7)return '';
+  return `<div class="backup-alert"><span class="ba-ic">💾</span><div><b>${days===null?'Você ainda não salvou uma cópia de segurança.':`Faz ${days} dias que você não salva uma cópia de segurança.`}</b>
+    <small>Os dados ficam só neste navegador: se ele for limpo ou o computador trocar, tudo se perde. Guarde o arquivo num pen drive ou na nuvem.</small></div>
+    <button class="btn btn-primary btn-sm" onclick="exportBackup()">📤 Exportar agora</button><button class="btn btn-sec btn-sm" onclick="snoozeBackup()">Lembrar em 3 dias</button></div>`;
+}
+function snoozeBackup(){const d=new Date();d.setDate(d.getDate()+3);ST.settings.backupSnoozeUntil=d.toISOString().slice(0,10);save();render();}
+// Boletim do bimestre: uma folha por aluno da turma (presença, aulas, conquistas, partidas e rating)
+function showReportModal(classId=''){
+  const groups=(ST.classGroups||[]).slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR',{numeric:true}));
+  if(!groups.length){toast('Cadastre uma turma primeiro.','warn');return;}
+  const t=new Date(),ini=new Date(t.getFullYear(),t.getMonth()-2,1);
+  showModal(`<div class="m-hdr"><span class="m-title">📄 Boletim do bimestre</span><button class="m-close" onclick="hideModal()">×</button></div>
+  <div class="fg"><label class="flabel">Turma *</label><select class="finp" id="rep-class">${groups.map(g=>`<option value="${g.id}" ${g.id===classId?'selected':''}>${esc(g.name)} (${(g.studentIds||[]).length})</option>`).join('')}</select></div>
+  <div class="frow"><div class="fg"><label class="flabel">De</label><input type="date" class="finp" id="rep-from" value="${ini.toISOString().slice(0,10)}"></div><div class="fg"><label class="flabel">Até</label><input type="date" class="finp" id="rep-to" value="${t.toISOString().slice(0,10)}"></div></div>
+  <div class="fg"><label class="flabel">Título</label><input class="finp" id="rep-title" value="Boletim do ${Math.min(4,Math.floor(t.getMonth()/3)+1)}º bimestre"></div>
+  <div class="alert alert-info">Uma folha por aluno, para imprimir ou salvar em PDF (na janela de impressão, escolha "Salvar como PDF").</div>
+  <div class="factions"><button class="btn btn-sec" onclick="hideModal()">Cancelar</button><button class="btn btn-primary" onclick="printClassReport()">🖨️ Gerar boletim</button></div>`);
+}
+function printClassReport(){
+  const g=getClassGroup(document.getElementById('rep-class').value),from=document.getElementById('rep-from').value,to=document.getElementById('rep-to').value,title=document.getElementById('rep-title').value.trim()||'Boletim';
+  if(!g)return;hideModal();
+  const inRange=d=>d&&d.slice(0,10)>=from&&d.slice(0,10)<=to;
+  const lessons=(ST.lessons||[]).filter(l=>l.classId===g.id&&inRange(l.date)).sort((a,b)=>a.date.localeCompare(b.date));
+  const sheets=(g.studentIds||[]).map(getGP).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{
+    const went=lessons.filter(l=>(l.studentIds||[]).includes(p.id));
+    const hist=(p.ratingHistory||[]).filter(h=>inRange(h.date)),st=calcPlayerStats({ratingHistory:hist});
+    const before=hist.length?hist[0].ratingBefore:p.currentRating,after=hist.length?hist[hist.length-1].ratingAfter:p.currentRating,delta=after-before;
+    const achs=Object.entries((p.achievements||{}).dates||{}).filter(([,d])=>inRange(d)).sort((a,b)=>a[1].localeCompare(b[1]));
+    const pct=lessons.length?Math.round(went.length/lessons.length*100):0;
+    return `<div class="pg rep">${printHeader(esc(title),`${esc(p.name)} · ${esc(g.name)}${p.school?' · '+esc(p.school):''}`,`${fmtDateBR(from)} a ${fmtDateBR(to)}`)}
+      <div class="rp-k"><div><b>${went.length}/${lessons.length}</b><span>aulas com presença (${pct}%)</span></div><div><b>${after}</b><span>rating${hist.length?` (${delta>=0?'+':''}${delta} no período)`:''}</span></div>
+        <div><b>${st.w}V ${st.d}E ${st.l}D</b><span>${st.total} partida${st.total===1?'':'s'} no período</span></div><div><b>${achs.length}</b><span>conquista${achs.length===1?'':'s'} no período</span></div></div>
+      <h3>Aulas</h3>${lessons.length?`<table><tr><th>Data</th><th>Conteúdo</th><th>Presença</th></tr>${lessons.map(l=>`<tr><td>${fmtDateBR(l.date)}</td><td>${esc(l.contentTitle||'')}</td><td>${(l.studentIds||[]).includes(p.id)?'✔ presente':'— faltou'}</td></tr>`).join('')}</table>`:'<p class="mut">Nenhuma aula registrada no período.</p>'}
+      <h3>Conquistas</h3>${achs.length?`<ul class="rp-a">${achs.map(([id,d])=>`<li>🏅 ${esc(getAchName(id))} <small>${fmtDateBR(d)}</small></li>`).join('')}</ul>`:'<p class="mut">Nenhuma conquista nova no período.</p>'}
+      <h3>Observações do professor</h3><div class="rp-obs"></div><div class="rp-ass"><span>Professor(a)</span><span>Responsável</span></div></div>`;
+  });
+  if(!sheets.length){toast('A turma não tem alunos.','warn');return;}
+  openPrintWindow(title+' · '+g.name,sheets.join(''),{css:`.rep{break-after:page}.rep:last-child{break-after:auto}.rp-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+    .rp-k div{border:1px solid #ccc;border-radius:8px;padding:8px;text-align:center}.rp-k b{display:block;font-size:18px}.rp-k span{font-size:11px;color:#555}
+    .rep h3{font-size:14px;margin:14px 0 6px;border-bottom:1px solid #ddd;padding-bottom:3px}.rep table{width:100%;border-collapse:collapse;font-size:12px}.rep td,.rep th{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+    .rp-a{columns:2;font-size:12px;padding-left:16px;margin:0}.rp-a small{color:#777}.mut{color:#777;font-size:12px}.rp-obs{height:70px;border:1px solid #ccc;border-radius:8px}
+    .rp-ass{display:flex;justify-content:space-around;margin-top:42px;font-size:12px}.rp-ass span{border-top:1px solid #333;padding-top:4px;min-width:200px;text-align:center}`});
 }
 
 /* ================================================================

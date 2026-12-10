@@ -127,7 +127,7 @@ function confereSerie(S) {
 if (require.main !== module) { module.exports = { busca, mat, forca, mateEm, confere, confereSerie }; return; }
 const serie = process.argv[2] || '3';
 global.window = {}; eval(fs.readFileSync(path.join(__dirname, '..', 'sistema', 'aulas', `serie-${serie}.js`), 'utf8'));
-const prob = confereSerie(global.window.AULAS[serie]);
+const S0 = global.window.AULAS[serie], prob = confereSerie({ aulas: S0.aulas.concat(S0.extras || []) });
 prob.forEach(p => console.log(p));
 console.log(prob.length ? `${prob.length} itens para revisar` : `ok: série ${serie} sem lance ambíguo`);
 process.exitCode = prob.length ? 1 : 0;

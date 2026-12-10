@@ -61,7 +61,7 @@ async function confereMate(m, it, onde) {
 
 async function confereSerie(S, bin) {
   const m = motor(bin), out = [];
-  for (const a of S.aulas) {
+  for (const a of S.aulas.concat(S.extras || [])) {
     const itens = [...((a.exercicios || {}).itens || []).map((x, i) => ['ex' + (i + 1), x]), ...(a.avaliacao || []).map((x, i) => ['des' + (i + 1), x])];
     (a.teoria || []).forEach((t, i) => { if (t.interativo && t.interativo.lance && t.fen !== 'inicial') itens.push(['passo' + (i + 1), { tipo: 'autoral', fen: t.fen, pergunta: t.texto, solucao: [].concat(t.interativo.lance) }]); });
     for (const [k, it] of itens) {

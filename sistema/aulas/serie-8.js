@@ -4,7 +4,7 @@ window.AULAS['8'] = {
  "serie": "8",
  "nome": "8º ano",
  "idade": "13 e 14 anos",
- "descricao": "Aula 1 de revisão geral para os alunos novos. O ano dos finais: oposição, casas-chave, rei ativo, passado afastado, ruptura e corrida de peões no 1º bimestre; os finais de torre (corte do rei, Lucena, Philidor, torre ativa, Tarrasch e táticas) no 2º; peças menores e dama (bispo de cor errada, cavalo contra peão, bispos de cores opostas, dama contra peão, mate de dois bispos, fortalezas) no 3º; técnica e estudos famosos (trocar quando está na frente, zugzwang, Réti e Saavedra) no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas, muitas vezes começando de uma posição de final.",
+ "descricao": "Aula 1 de revisão geral para os alunos novos. O ano dos finais: oposição, casas-chave, rei ativo, passado afastado, ruptura e corrida de peões no 1º bimestre; os finais de torre (corte do rei, Lucena, Philidor, torre ativa, Tarrasch e táticas) no 2º; peças menores e dama (bispo de cor errada, cavalo contra peão, bispos de cores opostas, dama contra peão, mate de dois bispos, fortalezas) no 3º; técnica e estudos famosos (trocar quando está na frente, zugzwang, triangulação, Réti e Saavedra) no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas, muitas vezes começando de uma posição de final.",
  "bimestres": [
   "Revisão e finais de peões",
   "Finais de torre",
@@ -3640,72 +3640,135 @@ window.AULAS['8'] = {
    "id": "8-30",
    "semana": 30,
    "bimestre": 4,
-   "titulo": "Caça aos finais",
-   "icone": "🎯",
-   "ilustra": "alvo",
-   "objetivo": "Resolver finais variados do ano todo: peões, torre, peças menores e dama.",
-   "atividade": "Maratona de finais: o professor monta uma posição por mesa; as duplas giram de mesa a cada 5 minutos e anotam a solução.",
-   "abertura": "Hoje é dia de caça: um final em cada mesa!",
+   "titulo": "Triangulação: perder um tempo",
+   "icone": "🔺",
+   "ilustra": "tres",
+   "objetivo": "Reconhecer o zugzwang mútuo (quem tem a vez perde) e usar a triangulação: o rei faz um caminho de dois lances em vez de um para passar a vez ao adversário.",
+   "atividade": "Duplas: montem a posição dos peões de d5 e d6 com o rei branco em b4 e o rei preto em c7. Um tenta vencer com as brancas, o outro defende; depois troquem.",
+   "abertura": "Às vezes, no final, quem tem a vez perde. E se desse para passar a vez?",
    "teoria": [
     {
-     "fen": "8/8/4k3/8/3PK3/8/8/8 w - - 0 1",
-     "texto": "Hoje juntamos tudo: **oposição**, **ruptura**, **Lucena**, **Philidor**, **cor errada**, **espeto**, **Réti** e **Saavedra**.",
+     "fen": "8/1k6/3p4/1K1P4/8/8/8/8 b - - 0 1",
+     "texto": "Peões travados em d5 e d6. Rei branco em b5, rei preto em b7, e as **pretas jogam**: qualquer lance do rei preto abre caminho para o rei branco entrar, ganhar o peão de d6 e vencer.",
      "pose": "apresentando",
-     "ilustra": "alvo"
+     "ilustra": "tres",
+     "destaques": [
+      {
+       "casas": [
+        "d6"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/1k6/3p4/1K1P4/8/8/8/8 w - - 0 1",
+     "texto": "A mesma posição com as **brancas** jogando é empate: o rei branco precisa sair de b5 e o preto se ajeita. Quem tem a vez perde: é o **zugzwang mútuo**.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "b5",
+        "b7"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "8/2k5/3p4/3P4/1K6/8/8/8 w - - 0 1",
+     "texto": "Agora o rei branco está em b4. O lance direto, rei em b5, é um erro: o rei preto responde b7 e a vez fica com as brancas. Empate!",
+     "setas": [
+      {
+       "de": "b4",
+       "para": "b5",
+       "cor": "vermelho"
+      },
+      {
+       "de": "c7",
+       "para": "b7",
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "8/2k5/3p4/3P4/1K6/8/8/8 w - - 0 1",
+     "texto": "**Triangulação**: o rei branco vai a a5 e só depois a b5. Gasta dois lances em vez de um, e chega a b5 com as **pretas** jogando!",
+     "destaques": [
+      {
+       "casas": [
+        "b4",
+        "a5",
+        "b5"
+       ],
+       "cor": "amarelo"
+      }
+     ],
+     "animacao": [
+      "b4a5",
+      "c7b7",
+      "a5b5"
+     ]
+    },
+    {
+     "fen": "8/5k2/4p3/4P3/6K1/8/8/8 w - - 0 1",
+     "texto": "Sua vez: o mesmo do outro lado do tabuleiro. Faça a triangulação!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "g4h5",
+      "acerto": "Triângulo! Agora quem fica sem lance bom é o rei preto."
+     }
     },
     {
      "fen": "inicial",
-     "texto": "Em cada final, pergunte: quem quer vencer? Qual é o plano conhecido para esta posição?",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: reconheça o tipo de final e use a técnica certa.",
+     "texto": "Resumo: se a posição boa precisa das **pretas** jogando, faça o rei dar a volta por um triângulo para passar a vez.",
      "pose": "aprovando"
     }
    ],
    "exercicios": {
-    "instrucao": "Caça aos finais",
+    "instrucao": "Triangulação",
     "itens": [
      {
       "tipo": "autoral",
-      "fen": "6k1/ppp5/8/PPP5/8/8/6K1/8 w - - 0 1",
-      "pergunta": "As brancas jogam e vencem. Qual é o lance?",
-      "solucao": [
-       "b5b6"
-      ]
-     },
-     {
-      "tipo": "autoral",
-      "fen": "1K6/1P1k4/8/8/8/8/2R5/r7 w - - 0 1",
-      "pergunta": "Afaste o rei preto: leve a torre branca para d2, com xeque",
-      "solucao": [
-       "c2d2"
-      ]
-     },
-     {
-      "tipo": "autoral",
-      "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+      "fen": "8/2k5/3p4/3P4/K7/8/8/8 w - - 0 1",
       "pergunta": "As brancas jogam e vencem. Qual é o lance do rei branco?",
       "solucao": [
-       "d5e5"
+       "a4a5"
       ]
      },
      {
       "tipo": "autoral",
-      "fen": "R7/P4k2/8/8/8/8/7K/r7 w - - 0 1",
-      "pergunta": "Ache o truque da torre branca",
+      "fen": "8/5k2/4p3/4P3/7K/8/8/8 w - - 0 1",
+      "pergunta": "As brancas jogam e vencem. Qual é o lance do rei branco?",
       "solucao": [
-       "a8h8"
-      ],
-      "livre": true
+       "h4h5"
+      ]
+     },
+     {
+      "tipo": "autoral",
+      "fen": "8/2k5/3p4/1K1P4/8/8/8/8 b - - 0 1",
+      "pergunta": "Salve o empate: qual é o lance do rei preto?",
+      "solucao": [
+       "c7b7"
+      ]
      },
      {
       "tipo": "multipla",
-      "pergunta": "Peão de a, bispo branco de casas escuras, rei preto em a8. É…",
+      "pergunta": "O que é zugzwang mútuo?",
       "opcoes": [
-       "Empate",
-       "Vitória das brancas"
+       "Uma posição em que quem tem a vez perde",
+       "Uma posição em que os dois reis estão em xeque",
+       "Um empate por afogamento"
+      ],
+      "correta": 0
+     },
+     {
+      "tipo": "multipla",
+      "pergunta": "Para que serve a triangulação?",
+      "opcoes": [
+       "Para passar a vez ao adversário",
+       "Para ganhar um peão a mais",
+       "Para dar xeque"
       ],
       "correta": 0
      }
@@ -3714,26 +3777,27 @@ window.AULAS['8'] = {
    "avaliacao": [
     {
      "tipo": "autoral",
-     "fen": "8/8/8/3k4/8/Q1K5/8/7q w - - 0 1",
-     "pergunta": "Ache o espeto da dama branca",
+     "fen": "8/5k2/4p3/4P1K1/8/8/8/8 b - - 0 1",
+     "pergunta": "Salve o empate: qual é o lance do rei preto?",
      "solucao": [
-      "a3a8"
+      "f7g7"
      ]
     },
     {
      "tipo": "autoral",
-     "fen": "4k3/8/8/3K4/4P3/8/8/8 b - - 0 1",
-     "pergunta": "Salve o empate: qual é o lance do rei preto?",
+     "fen": "8/2k5/3p4/K2P4/8/8/8/8 w - - 0 1",
+     "pergunta": "As brancas jogam e vencem. Qual é o lance do rei branco?",
      "solucao": [
-      "e8d7"
+      "a5a6"
      ]
     },
     {
      "tipo": "multipla",
-     "pergunta": "Lucena é para…",
+     "pergunta": "No triângulo b4, a5, b5, quantos lances o rei branco gasta para chegar a b5?",
      "opcoes": [
-      "Vencer",
-      "Empatar"
+      "Dois",
+      "Um",
+      "Três"
      ],
      "correta": 0
     }
