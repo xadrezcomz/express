@@ -26,7 +26,10 @@ const SERIES = {
     bimestres: ['Revisão e os princípios da abertura', 'A Abertura Italiana e as partidas abertas', 'Contra 1.e4: a Siciliana e outras defesas', 'O Gambito da Dama e as armadilhas'] },
   8: { idade: '13 e 14 anos',
     descricao: 'Aula 1 de revisão geral para os alunos novos. O ano dos finais: oposição, casas-chave, rei ativo, passado afastado, ruptura e corrida de peões no 1º bimestre; os finais de torre (corte do rei, Lucena, Philidor, torre ativa, Tarrasch e táticas) no 2º; peças menores e dama (bispo de cor errada, cavalo contra peão, bispos de cores opostas, dama contra peão, mate de dois bispos, fortalezas) no 3º; técnica e estudos famosos (trocar quando está na frente, zugzwang, Réti e Saavedra) no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas, muitas vezes começando de uma posição de final.',
-    bimestres: ['Revisão e finais de peões', 'Finais de torre', 'Peças menores e dama nos finais', 'Técnica e estudos famosos'] }
+    bimestres: ['Revisão e finais de peões', 'Finais de torre', 'Peças menores e dama nos finais', 'Técnica e estudos famosos'] },
+  9: { idade: '14 e 15 anos',
+    descricao: 'Aula 1 de revisão geral para os alunos novos. O ano do enxadrista de torneio: estrutura de peões em posições reais de abertura (isolado, dobrados, pendentes, atrasado, cadeia, ataque de minoria, casas fracas e rupturas) no 1º bimestre; o pensamento (o que o adversário quer, profilaxia, pior peça, lances candidatos, trocas, defesa ativa e checagem de segurança) no 2º; análise de partidas famosas (a Imortal, Réti x Tartakower, a caça ao rei de Lasker, a Partida do Século de Fischer), das próprias partidas e com o computador no 3º; preparação para o torneio (regras da FIDE, relógio, repertório, sistemas de torneio, rating e preparação) no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.',
+    bimestres: ['Revisão e estrutura de peões', 'Profilaxia e o pensamento do enxadrista', 'Análise de partidas', 'Preparação para o torneio'] }
 };
 if (!SERIES[N]) { console.error('uso: node ferramentas/gera-aulas.js <ano>  (anos prontos: ' + Object.keys(SERIES).join(', ') + ')'); process.exit(1); }
 const POR_BIMESTRE = 8;
