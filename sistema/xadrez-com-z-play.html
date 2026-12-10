@@ -9259,7 +9259,7 @@ function startClassToday(classId){
   if(!p.next){toast('Esta turma já completou todas as aulas do ano!','ok');return;}
   startPlanLesson(p.next.id,classId);
 }
-function renderLessonContents(contents){return contents.length?`<div class="lesson-grid">${contents.map(c=>`<div class="lesson-card"><div class="tcard-actions"><button class="btn btn-icon btn-xs" onclick="showLessonContentModal('${c.id}')">✏️</button><button class="btn btn-icon btn-xs" onclick="deleteLessonContent('${c.id}')">🗑️</button></div><h3>${esc(c.icon||'📘')} ${esc(c.title)}</h3><div class="txt-m" style="font-size:13px">${esc(c.description||'Sem descrição')}</div><div class="meta">Conquista: ${esc(getAchName(c.achievementId))}</div></div>`).join('')}</div>`:`<div class="empty"><div class="empty-ic">📖</div><div class="empty-txt">Nenhum conteúdo cadastrado</div><div class="empty-sub">Cada conteúdo gera uma conquista vinculada.</div></div>`;}
+function renderLessonContents(contents){return contents.length?`<div class="lesson-grid">${contents.map(c=>`<div class="lesson-card"><div class="tcard-actions"><button class="btn btn-icon btn-xs" onclick="showLessonContentModal('${c.id}')">✏️</button><button class="btn btn-icon btn-xs" onclick="deleteLessonContent('${c.id}')">🗑️</button></div><h3>${esc(c.icon||'📘')} ${esc(c.title)}</h3><div class="txt-m" style="font-size:13px">${esc(c.description||'Sem descrição')}</div><div class="meta">Conquista: ${esc(getAchName(c.achievementId))}${lessonLinkedAchs(c.title).map(l=>' · '+esc(l.def.icon+' '+l.def.name)).join('')}</div></div>`).join('')}</div>`:`<div class="empty"><div class="empty-ic">📖</div><div class="empty-txt">Nenhum conteúdo cadastrado</div><div class="empty-sub">Cada conteúdo gera uma conquista vinculada.</div></div>`;}
 function renderLessonHistory(lessons){return lessons.length?`<div class="tbox"><table><thead><tr><th>Data</th><th>Conteúdo</th><th>Turma</th><th>Alunos</th><th></th></tr></thead><tbody>${lessons.map(l=>{const c=getLessonContent(l.contentId),g=getClassGroup(l.classId);return `<tr><td>${fmtDateBR(l.date)}</td><td>${l.extra?`<span class="badge b-gold">⭐ Aula extra</span> `:''}<strong>${esc(c?.title||l.contentTitle||'Conteúdo removido')}</strong>${l.notes?`<br><small class="txt-m">${esc(l.notes)}</small>`:''}</td><td>${esc(g?.name||l.className||'Individual')}</td><td>${(l.studentIds||[]).length}</td><td class="tr"><button class="btn btn-icon btn-xs" onclick="deleteLesson('${l.id}')">🗑️</button></td></tr>`}).join('')}</tbody></table></div>`:`<div class="empty"><div class="empty-ic">🗓️</div><div class="empty-txt">Nenhuma aula registrada</div><div class="empty-sub">Registre uma aula para alunos selecionados ou para uma turma inteira.</div></div>`;}
 
 function showLessonContentModal(id){
@@ -9278,14 +9278,44 @@ function saveLessonContent(id){
 }
 function deleteLessonContent(id){const c=getLessonContent(id);if(!c)return;showConfirm(`Excluir o conteúdo "${c.title}"? A conquista já obtida pelos alunos será mantida.`,()=>{ST.lessonContents=ST.lessonContents.filter(x=>x.id!==id);save();toast('Conteúdo excluído.','warn');render();});}
 
+// Conquistas do app ligadas ao tema de cada aula (pelo título): registrar a aula oferece liberá-las.
+const LESSON_ACH_LINKS=[
+ [/^xeque-mate!|xeque ou xeque-mate|xeque, mate|caça ao mate|^mate em 1/i,'evolution','EV1'],
+ [/^(o )?garfo|garfo de|ataque duplo/i,'evolution','EV2'],
+ [/^o roque$|roque cedo/i,'evolution','EV3'],
+ [/promoção/i,'evolution','EV4'],
+ [/en passant/i,'evolution','EV5'],
+ [/boas maneiras|regras de torneio|regras do torneio/i,'social','SOC4'],
+ [/rei e dama contra rei|mate com dama/i,'secret','SEC1'],
+ [/rei e torre contra rei|mate com torre/i,'secret','SEC2'],
+ [/mate com dois bispos/i,'secret','SEC3'],
+ [/bispo e cavalo/i,'secret','SEC4'],
+ [/afogamento/i,'secret','SEC5'],
+ [/zugzwang/i,'secret','SEC7'],
+ [/mate sufocado/i,'checkmates','XM2'],
+ [/boden|mate com dois bispos/i,'checkmates','XM3'],
+ [/mate do corredor|duas torres|escadinha|rei e torre contra rei|mate com torre/i,'checkmates','XM4'],
+ [/mate do beijo|rei e dama contra rei|mate com dama/i,'checkmates','XM5'],
+];
+function lessonLinkedAchs(title){
+ const defs=[...ACH_EVOLUTION,...ACH_SOCIAL,...ACH_ELEMENTARY,...ACHIEVEMENTS.checkmates];
+ return LESSON_ACH_LINKS.filter(([re])=>re.test(title||'')).map(([,type,id])=>({type,id,def:defs.find(d=>d.id===id)})).filter(x=>x.def);
+}
+function renderLessonLinkedAchs(contentId){
+ const c=getLessonContent(contentId),links=c?lessonLinkedAchs(c.title):[];
+ if(!links.length)return '';
+ return `<label class="flabel">Conquistas ligadas a esta aula <small class="txt-m">(desmarque as que a turma ainda não mostrou na prática)</small></label><div class="check-list">${links.map(l=>`<label class="check-row"><input type="checkbox" class="lesson-link" value="${l.type}:${l.id}" checked><span><strong>${esc(l.def.icon)} ${esc(l.def.name)}</strong><br><small class="txt-m">${esc(l.def.desc)}</small></span></label>`).join('')}</div>`;
+}
+function refreshLessonLinks(){const el=document.getElementById('lesson-links'),sel=document.getElementById('lesson-content');if(el&&sel)el.innerHTML=renderLessonLinkedAchs(sel.value);}
 function showRegisterLessonModal(preClassId='',preContentId=''){
  const contents=ST.lessonContents||[];if(!contents.length){toast('Cadastre um conteúdo antes de registrar a aula.','warn');showLessonContentModal();return;}
  window._lessonSelected=new Set(preClassId?(getClassGroup(preClassId)?.studentIds||[]):[]);
  showModal(`<div class="m-hdr"><span class="m-title">📚 Registrar aula</span><button class="m-close" onclick="hideModal()">×</button></div>
- <div class="frow"><div class="fg"><label class="flabel">Data *</label><input type="date" class="finp" id="lesson-date" value="${new Date().toISOString().slice(0,10)}"></div><div class="fg"><label class="flabel">Conteúdo *</label><select class="finp" id="lesson-content">${contents.map(c=>`<option value="${c.id}" ${preContentId===c.id?'selected':''}>${esc(c.icon||'📘')} ${esc(c.title)}</option>`).join('')}</select></div></div>
+ <div class="frow"><div class="fg"><label class="flabel">Data *</label><input type="date" class="finp" id="lesson-date" value="${new Date().toISOString().slice(0,10)}"></div><div class="fg"><label class="flabel">Conteúdo *</label><select class="finp" id="lesson-content" onchange="refreshLessonLinks()">${contents.map(c=>`<option value="${c.id}" ${preContentId===c.id?'selected':''}>${esc(c.icon||'📘')} ${esc(c.title)}</option>`).join('')}</select></div></div>
  <div class="fg"><label class="flabel">Turma criada (opcional)</label><select class="finp" id="lesson-class" onchange="loadLessonClass(this.value)"><option value="">Selecionar alunos manualmente</option>${(ST.classGroups||[]).map(g=>`<option value="${g.id}" ${preClassId===g.id?'selected':''}>${esc(g.name)} (${(g.studentIds||[]).length})</option>`).join('')}</select></div>
  <div class="fg"><label class="flabel">Buscar aluno</label><input class="finp" id="lesson-player-search" oninput="filterLessonPlayers(this.value)" placeholder="Nome, série ou escola"></div>
  <div class="fg"><label class="flabel">Presença — marque somente quem participou da aula</label><div class="check-list" id="lesson-player-list">${renderLessonPlayerRows(window._lessonSelected,'',preClassId)}</div></div>
+ <div class="fg" id="lesson-links">${renderLessonLinkedAchs(preContentId||contents[0].id)}</div>
  <div class="fg"><label class="flabel">Observações</label><textarea class="finp" id="lesson-notes" rows="2"></textarea></div><div id="lesson-err" class="ferr" style="display:none"></div>
  <div class="factions"><button class="btn btn-sec" onclick="hideModal()">Cancelar</button><button class="btn btn-primary" onclick="saveRegisteredLesson()">Registrar e liberar conquistas</button></div>`,'m-lg');
 }
@@ -9301,7 +9331,9 @@ function saveRegisteredLesson(){
  const date=document.getElementById('lesson-date').value,contentId=document.getElementById('lesson-content').value,classId=document.getElementById('lesson-class').value,notes=document.getElementById('lesson-notes').value.trim(),studentIds=[...(window._lessonSelected||new Set())],err=document.getElementById('lesson-err');
  if(!date||!contentId){err.textContent='Preencha data e conteúdo.';err.style.display='block';return;}if(!studentIds.length){err.textContent='Selecione pelo menos um aluno.';err.style.display='block';return;}
  const c=getLessonContent(contentId),g=getClassGroup(classId);let unlocked=0;
- studentIds.forEach(pid=>{const p=getGP(pid);if(!p)return;ensurePlayerAchievements(p);if(!p.achievements.custom.includes(c.achievementId)){p.achievements.custom.push(c.achievementId);p.achievements.dates[c.achievementId]=date;unlocked++;}});
+ const links=[...document.querySelectorAll('.lesson-link:checked')].map(x=>x.value.split(':'));
+ studentIds.forEach(pid=>{const p=getGP(pid);if(!p)return;ensurePlayerAchievements(p);if(!p.achievements.custom.includes(c.achievementId)){p.achievements.custom.push(c.achievementId);p.achievements.dates[c.achievementId]=date;unlocked++;}
+  links.forEach(([type,id])=>{const lst=p.achievements[type]||(p.achievements[type]=[]);if(!lst.includes(id)){lst.push(id);p.achievements.dates[id]=date;unlocked++;}});});
  (ST.lessons||(ST.lessons=[])).push({id:uid(),date,contentId,contentTitle:c.title,classId:classId||'',className:g?.name||'',studentIds,notes,createdAt:new Date().toISOString()});
  save();hideModal();toast(`Aula registrada! ${unlocked} nova(s) conquista(s) liberada(s).`,'ok');render();
 }
