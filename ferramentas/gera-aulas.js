@@ -29,19 +29,23 @@ const SERIES = {
     bimestres: ['Revisão e finais de peões', 'Finais de torre', 'Peças menores e dama nos finais', 'Técnica e estudos famosos'] },
   9: { idade: '14 e 15 anos',
     descricao: 'Aula 1 de revisão geral para os alunos novos. O ano do enxadrista de torneio: estrutura de peões em posições reais de abertura (isolado, dobrados, pendentes, atrasado, cadeia, ataque de minoria, casas fracas e rupturas) no 1º bimestre; o pensamento (o que o adversário quer, profilaxia, pior peça, lances candidatos, trocas, defesa ativa e checagem de segurança) no 2º; análise de partidas famosas (a Imortal, Réti x Tartakower, a caça ao rei de Lasker, a Partida do Século de Fischer), das próprias partidas e com o computador no 3º; preparação para o torneio (regras da FIDE, relógio, repertório, sistemas de torneio, rating e preparação) no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.',
-    bimestres: ['Revisão e estrutura de peões', 'Profilaxia e o pensamento do enxadrista', 'Análise de partidas', 'Preparação para o torneio'] }
+    bimestres: ['Revisão e estrutura de peões', 'Profilaxia e o pensamento do enxadrista', 'Análise de partidas', 'Preparação para o torneio'] },
+  em: { idade: '15 a 17 anos (1ª, 2ª e 3ª séries juntas)',
+    descricao: 'Uma grade só para as três séries do Ensino Médio, que costumam ter aula juntas; serve para quem começa do zero e para quem já joga. Fundamentos em ritmo acelerado no 1º bimestre (regras, lances especiais, notação e relógio, mates básicos, abertura, valor das peças e padrões de mate); as táticas no 2º; aberturas e estratégia no 3º; finais, cálculo e preparação para torneio no 4º. Cada aula: uns 20 minutos de teoria e o resto é partida.',
+    bimestres: ['Os fundamentos', 'As táticas', 'Aberturas e estratégia', 'Finais e o jogador de torneio'] }
 };
 if (!SERIES[N]) { console.error('uso: node ferramentas/gera-aulas.js <ano>  (anos prontos: ' + Object.keys(SERIES).join(', ') + ')'); process.exit(1); }
 const POR_BIMESTRE = 8;
-const aulas = require('./aulas/' + N + 'ano');
+const ARQ = N === 'em' ? 'em' : N + 'ano', NOME = N === 'em' ? 'Ensino Médio' : N + 'º ano';
+const aulas = require('./aulas/' + ARQ);
 aulas.forEach((a, i) => { const nome = 'aula ' + (i + 1) + ' (' + a.titulo + ')'; PROBLEMAS.push(...repeticoes(a, nome), ...tamanho(a, nome)); });
-if (aulas.length !== 4 * POR_BIMESTRE && !process.env.PARCIAL) PROBLEMAS.push('o ' + N + 'º ano precisa de 32 aulas, tem ' + aulas.length);
+if (aulas.length !== 4 * POR_BIMESTRE && !process.env.PARCIAL) PROBLEMAS.push(NOME + ' precisa de 32 aulas, tem ' + aulas.length);
 // aulas extras prontas (ferramentas/aulas/Nano-extras.js, opcional): temas a mais, fora das 32 do ano
-const arqExtras = path.join(__dirname, 'aulas', N + 'ano-extras.js');
+const arqExtras = path.join(__dirname, 'aulas', ARQ + '-extras.js');
 const extras = fs.existsSync(arqExtras) ? require(arqExtras) : [];
 extras.forEach((a, i) => { const nome = 'extra ' + (i + 1) + ' (' + a.titulo + ')'; PROBLEMAS.push(...repeticoes(a, nome), ...tamanho(a, nome)); });
 if (PROBLEMAS.length) { console.error(PROBLEMAS.join('\n')); process.exit(1); }
-const serie = Object.assign({ serie: N, nome: N + 'º ano' }, SERIES[N], {
+const serie = Object.assign({ serie: N, nome: NOME }, SERIES[N], {
   aulas: aulas.map((a, i) => Object.assign({ id: N + '-' + String(i + 1).padStart(2, '0'), semana: i + 1, bimestre: Math.floor(i / POR_BIMESTRE) + 1 }, a))
 }, extras.length ? { extras: extras.map((a, i) => Object.assign({ id: N + '-x' + String(i + 1).padStart(2, '0'), extra: true }, a)) } : {});
 // nenhum lance pedido pode ter outra resposta tão boa quanto a da solução (veja confere-taticas.js)
