@@ -9,6 +9,7 @@
 // (ferramentas/confere-stockfish.js): o lance pedido é o melhor, com folga.
 'use strict';
 const { X, F, depoisDe, raios, passo, mc, mcEstado, casa, casaPeca, lance } = require('./base');
+const revisaoBasica = require('./revisao');
 
 const A = [];
 const aula = a => A.push(a);
@@ -42,17 +43,15 @@ const anima = (antes, s) => U(s, P(antes));
 // ================================================================ 1º BIMESTRE: revisão e os princípios
 {
   const Q = F('Kh1 ka8 Qd4'), GA = F('Kh1 kf8 Ne6 qc7', 'b'), CO = F('Kg1 Pf2 Pg2 Ph2 Re1 kg8 pf7 pg7 ph7 qd5');
-  aula({ titulo: 'Revisão geral: peças, regras, táticas e mates', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Revisão geral: peças, regras, táticas e mates', icone: '♟️', ilustra: 'festa',
     objetivo: 'Relembrar (e apresentar para quem chegou agora) o movimento das peças, o mate, o afogamento, as táticas e as combinações.',
     atividade: 'Duplas misturadas: um aluno que já joga com um aluno novo. Partida livre; o veterano anota na súmula os três primeiros lances de cada um.',
     abertura: 'Bem-vindos ao 7º ano! Este é o ano das aberturas. Antes, a gente relembra tudo.',
     teoria: [
       passo(ini, 'Bem-vindos ao 7º ano: o ano das **aberturas**, o jeito de começar bem a partida! Antes, vamos relembrar tudo.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(Q, 'A dama branca anda reto e na diagonal, como a torre e o bispo juntos: é a peça mais forte.', { setas: raios(Q, 'd4', 'verde') }),
-      passo(GA, 'O **garfo**: o cavalo branco ataca o rei preto e a dama preta ao mesmo tempo.', { setas: [verm('e6', 'f8'), verm('e6', 'c7')] }),
-      passo(CO, 'Sua vez: o mate do corredor! O rei preto está preso pelos próprios peões.', { pose: 'curioso', interativo: { lance: 'e1e8', acerto: 'Mate do corredor!' } }),
-      passo(ini, 'No 6º ano, a gente juntou as táticas em **combinações**. Agora vamos aprender a chegar bem ao meio da partida: com as peças prontas para atacar.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: as peças, as regras, as táticas e os mates. Agora, as aberturas!', { pose: 'aprovando' })
+      ...revisaoBasica(),
+      passo(GA, 'E as táticas: o **garfo** ataca duas peças ao mesmo tempo. Aqui o cavalo branco ataca o rei preto e a dama preta.', { setas: [verm('e6', 'f8'), verm('e6', 'c7')] }),
+      passo(ini, 'Neste ano, as **aberturas**: como chegar bem ao meio da partida, com o centro, as peças desenvolvidas e o rei protegido pelo roque.', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando', [
       casaPeca(F('Kh1 ka8 Nd5'), 'Toque numa casa onde o cavalo pode ir', 'd5'),

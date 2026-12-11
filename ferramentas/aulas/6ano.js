@@ -8,6 +8,7 @@
 // mate no prazo. Muitas posições de exercício vêm em pares espelhados (colunas a↔h), que valem igual.
 'use strict';
 const { F, depoisDe, raios, passo, cor, mc, mcEstado, casa, casaPeca, lance, lancesQueDaoXeque } = require('./base');
+const revisaoBasica = require('./revisao');
 
 const A = [];
 const aula = a => A.push(a);
@@ -79,17 +80,15 @@ const MATE2 = ['kg8 pf7 pg7 ph7 rf8 Kh1 Pg2 Ph2 Pf2 Nc6 Rd8 ba4 | w | c6e7 g8h8 
 // ================================================================ 1º BIMESTRE: revisão e combinações
 {
   const Q = F('Kh1 ka8 Qd4'), GA = F('Kh1 kf8 Ne6 qc7', 'b');
-  aula({ titulo: 'Revisão geral: as peças, as regras e as táticas', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Revisão geral: as peças, as regras e as táticas', icone: '♟️', ilustra: 'festa',
     objetivo: 'Relembrar (e apresentar para quem chegou agora) o movimento das peças, o xeque-mate, o afogamento e as táticas básicas.',
     atividade: 'Duplas misturadas: um aluno que já joga com um aluno novo. Partida livre; quando aparecer uma tática, o veterano mostra o nome dela.',
     abertura: 'Bem-vindos ao 6º ano! Este é o ano das combinações, mas antes a gente relembra tudo.',
     teoria: [
       passo(ini, 'Bem-vindos ao 6º ano: o ano das **combinações**! Antes, vamos relembrar tudo.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(Q, 'A dama branca anda reto e na diagonal, como a torre e o bispo juntos: é a peça mais forte.', { setas: raios(Q, 'd4', 'verde') }),
-      passo(F('Kh1 kh7 Pc7'), 'Sua vez: promova o peão branco a dama!', { pose: 'curioso', interativo: { lance: 'c7c8q', acerto: 'Dama nova!' } }),
-      passo(GA, 'As táticas: o **garfo** ataca duas peças de uma vez. Aqui o cavalo branco ataca o rei preto e a dama preta!', { setas: [verm('e6', 'f8'), verm('e6', 'c7')] }),
-      passo(ini, 'Neste ano, a gente junta as táticas em **combinações**: lances fortes, muitas vezes com sacrifício, que obrigam o adversário e terminam em mate ou em ganho de material.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: as peças, as regras e as táticas. Agora, ao trabalho!', { pose: 'aprovando' })
+      ...revisaoBasica(),
+      passo(GA, 'E as táticas, que vamos usar o ano inteiro: o **garfo** ataca duas peças de uma vez. Aqui o cavalo branco ataca o rei preto e a dama preta!', { setas: [verm('e6', 'f8'), verm('e6', 'c7')] }),
+      passo(ini, 'Neste ano, a gente junta as táticas em **combinações**: lances fortes, muitas vezes com sacrifício, que obrigam o adversário e terminam em mate ou em ganho de material.', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando', [
       casaPeca(F('Kh1 ka8 Nd5'), 'Toque numa casa onde o cavalo pode ir', 'd5'),
@@ -384,7 +383,7 @@ const MATE2 = ['kg8 pf7 pg7 ph7 rf8 Kh1 Pg2 Ph2 Pf2 Nc6 Rd8 ba4 | w | c6e7 g8h8 
     ]),
     avaliacao: [
       G('Kg1 Pg2 Ph2 Ng5 kh8 rg8 pg7 ph7 qa5 | w | g5f7', M1, true),
-      G('Kg1 Pg2 Ph2 Qb3 Nf7 kg8 ra8 pg7 ph7 pa7 pb7 | w | f7h6 g8h8 b3g8 a8g8 h6f7', M3),
+      G('Kg1 Pg2 Ph2 Pg5 Qb3 Nf7 kg8 ra8 pg7 ph7 pa7 pb7 | w | f7h6 g8h8 b3g8 a8g8 h6f7', M3),
       G(MATE2[3], M2),
       mc('Qual peça dá o mate sufocado?', ['O cavalo', 'A torre'], 0)
     ] });

@@ -118,20 +118,24 @@
 /* capa e fim */
 .ap-capa{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-width:1100px}
 .ap-capa .grande{font-size:clamp(90px,16vh,170px);line-height:1;animation:ap-entra .6s cubic-bezier(.2,1.6,.4,1) both,ap-pula 1.6s .6s ease-in-out infinite}
-.ap-capa h1{margin:0;font-family:var(--titulo);font-size:clamp(40px,5.5vw,88px);line-height:1.05;background:linear-gradient(92deg,#fff,var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ap-capa h1{margin:0;padding:.04em .1em .16em;font-family:var(--titulo);font-size:clamp(40px,5.5vw,88px);line-height:1.12;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(92deg,#fff,var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ap-capa .sem{font-family:var(--titulo);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ciano);font-size:clamp(16px,1.5vw,24px)}
 .ap-capa .prof{max-width:900px;text-align:left}
 .ap-capa .nota{font-family:var(--titulo);font-weight:700;font-size:clamp(24px,4vh,40px);line-height:1.2;color:var(--suave)}
 .ap-capa .nota b{display:block;font-size:clamp(56px,10vh,110px);color:var(--ouro)}
 .ap-capa .botoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.ap-plano{display:grid;gap:12px;max-width:900px;text-align:left;font-size:19px}
+.ap-corpo>.ap-capa{margin:auto}
+.ap-capa.com-plano .grande{display:none}
+.ap-capa.com-plano h1{font-size:clamp(32px,3.8vw,60px)}
+.ap-capa.com-plano .prof{display:none}
+.ap-plano{display:grid;gap:12px;max-width:900px;text-align:left;font-size:clamp(15px,1.35vw,19px)}
 .ap-plano div{padding:14px 18px;border-radius:16px;background:rgba(23,16,66,.85);border:1px solid var(--linha)}
 .ap-plano b{display:block;color:var(--ouro);font-family:var(--titulo);font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 
 /* selo de acerto e confete */
-.tab-certo{position:absolute;left:50%;top:50%;z-index:9;width:38%;aspect-ratio:1;display:grid;place-items:center;pointer-events:none;
-  border-radius:50%;background:rgba(47,154,74,.92);box-shadow:0 0 0 6px rgba(124,255,90,.35),0 20px 40px -10px #000;
-  font-size:min(9vw,110px);font-weight:800;color:#fff;transform:translate(-50%,-50%);animation:certo 1.25s ease forwards}
+.tab-certo{position:absolute;left:50%;top:50%;z-index:9;width:26%;aspect-ratio:1;line-height:1;display:grid;place-items:center;pointer-events:none;
+  border-radius:50%;background:rgba(47,154,74,.92);box-shadow:0 0 0 5px rgba(124,255,90,.35),0 14px 30px -10px #000;
+  font-weight:800;color:#fff;transform:translate(-50%,-50%);animation:certo 1.25s ease forwards}
 @keyframes certo{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 .ap-confete{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:20}
 .ap-confete i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:ap-cai linear forwards}

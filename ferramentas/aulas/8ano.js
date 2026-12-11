@@ -8,6 +8,7 @@
 // os de peões por busca, e os de torre e de peças pelo Stockfish (ferramentas/confere-stockfish.js).
 'use strict';
 const { F, depoisDe, passo, mc, mcEstado, casa, lance, cor } = require('./base');
+const revisaoBasica = require('./revisao');
 
 const A = [];
 const aula = a => A.push(a);
@@ -25,17 +26,15 @@ const azul = (de, para) => ({ de, para, cor: 'azul' });
 // ================================================================ 1º BIMESTRE: revisão e finais de peões
 {
   const QM = F('Kf6 kh8 Qa7'), KC = F('Kd3 kd8 Pe4'), RM = F('Kg6 kg8 Rb1');
-  aula({ titulo: 'Revisão geral: mates, regras e finais', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Revisão geral: mates, regras e finais', icone: '♟️', ilustra: 'festa',
     objetivo: 'Relembrar (e apresentar para quem chegou agora) os mates básicos, o afogamento, a oposição e as casas-chave.',
     atividade: 'Duplas misturadas: um aluno que já joga com um aluno novo. Primeiro, cada um dá o mate de dama e o de torre no outro; depois, partida livre.',
     abertura: 'Bem-vindos ao 8º ano! Este é o ano dos finais. Antes, a gente relembra o básico.',
     teoria: [
       passo(ini, 'Bem-vindos ao 8º ano: o ano dos **finais**, a parte da partida em que sobram poucas peças e cada lance conta! Antes, vamos relembrar.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(QM, 'A dama branca dá mate encostada no rei preto, protegida pelo rei branco: aqui, na casa g7.', { destaques: cor(['g7'], 'amarelo') }),
-      passo(RM, 'Sua vez: dê o mate com a torre branca! O rei branco segura as casas da frente.', { pose: 'curioso', interativo: { lance: 'b1b8', acerto: 'Mate de torre!' } }),
-      passo(KC, 'O peão branco de e4 tem três **casas-chave**: d6, e6 e f6. Se o rei branco pisar numa delas, o peão vira dama.', { destaques: cor(['d6', 'e6', 'f6'], 'verde') }),
-      passo(ini, 'Neste ano: finais de peões mais difíceis, os finais de torre (Lucena e Philidor), as peças menores e os estudos famosos.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: mate de dama e de torre, cuidado com o afogamento, oposição e casas-chave. Agora, os finais!', { pose: 'aprovando' })
+      ...revisaoBasica(),
+      passo(KC, 'Um gostinho do ano: o peão branco de e4 tem três **casas-chave**, d6, e6 e f6. Se o rei branco pisar numa delas, o peão vira dama.', { destaques: cor(['d6', 'e6', 'f6'], 'verde') }),
+      passo(ini, 'Neste ano: finais de peões mais difíceis, os finais de torre (Lucena e Philidor), as peças menores e os estudos famosos.', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando', [
       lance(F('Kf6 kh8 Qd7'), M1, ['d7g7']),

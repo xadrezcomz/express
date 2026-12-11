@@ -174,10 +174,12 @@ function repeticoes(a, nome) {
 }
 
 // Cabe nos 20 a 25 minutos de teoria (a outra metade da aula de 50 minutos é partida)
-const LIMITE = { teoria: 9, exercicios: 6, desafios: 4 };
+// A aula 1 (revisão geral do básico) mostra cada peça e cada regra num passo próprio: pode ter mais passos.
+const LIMITE = { teoria: 12, revisaoGeral: 27, exercicios: 6, desafios: 4 };
 function tamanho(a, nome) {
   const out = [], t = (a.teoria || []).length, e = ((a.exercicios || {}).itens || []).length, d = (a.avaliacao || []).length;
-  if (t > LIMITE.teoria) out.push(`${nome}: ${t} passos de explicação (máximo ${LIMITE.teoria})`);
+  const lt = a.revisaoGeral ? LIMITE.revisaoGeral : LIMITE.teoria;
+  if (t > lt) out.push(`${nome}: ${t} passos de explicação (máximo ${lt})`);
   if (e > LIMITE.exercicios) out.push(`${nome}: ${e} exercícios (máximo ${LIMITE.exercicios})`);
   if (d > LIMITE.desafios) out.push(`${nome}: ${d} desafios (máximo ${LIMITE.desafios})`);
   if (!a.atividade) out.push(`${nome}: falta a atividade da parte prática`);

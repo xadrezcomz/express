@@ -9,6 +9,7 @@
 // exercício, só UM lance mantém a vitória (ou o empate, para quem defende).
 'use strict';
 const { F, depoisDe, raios, passo, cor, mc, mcEstado, casa, casaPeca, lance } = require('./base');
+const revisaoBasica = require('./revisao');
 
 const A = [];
 const aula = a => A.push(a);
@@ -24,18 +25,14 @@ const quadrado = (c1, c2, f1, f2) => { const o = []; for (let c = c1; c <= c2; c
 // ================================================================ 1º BIMESTRE: revisão e o peão que vira dama
 {
   const R = F('Kh2 kb8 Rd4 Bf1'), N = F('Kh2 kb8 Ne4'), MT = F('Kc6 ka8 Qb3'), AF = F('Kc6 ka8 Qb5', 'b');
-  aula({ titulo: 'Revisão geral: as peças e as regras', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Revisão geral: as peças e as regras', icone: '♟️', ilustra: 'festa',
     objetivo: 'Relembrar (e apresentar para quem chegou agora) o movimento das peças, o xeque-mate e o afogamento.',
     atividade: 'Duplas misturadas: um aluno que já joga com um aluno novo. Partida livre, com o veterano explicando os lances especiais quando aparecerem.',
     abertura: 'Bem-vindos ao 4º ano! Este é o ano dos finais, mas antes a gente relembra tudo.',
     teoria: [
       passo(ini, 'Bem-vindos ao 4º ano, o ano dos **finais**! Antes, vamos relembrar tudo do começo.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(R, 'A torre branca anda reto e o bispo branco anda na diagonal, quantas casas quiser.', { setas: [...raios(R, 'd4', 'verde'), ...raios(R, 'f1', 'verde')] }),
-      passo(N, 'O cavalo branco anda em L e pode pular as outras peças.', { destaques: cor(['c3', 'c5', 'd2', 'd6', 'f2', 'f6', 'g3', 'g5'], 'verde') }),
-      passo(ini, 'O peão anda para a frente e captura na diagonal. Quando chega ao fim do tabuleiro, **vira outra peça**: a promoção!', { pose: 'atencao' }),
-      passo(MT, 'Xeque-mate: o rei está atacado e não tem como escapar. Sua vez: dê o mate com a dama branca!', { pose: 'curioso', interativo: { lance: 'b3b7', acerto: 'Xeque-mate!' } }),
-      passo(AF, 'Cuidado: o rei preto não está em xeque, mas não tem nenhum lance. Isso é **afogamento**, e é empate!', { pose: 'surpreso', destaques: cor(['a7', 'b7', 'b8'], 'vermelho') }),
-      passo(ini, 'Neste ano a gente aprende a **ganhar os finais**: transformar um peão em dama e dar mate sem afogar.', { pose: 'aprovando' })
+      ...revisaoBasica(),
+      passo(ini, 'Neste ano a gente aprende a **ganhar os finais**: transformar um peão em dama e dar mate sem afogar. Resumo de hoje: cada peça tem o seu movimento, o rei nunca fica em xeque e o objetivo é o xeque-mate!', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando', [
       casaPeca(F('Kh1 kb8 Nd4'), 'Toque numa casa onde o cavalo pode ir', 'd4'),

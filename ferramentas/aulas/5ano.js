@@ -9,6 +9,7 @@
 // por busca (as pretas não escapam dos xeques).
 'use strict';
 const { F, depoisDe, raios, passo, cor, mc, mcEstado, casa, casaPeca, lance } = require('./base');
+const revisaoBasica = require('./revisao');
 
 const A = [];
 const aula = a => A.push(a);
@@ -22,16 +23,14 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
 // ================================================================ 1º BIMESTRE: revisão e regras de torneio
 {
   const R = F('Kh1 kb8 Rd4 Bf2'), PR = F('Kh1 kh7 Pe7');
-  aula({ titulo: 'Revisão geral: as peças e as regras', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Revisão geral: as peças e as regras', icone: '♟️', ilustra: 'festa',
     objetivo: 'Relembrar (e apresentar para quem chegou agora) o movimento das peças, o xeque-mate, o afogamento e os lances especiais.',
     atividade: 'Duplas misturadas: um aluno que já joga com um aluno novo. Partida livre, com o veterano explicando os lances especiais quando aparecerem.',
     abertura: 'Bem-vindos ao 5º ano! Este é o ano da estratégia e dos torneios, mas antes a gente relembra tudo.',
     teoria: [
       passo(ini, 'Bem-vindos ao 5º ano: o ano da **estratégia** e dos **torneios**! Antes, vamos relembrar tudo.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(R, 'A torre branca anda reto; o bispo branco anda na diagonal. A dama junta as duas coisas.', { setas: [...raios(R, 'd4', 'verde'), ...raios(R, 'f2', 'verde')] }),
-      passo(PR, 'Sua vez: promova o peão branco a dama! O peão que chega ao fim vira outra peça.', { pose: 'curioso', interativo: { lance: 'e7e8q', acerto: 'Uma dama nova!' } }),
-      passo(ini, 'Lances especiais: o **roque**, o **en passant** e a **promoção**. E o objetivo de sempre: o **xeque-mate**.', { pose: 'atencao' }),
-      passo(ini, 'Neste ano a gente aprende a **pensar** a partida: onde pôr cada peça e qual é o plano.', { pose: 'aprovando' })
+      ...revisaoBasica(),
+      passo(ini, 'Neste ano a gente aprende a **pensar** a partida: onde pôr cada peça e qual é o plano. Resumo de hoje: cada peça tem o seu movimento, o rei nunca fica em xeque e o objetivo é o xeque-mate!', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando', [
       casaPeca(F('Kh1 kb8 Ne5'), 'Toque numa casa onde o cavalo pode ir', 'e5'),
@@ -48,17 +47,24 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
     ] });
 }
 {
-  const N = F('Kg1 Nf3 Pe4 kg8 nc6 pe5');
+  const AB1 = depoisDe(['e2e4', 'e7e5']), CAP = depoisDe(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'd2d4']);
+  const MATE = depoisDe(['e2e4', 'e7e5', 'd1h5', 'b8c6', 'f1c4', 'g8f6']), AB = depoisDe(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5']);
+  const PRO = F('Kb1 kh6 Pe7'), DOIS = F('Kg1 kg8 Nb1 Nf3');
   aula({ titulo: 'Anotação completa da partida', icone: '✍️', ilustra: 'mapa',
     objetivo: 'Anotar a partida inteira: peças, capturas, xeques, roques e promoções, na notação algébrica.',
     atividade: 'Partidas com anotação obrigatória. No fim, as duplas trocam as súmulas e conferem se dá para reproduzir a partida.',
     abertura: 'Em torneio, todo lance é escrito. Quem anota bem pode estudar as próprias partidas!',
     teoria: [
-      passo(ini, 'Cada peça tem uma letra: **R** rei, **D** dama, **T** torre, **B** bispo, **C** cavalo. O peão não tem letra.', { pose: 'apresentando', ilustra: 'mapa' }),
-      passo(N, 'O lance escreve a letra da peça e a casa onde ela chega: o cavalo branco em f3 foi **Cf3**. O peão em e4 foi **e4**.', { destaques: cor(['f3', 'e4'], 'amarelo') }),
-      passo(ini, 'Captura usa **x**: Cxe5. Xeque usa **+**. Mate usa **#**. Roque pequeno é **O-O**, roque grande é **O-O-O**.', { pose: 'pensativo' }),
-      passo(ini, 'Promoção: a casa e a peça nova. O peão que vira dama em e8 é **e8=D**.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: letra da peça + casa. Capture com x, xeque com +, mate com #.', { pose: 'aprovando' })
+      passo(ini, 'Anotar é escrever cada lance da partida. Em torneio, todos os lances vão para a **súmula**, uma folha com o nome dos jogadores e duas colunas: brancas e pretas. Para isso, cada casa tem um nome: a **letra da coluna** e o **número da fileira**.', { pose: 'apresentando', ilustra: 'mapa', destaques: cor(['e4', 'd5'], 'amarelo') }),
+      passo(ini, 'Cada peça tem uma letra: **R** rei, **D** dama, **T** torre, **B** bispo, **C** cavalo. O **peão** não tem letra: para ele, escreve-se só a casa.', { destaques: [...cor(['e1', 'e8'], 'amarelo'), ...cor(['d1', 'd8'], 'verde'), ...cor(['a1', 'h1', 'a8', 'h8'], 'azul')] }),
+      passo(ini, 'O lance do peão é a casa onde ele chega. O peão branco foi para e4: escreve-se **e4**. O peão preto respondeu indo para e5: **e5**.', { animacao: ['e2e4', 'e7e5'] }),
+      passo(AB1, 'Para as outras peças: a **letra** e a **casa de chegada**. O cavalo branco foi para f3: **Cf3**. O cavalo preto foi para c6: **Cc6**. Na súmula, isso fica: **1. e4 e5 2. Cf3 Cc6**.', { animacao: ['g1f3', 'b8c6'] }),
+      passo(CAP, 'A **captura** usa um **x**. O peão preto de e5 capturou em d4: como o peão não tem letra, escreve-se a coluna de onde ele saiu, **exd4**. Depois o cavalo branco capturou em d4: **Cxd4**.', { animacao: ['e5d4', 'f3d4'] }),
+      passo(MATE, 'O **xeque** ganha um **+** no fim do lance, como **Bb5+**. O **xeque-mate** ganha um **#**: aqui a dama branca captura em f7 e é mate, **Dxf7#**.', { pose: 'atencao', animacao: ['h5f7'] }),
+      passo(AB, 'O roque tem um símbolo só dele: o **roque pequeno** é **O-O** e o **roque grande** é **O-O-O**. Aqui as brancas fizeram O-O.', { animacao: ['e1g1'] }),
+      passo(PRO, 'Na **promoção**, escreve-se a casa e a letra da peça nova. O peão branco chega a e8 e vira dama: **e8=D**.', { animacao: ['e7e8q'] }),
+      passo(DOIS, 'Quando **duas peças iguais** podem ir para a mesma casa, diga de onde saiu a que jogou. Os dois cavalos brancos alcançam d2: se for o de b1, escreve-se **Cbd2**; se for o de f3, **Cfd2**.', { setas: [{ de: 'b1', para: 'd2', cor: 'verde' }, { de: 'f3', para: 'd2', cor: 'verde' }], destaques: cor(['d2'], 'amarelo') }),
+      passo(ini, 'Resumo: peão é só a casa; as outras peças, letra mais casa; **x** captura, **+** xeque, **#** mate, **O-O** e **O-O-O** os roques. Anote **depois** de jogar, lance por lance, e com a súmula você reproduz a partida para estudar.', { pose: 'aprovando' })
     ],
     exercicios: ex('Anotação', [
       mc('Como se anota o cavalo branco capturando o peão preto de e5?', ['Cxe5', 'Ce5x', 'xe5'], 0, null, { fen: F('Kh1 Nf3 Pd4 kg8 nc6 pe5') }),
@@ -75,16 +81,20 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
     ] });
 }
 {
+  const MAT = F('Kd4 Ne3 kf6'), MAT2 = F('Kd4 Ne3 kf6 rd8');
   aula({ titulo: 'O relógio de xadrez', icone: '⏱️', ilustra: 'alarme',
     objetivo: 'Usar o relógio de xadrez: apertar com a mesma mão que jogou, controlar o tempo e saber o que acontece quando ele acaba.',
     atividade: 'Partidas com relógio (10 minutos para cada um). Regra da aula: apertar o relógio sempre com a mão que mexeu a peça.',
     abertura: 'Em torneio, cada jogador tem um tempo. Vamos aprender a usar o relógio!',
     teoria: [
-      passo(ini, 'O **relógio** tem dois lados: um para cada jogador. Só corre o tempo de quem está pensando.', { pose: 'apresentando', ilustra: 'alarme' }),
-      passo(ini, 'Você joga e **aperta o relógio com a mesma mão**. Aí o tempo do adversário começa a correr.', { pose: 'pensativo' }),
-      passo(ini, 'Se o seu tempo acabar, você **perde**, a não ser que o adversário não tenha peças para dar mate: aí é empate.', { pose: 'atencao' }),
-      passo(ini, 'Dica: não gaste o tempo todo no começo. Guarde tempo para o meio-jogo e o final.', { pose: 'pensativo' }),
-      passo(ini, 'Resumo: jogue, aperte com a mesma mão, e cuide do seu tempo!', { pose: 'aprovando' })
+      passo(ini, 'Em torneio, cada jogador tem um **tempo** para a partida inteira, marcado pelo **relógio de xadrez**. Ele tem dois mostradores, um para cada jogador, e só corre o tempo de **quem tem a vez**.', { pose: 'apresentando', ilustra: 'alarme' }),
+      passo(ini, 'Quem joga de pretas liga o relógio, e o tempo das brancas começa a correr. A partir daí: você faz o lance, **solta a peça** e **aperta o relógio com a mesma mão** que jogou. Só então o tempo do adversário corre.', { pose: 'pensativo', animacao: ['e2e4'] }),
+      passo(ini, 'O ritmo é escrito assim: **"10 minutos"** quer dizer 10 minutos para cada um na partida toda. **"15+10"** quer dizer 15 minutos e mais **10 segundos de bônus** a cada lance feito: é o **incremento**, que ajuda quem está apertado.', { pose: 'atencao' }),
+      passo(ini, 'Os nomes dos ritmos: **bullet**, com 1 ou 2 minutos; **blitz**, de 3 a 5; **rápido**, de 10 a 60; e **clássico**, com mais de uma hora para cada um. Nas aulas, o mais comum é rápido ou blitz.', { pose: 'pensativo' }),
+      passo(MAT, 'Quando o tempo de alguém acaba, ele **perde**, mas só se o adversário ainda puder dar mate. Aqui as pretas só têm o rei: se o tempo das brancas acabar, a partida é **empate**, porque um rei sozinho nunca dá mate.', { pose: 'atencao', destaques: cor(['f6'], 'azul') }),
+      passo(MAT2, 'Já aqui as pretas têm uma torre, que dá mate com a ajuda do rei. Se o tempo das brancas acabar nesta posição, as brancas **perdem**, mesmo tendo uma peça a mais.', { destaques: cor(['d8'], 'vermelho') }),
+      passo(ini, 'Usar bem o tempo: jogue rápido o que você **já conhece** (a abertura), pense mais nos **momentos importantes** (uma tática, uma troca, um ataque) e nunca deixe sobrar pouco tempo para o final, onde cada lance conta.', { pose: 'pensativo' }),
+      passo(ini, 'Resumo: o relógio marca o tempo de quem tem a vez; jogue, solte a peça e aperte com a mesma mão; tempo esgotado perde, a não ser que o adversário não possa dar mate.', { pose: 'aprovando' })
     ],
     exercicios: ex('Relógio', [
       mc('Com qual mão você aperta o relógio?', ['A mesma que mexeu a peça', 'Qualquer uma'], 0),
@@ -101,17 +111,20 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
     ] });
 }
 {
+  const IG = F('Kg1 Pf2 Pg2 Ph2 Rc1 kg8 pf7 pg7 ph7 rc8'), REP = F('Kg1 Nf3 Pg2 Ph2 kg8 nf6 pg7 ph7');
   aula({ titulo: 'Os empates no xadrez', icone: '🤝', ilustra: 'empate',
     objetivo: 'Conhecer todos os empates: afogamento, acordo, repetição de posição, regra dos 50 lances e material insuficiente.',
     atividade: 'Partidas em que, ao terminar empatada, a dupla precisa dizer qual dos cinco tipos de empate aconteceu.',
     abertura: 'Nem toda partida tem vencedor. Vamos conhecer os cinco tipos de empate!',
     teoria: [
-      passo(F('Kf7 kh8 Qg6', 'b'), '1) **Afogamento**: quem joga não está em xeque e não tem lance.', { pose: 'apresentando', ilustra: 'empate', destaques: cor(['h8'], 'azul') }),
-      passo(ini, '2) **Acordo**: os dois jogadores combinam o empate.', { pose: 'pensativo' }),
-      passo(ini, '3) **Repetição**: a mesma posição aparece **três vezes**, com o mesmo jogador para jogar.', { pose: 'pensativo' }),
-      passo(ini, '4) **Regra dos 50 lances**: 50 lances de cada lado sem nenhuma captura e sem mexer peão.', { pose: 'atencao' }),
-      passo(F('Kc3 kf6 Bd3'), '5) **Material insuficiente**: rei e bispo contra rei não conseguem dar mate. Empate!', { pose: 'atencao' }),
-      passo(ini, 'Resumo: afogamento, acordo, repetição, 50 lances e material insuficiente.', { pose: 'aprovando' })
+      passo(F('Kf7 kh8 Qg6', 'b'), 'A partida pode terminar empatada de **cinco** jeitos. O primeiro é o **afogamento**: quem tem a vez **não** está em xeque e não tem nenhum lance permitido. Aqui o rei preto não pode ir para g8, g7 nem h7.', { pose: 'apresentando', ilustra: 'empate', destaques: cor(['g8', 'g7', 'h7'], 'vermelho') }),
+      passo(IG, 'O segundo é o **acordo**: um jogador oferece o empate e o outro aceita. Quem oferece faz isso logo **depois de jogar**, antes de apertar o relógio. Numa posição igual como esta, com o mesmo material dos dois lados, é comum.', { pose: 'pensativo', destaques: cor(['c1', 'c8'], 'azul') }),
+      passo(REP, 'O terceiro é a **repetição**: a **mesma posição** aparece **três vezes**, com o mesmo jogador para jogar. Os cavalos vão e voltam, e a posição se repete.', { animacao: ['f3g5', 'f6g4', 'g5f3', 'g4f6'] }),
+      passo(REP, 'Por que vale empate? Se nenhum dos dois consegue (ou quer) fazer outra coisa, a partida não sairia do lugar. Por isso o **xeque perpétuo**, que veremos na próxima aula, também acaba em empate por repetição.', { pose: 'pensativo', destaques: cor(['f3', 'f6'], 'azul') }),
+      passo(F('Kd4 Rd1 Bc4 kf8 re8'), 'O quarto é a **regra dos 50 lances**: se os dois jogadores fizerem **50 lances** cada um **sem nenhuma captura** e **sem mexer nenhum peão**, a partida pode ser declarada empate. Uma captura ou um lance de peão começa a contagem de novo.', { pose: 'atencao' }),
+      passo(F('Kc3 kf6 Bd3'), 'O quinto é o **material insuficiente**: nenhum dos dois tem peças para dar mate. Rei e bispo contra rei **não** dão mate, por mais que tentem.', { pose: 'atencao', destaques: cor(['d3'], 'azul') }),
+      passo(F('Kc3 kf6 Nd3'), 'Rei e cavalo contra rei também não dão mate. Mas atenção: rei e **torre**, rei e **dama** ou rei e **dois bispos** contra rei **dão** mate, e aí a partida continua!', { destaques: cor(['d3'], 'azul') }),
+      passo(ini, 'Resumo dos cinco empates: **afogamento**, **acordo**, **repetição** três vezes, **50 lances** sem captura nem lance de peão, e **material insuficiente**.', { pose: 'aprovando' })
     ],
     exercicios: ex('Empates', [
       mc('Rei e cavalo contra rei: o que acontece?', ['Empate: não dá para dar mate', 'Quem tem o cavalo vence'], 0),
@@ -155,16 +168,20 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
     ] });
 }
 {
+  const TOC = F('Kg1 Nf3 Pe4 Pg2 Ph2 kg8 pe5 pg7 ph7', 'w'), ILE = F('Ke1 Be2 Pd2 Pf2 kg8 re8');
   aula({ titulo: 'Regras de torneio', icone: '📋', ilustra: 'trofeu',
     objetivo: 'Conhecer as regras de torneio: peça tocada é peça jogada, lance ilegal, como chamar o árbitro e como se comportar.',
     atividade: 'Torneio-relâmpago com as regras oficiais: peça tocada, ajusto, relógio e anotação. Um aluno por rodada faz o papel de árbitro.',
     abertura: 'Torneio tem regras. Quem conhece as regras joga tranquilo!',
     teoria: [
-      passo(ini, '**Peça tocada, peça jogada**: se você tocar numa peça sua, precisa jogar com ela (se ela tiver lance).', { pose: 'apresentando', ilustra: 'trofeu' }),
-      passo(ini, 'Quer só arrumar a peça na casa? Diga **"ajusto"** antes de tocar.', { pose: 'pensativo' }),
-      passo(ini, 'Se tocar numa peça do adversário, precisa capturá-la (se der). Peça solta na casa nova: o lance acabou.', { pose: 'atencao' }),
-      passo(ini, 'Dúvida? Pare o relógio e chame o **árbitro**. Nada de discutir!', { pose: 'pensativo' }),
-      passo(ini, 'No fim, aperte a mão do adversário, ganhando ou perdendo. Respeito também é regra!', { pose: 'aprovando' })
+      passo(TOC, '**Peça tocada, peça jogada**: se você tocar de propósito numa peça **sua**, precisa jogar com ela, se ela tiver lance permitido. Tocou no cavalo branco? Então o lance tem que ser de cavalo, para uma destas casas.', { pose: 'apresentando', ilustra: 'trofeu', setas: [{ de: 'f3', para: 'g5', cor: 'verde' }, { de: 'f3', para: 'h4', cor: 'verde' }, { de: 'f3', para: 'd4', cor: 'verde' }, { de: 'f3', para: 'e5', cor: 'verde' }, { de: 'f3', para: 'e1', cor: 'verde' }, { de: 'f3', para: 'd2', cor: 'verde' }] }),
+      passo(TOC, 'Se você tocar numa peça **do adversário**, precisa **capturá-la**, se der. Aqui, quem tocar no peão preto de e5 tem que capturá-lo: com o cavalo branco, que alcança e5.', { pose: 'atencao', setas: [{ de: 'f3', para: 'e5', cor: 'amarelo' }], destaques: cor(['e5'], 'vermelho') }),
+      passo(TOC, 'Quer só **arrumar** uma peça que ficou torta na casa? Diga **"ajusto"** antes de tocar. E o lance termina quando você **solta** a peça na casa nova: depois disso, não dá para voltar atrás.', { pose: 'pensativo', destaques: cor(['f3'], 'amarelo') }),
+      passo(ILE, 'Um **lance ilegal** é desfeito: por exemplo, mexer uma peça cravada no rei. O bispo branco de e2 não pode sair, porque a torre preta daria xeque no rei. Em torneio, quem joga um lance ilegal ainda perde tempo no relógio, e no segundo pode perder a partida.', { pose: 'atencao', setas: [{ de: 'e8', para: 'e1', cor: 'vermelho' }], destaques: cor(['e2'], 'vermelho') }),
+      passo(ini, 'O **relógio** se aperta com a **mesma mão** que jogou, e só depois de soltar a peça. Enquanto o seu tempo corre, você pensa; enquanto o do adversário corre, você espera em silêncio.', { pose: 'pensativo' }),
+      passo(ini, 'Durante a partida: **sem conversa**, sem dar palpite nas outras mesas e sem celular. Quer oferecer empate? Faça o seu lance, diga "empate?" e aperte o relógio. O adversário responde jogando ou aceitando.', { pose: 'atencao' }),
+      passo(ini, 'Surgiu uma dúvida ou um problema? **Pare o relógio** e chame o **árbitro**, que é quem decide. Nada de discutir com o adversário!', { pose: 'pensativo' }),
+      passo(ini, 'Resumo: peça tocada é peça jogada; "ajusto" antes de arrumar; lance acaba ao soltar a peça; relógio com a mesma mão; silêncio; dúvida é com o árbitro. E no fim, **aperte a mão** do adversário, ganhando ou perdendo.', { pose: 'aprovando' })
     ],
     exercicios: ex('Regras', [
       mc('Você tocou no seu cavalo, mas queria mexer o bispo. E agora?', ['Precisa jogar com o cavalo', 'Pode mexer o bispo'], 0),
@@ -182,16 +199,23 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
 }
 {
   const AB = depoisDe(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5']);
+  const LIG = depoisDe(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5', 'e1g1', 'g8f6', 'd2d3', 'd7d6', 'c1g5', 'c8g4', 'b1c3', 'd8d7', 'd1d2', 'e8g8']);
+  const DAMA = depoisDe(['e2e4', 'e7e5', 'd1h5', 'b8c6', 'f1c4', 'g7g6']);
+  const MESMA = depoisDe(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f3g5', 'g8f6', 'g5f3', 'f8c5', 'f3g1']);
   aula({ titulo: 'Abertura: os princípios', icone: '🚀', ilustra: 'foguete',
     objetivo: 'Revisar os princípios da abertura: centro, desenvolvimento das peças menores, roque e não mexer a mesma peça duas vezes.',
     atividade: 'Partidas em que, nos primeiros 10 lances, cada jogador ganha um ponto por princípio cumprido (centro, cavalos e bispos fora, roque).',
     abertura: 'Começar bem é meio caminho andado! Vamos revisar os princípios da abertura.',
     teoria: [
-      passo(ini, 'Os **princípios da abertura**: 1) peões no centro; 2) cavalos e bispos para fora; 3) roque; 4) ligar as torres.', { pose: 'apresentando', ilustra: 'foguete' }),
-      passo(AB, 'Aqui os dois lados seguiram os princípios: peão no centro, cavalo e bispo desenvolvidos.', { destaques: cor(['e4', 'f3', 'c4', 'e5', 'c6', 'c5'], 'verde') }),
+      passo(ini, 'A abertura são os primeiros lances da partida. Quem começa bem chega ao meio-jogo com as peças prontas. Os princípios são quatro: **centro**, **desenvolvimento**, **roque** e **ligar as torres**.', { pose: 'apresentando', ilustra: 'foguete' }),
+      passo(ini, 'Primeiro, o **centro**: as casas d4, e4, d5 e e5. Uma peça no centro alcança mais casas, e quem manda no centro tem mais espaço. Por isso os melhores primeiros lances são peões do centro, como e4 e d4.', { destaques: cor(['d4', 'e4', 'd5', 'e5'], 'amarelo') }),
+      passo(ini, 'Depois, o **desenvolvimento**: tirar os **cavalos** e os **bispos** da primeira fileira. Os cavalos vão bem para f3 e c6 (ou c3 e f6), olhando para o centro.', { animacao: ['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1c4', 'f8c5'] }),
+      passo(AB, 'Aqui os dois lados seguiram os princípios: peão no centro, cavalo e bispo desenvolvidos, e o caminho do rei até a torre já está livre.', { destaques: cor(['e4', 'f3', 'c4', 'e5', 'c6', 'c5'], 'verde') }),
       passo(AB, 'Sua vez: faça o roque pequeno com as brancas!', { pose: 'curioso', interativo: { lance: 'e1g1', acerto: 'Rei seguro e torre pronta!' } }),
-      passo(ini, 'Evite: mexer a mesma peça várias vezes, tirar a dama cedo e esquecer o rei no centro.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: centro, desenvolvimento, roque. Depois disso, pense no plano!', { pose: 'aprovando' })
+      passo(LIG, 'Por último, **ligar as torres**: tirar também a dama e o outro bispo, até que as duas torres se vejam na primeira fileira. Aí elas se protegem e podem ir para as colunas abertas.', { destaques: cor(['a1', 'f1'], 'amarelo') }),
+      passo(DAMA, 'O que evitar: tirar a **dama cedo**. Aqui a dama branca saiu no 2º lance e já está sendo atacada pelo peão preto de g6: ela vai ter de fugir, e as pretas seguem se desenvolvendo, ganhando tempo.', { pose: 'atencao', setas: [{ de: 'g6', para: 'h5', cor: 'vermelho' }], destaques: cor(['h5'], 'vermelho') }),
+      passo(MESMA, 'Também evite mexer a **mesma peça** várias vezes e deixar o **rei no centro**. Aqui o cavalo branco já deu quatro passos e voltou para casa, enquanto as pretas desenvolveram três peças.', { pose: 'atencao', destaques: [...cor(['g1'], 'vermelho'), ...cor(['f6', 'c6', 'c5'], 'verde')] }),
+      passo(ini, 'Resumo: peões no centro, cavalos e bispos para fora, roque cedo e torres ligadas. Sem pressa com a dama e sem mexer a mesma peça à toa. Depois disso, pense no plano!', { pose: 'aprovando' })
     ],
     exercicios: ex('Princípios', [
       mc('Qual destes lances segue os princípios da abertura?', ['Cf3', 'h4', 'Ta3'], 0, null, { fen: ini }),

@@ -5050,6 +5050,79 @@ window.AULAS['1'] = {
      "ilustra": "escada"
     },
     {
+     "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+     "texto": "**Aula 19, O mate do corredor:** ...mas os peões fecham a saída! O rei está preso num **corredor**.",
+     "destaques": [
+      {
+       "casas": [
+        "f7",
+        "g7",
+        "h7"
+       ],
+       "cor": "vermelho"
+      }
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "4k3/8/8/8/3P4/8/8/4K3 w - - 0 1",
+     "texto": "**Aula 20, Quanto vale cada peça:** O **peão** vale 1 moedinha.",
+     "destaques": [
+      {
+       "casas": [
+        "d4"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "7k/8/1b6/8/3N4/8/8/7K w - - 0 1",
+     "texto": "**Aula 21, Peça em perigo: fugir, proteger ou capturar:** Quando uma peça pode ser capturada, ela está **atacada**.",
+     "setas": [
+      {
+       "de": "b6",
+       "para": "d4",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1",
+     "texto": "**Aula 22, Cuidado com o mate do pastor:** A casa **f7** é o ponto fraco: só o rei preto protege ela.",
+     "destaques": [
+      {
+       "casas": [
+        "f7"
+       ],
+       "cor": "vermelho"
+      }
+     ],
+     "setas": [
+      {
+       "de": "c4",
+       "para": "f7",
+       "cor": "vermelho"
+      },
+      {
+       "de": "h5",
+       "para": "f7",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/5ppp/8/3q4/8/8/5PPP/3R2K1 w - - 0 1",
+     "texto": "**Aula 23, Olho de águia:** O adversário deixou a dama sozinha! Olho de águia!",
+     "setas": [
+      {
+       "de": "d1",
+       "para": "d5",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
      "fen": "1k6/8/1K6/8/8/8/8/7Q w - - 0 1",
      "texto": "E do mate do beijo?",
      "animacao": [
@@ -5925,6 +5998,59 @@ window.AULAS['1'] = {
     },
     {
      "fen": "7k/8/2n1n3/8/3P4/8/8/7K w - - 0 1",
+     "texto": "**Aula 26, Garfo de peão e de dama:** O peão branco avança e ataca dois cavalos pretos de uma vez!",
+     "animacao": [
+      "d4d5"
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "4k3/8/2n5/1B6/8/8/8/7K b - - 0 1",
+     "texto": "**Aula 27, A cravada:** Se o cavalo sair, o bispo branco ataca o rei preto. O cavalo está **cravado**, preso com um alfinete!",
+     "setas": [
+      {
+       "de": "b5",
+       "para": "e8",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/8/4k3/7Q/8/8/3K4/8 w - - 0 1",
+     "texto": "**Aula 28, Rei e dama contra rei:** Primeiro, a dama prende o rei numa **caixa**: ele não passa da fileira 5.",
+     "destaques": [
+      {
+       "casas": [
+        "a5",
+        "b5",
+        "c5",
+        "d5",
+        "e5",
+        "f5",
+        "g5"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "4k3/8/4K3/8/8/8/8/7R w - - 0 1",
+     "texto": "**Aula 29, Rei e torre contra rei:** O segredo: os reis ficam **de frente** um para o outro, e a torre dá xeque na beirada.",
+     "destaques": [
+      {
+       "casas": [
+        "e6",
+        "e8"
+       ],
+       "cor": "amarelo"
+      }
+     ],
+     "animacao": [
+      "h1h8"
+     ]
+    },
+    {
+     "fen": "7k/8/2n1n3/8/3P4/8/8/7K w - - 0 1",
      "texto": "Não é só o cavalo que faz garfo. O **peão** também faz!",
      "pose": "apresentando",
      "ilustra": "garfo"
@@ -6066,6 +6192,108 @@ window.AULAS['1'] = {
      "texto": "Quanta coisa a gente aprendeu este ano! Vamos lembrar?",
      "pose": "apresentando",
      "ilustra": "estrela"
+    },
+    {
+     "fen": "k7/8/8/8/8/8/3KP3/8 w - - 0 1",
+     "texto": "**Aula 7, O peão e a promoção:** No primeiro passo, ele pode andar **2 casas** de uma vez!",
+     "destaques": [
+      {
+       "casas": [
+        "e3",
+        "e4"
+       ],
+       "cor": "verde"
+      }
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "R6k/8/6K1/8/8/8/8/8 b - - 0 1",
+     "texto": "**Aula 11, Xeque-mate!:** O rei preto não pode fugir, ninguém tapa e ninguém captura a torre.",
+     "destaques": [
+      {
+       "casas": [
+        "g7",
+        "h7",
+        "g8"
+       ],
+       "cor": "vermelho"
+      }
+     ],
+     "setas": [
+      {
+       "de": "a8",
+       "para": "h8",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "1k6/1Q6/1K6/8/8/8/8/8 b - - 0 1",
+     "texto": "**Aula 18, O mate do beijo:** O rei preto não pode capturar a dama, porque o rei branco protege.",
+     "destaques": [
+      {
+       "casas": [
+        "b6"
+       ],
+       "cor": "azul"
+      },
+      {
+       "casas": [
+        "b7"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1",
+     "texto": "**Aula 22, Cuidado com o mate do pastor:** A casa **f7** é o ponto fraco: só o rei preto protege ela.",
+     "destaques": [
+      {
+       "casas": [
+        "f7"
+       ],
+       "cor": "vermelho"
+      }
+     ],
+     "setas": [
+      {
+       "de": "c4",
+       "para": "f7",
+       "cor": "vermelho"
+      },
+      {
+       "de": "h5",
+       "para": "f7",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "7k/8/2n1n3/8/3P4/8/8/7K w - - 0 1",
+     "texto": "**Aula 26, Garfo de peão e de dama:** O peão branco avança e ataca dois cavalos pretos de uma vez!",
+     "animacao": [
+      "d4d5"
+     ]
+    },
+    {
+     "fen": "8/8/4k3/7Q/8/8/3K4/8 w - - 0 1",
+     "texto": "**Aula 28, Rei e dama contra rei:** Primeiro, a dama prende o rei numa **caixa**: ele não passa da fileira 5.",
+     "destaques": [
+      {
+       "casas": [
+        "a5",
+        "b5",
+        "c5",
+        "d5",
+        "e5",
+        "f5",
+        "g5"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "inicial",
@@ -6241,6 +6469,70 @@ window.AULAS['1'] = {
      "texto": "Parabéns, turma! Vocês terminaram o **1º ano de xadrez**!",
      "pose": "comemorando",
      "ilustra": "festa"
+    },
+    {
+     "fen": "4k3/8/8/8/3B4/8/7K/8 w - - 0 1",
+     "texto": "**Aula 5, O bispo e a dama:** Para cima, para baixo, para um lado e para o outro: parece um **X**!",
+     "setas": [
+      {
+       "de": "d4",
+       "para": "a7",
+       "cor": "azul"
+      },
+      {
+       "de": "d4",
+       "para": "h8",
+       "cor": "azul"
+      },
+      {
+       "de": "d4",
+       "para": "a1",
+       "cor": "azul"
+      },
+      {
+       "de": "d4",
+       "para": "g1",
+       "cor": "azul"
+      }
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "k7/8/1Q6/8/8/8/8/2K5 b - - 0 1",
+     "texto": "**Aula 13, Afogamento: cuidado com o empate!:** O rei preto não está em xeque, mas todas as casas em volta estão atacadas.",
+     "destaques": [
+      {
+       "casas": [
+        "a7",
+        "b7",
+        "b8"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "4k3/8/8/8/3P4/8/8/4K3 w - - 0 1",
+     "texto": "**Aula 20, Quanto vale cada peça:** O **peão** vale 1 moedinha.",
+     "destaques": [
+      {
+       "casas": [
+        "d4"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "4k3/8/2n5/1B6/8/8/8/7K b - - 0 1",
+     "texto": "**Aula 27, A cravada:** Se o cavalo sair, o bispo branco ataca o rei preto. O cavalo está **cravado**, preso com um alfinete!",
+     "setas": [
+      {
+       "de": "b5",
+       "para": "e8",
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "inicial",

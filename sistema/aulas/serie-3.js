@@ -4,7 +4,7 @@ window.AULAS['3'] = {
  "serie": "3",
  "nome": "3º ano",
  "idade": "8 e 9 anos",
- "descricao": "Aula 1 de revisão geral para os alunos novos. O ano das táticas: garfo e cravada no 1º bimestre; espeto, ataque descoberto e xeque duplo no 2º; remoção do defensor, desvio, atração e sobrecarga no 3º; mates em 1 e em 2 no 4º. Cada aula: uns 20 minutos de teoria e o resto partidas.",
+ "descricao": "Aula 1 de revisão geral para os alunos novos. O ano das táticas: garfo e cravada no 1º bimestre; espeto, ataque descoberto e xeque duplo no 2º; remoção do defensor, desvio, atração e sobrecarga no 3º; mates em 1 e em 2 no 4º. Cada aula: 20 a 25 minutos de teoria e o resto é prática (exercícios e partidas).",
  "bimestres": [
   "Revisão, garfos e cravadas",
   "Espeto, ataque descoberto e xeque duplo",
@@ -16,6 +16,7 @@ window.AULAS['3'] = {
    "id": "3-01",
    "semana": 1,
    "bimestre": 1,
+   "revisaoGeral": true,
    "titulo": "Revisão geral: as peças e as regras",
    "icone": "♟️",
    "ilustra": "festa",
@@ -30,197 +31,490 @@ window.AULAS['3'] = {
      "ilustra": "festa"
     },
     {
-     "fen": "k7/8/8/5B2/8/2R5/8/7K w - - 0 1",
-     "texto": "A torre branca anda reto e o bispo branco anda na diagonal, quantas casas quiser.",
+     "fen": "vazio",
+     "texto": "O **tabuleiro** tem 64 casas: 8 **colunas** (as letras, de a até h) e 8 **fileiras** (os números, de 1 até 8). Cada casa tem um nome, a letra da coluna junto com o número da fileira: esta é a casa **e4**. Para montar, lembre: a casa do canto, à **direita** de cada jogador, é sempre **clara**.",
+     "pose": "apresentando",
+     "destaques": [
+      {
+       "casas": [
+        "e4"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "h1",
+        "a8"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "Cada jogador começa com **16 peças**: 8 peões na frente e, atrás deles, as torres nos cantos, depois os cavalos, os bispos e, no meio, a dama e o rei. A dama começa na casa da **sua cor**: a dama branca na casa clara, a preta na escura. As **brancas** sempre começam, e cada jogador faz **um lance por vez**.",
+     "destaques": [
+      {
+       "casas": [
+        "d1",
+        "d8"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "k7/8/8/8/3R4/8/8/7K w - - 0 1",
+     "texto": "A **torre** anda em **linha reta**: para a frente, para trás e para os lados, quantas casas quiser, até a beira do tabuleiro. Daqui ela alcança a coluna d inteira e a 4ª fileira inteira. A torre vale **5 pontos**.",
      "setas": [
       {
-       "de": "c3",
-       "para": "c8",
+       "de": "d4",
+       "para": "d8",
        "cor": "verde"
       },
       {
-       "de": "c3",
-       "para": "c1",
+       "de": "d4",
+       "para": "d1",
        "cor": "verde"
       },
       {
-       "de": "c3",
-       "para": "a3",
+       "de": "d4",
+       "para": "a4",
        "cor": "verde"
       },
       {
-       "de": "c3",
-       "para": "h3",
-       "cor": "verde"
-      },
-      {
-       "de": "f5",
-       "para": "c8",
-       "cor": "verde"
-      },
-      {
-       "de": "f5",
-       "para": "h7",
-       "cor": "verde"
-      },
-      {
-       "de": "f5",
-       "para": "b1",
-       "cor": "verde"
-      },
-      {
-       "de": "f5",
-       "para": "h3",
+       "de": "d4",
+       "para": "h4",
        "cor": "verde"
       }
      ]
     },
     {
-     "fen": "k7/8/8/8/8/4Q3/8/7K w - - 0 1",
-     "texto": "A dama branca junta as duas: anda reto e na diagonal.",
+     "fen": "k7/8/3P4/8/3R1n2/8/8/7K w - - 0 1",
+     "texto": "Nenhuma peça (só o cavalo, já vamos ver) pode **pular** as outras: o peão branco em d6 fecha o caminho da torre. Mas quando o caminho termina numa peça do **adversário**, dá para **capturar**: a peça vai para aquela casa e tira a outra do jogo. Todas as peças capturam assim.",
      "setas": [
       {
-       "de": "e3",
-       "para": "e8",
+       "de": "d4",
+       "para": "d5",
        "cor": "verde"
       },
       {
-       "de": "e3",
-       "para": "e1",
+       "de": "d4",
+       "para": "d1",
        "cor": "verde"
       },
       {
-       "de": "e3",
-       "para": "a3",
+       "de": "d4",
+       "para": "a4",
        "cor": "verde"
       },
       {
-       "de": "e3",
-       "para": "h3",
+       "de": "d4",
+       "para": "f4",
        "cor": "verde"
-      },
+      }
+     ],
+     "destaques": [
       {
-       "de": "e3",
+       "casas": [
+        "f4"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "k7/8/3P4/8/3R1n2/8/8/7K w - - 0 1",
+     "texto": "Sua vez: capture o cavalo preto com a torre branca!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "d4f4",
+      "acerto": "Capturou! A torre ficou no lugar do cavalo."
+     }
+    },
+    {
+     "fen": "k7/8/8/8/3B4/8/8/7K w - - 0 1",
+     "texto": "O **bispo** anda na **diagonal**, quantas casas quiser. Ele nunca muda de cor: este bispo está numa casa escura e vai andar sempre pelas casas escuras. Por isso cada jogador tem dois bispos, um das casas claras e um das escuras. O bispo vale **3 pontos**.",
+     "setas": [
+      {
+       "de": "d4",
        "para": "a7",
        "cor": "verde"
       },
       {
-       "de": "e3",
-       "para": "h6",
+       "de": "d4",
+       "para": "h8",
        "cor": "verde"
       },
       {
-       "de": "e3",
-       "para": "c1",
+       "de": "d4",
+       "para": "a1",
        "cor": "verde"
       },
       {
-       "de": "e3",
+       "de": "d4",
        "para": "g1",
        "cor": "verde"
       }
      ]
     },
     {
-     "fen": "7k/8/8/4N3/8/3K4/8/8 w - - 0 1",
-     "texto": "O cavalo branco pula em L, e o rei branco anda só uma casa.",
+     "fen": "k7/8/8/8/3Q4/8/8/7K w - - 0 1",
+     "texto": "A **dama** junta a torre e o bispo: anda em linha reta **e** na diagonal, nas 8 direções, quantas casas quiser. Daqui ela alcança 27 casas! É a peça mais forte, vale **9 pontos**, e por isso a gente cuida muito bem dela.",
      "setas": [
       {
-       "de": "e5",
-       "para": "f3",
+       "de": "d4",
+       "para": "d8",
        "cor": "verde"
       },
       {
-       "de": "e5",
-       "para": "g4",
+       "de": "d4",
+       "para": "d1",
        "cor": "verde"
       },
       {
-       "de": "e5",
-       "para": "c4",
+       "de": "d4",
+       "para": "a4",
        "cor": "verde"
       },
       {
-       "de": "e5",
-       "para": "f7",
+       "de": "d4",
+       "para": "h4",
        "cor": "verde"
       },
       {
-       "de": "e5",
-       "para": "g6",
+       "de": "d4",
+       "para": "a7",
        "cor": "verde"
       },
       {
-       "de": "e5",
-       "para": "d7",
+       "de": "d4",
+       "para": "h8",
        "cor": "verde"
       },
       {
-       "de": "e5",
-       "para": "c6",
+       "de": "d4",
+       "para": "a1",
        "cor": "verde"
       },
       {
-       "de": "d3",
-       "para": "e3",
-       "cor": "verde"
-      },
-      {
-       "de": "d3",
-       "para": "c3",
-       "cor": "verde"
-      },
-      {
-       "de": "d3",
-       "para": "d2",
-       "cor": "verde"
-      },
-      {
-       "de": "d3",
-       "para": "d4",
-       "cor": "verde"
-      },
-      {
-       "de": "d3",
-       "para": "e2",
-       "cor": "verde"
-      },
-      {
-       "de": "d3",
-       "para": "e4",
-       "cor": "verde"
-      },
-      {
-       "de": "d3",
-       "para": "c2",
-       "cor": "verde"
-      },
-      {
-       "de": "d3",
-       "para": "c4",
+       "de": "d4",
+       "para": "g1",
        "cor": "verde"
       }
      ]
     },
     {
-     "fen": "k7/8/8/8/8/8/8/4K2R w K - 0 1",
-     "texto": "Lances especiais: o **roque** (rei e torre juntos), o **en passant** e a **promoção** do peão.",
+     "fen": "4r2k/8/8/8/3K4/8/8/8 w - - 0 1",
+     "texto": "O **rei** anda só **uma casa**, para qualquer lado. Ele é a peça mais importante do jogo, e por isso **nunca** pode ir para uma casa atacada: aqui a torre preta ataca a coluna e, então o rei não pode ir para e3, e4 nem e5. Pelo mesmo motivo, os dois reis nunca ficam encostados.",
+     "destaques": [
+      {
+       "casas": [
+        "c4",
+        "d3",
+        "d5",
+        "c3",
+        "c5"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "e3",
+        "e4",
+        "e5"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "k7/8/8/8/3N4/8/8/7K w - - 0 1",
+     "texto": "O **cavalo** anda em **\"L\"**: duas casas em linha reta e mais uma para o lado. Daqui ele tem 8 casas para ir. Repare que ele sempre troca a cor da casa: sai de uma escura e cai numa clara. O cavalo vale **3 pontos**, o mesmo que o bispo.",
+     "setas": [
+      {
+       "de": "d4",
+       "para": "e2",
+       "cor": "verde"
+      },
+      {
+       "de": "d4",
+       "para": "f3",
+       "cor": "verde"
+      },
+      {
+       "de": "d4",
+       "para": "c2",
+       "cor": "verde"
+      },
+      {
+       "de": "d4",
+       "para": "b3",
+       "cor": "verde"
+      },
+      {
+       "de": "d4",
+       "para": "e6",
+       "cor": "verde"
+      },
+      {
+       "de": "d4",
+       "para": "f5",
+       "cor": "verde"
+      },
+      {
+       "de": "d4",
+       "para": "c6",
+       "cor": "verde"
+      },
+      {
+       "de": "d4",
+       "para": "b5",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "inicial",
+     "texto": "E o cavalo é a **única** peça que **pula** as outras. No começo da partida, os peões estão na frente de todo mundo, mas o cavalo já pode sair por cima deles: de b1 para a3 ou c3, de g1 para f3 ou h3.",
+     "setas": [
+      {
+       "de": "b1",
+       "para": "c3",
+       "cor": "verde"
+      },
+      {
+       "de": "b1",
+       "para": "a3",
+       "cor": "verde"
+      },
+      {
+       "de": "g1",
+       "para": "h3",
+       "cor": "verde"
+      },
+      {
+       "de": "g1",
+       "para": "f3",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "k7/8/8/2P5/8/8/4P3/7K w - - 0 1",
+     "texto": "O **peão** anda **só para a frente**, uma casa por vez, e **nunca volta**. No **primeiro lance** de cada peão, ele pode andar **duas** casas: o peão de e2 pode ir para e3 ou e4. O de c5, que já andou, só vai para c6. O peão vale **1 ponto**.",
+     "setas": [
+      {
+       "de": "e2",
+       "para": "e4",
+       "cor": "verde"
+      },
+      {
+       "de": "c5",
+       "para": "c6",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "k7/8/8/3ppp2/4P3/8/8/7K w - - 0 1",
+     "texto": "O peão é a única peça que **captura diferente** de como anda: ele captura na **diagonal**, uma casa para a frente. Aqui o peão de e4 está **bloqueado** pelo peão preto em e5 e não pode andar, mas pode capturar em d5 ou em f5.",
+     "setas": [
+      {
+       "de": "e4",
+       "para": "d5",
+       "cor": "verde"
+      },
+      {
+       "de": "e4",
+       "para": "f5",
+       "cor": "verde"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "e5"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "7k/2P5/8/8/8/8/8/7K w - - 0 1",
+     "texto": "Quando o peão chega à **última fileira**, ele é **promovido**: vira dama, torre, bispo ou cavalo, quem escolhe é o jogador. Quase sempre a escolha é a **dama**, a peça mais forte.",
+     "setas": [
+      {
+       "de": "c7",
+       "para": "c8",
+       "cor": "verde"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "c8"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "7k/2P5/8/8/8/8/8/7K w - - 0 1",
+     "texto": "Sua vez: promova o peão branco a dama!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "c7c8q",
+      "acerto": "Promoção! O peão virou dama."
+     }
+    },
+    {
+     "fen": "6k1/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+     "texto": "O **roque** é o único lance em que duas peças se mexem juntas: o rei anda **duas casas** para o lado de uma torre, e essa torre passa para o outro lado dele. Para a direita é o **roque pequeno**, para a esquerda o **roque grande**. Ele serve para proteger o rei e colocar a torre no jogo.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "e1",
+       "para": "g1",
+       "cor": "amarelo"
+      },
+      {
+       "de": "e1",
+       "para": "c1",
+       "cor": "amarelo"
+      }
+     ],
      "animacao": [
       "e1g1"
      ]
     },
     {
-     "fen": "5k2/8/5K2/8/8/8/8/1R6 w - - 0 1",
-     "texto": "O objetivo é o **xeque-mate**. Sua vez: dê o mate com a torre branca!",
+     "fen": "5rk1/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+     "texto": "As regras do roque: o rei e aquela torre **ainda não se mexeram**, não há peças entre eles, o rei **não está em xeque** e não **passa** por casa atacada. Aqui a torre preta ataca f1, então o roque pequeno está proibido; o roque grande pode.",
+     "setas": [
+      {
+       "de": "f8",
+       "para": "f1",
+       "cor": "vermelho"
+      },
+      {
+       "de": "e1",
+       "para": "c1",
+       "cor": "verde"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "f1",
+        "g1"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "2k5/8/8/3pP3/8/8/8/7K w - d6 0 1",
+     "texto": "O **en passant**: quando um peão anda **duas casas** e para **ao lado** de um peão adversário, esse peão pode capturá-lo como se ele tivesse andado só uma. O peão preto acabou de ir de d7 para d5. Só vale no lance logo em seguida: depois, a chance passa.",
+     "pose": "surpreso",
+     "setas": [
+      {
+       "de": "e5",
+       "para": "d6",
+       "cor": "amarelo"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "d5"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "2k5/8/8/3pP3/8/8/8/7K w - d6 0 1",
+     "texto": "Sua vez: capture en passant com o peão branco!",
      "pose": "curioso",
      "interativo": {
-      "lance": "b1b8",
+      "lance": "e5d6",
+      "acerto": "En passant! O peão preto saiu do tabuleiro."
+     }
+    },
+    {
+     "fen": "4kb2/8/8/8/8/8/r3R3/6K1 b - - 0 1",
+     "texto": "**Xeque** é quando o rei está sendo atacado. Quem está em xeque é **obrigado** a sair dele, e só há três jeitos: **fugir** com o rei, **tapar** o caminho com outra peça, ou **capturar** a peça que dá o xeque. Aqui o rei preto tem os três: fugir para d8, tapar com o bispo em e7 ou capturar a torre.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "e2",
+       "para": "e8",
+       "cor": "vermelho"
+      },
+      {
+       "de": "e8",
+       "para": "d8",
+       "cor": "azul"
+      },
+      {
+       "de": "f8",
+       "para": "e7",
+       "cor": "azul"
+      },
+      {
+       "de": "a2",
+       "para": "e2",
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "4kb2/8/8/8/8/8/r3R3/6K1 b - - 0 1",
+     "texto": "Sua vez: tire o rei preto do xeque capturando a torre branca!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "a2e2",
+      "acerto": "Isso! Capturar quem dá o xeque costuma ser a melhor defesa."
+     }
+    },
+    {
+     "fen": "1k6/8/1K6/8/8/8/8/4Q3 w - - 0 1",
+     "texto": "**Xeque-mate** é o xeque **sem saída**: o rei não consegue fugir, não dá para tapar e não dá para capturar quem ataca. Quem dá o xeque-mate **vence** a partida: é o objetivo do jogo! Sua vez: dê o xeque-mate com a dama branca!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "e1e8",
       "acerto": "Xeque-mate!"
      }
     },
     {
+     "fen": "k7/8/1QK5/8/8/8/8/8 b - - 0 1",
+     "texto": "Cuidado com o **afogamento**: o rei **não** está em xeque, mas quem tem a vez não tem nenhum lance permitido. O rei preto não pode ir para a7, b7 nem b8, e não tem outra peça. Aí a partida termina **empatada**!",
+     "pose": "surpreso",
+     "destaques": [
+      {
+       "casas": [
+        "a7",
+        "b7",
+        "b8"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/8/5k2/8/3K4/8/8/8 w - - 0 1",
+     "texto": "A partida também empata quando os jogadores **combinam** o empate, quando a **mesma posição se repete três vezes**, ou quando ninguém tem peças para dar mate, como aqui: só os dois reis, e um rei sozinho nunca consegue dar xeque-mate.",
+     "pose": "pensativo"
+    },
+    {
      "fen": "inicial",
-     "texto": "Resumo: cada peça tem o seu jeito de andar, e quem dá xeque-mate vence. Bora jogar!",
+     "texto": "Para lembrar os valores: **peão 1**, **cavalo 3**, **bispo 3**, **torre 5** e **dama 9**. O rei não tem valor, porque ele nunca sai do jogo. Antes de capturar ou de trocar, conte os pontos: trocar o cavalo (3) pela torre (5) é bom negócio!",
+     "pose": "aprovando"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Neste ano, a gente aprende as **táticas**: lances espertos que ganham peças, como o garfo e a cravada. Resumo de hoje: cada peça tem o seu movimento, o rei nunca fica em xeque e o objetivo é o xeque-mate!",
      "pose": "aprovando"
     }
    ],
@@ -757,7 +1051,7 @@ window.AULAS['3'] = {
      },
      {
       "tipo": "autoral",
-      "fen": "1q6/8/1k6/8/5r2/2N5/8/K7 w - - 0 1",
+      "fen": "1b6/8/1k6/8/5r2/2N5/8/K7 w - - 0 1",
       "pergunta": "Faça o garfo com o cavalo branco",
       "solucao": [
        "c3d5"
@@ -1252,6 +1546,62 @@ window.AULAS['3'] = {
      "texto": "Neste bimestre: **garfo** (atacar duas peças) e **cravada** (prender uma peça na frente de outra).",
      "pose": "apresentando",
      "ilustra": "coroa"
+    },
+    {
+     "fen": "6k1/5r2/8/8/2B5/8/8/6K1 w - - 0 1",
+     "texto": "**Aula 2, Revisão: o valor das peças e as trocas:** Troca boa: o bispo branco (3) captura a torre preta (5). Ganho de 2 pontos!",
+     "animacao": [
+      "c4f7",
+      "g8f7"
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "6k1/5p2/8/8/4b3/8/8/4R1K1 w - - 0 1",
+     "texto": "**Aula 3, Revisão: peças penduradas e a pergunta mágica:** Peça **pendurada** é a que está atacada e ninguém defende. O bispo preto está assim!",
+     "destaques": [
+      {
+       "casas": [
+        "e4"
+       ],
+       "cor": "vermelho"
+      }
+     ],
+     "setas": [
+      {
+       "de": "e1",
+       "para": "e4",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "2b5/2k5/8/8/3N4/2r5/8/1K6 w - - 0 1",
+     "texto": "**Aula 4, O garfo do cavalo:** O cavalo branco pula para b5: dá xeque no rei preto e ataca a torre preta!",
+     "animacao": [
+      "d4b5"
+     ]
+    },
+    {
+     "fen": "k7/8/8/8/3n1n2/8/4P3/1K6 w - - 0 1",
+     "texto": "**Aula 5, Garfo de todas as peças:** O peão branco avança e ataca os dois cavalos pretos. Um deles vai cair!",
+     "animacao": [
+      "e2e3"
+     ]
+    },
+    {
+     "fen": "4k3/5r2/8/5B2/8/8/1K2n3/8 w - - 0 1",
+     "texto": "**Aula 6, A cravada:** O bispo branco vai para g6. Agora a torre preta está na frente do rei preto.",
+     "animacao": [
+      "f5g6"
+     ]
+    },
+    {
+     "fen": "8/8/k7/q7/7B/1Kn5/8/8 w - - 0 1",
+     "texto": "**Aula 7, Cravada contra a dama e o ataque à peça cravada:** O bispo branco vai para e1 e crava o cavalo preto na frente da dama preta.",
+     "animacao": [
+      "h4e1"
+     ]
     },
     {
      "fen": "8/7k/4N1q1/8/8/8/8/K7 w - - 0 1",
@@ -2236,6 +2586,52 @@ window.AULAS['3'] = {
      "ilustra": "alvo"
     },
     {
+     "fen": "2n4k/6r1/8/B7/8/8/5K2/8 w - - 0 1",
+     "texto": "**Aula 10, Cravada ou espeto?:** Cravada: o bispo branco ataca a torre preta, e atrás dela está o rei preto.",
+     "animacao": [
+      "a5c3"
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "8/3k4/4n3/8/8/2RB2q1/8/K7 w - - 0 1",
+     "texto": "**Aula 11, O ataque descoberto:** O bispo branco está na frente da torre branca. A torre está \"escondida\".",
+     "destaques": [
+      {
+       "casas": [
+        "c3"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "8/1k1BR3/8/8/8/5q2/8/K7 w - - 0 1",
+     "texto": "**Aula 12, O xeque descoberto:** O bispo branco está na frente da torre branca, que mira o rei preto.",
+     "destaques": [
+      {
+       "casas": [
+        "e7"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "1RN3k1/8/6q1/8/8/8/K7/8 w - - 0 1",
+     "texto": "**Aula 13, O xeque duplo:** O cavalo branco pula para e7: ele dá xeque, e a torre branca também!",
+     "animacao": [
+      "c8e7"
+     ]
+    },
+    {
+     "fen": "6q1/8/2k1N3/8/8/1B3r2/8/1K6 w - - 0 1",
+     "texto": "**Aula 14, Qual é a tática?:** Às vezes uma jogada junta duas táticas. O cavalo branco faz um garfo e descobre o bispo branco!",
+     "animacao": [
+      "e6d4"
+     ]
+    },
+    {
      "fen": "inicial",
      "texto": "O método de sempre: primeiro os **xeques**, depois as **capturas**, depois as **ameaças**.",
      "pose": "pensativo"
@@ -2361,6 +2757,59 @@ window.AULAS['3'] = {
      "texto": "Neste bimestre: **espeto**, **ataque descoberto** e **xeque duplo**.",
      "pose": "apresentando",
      "ilustra": "coroa"
+    },
+    {
+     "fen": "b3k3/6R1/8/8/8/8/5K2/8 w - - 0 1",
+     "texto": "**Aula 9, O espeto:** A torre branca dá xeque em g8. O rei preto precisa sair da frente…",
+     "animacao": [
+      "g7g8"
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "2n4k/6r1/8/B7/8/8/5K2/8 w - - 0 1",
+     "texto": "**Aula 10, Cravada ou espeto?:** Cravada: o bispo branco ataca a torre preta, e atrás dela está o rei preto.",
+     "animacao": [
+      "a5c3"
+     ]
+    },
+    {
+     "fen": "8/3k4/4n3/8/8/2RB2q1/8/K7 w - - 0 1",
+     "texto": "**Aula 11, O ataque descoberto:** O bispo branco está na frente da torre branca. A torre está \"escondida\".",
+     "destaques": [
+      {
+       "casas": [
+        "c3"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "8/1k1BR3/8/8/8/5q2/8/K7 w - - 0 1",
+     "texto": "**Aula 12, O xeque descoberto:** O bispo branco está na frente da torre branca, que mira o rei preto.",
+     "destaques": [
+      {
+       "casas": [
+        "e7"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "1RN3k1/8/6q1/8/8/8/K7/8 w - - 0 1",
+     "texto": "**Aula 13, O xeque duplo:** O cavalo branco pula para e7: ele dá xeque, e a torre branca também!",
+     "animacao": [
+      "c8e7"
+     ]
+    },
+    {
+     "fen": "6q1/8/2k1N3/8/8/1B3r2/8/1K6 w - - 0 1",
+     "texto": "**Aula 14, Qual é a tática?:** Às vezes uma jogada junta duas táticas. O cavalo branco faz um garfo e descobre o bispo branco!",
+     "animacao": [
+      "e6d4"
+     ]
     },
     {
      "fen": "r7/1k6/4B3/8/8/8/8/3K4 w - - 0 1",
@@ -3471,6 +3920,102 @@ window.AULAS['3'] = {
      "ilustra": "coroa"
     },
     {
+     "fen": "8/8/4k3/8/1p2b3/2n5/5K2/3NR3 w - - 0 1",
+     "texto": "**Aula 17, Remoção do defensor:** A torre branca ataca o bispo preto, mas ele tem um guarda-costas: o cavalo preto.",
+     "setas": [
+      {
+       "de": "e1",
+       "para": "e4",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "c3"
+       ],
+       "cor": "azul"
+      }
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "3nkr2/3R4/7B/8/8/8/6K1/8 w - - 0 1",
+     "texto": "**Aula 18, Desvio: tire o defensor do lugar:** O rei preto defende a torre preta de f8. O bispo branco ataca, mas o rei protege.",
+     "setas": [
+      {
+       "de": "h6",
+       "para": "f8",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "e8"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "q3k3/8/8/2R5/8/3K4/2Q5/r7 w - - 0 1",
+     "texto": "**Aula 19, Atração: puxe a peça para a armadilha:** A torre branca dá xeque em c8. A dama preta captura… e cai na armadilha!",
+     "animacao": [
+      "c5c8",
+      "a8c8"
+     ]
+    },
+    {
+     "fen": "2q1k3/8/8/8/2N5/8/8/2R3K1 w - - 0 1",
+     "texto": "**Aula 20, Combinações: duas táticas juntas:** O cavalo branco pula para d6: dá xeque, ataca a dama… e ainda descobre a torre branca!",
+     "animacao": [
+      "c4d6"
+     ]
+    },
+    {
+     "fen": "8/k7/4p3/1n3b2/8/8/8/1Q2K3 w - - 0 1",
+     "texto": "**Aula 21, Confira antes de capturar:** A dama branca ataca o cavalo preto e o bispo preto. Qual capturar?",
+     "setas": [
+      {
+       "de": "b1",
+       "para": "b5",
+       "cor": "vermelho"
+      },
+      {
+       "de": "b1",
+       "para": "f5",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "1n2r1k1/6pp/8/8/4b3/2N5/6PP/1R4K1 w - - 0 1",
+     "texto": "**Aula 22, Sobrecarga e lance intermediário:** A torre preta faz **dois trabalhos**: defende o cavalo preto de b8 e o bispo preto de e4. Ela está **sobrecarregada**.",
+     "destaques": [
+      {
+       "casas": [
+        "e8"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "b8",
+        "e4"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "8/k7/8/8/8/1n6/b7/4Q2K w - - 0 1",
+     "texto": "**Aula 23, O xeque que ganha peça:** A dama branca dá xeque em f2 e, de lá, ataca o cavalo preto. Depois que o rei foge, ela captura.",
+     "animacao": [
+      "e1f2"
+     ]
+    },
+    {
      "fen": "8/3n2k1/8/8/3p4/4b3/6N1/3R3K w - - 0 1",
      "texto": "O cavalo branco captura o bispo e o peão preto recaptura: a coluna d se abre para a torre branca!",
      "animacao": [
@@ -4435,6 +4980,111 @@ window.AULAS['3'] = {
      "ilustra": "festa"
     },
     {
+     "fen": "6k1/5p2/8/8/4b3/8/8/4R1K1 w - - 0 1",
+     "texto": "**Aula 3, Revisão: peças penduradas e a pergunta mágica:** Peça **pendurada** é a que está atacada e ninguém defende. O bispo preto está assim!",
+     "destaques": [
+      {
+       "casas": [
+        "e4"
+       ],
+       "cor": "vermelho"
+      }
+     ],
+     "setas": [
+      {
+       "de": "e1",
+       "para": "e4",
+       "cor": "vermelho"
+      }
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "4k3/5r2/8/5B2/8/8/1K2n3/8 w - - 0 1",
+     "texto": "**Aula 6, A cravada:** O bispo branco vai para g6. Agora a torre preta está na frente do rei preto.",
+     "animacao": [
+      "f5g6"
+     ]
+    },
+    {
+     "fen": "2n4k/6r1/8/B7/8/8/5K2/8 w - - 0 1",
+     "texto": "**Aula 10, Cravada ou espeto?:** Cravada: o bispo branco ataca a torre preta, e atrás dela está o rei preto.",
+     "animacao": [
+      "a5c3"
+     ]
+    },
+    {
+     "fen": "1RN3k1/8/6q1/8/8/8/K7/8 w - - 0 1",
+     "texto": "**Aula 13, O xeque duplo:** O cavalo branco pula para e7: ele dá xeque, e a torre branca também!",
+     "animacao": [
+      "c8e7"
+     ]
+    },
+    {
+     "fen": "3nkr2/3R4/7B/8/8/8/6K1/8 w - - 0 1",
+     "texto": "**Aula 18, Desvio: tire o defensor do lugar:** O rei preto defende a torre preta de f8. O bispo branco ataca, mas o rei protege.",
+     "setas": [
+      {
+       "de": "h6",
+       "para": "f8",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "e8"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "1n2r1k1/6pp/8/8/4b3/2N5/6PP/1R4K1 w - - 0 1",
+     "texto": "**Aula 22, Sobrecarga e lance intermediário:** A torre preta faz **dois trabalhos**: defende o cavalo preto de b8 e o bispo preto de e4. Ela está **sobrecarregada**.",
+     "destaques": [
+      {
+       "casas": [
+        "e8"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "b8",
+        "e4"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/5ppp/8/1n6/8/4K3/2R5/8 w - - 0 1",
+     "texto": "**Aula 26, Mate em 1 na última fileira:** O rei preto está atrás dos próprios peões: ele não tem para onde ir.",
+     "destaques": [
+      {
+       "casas": [
+        "f7",
+        "g7",
+        "h7"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/2r2ppp/8/8/8/KRR5/8/8 w - - 0 1",
+     "texto": "**Aula 29, Mate em 2 na última fileira:** O rei preto está trancado, mas a torre preta pode **tapar** o xeque na última fileira.",
+     "destaques": [
+      {
+       "casas": [
+        "c7"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
      "fen": "inicial",
      "texto": "O método vale para tudo: **xeques**, **capturas** e **ameaças**, nessa ordem.",
      "pose": "pensativo"
@@ -4558,6 +5208,41 @@ window.AULAS['3'] = {
      "texto": "Hoje é o **torneio de encerramento**! Antes, um aquecimento rápido.",
      "pose": "apresentando",
      "ilustra": "coroa"
+    },
+    {
+     "fen": "k7/8/8/8/3n1n2/8/4P3/1K6 w - - 0 1",
+     "texto": "**Aula 5, Garfo de todas as peças:** O peão branco avança e ataca os dois cavalos pretos. Um deles vai cair!",
+     "animacao": [
+      "e2e3"
+     ],
+     "pose": "pensativo"
+    },
+    {
+     "fen": "8/1k1BR3/8/8/8/5q2/8/K7 w - - 0 1",
+     "texto": "**Aula 12, O xeque descoberto:** O bispo branco está na frente da torre branca, que mira o rei preto.",
+     "destaques": [
+      {
+       "casas": [
+        "e7"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "2q1k3/8/8/8/2N5/8/8/2R3K1 w - - 0 1",
+     "texto": "**Aula 20, Combinações: duas táticas juntas:** O cavalo branco pula para d6: dá xeque, ataca a dama… e ainda descobre a torre branca!",
+     "animacao": [
+      "c4d6"
+     ]
+    },
+    {
+     "fen": "2k5/8/8/8/8/6R1/1R6/2K5 w - - 0 1",
+     "texto": "**Aula 28, Mate em 2: xeque, resposta e mate:** A torre branca dá xeque em g7. O rei preto só tem uma resposta: ir para a última fileira.",
+     "animacao": [
+      "g3g7",
+      "c8d8"
+     ]
     },
     {
      "fen": "7k/6pp/8/6R1/4r3/1K6/7Q/8 w - - 0 1",

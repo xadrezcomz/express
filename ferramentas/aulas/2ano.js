@@ -7,6 +7,7 @@
 // porque todo ano chegam alunos novos que ainda não sabem jogar.
 'use strict';
 const { F, depoisDe, raios, setasPara, fileira, passo, cor, mc, mcEstado, casa, casaPeca, casaAtacada, lance } = require('./base');
+const revisaoBasica = require('./revisao');
 
 const A = [];
 const aula = a => A.push(a);
@@ -18,19 +19,14 @@ const ex = (instrucao, itens) => ({ instrucao, itens });
 // ================================================================ 1º BIMESTRE: revisão e segurança das peças
 {
   const P1 = F('Kh1 kh8 Rb3 Bf4'), P2 = F('Kh1 kh8 Qd3'), P3 = F('Kc2 kh8 Ne4'), P4 = F('Kh1 ka8 Pe4 nd5'), M = F('Kg6 kg8 Ra1');
-  aula({ titulo: 'Revisão geral: o tabuleiro e as peças', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Revisão geral: o tabuleiro e as peças', icone: '♟️', ilustra: 'festa',
     objetivo: 'Relembrar (e apresentar para quem chegou agora) o tabuleiro, o movimento de cada peça e o objetivo do jogo.',
     atividade: 'Duplas misturadas: um aluno que já joga com um aluno novo. Partida livre, com o veterano explicando os lances.',
     abertura: 'Bem-vindos ao 2º ano! Hoje a gente relembra tudo, do começo.',
     teoria: [
       passo(ini, 'Bem-vindos ao 2º ano! Quem é novo, fica tranquilo: hoje a gente relembra tudo do começo.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(ini, 'O tabuleiro tem 64 casas, e o canto da direita é sempre claro. As brancas começam.', { destaques: cor(['h1', 'a8'], 'amarelo') }),
-      passo(P1, 'A torre branca anda reto, e o bispo branco anda na diagonal.', { setas: [...raios(P1, 'b3', 'verde'), ...raios(P1, 'f4', 'verde')] }),
-      passo(P2, 'A dama branca anda reto e na diagonal: é a peça mais forte!', { setas: raios(P2, 'd3', 'verde') }),
-      passo(P3, 'O cavalo branco pula em L, e o rei branco anda só uma casa.', { setas: [...setasPara(P3, 'e4', 'verde'), ...setasPara(P3, 'c2', 'verde')] }),
-      passo(P4, 'O peão branco anda para a frente e captura na diagonal.', { setas: setasPara(P4, 'e4', 'verde') }),
-      passo(M, 'O objetivo é o **xeque-mate**. Sua vez: dê o mate com a torre branca em ==a8==!', { pose: 'curioso', interativo: { lance: 'a1a8', acerto: 'Xeque-mate!' } }),
-      passo(ini, 'Resumo: cada peça tem o seu jeito de andar, e quem dá xeque-mate vence. Bora jogar!', { pose: 'aprovando' })
+      ...revisaoBasica(),
+      passo(ini, 'Resumo: cada peça tem o seu jeito de andar e de capturar, o rei nunca fica em xeque, e quem dá xeque-mate vence. Bora jogar!', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando as peças', [
       casaPeca(F('Ka1 kh8 Rf5'), 'Toque numa casa onde a torre pode ir', 'f5'),

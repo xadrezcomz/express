@@ -10,6 +10,7 @@
 // (ferramentas/confere-taticas.js roda no gerador e barra qualquer exercício com duas respostas).
 'use strict';
 const { F, depoisDe, raios, setasPara, passo, cor, mc, mcEstado, casa, casaPeca, casaAtacada, lance } = require('./base');
+const revisaoBasica = require('./revisao');
 
 const A = [];
 const aula = a => A.push(a);
@@ -21,18 +22,14 @@ const verm = (de, para) => ({ de, para, cor: 'vermelho' });
 // ================================================================ 1º BIMESTRE: revisão, garfos e cravadas
 {
   const R = F('Kh1 ka8 Rc3 Bf5'), Q = F('Kh1 ka8 Qe3'), NK = F('Kd3 kh8 Ne5'), RO = F('Ke1 Rh1 ka8', 'w', 'K');
-  aula({ titulo: 'Revisão geral: as peças e as regras', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Revisão geral: as peças e as regras', icone: '♟️', ilustra: 'festa',
     objetivo: 'Relembrar (e apresentar para quem chegou agora) o movimento das peças, o xeque-mate e os lances especiais.',
     atividade: 'Duplas misturadas: um aluno que já joga com um aluno novo. Partida livre, com o veterano explicando os lances especiais quando aparecerem.',
     abertura: 'Bem-vindos ao 3º ano! Este é o ano das táticas, mas antes a gente relembra tudo.',
     teoria: [
       passo(ini, 'Bem-vindos ao 3º ano, o ano das **táticas**! Antes, vamos relembrar tudo do começo.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(R, 'A torre branca anda reto e o bispo branco anda na diagonal, quantas casas quiser.', { setas: [...raios(R, 'c3', 'verde'), ...raios(R, 'f5', 'verde')] }),
-      passo(Q, 'A dama branca junta as duas: anda reto e na diagonal.', { setas: raios(Q, 'e3', 'verde') }),
-      passo(NK, 'O cavalo branco pula em L, e o rei branco anda só uma casa.', { setas: [...setasPara(NK, 'e5', 'verde'), ...setasPara(NK, 'd3', 'verde')] }),
-      passo(RO, 'Lances especiais: o **roque** (rei e torre juntos), o **en passant** e a **promoção** do peão.', { animacao: ['e1g1'] }),
-      passo(F('Kf6 kf8 Rb1'), 'O objetivo é o **xeque-mate**. Sua vez: dê o mate com a torre branca!', { pose: 'curioso', interativo: { lance: 'b1b8', acerto: 'Xeque-mate!' } }),
-      passo(ini, 'Resumo: cada peça tem o seu jeito de andar, e quem dá xeque-mate vence. Bora jogar!', { pose: 'aprovando' })
+      ...revisaoBasica(),
+      passo(ini, 'Neste ano, a gente aprende as **táticas**: lances espertos que ganham peças, como o garfo e a cravada. Resumo de hoje: cada peça tem o seu movimento, o rei nunca fica em xeque e o objetivo é o xeque-mate!', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando', [
       casaPeca(F('Kh1 ka8 Nc4'), 'Toque numa casa onde o cavalo pode ir', 'c4'),
@@ -124,7 +121,7 @@ const verm = (de, para) => ({ de, para, cor: 'vermelho' });
       lance(F('Kh2 kd7 Nf7 rd3 bd2'), 'Faça o garfo com o cavalo branco', ['f7e5']),
       mc('Garfo real é quando o cavalo ataca…', ['O rei e a dama', 'Dois peões'], 0),
       lance(F('Kh1 ka7 Ne7 qb6 rd7'), 'Faça o garfo com o cavalo branco', ['e7c8']),
-      lance(F('Ka1 kb6 Nc3 qb8 rf4'), 'Faça o garfo com o cavalo branco', ['c3d5'])
+      lance(F('Ka1 kb6 Nc3 bb8 rf4'), 'Faça o garfo com o cavalo branco', ['c3d5'])
     ]),
     avaliacao: [
       lance(F('Kg1 ke6 Nd3 ra2 bb7'), 'Faça o garfo com o cavalo branco', ['d3c5']),

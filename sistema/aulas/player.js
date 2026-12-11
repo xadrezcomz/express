@@ -347,7 +347,12 @@
       };
       mostraPos(0);
     }
-    function selo(moldura) { var s = el('div', 'tab-certo', '✓'); moldura.appendChild(s); depois(function () { s.remove(); }, 1300); }
+    // selo de acerto: preso ao tabuleiro e proporcional a ele (um quarto da largura), sem cobrir a pergunta
+    function selo(moldura) {
+      var tab = moldura.querySelector('.tabuleiro'); if (!tab || !tab.clientWidth) return;
+      var s = el('div', 'tab-certo', '✓'); s.style.fontSize = Math.round(tab.clientWidth * 0.13) + 'px';
+      tab.appendChild(s); depois(function () { s.remove(); }, 1300);
+    }
     function confete() {
       var c = el('div', 'ap-confete'), cores = ['#ffd36b', '#2ee6ff', '#ff4fd8', '#7cff5a', '#a06bff', '#fff'];
       for (var i = 0; i < 90; i++) {
@@ -390,10 +395,10 @@
       function plano() {
         var p = el('div', 'ap-plano');
         p.innerHTML = '<div><b>Objetivo</b>' + esc(aula.objetivo || '') + '</div>' +
-          '<div><b>Roteiro (50 min)</b>Abertura e teoria no projetor (15 min) · Exercícios com a turma (10 min) · Atividade (15 min) · Desafio final (10 min)</div>' +
+          '<div><b>Roteiro (50 min)</b>Teoria no projetor: a explicação passo a passo (20 a 25 min) · Prática (25 a 30 min): exercícios e desafio na tela, a atividade em sala e partidas entre os alunos</div>' +
           (aula.atividade ? '<div><b>Atividade em sala</b>' + esc(aula.atividade) + '</div>' : '') +
           '<div><b>Na tela</b>' + (aula.teoria || []).length + ' passos de teoria · ' + (((aula.exercicios || {}).itens || []).length) + ' exercícios · ' + (aula.avaliacao || []).length + ' desafios</div>';
-        bs.replaceWith(p);
+        bs.replaceWith(p); c.classList.add('com-plano');
         var b2 = el('div', 'botoes'); b2.appendChild(botao('Começar ▶', 'ouro', function () { vai('teoria'); })); c.appendChild(b2);
       }
     }

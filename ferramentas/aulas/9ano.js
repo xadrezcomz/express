@@ -9,6 +9,7 @@
 // pedidos foram conferidos com o Stockfish (ferramentas/confere-stockfish.js).
 'use strict';
 const { X, F, depoisDe, passo, mc, casa, lance, cor } = require('./base');
+const revisaoBasica = require('./revisao');
 
 const A = [];
 const aula = a => A.push(a);
@@ -47,16 +48,15 @@ const ITALIANA = 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O';
 // ================================================================ 1º BIMESTRE: estrutura de peões
 {
   const CO = F('Kg1 Pf2 Pg2 Ph2 Re1 kg8 pf7 pg7 ph7');
-  aula({ titulo: 'Revisão geral: táticas, finais e aberturas', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Revisão geral: táticas, finais e aberturas', icone: '♟️', ilustra: 'festa',
     objetivo: 'Relembrar (e apresentar para quem chegou agora) as táticas, os mates, os finais e os princípios de abertura, e apresentar o ano: estratégia, análise e torneio.',
     atividade: 'Duplas misturadas: um aluno que já joga com um aluno novo. Partida livre com relógio (10 minutos para cada); depois, os dois olham juntos o lance que decidiu a partida.',
     abertura: 'Bem-vindos ao 9º ano! O ano de pensar como um enxadrista de torneio.',
     teoria: [
       passo(ini, 'Bem-vindos ao 9º ano! Neste ano: **estrutura de peões**, **profilaxia** (pensar no plano do adversário), **análise** de partidas famosas e a **preparação para o torneio**.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(CO, 'Sua vez: relembre o mate do corredor! O rei preto está preso pelos próprios peões.', { pose: 'curioso', interativo: { lance: 'e1e8', acerto: 'Mate do corredor!' } }),
-      passo(P(PANOV), 'Os peões formam o **esqueleto** da posição: eles quase não voltam atrás, e decidem onde as peças ficam bem. Aqui, o peão branco de d4 está sozinho: é um **peão isolado**.', { destaques: cor(['d4'], 'amarelo') }),
-      passo(ini, 'Uma boa pergunta para cada lance: **o que o adversário quer fazer?** É a base da profilaxia.', { pose: 'pensativo' }),
-      passo(ini, 'Resumo: táticas, mates e finais continuam valendo. Agora, vamos aprender a **planejar**.', { pose: 'aprovando' })
+      ...revisaoBasica(),
+      passo(P(PANOV), 'Um gostinho do ano: os peões formam o **esqueleto** da posição. Eles quase não voltam atrás e decidem onde as peças ficam bem. Aqui, o peão branco de d4 está sozinho: é um **peão isolado**.', { destaques: cor(['d4'], 'amarelo') }),
+      passo(ini, 'E uma pergunta para fazer a cada lance, o ano inteiro: **o que o adversário quer fazer?** É a base da profilaxia.', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando', [
       lance(F('Kg1 Pg2 Ph2 Nd5 kg8 qc6 pg7 ph7'), 'Ache o garfo do cavalo branco', ['d5e7']),

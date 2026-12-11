@@ -9,6 +9,7 @@
 // pelas regras, pela busca de material (confere-taticas.js) e pelo Stockfish (confere-stockfish.js).
 'use strict';
 const { F, depoisDe, raios, setasPara, passo, cor, mc, mcEstado, casa, casaPeca, lance } = require('./base');
+const revisaoBasica = require('./revisao');
 const { T, Q } = require('./em-fontes');
 
 const A = [];
@@ -21,17 +22,14 @@ const XMA = 'Xeque, mate ou afogamento?', EST3 = ['Xeque', 'Xeque-mate', 'Empate
 // ================================================================ 1º BIMESTRE: os fundamentos
 {
   const R = F('Kh2 ka8 Re4 Bc3'), N = F('Kh1 ka8 Nd4'), MT = F('Kb6 kb8 Qe1');
-  aula({ titulo: 'Boas-vindas: as peças, as regras e o objetivo', icone: '♟️', ilustra: 'festa',
+  aula({ revisaoGeral: true, titulo: 'Boas-vindas: as peças, as regras e o objetivo', icone: '♟️', ilustra: 'festa',
     objetivo: 'Apresentar o ano e garantir que toda a turma domina o movimento das peças, o xeque-mate e o afogamento, venha de onde vier.',
     atividade: 'Duplas misturadas: quem já joga com quem está começando. Partida livre; o mais experiente explica os lances especiais quando aparecerem e, no fim, os dois apontam o melhor lance da partida.',
     abertura: 'Bem-vindos ao xadrez no Ensino Médio! Hoje a gente acerta a base, para todo mundo seguir junto.',
     teoria: [
       passo(ini, 'Bem-vindos! Neste ano: **fundamentos** no 1º bimestre, **táticas** no 2º, **aberturas e estratégia** no 3º e **finais e torneio** no 4º, com um torneio no fim de cada bimestre.', { pose: 'apresentando', ilustra: 'festa' }),
-      passo(R, 'A torre branca anda em linha reta, quantas casas quiser; o bispo branco anda na diagonal. A dama junta os dois movimentos.', { setas: [...raios(R, 'e4', 'verde'), ...raios(R, 'c3', 'verde')] }),
-      passo(N, 'O cavalo branco anda em "L" (duas casas para um lado e uma para o outro) e é a única peça que pula as outras.', { setas: setasPara(N, 'd4', 'verde') }),
-      passo(ini, 'O objetivo é o **xeque-mate**: atacar o rei sem que ele tenha como escapar. Se o rei **não** está em xeque e o jogador não tem nenhum lance, é **afogamento**: empate.', { pose: 'atencao' }),
-      passo(MT, 'Sua vez: dê o xeque-mate com a dama branca!', { pose: 'curioso', interativo: { lance: 'e1e8', acerto: 'Xeque-mate! O rei branco tira as casas da 7ª fileira e a dama branca fecha a 8ª.' } }),
-      passo(ini, 'Resumo: cada peça tem o seu movimento, o rei nunca pode ficar em xeque, e a partida termina no mate, no afogamento ou em outros empates que vamos ver.', { pose: 'aprovando' })
+      ...revisaoBasica({ especiais: false }),
+      passo(ini, 'Na próxima aula, os **lances especiais**: o roque, o en passant e a promoção em detalhe. Resumo de hoje: cada peça tem o seu movimento, o rei nunca pode ficar em xeque, e a partida termina no xeque-mate ou num empate.', { pose: 'aprovando' })
     ],
     exercicios: ex('Relembrando', [
       casaPeca(F('Kh1 ka8 Nc5'), 'Toque numa casa onde o cavalo pode ir', 'c5'),

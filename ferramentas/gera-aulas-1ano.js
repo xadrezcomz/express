@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { PROBLEMAS, repeticoes, tamanho } = require('./aulas/base');
-const aulas = require('./aulas/1ano');
+const aulas = require('./aulas/relembra')(require('./aulas/1ano'), 8);
 const POR_BIMESTRE = 8;
 aulas.forEach((a, i) => PROBLEMAS.push(...repeticoes(a, 'aula ' + (i + 1) + ' (' + a.titulo + ')'), ...tamanho(a, 'aula ' + (i + 1) + ' (' + a.titulo + ')')));
 if (PROBLEMAS.length) { console.error(PROBLEMAS.join('\n')); process.exit(1); }
