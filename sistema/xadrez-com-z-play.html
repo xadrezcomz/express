@@ -1168,6 +1168,12 @@ select[multiple].finp,select[size].finp{background-image:none;padding-right:12px
 .filters{gap:10px;margin-bottom:18px;align-items:center}
 .filters .finput{flex:1 1 170px;min-width:0}
 .filters .search-wrap{flex:2 1 240px}
+.class-filters{margin-bottom:8px}
+.class-filters .cf-search{width:100%;margin-bottom:10px}
+.cf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cf-grid .finput{width:100%;min-width:0;text-overflow:ellipsis}
+@media(max-width:700px){.cf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cf-grid .finput{font-size:14px;padding-left:10px;padding-right:26px}}
+.class-filter-info{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:14px;color:var(--txt2);min-height:32px}
 .search-wrap{position:relative;display:flex;min-width:0}
 .search-wrap .finput{padding-left:38px;width:100%}
 .search-wrap .i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--txt3);pointer-events:none}
@@ -9012,14 +9018,61 @@ function fmtClassName(v) {
   return s.length <= 2 ? s.toUpperCase() : s;
 }
 
+// Filtros da aba Turmas (ficam só na memória da sessão, não vão para o backup)
+function classFilters(){ return ST._cf || (ST._cf = { q: ST._classSearch || '', school: '', grade: '', level: '', kind: '', prog: '', sort: 'name' }); }
+function setClassFilter(k, v, el){ classFilters()[k] = v; render(); if (el && k === 'q') keepFocus(el); }
+function clearClassFilters(){ ST._cf = null; ST._classSearch = ''; render(); }
+function lastClassLessonDate(g){ return (ST.lessons || []).filter(l => l.classId === g.id).map(l => l.date || '').sort().pop() || ''; }
+function classMatchesFilters(g, f){
+  const ps = groupStudents(g), pr = typeof classPlanProgress === 'function' ? classPlanProgress(g) : { grade: '', serie: null, done: [], next: null };
+  if (!matchQuery(`${g.name} ${g.school || ''} ${ps.map(p => `${p.name} ${p.gradeStep || ''} ${p.school || ''}`).join(' ')}`, f.q)) return false;
+  if (f.school && g.school !== f.school && !ps.some(p => (p.school || '') === f.school)) return false;
+  if (f.grade && !ps.some(p => (p.gradeStep || '') === f.grade)) return false;
+  if (f.level && (f.level === '-' ? !!pr.grade : pr.grade !== f.level)) return false;
+  if (f.kind === 'auto' && !g.auto) return false;
+  if (f.kind === 'manual' && g.auto) return false;
+  if (f.prog === 'none' && pr.done.length) return false;
+  if (f.prog === 'going' && !(pr.done.length && pr.next)) return false;
+  if (f.prog === 'done' && !(pr.serie && !pr.next)) return false;
+  if (f.prog === 'empty' && ps.length) return false;
+  return true;
+}
+function renderClassFilterBar(groups, shown){
+  const f = classFilters(), cmp = (a, b) => a.localeCompare(b, 'pt-BR', { numeric: true });
+  const all = groups.flatMap(groupStudents);
+  const schools = [...new Set([...groups.map(g => g.school || ''), ...all.map(p => p.school || '')].filter(Boolean))].sort(cmp);
+  const grades = [...new Set(all.filter(p => !f.school || (p.school || '') === f.school).map(p => p.gradeStep || '').filter(Boolean))].sort(cmp);
+  const levels = [...new Set(groups.map(g => typeof classPlanGrade === 'function' ? classPlanGrade(g) : '').filter(Boolean))].sort((a, b) => PLAN_GRADES.indexOf(a) - PLAN_GRADES.indexOf(b));
+  const opt = (v, cur, t) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(t)}</option>`;
+  const sel = (k, first, opts) => `<select class="finput" id="cf-${k}" onchange="setClassFilter('${k}',this.value)">${first}${opts}</select>`;
+  const any = f.q || f.school || f.grade || f.level || f.kind || f.prog;
+  return `<div class="class-filters">
+      <input class="finput cf-search" id="class-search" placeholder="🔍 Buscar turma, escola ou aluno..." value="${esc(f.q)}" oninput="setClassFilter('q',this.value,this)">
+      <div class="cf-grid">
+      ${schools.length > 1 ? sel('school', opt('', f.school, 'Todas as escolas'), schools.map(x => opt(x, f.school, x)).join('')) : ''}
+      ${grades.length > 1 ? sel('grade', opt('', f.grade, 'Todas as séries'), grades.map(x => opt(x, f.grade, x)).join('')) : ''}
+      ${sel('level', opt('', f.level, 'Todos os níveis'), levels.map(x => opt(x, f.level, 'Plano: ' + planLabel(x))).join('') + opt('-', f.level, 'Sem nível definido'))}
+      ${sel('kind', opt('', f.kind, 'Todos os tipos'), opt('auto', f.kind, 'Automáticas (do cadastro)') + opt('manual', f.kind, 'Montadas por mim'))}
+      ${sel('prog', opt('', f.prog, 'Todo andamento'), opt('none', f.prog, 'Nenhuma aula dada') + opt('going', f.prog, 'Plano em andamento') + opt('done', f.prog, 'Ano completo') + opt('empty', f.prog, 'Sem alunos'))}
+      ${sel('sort', '', opt('name', f.sort, 'Ordenar: nome') + opt('school', f.sort, 'Ordenar: escola') + opt('students', f.sort, 'Ordenar: nº de alunos') + opt('progress', f.sort, 'Ordenar: aulas dadas') + opt('recent', f.sort, 'Ordenar: última aula'))}
+    </div></div>
+    <div class="class-filter-info"><span>${shown.length === groups.length ? `${groups.length} turma(s)` : `Mostrando <b>${shown.length}</b> de ${groups.length} turmas`}</span>${any ? `<button class="btn btn-sec btn-sm" onclick="clearClassFilters()">🧹 Limpar filtros</button>` : ''}</div>`;
+}
+
 function renderClassesView() {
-  const groups = (ST.classGroups || []).slice().sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR', { numeric: true }));
-  const q = ST._classSearch || '';
-  const shown = groups.filter(g => matchQuery(`${g.name} ${g.school || ''}`, q));
+  const cmp = (a, b) => (a || '').localeCompare(b || '', 'pt-BR', { numeric: true });
+  const groups = (ST.classGroups || []).slice().sort((a, b) => cmp(a.name, b.name));
+  const f = classFilters();
+  const shown = groups.filter(g => classMatchesFilters(g, f));
+  const doneN = g => (typeof classPlanProgress === 'function' ? classPlanProgress(g).done.length : 0);
+  if (f.sort === 'school') shown.sort((a, b) => cmp(a.school || 'zzz', b.school || 'zzz') || cmp(a.name, b.name));
+  else if (f.sort === 'students') shown.sort((a, b) => (b.studentIds || []).length - (a.studentIds || []).length || cmp(a.name, b.name));
+  else if (f.sort === 'progress') shown.sort((a, b) => doneN(b) - doneN(a) || cmp(a.name, b.name));
+  else if (f.sort === 'recent') shown.sort((a, b) => cmp(lastClassLessonDate(b), lastClassLessonDate(a)) || cmp(a.name, b.name));
   return `<div class="view">
     <div class="ph"><div class="ph-left"><h1>🏫 Turmas</h1><p>As turmas do cadastro dos alunos aparecem aqui sozinhas. Você também pode montar grupos com alunos de séries ou escolas diferentes.</p></div>
       <div class="ph-right"><button class="btn btn-primary" onclick="showClassGroupModal()">+ Nova turma</button></div></div>
-    ${groups.length > 6 ? `<div class="filters"><input class="finput" placeholder="🔍 Buscar turma..." value="${esc(q)}" oninput="ST._classSearch=this.value;render();keepFocus(this)" id="class-search"></div>` : ''}
+    ${groups.length > 1 ? renderClassFilterBar(groups, shown) : ''}
     ${shown.length ? `<div class="lesson-grid">${shown.map(g => {
       const ps = groupStudents(g).sort((a, b) => b.currentRating - a.currentRating);
       const top = ps[0];
@@ -9039,7 +9092,7 @@ function renderClassesView() {
           <button class="btn btn-sec btn-sm" onclick="setPlanClass('${g.id}');ST.lessonTab='plan';navigate('lessons')">📚 Plano da turma</button>
         </div>
       </div>`;
-    }).join('')}</div>` : `<div class="empty"><div class="empty-ic">🏫</div><div class="empty-txt">${groups.length ? 'Nenhuma turma encontrada' : 'Nenhuma turma criada'}</div><div class="empty-sub">Crie uma turma e misture alunos de quaisquer séries.</div></div>`}
+    }).join('')}</div>` : `<div class="empty"><div class="empty-ic">🏫</div><div class="empty-txt">${groups.length ? 'Nenhuma turma com esses filtros' : 'Nenhuma turma criada'}</div><div class="empty-sub">${groups.length ? '<button class="btn btn-sec btn-sm" onclick="clearClassFilters()">🧹 Limpar filtros</button>' : 'Crie uma turma e misture alunos de quaisquer séries.'}</div></div>`}
   </div>`;
 }
 
