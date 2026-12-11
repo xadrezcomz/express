@@ -2436,9 +2436,30 @@ window.AULAS['5'] = {
      ]
     },
     {
-     "fen": "inicial",
-     "texto": "Regra: ponha os peões em casas da **cor contrária** à do seu bispo, para ele ficar livre.",
-     "pose": "atencao"
+     "fen": "6k1/pp3ppp/8/8/3P4/3BP3/PP3PPP/6K1 w - - 0 1",
+     "texto": "Regra: ponha os peões em casas da **cor contrária** à do seu bispo, para ele ficar livre. Aqui os peões brancos de d4 e e3 estão em casas escuras, e o bispo branco, que anda nas casas claras, corre livre pelas diagonais.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "d4",
+        "e3"
+       ],
+       "cor": "amarelo"
+      }
+     ],
+     "setas": [
+      {
+       "de": "d3",
+       "para": "h7",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "a6",
+       "cor": "verde"
+      }
+     ]
     },
     {
      "fen": "inicial",

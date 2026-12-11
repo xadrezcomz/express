@@ -81,8 +81,8 @@ const verd = (de, para) => ({ de, para, cor: 'verde' });
     teoria: [
       passo(AB, 'Peões nos **dois lados** do tabuleiro: o bispo branco de longo alcance vigia as duas alas ao mesmo tempo. O cavalo preto é lento.', { pose: 'apresentando', ilustra: 'balanca' }),
       passo(AB, 'O cavalo precisa de vários lances para ir de um lado ao outro. O bispo atravessa o tabuleiro num lance só.', { setas: [verd('d3', 'g6'), verd('d3', 'a6')] }),
-      passo(ini, 'Com o jogo **fechado** (peões travados no centro), o cavalo pula os peões e fica melhor que o bispo.', { pose: 'pensativo' }),
-      passo(ini, 'E o bispo fica ruim quando os próprios peões estão nas casas da cor dele: ele fica preso atrás deles.', { pose: 'atencao' }),
+      passo(F('Kf2 Be2 Pc4 Pd5 Pe4 Pg3 Ph2 kf7 nd7 pc5 pd6 pe5 pg6 ph7', 'b'), 'Com o jogo **fechado** (peões travados no centro), o cavalo pula os peões e fica melhor que o bispo. Aqui o cavalo preto vai para b6 e ataca o peão branco de c4.', { pose: 'pensativo', setas: [amar('d7', 'b6')], destaques: cor(['c4'], 'vermelho') }),
+      passo(F('Kf2 Be2 Pc4 Pd5 Pe4 Pg3 Ph2 kf7 nd7 pc5 pd6 pe5 pg6 ph7', 'b'), 'E o bispo fica **ruim** quando os próprios peões estão nas casas da cor dele. Os peões brancos de c4, d5 e e4 estão em casas brancas, a cor do bispo branco: ele fica preso atrás deles e não ataca nada.', { pose: 'atencao', destaques: cor(['c4', 'd5', 'e4'], 'vermelho').concat(cor(['e2'], 'amarelo')) }),
       passo(ini, 'Resumo: **jogo aberto e peões nos dois lados → bispo**. **Jogo fechado → cavalo**.', { pose: 'aprovando' })
     ],
     exercicios: ex('Bispo ou cavalo?', [
@@ -233,8 +233,8 @@ const verd = (de, para) => ({ de, para, cor: 'verde' });
       passo(TR, 'As brancas têm um peão a mais. Com as torres no tabuleiro, as pretas ainda lutam. Sem elas, o final de peões fica fácil.', { pose: 'apresentando', ilustra: 'balanca' }),
       passo(TR, 'A regra: quem está na frente **troca peças**. Aqui, Txd5+ e o rei preto recaptura.', { animacao: ['d1d5', 'e5d5'] }),
       passo(depoisDe(['d1d5', 'e5d5'], TR), 'Agora o peão branco de a é um passado afastado: o rei preto vai atrás dele e o rei branco come os peões do outro lado.', { destaques: cor(['a4'], 'amarelo') }),
-      passo(ini, 'Mas **não troque peões**: quanto menos peões, mais fácil o empate para quem está atrás.', { pose: 'atencao' }),
-      passo(ini, 'E quem está atrás faz o contrário: **evita as trocas** e procura complicar.', { pose: 'pensativo' }),
+      passo(F('Kb5 ka8 Pa5'), 'Mas **não troque peões**: quanto menos peões, mais fácil o empate para quem está atrás. Aqui sobrou só o peão branco de a, e o rei preto chegou ao canto a8: é empate, mesmo com o peão a mais.', { pose: 'atencao', destaques: cor(['a8'], 'vermelho') }),
+      passo(F('Ke3 ke5 Rd1 rd5 Pa4 Pg3 Ph3 pg6 ph5', 'b'), 'E quem está atrás faz o contrário: **evita as trocas** e procura complicar. Se fosse a vez das pretas, a torre preta sairia da coluna d para não ser trocada.', { pose: 'pensativo', setas: [{ de: 'd5', para: 'a5', cor: 'azul' }] }),
       passo(ini, 'Resumo: na frente, **troque peças, guarde os peões**. Atrás, evite as trocas.', { pose: 'aprovando' })
     ],
     exercicios: ex('Trocar ou não?', [
@@ -258,8 +258,8 @@ const verd = (de, para) => ({ de, para, cor: 'verde' });
     teoria: [
       passo(Z, '**Zugzwang**: as pretas jogam e qualquer lance piora. O rei preto tem que sair da frente, e o rei branco entra.', { pose: 'apresentando', ilustra: 'aperto' }),
       passo(Z2, 'Mesma posição, mas as brancas jogam: agora elas é que estão presas. O rei branco tem que recuar e é empate.', { pose: 'pensativo' }),
-      passo(ini, 'O lance de **espera** (ou de **tempo**): um lance que não muda nada, só para passar a vez ao adversário.', { pose: 'atencao' }),
-      passo(ini, 'No final de peões, um peão que ainda pode andar uma casa é uma reserva de tempo valiosa. Não gaste à toa!', { pose: 'pensativo' }),
+      passo(F('Kd5 kd7 Pd4 Ph3 ph5'), 'O lance de **espera** (ou de **tempo**): um lance que não muda nada, só para passar a vez ao adversário. Aqui as brancas jogam, mas têm um peão em h3 que pode andar.', { pose: 'atencao', setas: [amar('h3', 'h4')] }),
+      passo(F('Kd5 kd7 Pd4 Ph3 ph5'), 'O peão branco vai para h4 e agora as pretas é que jogam: o rei preto tem que sair da frente e o rei branco entra. No final de peões, um peão que ainda pode andar uma casa é uma reserva de tempo valiosa. Não gaste à toa!', { pose: 'pensativo', animacao: ['h3h4', 'd7c7', 'd5e6'] }),
       passo(ini, 'Resumo: **zugzwang** = obrigação de jogar que piora. Use lances de **espera** para pôr o adversário nele.', { pose: 'aprovando' })
     ],
     exercicios: ex('Zugzwang', [

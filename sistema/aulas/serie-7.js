@@ -680,15 +680,33 @@ window.AULAS['7'] = {
      ]
     },
     {
-     "fen": "inicial",
-     "texto": "Para achar combinações, olhe primeiro os **xeques**, depois as **capturas**, depois as **ameaças**.",
+     "fen": "5rk1/ppq3pp/8/8/3N4/8/PP4PP/5RK1 w - - 0 1",
+     "texto": "Para achar combinações, olhe primeiro os **xeques**, depois as **capturas**, depois as **ameaças**. Aqui, a torre branca captura em f8 com xeque: era o primeiro lance a olhar.",
      "pose": "pensativo",
-     "ilustra": "lupa"
+     "setas": [
+      {
+       "de": "f1",
+       "para": "f8",
+       "cor": "amarelo"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "Neste ano, você vai ver que muitas **armadilhas de abertura** são combinações curtas, logo nos primeiros lances!",
-     "pose": "atencao"
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+     "texto": "Neste ano, você vai ver que muitas **armadilhas de abertura** são combinações curtas, logo nos primeiros lances! Aqui o cavalo preto foi para f6 e esqueceu de defender f7: a dama branca captura em f7 e é mate.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "h5",
+       "para": "f7",
+       "cor": "amarelo"
+      },
+      {
+       "de": "c4",
+       "para": "f7",
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "inicial",

@@ -326,7 +326,7 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
       passo(BR, 'Os peões brancos de c4, d5 e e4 estão em **casas claras**.', { pose: 'apresentando', ilustra: 'muro', destaques: cor(['c4', 'd5', 'e4'], 'amarelo') }),
       passo(BR, 'O bispo branco de e2 anda nas casas claras e fica **preso atrás** desses peões: é o **bispo ruim**.', { destaques: cor(['e2'], 'vermelho') }),
       passo(BR, 'O bispo branco de c1 anda nas casas escuras, livre: é o **bispo bom**.', { pose: 'pensativo', destaques: cor(['c1'], 'verde') }),
-      passo(ini, 'Regra: ponha os peões em casas da **cor contrária** à do seu bispo, para ele ficar livre.', { pose: 'atencao' }),
+      passo(F('Kg1 Bd3 Pa2 Pb2 Pd4 Pe3 Pf2 Pg2 Ph2 kg8 pa7 pb7 pf7 pg7 ph7'), 'Regra: ponha os peões em casas da **cor contrária** à do seu bispo, para ele ficar livre. Aqui os peões brancos de d4 e e3 estão em casas escuras, e o bispo branco, que anda nas casas claras, corre livre pelas diagonais.', { pose: 'atencao', destaques: cor(['d4', 'e3'], 'amarelo'), setas: [{ de: 'd3', para: 'h7', cor: 'verde' }, { de: 'd3', para: 'a6', cor: 'verde' }] }),
       passo(ini, 'Resumo: bispo preso atrás dos próprios peões é ruim. Bispo livre é bom!', { pose: 'aprovando' })
     ],
     exercicios: ex('Bom ou ruim?', [

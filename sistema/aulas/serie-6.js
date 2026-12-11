@@ -5036,14 +5036,57 @@ window.AULAS['6'] = {
      }
     },
     {
-     "fen": "inicial",
-     "texto": "Com os reis do **mesmo lado**, cuidado: avançar os peões do roque abre o seu próprio rei.",
-     "pose": "atencao"
+     "fen": "3q2k1/pp3ppp/3b4/8/6P1/8/PP3P1P/3Q2K1 b - - 0 1",
+     "texto": "Com os reis do **mesmo lado**, cuidado: avançar os peões do roque abre o seu próprio rei. Aqui o peão branco foi para g4 e o rei branco ficou exposto: a dama preta pode entrar em h4 e o bispo preto mira h2.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "d8",
+       "para": "h4",
+       "cor": "vermelho"
+      },
+      {
+       "de": "d6",
+       "para": "h2",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "f3",
+        "h3"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "Nesse tipo de partida é uma corrida: quem abrir primeiro o rei adversário costuma ganhar. Cada lance conta!",
-     "pose": "pensativo"
+     "fen": "3q1rk1/2p2ppp/8/p7/1p4PP/8/PPPQ4/2KR4 w - - 0 1",
+     "texto": "Nesse tipo de partida é uma corrida: as brancas avançam os peões de g e h contra o rei preto, e as pretas avançam os peões de a e b contra o rei branco. Quem abrir primeiro o rei adversário costuma ganhar. Cada lance conta!",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "g4",
+       "para": "g5",
+       "cor": "amarelo"
+      },
+      {
+       "de": "h4",
+       "para": "h5",
+       "cor": "amarelo"
+      },
+      {
+       "de": "a5",
+       "para": "a4",
+       "cor": "azul"
+      },
+      {
+       "de": "b4",
+       "para": "b3",
+       "cor": "azul"
+      }
+     ]
     },
     {
      "fen": "inicial",
@@ -5181,14 +5224,105 @@ window.AULAS['6'] = {
      }
     },
     {
-     "fen": "inicial",
-     "texto": "As defesas: **casa de fuga** para o rei, **trocar** a peça que ataca, **trazer** defensores para perto do rei.",
-     "pose": "pensativo"
+     "fen": "4r1k1/p4ppp/8/8/8/8/P4PPP/3R2K1 w - - 0 1",
+     "texto": "Primeira defesa: a **casa de fuga**. A torre preta ameaça mate na primeira fileira. Com o peão branco de h2 em h3, o rei branco ganha a casa h2 para fugir.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "e8",
+       "para": "e1",
+       "cor": "vermelho"
+      },
+      {
+       "de": "h2",
+       "para": "h3",
+       "cor": "amarelo"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "h2"
+       ],
+       "cor": "verde"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "E não avance os peões do roque sem necessidade: eles são o muro do seu rei.",
-     "pose": "atencao"
+     "fen": "6k1/p4ppp/8/8/6nq/8/P3BPPP/5RK1 w - - 0 1",
+     "texto": "Segunda defesa: **trocar** a peça que ataca. A dama e o cavalo pretos ameaçam mate em h2. O bispo branco captura o cavalo preto em g4 e o ataque perde a força.",
+     "setas": [
+      {
+       "de": "h4",
+       "para": "h2",
+       "cor": "vermelho"
+      },
+      {
+       "de": "g4",
+       "para": "h2",
+       "cor": "vermelho"
+      },
+      {
+       "de": "e2",
+       "para": "g4",
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/p4ppp/3b4/8/7q/8/P2N1PPP/5RK1 w - - 0 1",
+     "texto": "Terceira defesa: **trazer** um defensor para perto do rei. A dama e o bispo pretos miram h2. O cavalo branco vai para f3, defende h2 e ainda ataca a dama preta.",
+     "setas": [
+      {
+       "de": "h4",
+       "para": "h2",
+       "cor": "vermelho"
+      },
+      {
+       "de": "d6",
+       "para": "h2",
+       "cor": "vermelho"
+      },
+      {
+       "de": "d2",
+       "para": "f3",
+       "cor": "amarelo"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "h2"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "3q2k1/pp3ppp/3b4/8/5PP1/7P/PP6/3Q2K1 b - - 0 1",
+     "texto": "E não avance os peões do roque sem necessidade: eles são o muro do seu rei. Aqui os peões brancos avançaram e o rei branco ficou sem muro: a dama preta entra em h4 e o bispo preto ataca f4.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "d8",
+       "para": "h4",
+       "cor": "vermelho"
+      },
+      {
+       "de": "d6",
+       "para": "f4",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "g3",
+        "h2"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "inicial",

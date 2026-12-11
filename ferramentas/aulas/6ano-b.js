@@ -441,8 +441,8 @@ const GREGO = F('Kg1 Pa2 Pb2 Pc3 Pd4 Pe5 Pf2 Pg2 Ph2 Ra1 Rf1 Bc1 Bd3 Nf3 Qd1 kg8
       passo(ini, 'Quando os reis rocam em **lados diferentes**, os peões podem avançar contra o rei adversário sem descobrir o seu próprio rei.', { pose: 'apresentando', ilustra: 'corrida' }),
       passo(P, 'Aqui o rei branco está do outro lado, em b1. O peão branco de g4 pode avançar e expulsar o cavalo preto de f6.', { setas: [amar('g4', 'g5'), verm('g5', 'f6')] }),
       passo(P, 'Sua vez: avance o peão branco e expulse o defensor!', { pose: 'curioso', interativo: { lance: 'g4g5', acerto: 'O cavalo preto sai e h7 fica sem defesa!' } }),
-      passo(ini, 'Com os reis do **mesmo lado**, cuidado: avançar os peões do roque abre o seu próprio rei.', { pose: 'atencao' }),
-      passo(ini, 'Nesse tipo de partida é uma corrida: quem abrir primeiro o rei adversário costuma ganhar. Cada lance conta!', { pose: 'pensativo' }),
+      passo(F('Kg1 Qd1 Pa2 Pb2 Pf2 Pg4 Ph2 kg8 qd8 bd6 pa7 pb7 pf7 pg7 ph7', 'b'), 'Com os reis do **mesmo lado**, cuidado: avançar os peões do roque abre o seu próprio rei. Aqui o peão branco foi para g4 e o rei branco ficou exposto: a dama preta pode entrar em h4 e o bispo preto mira h2.', { pose: 'atencao', setas: [verm('d8', 'h4'), verm('d6', 'h2')], destaques: cor(['f3', 'h3'], 'vermelho') }),
+      passo(F('Kc1 Qd2 Rd1 Pa2 Pb2 Pc2 Pg4 Ph4 kg8 qd8 rf8 pa5 pb4 pc7 pf7 pg7 ph7'), 'Nesse tipo de partida é uma corrida: as brancas avançam os peões de g e h contra o rei preto, e as pretas avançam os peões de a e b contra o rei branco. Quem abrir primeiro o rei adversário costuma ganhar. Cada lance conta!', { pose: 'pensativo', setas: [amar('g4', 'g5'), amar('h4', 'h5'), { de: 'a5', para: 'a4', cor: 'azul' }, { de: 'b4', para: 'b3', cor: 'azul' }] }),
       passo(ini, 'Resumo: reis em lados diferentes? Avance os peões contra o rei adversário, rápido!', { pose: 'aprovando' })
     ],
     exercicios: ex('Os peões no ataque', [
@@ -469,8 +469,10 @@ const GREGO = F('Kg1 Pa2 Pb2 Pc3 Pd4 Pe5 Pf2 Pg2 Ph2 Ra1 Rf1 Bc1 Bd3 Nf3 Qd1 kg8
       passo(ini, 'Antes de cada lance, pergunte: **o que o adversário ameaça?** Muitas partidas se perdem por não ver a ameaça.', { pose: 'apresentando', ilustra: 'escudo' }),
       passo(P, 'Aqui a dama preta ameaça mate em e1. O que fazer? O peão branco de h2 captura em g3 e abre a casa h2 para o rei branco.', { setas: [verm('e2', 'e1')], animacao: ['h2g3'] }),
       passo(pos(DEFESA[1]), 'Sua vez: a dama preta ameaça mate em d1. Só um lance salva as brancas!', { pose: 'curioso', interativo: { lance: 'g1h1', acerto: 'O rei branco foge para o canto e a torre branca de g2 guarda a primeira fileira.' } }),
-      passo(ini, 'As defesas: **casa de fuga** para o rei, **trocar** a peça que ataca, **trazer** defensores para perto do rei.', { pose: 'pensativo' }),
-      passo(ini, 'E não avance os peões do roque sem necessidade: eles são o muro do seu rei.', { pose: 'atencao' }),
+      passo(F('Kg1 Rd1 Pa2 Pf2 Pg2 Ph2 kg8 re8 pa7 pf7 pg7 ph7'), 'Primeira defesa: a **casa de fuga**. A torre preta ameaça mate na primeira fileira. Com o peão branco de h2 em h3, o rei branco ganha a casa h2 para fugir.', { pose: 'pensativo', setas: [verm('e8', 'e1'), amar('h2', 'h3')], destaques: cor(['h2'], 'verde') }),
+      passo(F('Kg1 Be2 Rf1 Pa2 Pf2 Pg2 Ph2 kg8 qh4 ng4 pa7 pf7 pg7 ph7'), 'Segunda defesa: **trocar** a peça que ataca. A dama e o cavalo pretos ameaçam mate em h2. O bispo branco captura o cavalo preto em g4 e o ataque perde a força.', { setas: [verm('h4', 'h2'), verm('g4', 'h2'), amar('e2', 'g4')] }),
+      passo(F('Kg1 Nd2 Rf1 Pa2 Pf2 Pg2 Ph2 kg8 qh4 bd6 pa7 pf7 pg7 ph7'), 'Terceira defesa: **trazer** um defensor para perto do rei. A dama e o bispo pretos miram h2. O cavalo branco vai para f3, defende h2 e ainda ataca a dama preta.', { setas: [verm('h4', 'h2'), verm('d6', 'h2'), amar('d2', 'f3')], destaques: cor(['h2'], 'verde') }),
+      passo(F('Kg1 Qd1 Pa2 Pb2 Pf4 Pg4 Ph3 kg8 qd8 bd6 pa7 pb7 pf7 pg7 ph7', 'b'), 'E não avance os peões do roque sem necessidade: eles são o muro do seu rei. Aqui os peões brancos avançaram e o rei branco ficou sem muro: a dama preta entra em h4 e o bispo preto ataca f4.', { pose: 'atencao', setas: [verm('d8', 'h4'), verm('d6', 'f4')], destaques: cor(['g3', 'h2'], 'vermelho') }),
       passo(ini, 'Resumo: veja a ameaça, procure a defesa, e só depois pense no seu ataque.', { pose: 'aprovando' })
     ],
     exercicios: ex('Defesa', [

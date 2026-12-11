@@ -47,9 +47,9 @@ const FISCHER17 = FISCHER16 + ' Kf1';
     abertura: 'Quem analisa as partidas aprende com cada uma delas, até com as derrotas!',
     teoria: [
       passo(ini, 'Neste bimestre, vamos **analisar partidas**: as dos grandes mestres e as nossas. A análise transforma cada partida em uma aula.', { pose: 'apresentando', ilustra: 'lupa' }),
-      passo(ini, 'Os sinais da análise: **!** bom lance, **!!** lance brilhante, **?** erro, **??** erro grave, **!?** lance interessante, **?!** lance duvidoso.', { pose: 'pensativo' }),
+      passo(LE, 'Os sinais da análise: **!** bom lance, **!!** lance brilhante, **?** erro, **??** erro grave, **!?** lance interessante, **?!** lance duvidoso. Nesta posição vamos ver um lance com **?** e outro com **!**.', { pose: 'pensativo', destaques: cor(['g4', 'e5'], 'amarelo') }),
       passo(LE, 'O **momento crítico** é onde a partida muda. Aqui, as pretas jogam ...g6?, e o bispo preto de g4 fica sem proteção suficiente: Cxe5! ganha.', { animacao: anima('e4 e5 Nf3 d6 Bc4 Bg4 Nc3', 'g6 Nxe5') }),
-      passo(ini, 'Método: 1) jogue a partida de novo, sem pressa; 2) ache os momentos críticos; 3) pergunte "o que eu pensei aqui?"; 4) só no fim, confira com o computador.', { pose: 'atencao' }),
+      passo(ini, 'Método: 1) jogue a partida de novo, sem pressa; 2) ache os momentos críticos; 3) pergunte "o que eu pensei aqui?"; 4) só no fim, confira com o computador. Veja a partida de novo, desde o começo.', { pose: 'atencao', animacao: anima('', 'e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6 Nxe5') }),
       passo(ini, 'Resumo: **anote**, ache os **momentos críticos** e tire **uma lição** de cada partida.', { pose: 'aprovando' })
     ],
     exercicios: ex('Analisar', [
@@ -174,10 +174,9 @@ const FISCHER17 = FISCHER16 + ' Kf1';
     abertura: 'Seus erros são o seu melhor professor!',
     teoria: [
       passo(ini, 'Guarde as suas súmulas num **caderno de partidas**. Depois de cada torneio, analise pelo menos as derrotas.', { pose: 'apresentando', ilustra: 'mapa' }),
-      passo(ini, 'Classifique os erros: **tático** (deixei uma peça, não vi um garfo), **de plano** (não sabia o que fazer), **de tempo** (joguei rápido demais, ou fiquei sem tempo).', { pose: 'pensativo' }),
+      passo(P('e4 e5 Nf3 Nc6 Bc4 Nd4'), 'Classifique os erros: **tático** (deixei uma peça, não vi um garfo), **de plano** (não sabia o que fazer), **de tempo** (joguei rápido demais, ou fiquei sem tempo). Veja: o cavalo preto foi para d4 e deixou o peão de e5. O cavalo branco captura...', { pose: 'pensativo', animacao: ['f3e5', 'd8g5'] }),
       passo(P('e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5'), 'Exemplo de erro tático: as brancas pegaram o peão de e5 e agora a dama preta ataca o cavalo branco e o peão de g2.', { destaques: cor(['e5', 'g2'], 'vermelho') }),
-      passo(ini, 'Se o mesmo tipo de erro aparece em várias partidas, ele mostra o que você precisa **treinar**.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: **guarde**, **classifique** os erros e **treine** o que mais aparece.', { pose: 'aprovando' })
+      passo(ini, 'Se o mesmo tipo de erro aparece em várias partidas, ele mostra o que você precisa **treinar**. Resumo: **guarde**, **classifique** os erros e **treine** o que mais aparece.', { pose: 'aprovando' })
     ],
     exercicios: ex('Meus erros', [
       mc('Deixar uma peça sem defesa é um erro…', ['Tático', 'De tempo'], 0),

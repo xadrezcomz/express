@@ -211,6 +211,8 @@ const ex = (instrucao, itens) => ({ instrucao, itens });
       T('5-25', 1, null),
       T('5-25', 2, null),
       T('5-25', 3, null),
+      T('5-25', 4, null),
+      T('5-25', 5, null),
       passo(ini, 'Resumo: peões na cor contrária à do seu bispo. E o plano: ameaça dele, fraqueza dele, minha pior peça, um objetivo de cada vez.', { pose: 'aprovando' })
     ],
     exercicios: ex('Bispos e plano', [

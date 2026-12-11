@@ -2140,14 +2140,55 @@ window.AULAS['9'] = {
      ]
     },
     {
-     "fen": "inicial",
-     "texto": "Regras práticas: troque a **melhor peça** do adversário; troque a sua **pior peça** pela melhor dele; quem defende, troca atacantes.",
-     "pose": "pensativo"
+     "fen": "6k1/pp3ppp/3p4/2p1p3/3n4/3P4/PP2NPPP/6K1 w - - 0 1",
+     "texto": "Regras práticas: troque a **melhor peça** do adversário. Aqui o cavalo preto de d4 é o rei do tabuleiro, e nenhum peão branco pode expulsá-lo: o cavalo branco se troca por ele.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "e2",
+       "para": "d4",
+       "cor": "amarelo"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "d4"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "E lembre: quem tem **vantagem de material** quer trocar peças; quem tem espaço, evita trocas que aliviam o adversário.",
-     "pose": "atencao"
+     "fen": "6k1/pp1n1ppp/3p4/2pPp3/2P1P1b1/5N2/PP2BPPP/6K1 w - - 0 1",
+     "texto": "Troque também a sua **pior peça** pela melhor dele. O bispo branco de e2 é ruim, preso atrás dos peões em casas claras; o bispo preto de g4 está ativo. Se o bispo preto capturar em f3, o bispo branco recaptura e sai do muro de peões. E quem defende troca os atacantes, para o ataque perder a força.",
+     "setas": [
+      {
+       "de": "g4",
+       "para": "f3",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "e2"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "8/8/6p1/3rk2p/P7/4K1PP/8/3R4 w - - 0 1",
+     "texto": "E lembre: quem tem **vantagem de material** quer trocar peças. Aqui as brancas têm um peão a mais: a torre branca captura em d5 e o final de peões fica fácil. Quem tem espaço evita trocas que aliviam o adversário.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "d1",
+       "para": "d5",
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "inicial",
@@ -2251,13 +2292,20 @@ window.AULAS['9'] = {
      ]
     },
     {
-     "fen": "inicial",
-     "texto": "**Defesa passiva**: só proteger. **Defesa ativa**: proteger criando uma ameaça. A ativa costuma ser melhor, porque o adversário também precisa se preocupar.",
-     "pose": "pensativo"
+     "fen": "r1bqkb1r/ppp2ppp/5n2/n2Pp1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+     "texto": "**Defesa passiva**: só proteger. **Defesa ativa**: proteger criando uma ameaça. Aqui, depois de ...d5 e exd5, o cavalo preto vai para a5 e ataca o bispo branco: as brancas também precisam se preocupar.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "a5",
+       "para": "c4",
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "7k/5p1p/8/6Q1/8/q7/1r4PP/7K w - - 0 1",
-     "texto": "Perdendo muito material? Procure o **xeque perpétuo**: a dama branca dá xeques sem parar e a partida termina empatada.",
+     "texto": "Perdendo muito material? Procure o **xeque perpétuo**: a dama branca dá xeques sem parar e a partida termina empatada. Quando a posição está ruim, não desista: complique, crie ameaças, procure o perpétuo ou o afogamento.",
      "animacao": [
       "g5d8",
       "h8g7",
@@ -2265,11 +2313,6 @@ window.AULAS['9'] = {
       "g7f8",
       "g5d8"
      ]
-    },
-    {
-     "fen": "inicial",
-     "texto": "Quando a posição está ruim, não desista: complique, crie ameaças, procure o perpétuo ou o afogamento.",
-     "pose": "atencao"
     },
     {
      "fen": "inicial",
@@ -2717,9 +2760,18 @@ window.AULAS['9'] = {
      "ilustra": "lupa"
     },
     {
-     "fen": "inicial",
-     "texto": "Os sinais da análise: **!** bom lance, **!!** lance brilhante, **?** erro, **??** erro grave, **!?** lance interessante, **?!** lance duvidoso.",
-     "pose": "pensativo"
+     "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 0 1",
+     "texto": "Os sinais da análise: **!** bom lance, **!!** lance brilhante, **?** erro, **??** erro grave, **!?** lance interessante, **?!** lance duvidoso. Nesta posição vamos ver um lance com **?** e outro com **!**.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "g4",
+        "e5"
+       ],
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 0 1",
@@ -2731,8 +2783,19 @@ window.AULAS['9'] = {
     },
     {
      "fen": "inicial",
-     "texto": "Método: 1) jogue a partida de novo, sem pressa; 2) ache os momentos críticos; 3) pergunte \"o que eu pensei aqui?\"; 4) só no fim, confira com o computador.",
-     "pose": "atencao"
+     "texto": "Método: 1) jogue a partida de novo, sem pressa; 2) ache os momentos críticos; 3) pergunte \"o que eu pensei aqui?\"; 4) só no fim, confira com o computador. Veja a partida de novo, desde o começo.",
+     "pose": "atencao",
+     "animacao": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "d7d6",
+      "f1c4",
+      "c8g4",
+      "b1c3",
+      "g7g6",
+      "f3e5"
+     ]
     },
     {
      "fen": "inicial",
@@ -3356,9 +3419,13 @@ window.AULAS['9'] = {
      "ilustra": "mapa"
     },
     {
-     "fen": "inicial",
-     "texto": "Classifique os erros: **tático** (deixei uma peça, não vi um garfo), **de plano** (não sabia o que fazer), **de tempo** (joguei rápido demais, ou fiquei sem tempo).",
-     "pose": "pensativo"
+     "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+     "texto": "Classifique os erros: **tático** (deixei uma peça, não vi um garfo), **de plano** (não sabia o que fazer), **de tempo** (joguei rápido demais, ou fiquei sem tempo). Veja: o cavalo preto foi para d4 e deixou o peão de e5. O cavalo branco captura...",
+     "pose": "pensativo",
+     "animacao": [
+      "f3e5",
+      "d8g5"
+     ]
     },
     {
      "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 0 1",
@@ -3375,12 +3442,7 @@ window.AULAS['9'] = {
     },
     {
      "fen": "inicial",
-     "texto": "Se o mesmo tipo de erro aparece em várias partidas, ele mostra o que você precisa **treinar**.",
-     "pose": "atencao"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: **guarde**, **classifique** os erros e **treine** o que mais aparece.",
+     "texto": "Se o mesmo tipo de erro aparece em várias partidas, ele mostra o que você precisa **treinar**. Resumo: **guarde**, **classifique** os erros e **treine** o que mais aparece.",
      "pose": "aprovando"
     }
    ],
@@ -3582,10 +3644,15 @@ window.AULAS['9'] = {
     },
     {
      "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 0 1",
-     "texto": "**Aula 17, Como analisar uma partida:** O **momento crítico** é onde a partida muda. Aqui, as pretas jogam ...g6?, e o bispo preto de g4 fica sem proteção suficiente: Cxe5! ganha.",
-     "animacao": [
-      "g7g6",
-      "f3e5"
+     "texto": "**Aula 17, Como analisar uma partida:** Os sinais da análise: **!** bom lance, **!!** lance brilhante, **?** erro, **??** erro grave, **!?** lance interessante, **?!** lance duvidoso. Nesta posição vamos ver um lance com **?** e outro com **!**.",
+     "destaques": [
+      {
+       "casas": [
+        "g4",
+        "e5"
+       ],
+       "cor": "amarelo"
+      }
      ],
      "pose": "pensativo"
     },
@@ -3636,16 +3703,11 @@ window.AULAS['9'] = {
      ]
     },
     {
-     "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 0 1",
-     "texto": "**Aula 22, Analisando as próprias partidas:** Exemplo de erro tático: as brancas pegaram o peão de e5 e agora a dama preta ataca o cavalo branco e o peão de g2.",
-     "destaques": [
-      {
-       "casas": [
-        "e5",
-        "g2"
-       ],
-       "cor": "vermelho"
-      }
+     "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+     "texto": "**Aula 22, Analisando as próprias partidas:** Classifique os erros: **tático** (deixei uma peça, não vi um garfo), **de plano** (não sabia o que fazer), **de tempo** (joguei rápido demais, ou fiquei sem tempo). Veja: o cavalo preto foi para d4 e deixou o peão de e5. O cavalo branco captura...",
+     "animacao": [
+      "f3e5",
+      "d8g5"
      ]
     },
     {
@@ -4491,16 +4553,11 @@ window.AULAS['9'] = {
      ]
     },
     {
-     "fen": "r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R w KQkq - 0 1",
-     "texto": "**Aula 22, Analisando as próprias partidas:** Exemplo de erro tático: as brancas pegaram o peão de e5 e agora a dama preta ataca o cavalo branco e o peão de g2.",
-     "destaques": [
-      {
-       "casas": [
-        "e5",
-        "g2"
-       ],
-       "cor": "vermelho"
-      }
+     "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+     "texto": "**Aula 22, Analisando as próprias partidas:** Classifique os erros: **tático** (deixei uma peça, não vi um garfo), **de plano** (não sabia o que fazer), **de tempo** (joguei rápido demais, ou fiquei sem tempo). Veja: o cavalo preto foi para d4 e deixou o peão de e5. O cavalo branco captura...",
+     "animacao": [
+      "f3e5",
+      "d8g5"
      ]
     },
     {

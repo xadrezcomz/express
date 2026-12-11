@@ -77,8 +77,8 @@ const anima = (antes, s) => U(s, P(antes));
       passo(ini, 'Combinação: lances **forçados**, quase sempre com um **sacrifício**, que terminam em mate ou em ganho de material.', { pose: 'apresentando', ilustra: 'quebracabeca' }),
       passo(C, 'A ideia: se o rei preto estivesse em f8, o cavalo branco daria um garfo em e6.', { setas: [amar('d4', 'e6'), verm('e6', 'f8'), verm('e6', 'c7')] }),
       passo(C, 'O sacrifício leva o rei preto para lá, e o garfo vem em seguida.', { animacao: ['f1f8', 'g8f8', 'd4e6', 'f8e7', 'e6c7'] }),
-      passo(ini, 'Para achar combinações, olhe primeiro os **xeques**, depois as **capturas**, depois as **ameaças**.', { pose: 'pensativo', ilustra: 'lupa' }),
-      passo(ini, 'Neste ano, você vai ver que muitas **armadilhas de abertura** são combinações curtas, logo nos primeiros lances!', { pose: 'atencao' }),
+      passo(C, 'Para achar combinações, olhe primeiro os **xeques**, depois as **capturas**, depois as **ameaças**. Aqui, a torre branca captura em f8 com xeque: era o primeiro lance a olhar.', { pose: 'pensativo', setas: [amar('f1', 'f8')] }),
+      passo(depoisDe(['e2e4', 'e7e5', 'f1c4', 'b8c6', 'd1h5', 'g8f6']), 'Neste ano, você vai ver que muitas **armadilhas de abertura** são combinações curtas, logo nos primeiros lances! Aqui o cavalo preto foi para f6 e esqueceu de defender f7: a dama branca captura em f7 e é mate.', { pose: 'atencao', setas: [amar('h5', 'f7'), verm('c4', 'f7')] }),
       passo(ini, 'Resumo: xeques, capturas e ameaças. A ideia, o obstáculo e o sacrifício.', { pose: 'aprovando' })
     ],
     exercicios: ex('Combinações', [

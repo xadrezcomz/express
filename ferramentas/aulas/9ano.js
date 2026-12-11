@@ -356,8 +356,9 @@ const ITALIANA = 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O';
     teoria: [
       passo(ini, 'Uma troca "igual" no valor pode ser boa ou ruim. Pergunte: **qual peça sai**? A mais ativa ou a mais passiva?', { pose: 'apresentando', ilustra: 'balanca' }),
       passo(BB, 'Na Espanhola, as brancas guardam o bispo de casas claras recuando-o para c2: ele é o melhor atacante delas. As pretas queriam trocá-lo com o cavalo.', { destaques: cor(['c2'], 'verde'), setas: [azul('a5', 'c4')] }),
-      passo(ini, 'Regras práticas: troque a **melhor peça** do adversário; troque a sua **pior peça** pela melhor dele; quem defende, troca atacantes.', { pose: 'pensativo' }),
-      passo(ini, 'E lembre: quem tem **vantagem de material** quer trocar peças; quem tem espaço, evita trocas que aliviam o adversário.', { pose: 'atencao' }),
+      passo(F('Kg1 Ne2 Pa2 Pb2 Pd3 Pf2 Pg2 Ph2 kg8 nd4 pa7 pb7 pc5 pd6 pe5 pf7 pg7 ph7'), 'Regras práticas: troque a **melhor peça** do adversário. Aqui o cavalo preto de d4 é o rei do tabuleiro, e nenhum peão branco pode expulsá-lo: o cavalo branco se troca por ele.', { pose: 'pensativo', setas: [amar('e2', 'd4')], destaques: cor(['d4'], 'vermelho') }),
+      passo(F('Kg1 Be2 Nf3 Pa2 Pb2 Pc4 Pd5 Pe4 Pf2 Pg2 Ph2 kg8 nd7 bg4 pa7 pb7 pc5 pd6 pe5 pf7 pg7 ph7'), 'Troque também a sua **pior peça** pela melhor dele. O bispo branco de e2 é ruim, preso atrás dos peões em casas claras; o bispo preto de g4 está ativo. Se o bispo preto capturar em f3, o bispo branco recaptura e sai do muro de peões. E quem defende troca os atacantes, para o ataque perder a força.', { setas: [verm('g4', 'f3')], destaques: cor(['e2'], 'amarelo') }),
+      passo(F('Ke3 ke5 Rd1 rd5 Pa4 Pg3 Ph3 pg6 ph5'), 'E lembre: quem tem **vantagem de material** quer trocar peças. Aqui as brancas têm um peão a mais: a torre branca captura em d5 e o final de peões fica fácil. Quem tem espaço evita trocas que aliviam o adversário.', { pose: 'atencao', setas: [amar('d1', 'd5')] }),
       passo(ini, 'Resumo: troque pensando em **quem fica melhor depois**, não só no valor das peças.', { pose: 'aprovando' })
     ],
     exercicios: ex('Trocas', [
@@ -379,9 +380,8 @@ const ITALIANA = 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O';
     abertura: 'A melhor defesa às vezes é… um ataque!',
     teoria: [
       passo(P('e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5'), 'O cavalo branco ameaça Cxf7. Defender só com ...d5 e depois ...Ca5 é a linha clássica: as pretas **contra-atacam** o bispo branco em vez de esperar.', { pose: 'apresentando', ilustra: 'escudo', setas: [verm('g5', 'f7')] }),
-      passo(ini, '**Defesa passiva**: só proteger. **Defesa ativa**: proteger criando uma ameaça. A ativa costuma ser melhor, porque o adversário também precisa se preocupar.', { pose: 'pensativo' }),
-      passo(F('Kh1 Pg2 Ph2 Qg5 kh8 pf7 ph7 qa3 rb2'), 'Perdendo muito material? Procure o **xeque perpétuo**: a dama branca dá xeques sem parar e a partida termina empatada.', { animacao: ['g5d8', 'h8g7', 'd8g5', 'g7f8', 'g5d8'] }),
-      passo(ini, 'Quando a posição está ruim, não desista: complique, crie ameaças, procure o perpétuo ou o afogamento.', { pose: 'atencao' }),
+      passo(P('e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5'), '**Defesa passiva**: só proteger. **Defesa ativa**: proteger criando uma ameaça. Aqui, depois de ...d5 e exd5, o cavalo preto vai para a5 e ataca o bispo branco: as brancas também precisam se preocupar.', { pose: 'pensativo', setas: [verm('a5', 'c4')] }),
+      passo(F('Kh1 Pg2 Ph2 Qg5 kh8 pf7 ph7 qa3 rb2'), 'Perdendo muito material? Procure o **xeque perpétuo**: a dama branca dá xeques sem parar e a partida termina empatada. Quando a posição está ruim, não desista: complique, crie ameaças, procure o perpétuo ou o afogamento.', { animacao: ['g5d8', 'h8g7', 'd8g5', 'g7f8', 'g5d8'] }),
       passo(ini, 'Resumo: defenda com **ameaças próprias**. Perdendo, procure o **perpétuo**.', { pose: 'aprovando' })
     ],
     exercicios: ex('Defesa ativa', [

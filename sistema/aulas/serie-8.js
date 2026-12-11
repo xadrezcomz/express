@@ -3008,14 +3008,45 @@ window.AULAS['8'] = {
      ]
     },
     {
-     "fen": "inicial",
-     "texto": "Com o jogo **fechado** (peões travados no centro), o cavalo pula os peões e fica melhor que o bispo.",
-     "pose": "pensativo"
+     "fen": "8/3n1k1p/3p2p1/2pPp3/2P1P3/6P1/4BK1P/8 b - - 0 1",
+     "texto": "Com o jogo **fechado** (peões travados no centro), o cavalo pula os peões e fica melhor que o bispo. Aqui o cavalo preto vai para b6 e ataca o peão branco de c4.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "d7",
+       "para": "b6",
+       "cor": "amarelo"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "c4"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "E o bispo fica ruim quando os próprios peões estão nas casas da cor dele: ele fica preso atrás deles.",
-     "pose": "atencao"
+     "fen": "8/3n1k1p/3p2p1/2pPp3/2P1P3/6P1/4BK1P/8 b - - 0 1",
+     "texto": "E o bispo fica **ruim** quando os próprios peões estão nas casas da cor dele. Os peões brancos de c4, d5 e e4 estão em casas brancas, a cor do bispo branco: ele fica preso atrás deles e não ataca nada.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "c4",
+        "d5",
+        "e4"
+       ],
+       "cor": "vermelho"
+      },
+      {
+       "casas": [
+        "e2"
+       ],
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "inicial",
@@ -3803,14 +3834,29 @@ window.AULAS['8'] = {
      ]
     },
     {
-     "fen": "inicial",
-     "texto": "Mas **não troque peões**: quanto menos peões, mais fácil o empate para quem está atrás.",
-     "pose": "atencao"
+     "fen": "k7/8/8/PK6/8/8/8/8 w - - 0 1",
+     "texto": "Mas **não troque peões**: quanto menos peões, mais fácil o empate para quem está atrás. Aqui sobrou só o peão branco de a, e o rei preto chegou ao canto a8: é empate, mesmo com o peão a mais.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "a8"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "E quem está atrás faz o contrário: **evita as trocas** e procura complicar.",
-     "pose": "pensativo"
+     "fen": "8/8/6p1/3rk2p/P7/4K1PP/8/3R4 b - - 0 1",
+     "texto": "E quem está atrás faz o contrário: **evita as trocas** e procura complicar. Se fosse a vez das pretas, a torre preta sairia da coluna d para não ser trocada.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "d5",
+       "para": "a5",
+       "cor": "azul"
+      }
+     ]
     },
     {
      "fen": "inicial",
@@ -3909,14 +3955,26 @@ window.AULAS['8'] = {
      "pose": "pensativo"
     },
     {
-     "fen": "inicial",
-     "texto": "O lance de **espera** (ou de **tempo**): um lance que não muda nada, só para passar a vez ao adversário.",
-     "pose": "atencao"
+     "fen": "8/3k4/8/3K3p/3P4/7P/8/8 w - - 0 1",
+     "texto": "O lance de **espera** (ou de **tempo**): um lance que não muda nada, só para passar a vez ao adversário. Aqui as brancas jogam, mas têm um peão em h3 que pode andar.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "h3",
+       "para": "h4",
+       "cor": "amarelo"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "No final de peões, um peão que ainda pode andar uma casa é uma reserva de tempo valiosa. Não gaste à toa!",
-     "pose": "pensativo"
+     "fen": "8/3k4/8/3K3p/3P4/7P/8/8 w - - 0 1",
+     "texto": "O peão branco vai para h4 e agora as pretas é que jogam: o rei preto tem que sair da frente e o rei branco entra. No final de peões, um peão que ainda pode andar uma casa é uma reserva de tempo valiosa. Não gaste à toa!",
+     "pose": "pensativo",
+     "animacao": [
+      "h3h4",
+      "d7c7",
+      "d5e6"
+     ]
     },
     {
      "fen": "inicial",
@@ -4591,6 +4649,17 @@ window.AULAS['8'] = {
         "h7"
        ],
        "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/3k4/8/3K3p/3P4/7P/8/8 w - - 0 1",
+     "texto": "**Aula 26, Zugzwang: a obrigação de jogar:** O lance de **espera** (ou de **tempo**): um lance que não muda nada, só para passar a vez ao adversário. Aqui as brancas jogam, mas têm um peão em h3 que pode andar.",
+     "setas": [
+      {
+       "de": "h3",
+       "para": "h4",
+       "cor": "amarelo"
       }
      ]
     },

@@ -83,11 +83,11 @@ const XMA = 'Xeque, mate ou afogamento?', EST3 = ['Xeque', 'Xeque-mate', 'Empate
     abertura: 'Em torneio, todo lance é escrito e cada jogador tem um tempo. Vamos jogar do jeito oficial.',
     teoria: [
       passo(ini, 'Cada casa tem um nome: a **coluna** (letra de a até h) e a **fileira** (número de 1 a 8). Esta é a casa e4.', { pose: 'apresentando', ilustra: 'mapa', destaques: cor(['e4'], 'amarelo') }),
-      passo(ini, 'As peças têm letras: **R** rei, **D** dama, **T** torre, **B** bispo e **C** cavalo. O peão não tem letra: o lance do peão é só a casa de chegada, como e4.', { pose: 'pensativo' }),
+      passo(ini, 'As peças têm letras: **R** rei, **D** dama, **T** torre, **B** bispo e **C** cavalo. O peão não tem letra: o lance do peão é só a casa de chegada, como e4.', { pose: 'pensativo', animacao: ['e2e4'] }),
       passo(ini, 'Sua vez: jogue **Cf3** com as brancas.', { pose: 'curioso', interativo: { lance: 'g1f3', acerto: 'Cf3: o cavalo branco foi para f3.' } }),
-      passo(ini, 'Os símbolos: **x** captura (Cxe5), **+** xeque, **#** mate, **O-O** roque pequeno, **O-O-O** roque grande e **e8=D** promoção.', { pose: 'pensativo' }),
+      passo(depoisDe(['e2e4', 'd7d5']), 'Os símbolos: **x** captura: aqui o peão branco captura em d5, e o lance se escreve exd5. Depois vêm **+** xeque, **#** mate, **O-O** roque pequeno, **O-O-O** roque grande e **e8=D** promoção.', { pose: 'pensativo', setas: [{ de: 'e4', para: 'd5', cor: 'amarelo' }] }),
       passo(ini, 'O **relógio** tem um lado para cada jogador, e só corre o tempo de quem está pensando. Jogue e aperte o relógio **com a mesma mão** que mexeu a peça.', { pose: 'atencao', ilustra: 'alarme' }),
-      passo(ini, 'Se o seu tempo acabar, você perde, a não ser que o adversário não tenha material para dar mate: aí é empate.', { pose: 'pensativo' }),
+      passo(F('Kd4 Ne3 kf6'), 'Se o seu tempo acabar, você perde, a não ser que o adversário não tenha material para dar mate: aí é empate. Aqui, se o tempo das pretas acabar, é empate: rei e cavalo brancos não dão mate.', { pose: 'pensativo', destaques: cor(['d4', 'e3'], 'amarelo') }),
       passo(ini, 'Resumo: anote cada lance, aperte o relógio com a mão que jogou e guarde tempo para o fim da partida.', { pose: 'aprovando' })
     ],
     exercicios: ex('Notação e relógio', [
