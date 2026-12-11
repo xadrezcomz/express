@@ -1,7 +1,7 @@
 // 4º ano, 2º bimestre (aulas 9 a 16): oposição, casas-chave, peão de torre e zugzwang.
 // Os resultados de rei e peão contra rei vêm da tabela exata (ferramentas/finais.js).
 'use strict';
-const { F, passo, cor, mc, casa, lance, falha } = require('./base');
+const { F, depoisDe, raios, passo, cor, mc, casa, lance, falha } = require('./base');
 const { kpk } = require('../finais');
 
 const A = [];
@@ -78,16 +78,19 @@ function quem(spec, vez, pergunta, explicacao) {
 }
 {
   const D = F('Kd3 ke5 pd5');
+  const LD = ['d3e3', 'e5f5', 'e3f3', 'd5d4', 'f3e2', 'f5e4', 'e2d2', 'd4d3', 'd2d1', 'e4e3', 'd1e1', 'd3d2', 'e1d1', 'e3d3'], DF = depoisDe(LD, D), DE = F('Kc3 ke5 pd5', 'b');
   aula({ titulo: 'Defendendo: o rei na frente do peão', icone: '🧱', ilustra: 'muro',
     objetivo: 'Empatar o final de rei e peão contra rei: o rei fica na frente do peão e pega a oposição.',
     atividade: 'Partidas de rei contra rei e peão, trocando os papéis: cada aluno defende 3 vezes e ataca 3 vezes. Quem empatar mais como defensor ganha.',
     abertura: 'Do outro lado: o seu rei sozinho contra rei e peão. Dá para empatar!',
     teoria: [
-      passo(D, 'Agora as brancas defendem. O rei branco precisa ficar **na frente** do peão preto.', { pose: 'apresentando', ilustra: 'muro', destaques: cor(['d4', 'd3', 'd2', 'd1'], 'azul') }),
-      passo(D, 'E usar a **oposição**: quando o rei preto avança, o rei branco fica frente a frente com ele.', { pose: 'pensativo' }),
-      passo(D, 'Sua vez: pegue a oposição com o rei branco e segure o empate!', { pose: 'curioso', interativo: { lance: 'd3e3', acerto: 'Muralha!' } }),
-      passo(ini, 'Se o rei branco for empurrado até a última fileira, a oposição ainda salva: o rei preto não consegue passar sem afogar ou perder o peão.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: quem defende fica **na frente** do peão e pega a **oposição** sempre que o rei dele chegar perto.', { pose: 'aprovando' })
+      passo(D, 'Agora as brancas **defendem**: as pretas têm um peão a mais e querem fazer dama em d1. Para empatar, o rei branco precisa ficar **na frente** do peão preto, no caminho dele.', { pose: 'apresentando', ilustra: 'muro', destaques: cor(['d4', 'd3', 'd2', 'd1'], 'azul') }),
+      passo(D, 'E usar a **oposição**: o rei branco fica de frente para o rei preto, com **uma casa** entre os dois. Assim o rei preto não consegue passar para a frente do peão.', { pose: 'pensativo', destaques: [...cor(['e3'], 'amarelo'), ...cor(['e4'], 'azul')] }),
+      passo(D, 'Sua vez: pegue a oposição com o rei branco e segure o empate!', { pose: 'curioso', interativo: { lance: 'd3e3', acerto: 'Oposição! O rei preto não passa.' } }),
+      passo(D, 'Veja a defesa inteira. A cada passo do rei preto, o rei branco volta a ficar de frente para ele ou na frente do peão. O peão avança, mas o rei branco nunca sai do caminho.', { animacao: LD }),
+      passo(DF, 'No fim, o rei branco foi empurrado até a última fileira, mas está na frente do peão. Agora o rei branco não tem nenhum lance e não está em xeque: é **afogamento**, empate!', { pose: 'surpreso', destaques: cor(['d1'], 'azul') }),
+      passo(DE, 'O erro que perde: sair da frente do peão. Se o rei branco for para c3 (ou c2, ou e2), o rei preto avança para e4, chega à frente do peão, e o peão vira dama.', { pose: 'atencao', destaques: [...cor(['c3'], 'vermelho'), ...cor(['e4'], 'amarelo')] }),
+      passo(ini, 'Resumo: quem defende fica **na frente** do peão e pega a **oposição** sempre que o rei dele chegar perto. Mesmo empurrado até a última fileira, o rei na frente do peão empata.', { pose: 'aprovando' })
     ],
     exercicios: ex('Defenda', [
       lance(F('Ke3 kd5 pc5'), EMPATA, ['e3d3']),
@@ -159,17 +162,18 @@ function quem(spec, vez, pergunta, explicacao) {
 }
 {
   const S = F('Kd6 kd8 Pd4'), S2 = F('Kd6 kd8 Pd4', 'b');
+  const L6 = ['d6e6', 'd8e8', 'd4d5', 'e8d8', 'e6d6', 'd8e8', 'd6c7', 'e8e7', 'd5d6', 'e7e6', 'd6d7', 'e6e7', 'd7d8q'], TO = F('Kb6 ka8 Pa5');
   aula({ titulo: 'O rei na 6ª fileira', icone: '6️⃣', ilustra: 'escada',
     objetivo: 'Saber que o rei na 6ª fileira, na frente do próprio peão, vence sempre (menos com peão de torre).',
     atividade: 'Partidas de rei e peão contra rei começando com o rei do peão na 5ª fileira: a meta é chegar na 6ª. Depois troca quem ataca.',
     abertura: 'Existe uma posição que vence sempre, jogue quem jogar. Vamos guardar de cabeça!',
     teoria: [
-      passo(S, 'O rei branco está na **6ª fileira**, na frente do peão. Esta posição **vence sempre**!', { pose: 'apresentando', ilustra: 'escada', destaques: cor(['d6'], 'amarelo') }),
-      passo(S, 'Com as brancas jogando, o rei vai para o lado do rei preto e abre caminho para o peão.', { pose: 'pensativo' }),
-      passo(S2, 'Com as pretas jogando, elas cedem uma casa e o rei branco avança. Vence do mesmo jeito!', { pose: 'pensativo', animacao: ['d8e8', 'd6c7'] }),
-      passo(F('Kc6 kb8 Pb5'), 'Sua vez: leve o rei branco para a 6ª fileira, na frente do peão!', { pose: 'curioso', interativo: { lance: 'c6b6', acerto: 'Posição que vence sempre!' } }),
-      passo(ini, 'A exceção é o **peão de torre**: aí o rei preto fica no canto e empata.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: rei na 6ª fileira, na frente do peão (que não seja de torre)? **Vitória garantida!**', { pose: 'aprovando' })
+      passo(S, 'O rei branco está na **6ª fileira**, na frente do peão. Esta posição **vence sempre**, jogue quem jogar (desde que o peão não seja de torre)!', { pose: 'apresentando', ilustra: 'escada', destaques: cor(['d6'], 'verde') }),
+      passo(S, 'Com as brancas jogando, o rei vai para o lado e o peão avança. Veja o caminho: o rei abre espaço, volta para a frente do peão e chega a c7; daí o peão passa até virar dama.', { animacao: L6 }),
+      passo(S2, 'Com as pretas jogando, elas são obrigadas a ceder uma casa para um dos lados, e o rei branco avança pelo outro. Vence do mesmo jeito!', { pose: 'pensativo', destaques: cor(['c7', 'e7'], 'verde') }),
+      passo(F('Kc5 kb8 Pb5'), 'Sua vez: leve o rei branco para a 6ª fileira, na frente do peão!', { pose: 'curioso', interativo: { lance: 'c5b6', acerto: 'Rei na 6ª: vitória garantida!' } }),
+      passo(TO, 'A exceção é o **peão de torre** (nas colunas a ou h). Aqui o rei preto se esconde no canto a8 e não sai mais de lá: o peão não consegue passar sem afogar o rei preto. É **empate**!', { pose: 'atencao', destaques: cor(['a8'], 'azul') }),
+      passo(ini, 'Resumo: rei na 6ª fileira, na frente do peão (que não seja de torre)? **Vitória garantida**, jogue quem jogar. Com peão de torre, o defensor corre para o canto e empata.', { pose: 'aprovando' })
     ],
     exercicios: ex('Rei na 6ª', [
       quem('Kc6 kc8 Pc5', 'w'),

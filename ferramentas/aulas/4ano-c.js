@@ -2,7 +2,7 @@
 // Rei e peão contra rei: tabela exata (finais.js). Finais com vários peões: busca exata limitada, guardada
 // em ferramentas/finais-cache.json. Trocas que levam a rei e peão contra rei foram conferidas pela tabela.
 'use strict';
-const { F, depoisDe, passo, cor, mc, casa, lance } = require('./base');
+const { F, depoisDe, raios, passo, cor, mc, casa, lance } = require('./base');
 
 const A = [];
 const aula = a => A.push(a);
@@ -126,16 +126,18 @@ const M1 = 'Dê xeque-mate em 1 lance';
 }
 {
   const C = F('Ka1 kh8 Pb4 pg5');
+  const CF = depoisDe(['b4b5', 'g5g4', 'b5b6', 'g4g3', 'b6b7', 'g3g2', 'b7b8q'], C);
   aula({ titulo: 'Corrida de peões: conte os lances', icone: '🏁', ilustra: 'corrida',
     objetivo: 'Contar quantos lances cada peão precisa para promover e descobrir quem chega primeiro.',
     atividade: 'Corridas de peões em duplas: antes de jogar, cada um conta os lances que o seu peão precisa. Quem acertar a conta ganha um ponto.',
     abertura: 'Dois peões correndo para virar dama. Quem chega primeiro? Vamos contar!',
     teoria: [
-      passo(C, 'Os dois peões correm. O peão branco precisa de **4 lances** para chegar a b8.', { pose: 'apresentando', ilustra: 'corrida', destaques: cor(['b5', 'b6', 'b7', 'b8'], 'amarelo') }),
+      passo(C, 'Os dois peões correm para a promoção, e os reis estão longe demais para ajudar. Quem chega primeiro? É só **contar**. O peão branco precisa de **4 lances** para chegar a b8.', { pose: 'apresentando', ilustra: 'corrida', destaques: cor(['b5', 'b6', 'b7', 'b8'], 'verde') }),
       passo(C, 'O peão preto também precisa de **4 lances** para chegar a g1.', { destaques: cor(['g4', 'g3', 'g2', 'g1'], 'azul') }),
-      passo(C, 'Empate na conta? Então ganha quem **joga primeiro**. Aqui as brancas jogam e promovem antes!', { pose: 'pensativo' }),
-      passo(ini, 'Atenção: a dama nova pode dar **xeque** ou capturar o outro peão. Conte e depois confira!', { pose: 'atencao' }),
-      passo(ini, 'Resumo: conte os lances de cada peão. Mesmo número? Quem joga primeiro chega primeiro.', { pose: 'aprovando' })
+      passo(C, 'Empate na conta? Então ganha quem **joga primeiro**. Aqui as brancas jogam: o peão branco chega a b8 um lance antes do preto.', { pose: 'atencao', animacao: ['b4b5', 'g5g4', 'b5b6', 'g4g3', 'b6b7', 'g3g2', 'b7b8q'] }),
+      passo(CF, 'E repare: a dama nova chegou dando **xeque** no rei preto de h8! As pretas precisam sair do xeque e não têm tempo de promover. Depois, a dama branca para o peão de g2.', { pose: 'surpreso', setas: [verm('b8', 'h8')], destaques: cor(['g2'], 'amarelo') }),
+      passo(C, 'Por isso, depois de contar, **confira**: a dama nova dá xeque? Ela ataca a casa onde o outro peão vai promover? O peão que promove primeiro às vezes ganha só por causa disso.', { pose: 'pensativo', destaques: cor(['b8', 'g1'], 'amarelo') }),
+      passo(ini, 'Resumo: conte os lances de cada peão. Quem precisa de menos, ganha. Mesmo número? Quem joga primeiro chega primeiro. E confira se a dama nova dá xeque ou para o outro peão.', { pose: 'aprovando' })
     ],
     exercicios: ex('Corrida', [
       mc('Quantos lances o peão branco precisa para promover?', ['3', '4', '5'], 0, null, { fen: F('Kh1 ka8 Pe5 pd4') }),
@@ -231,16 +233,19 @@ const M1 = 'Dê xeque-mate em 1 lance';
 // ================================================================ 4º BIMESTRE: peças contra peões e afogamento
 {
   const DP = F('Kh8 kc3 pd2 Qg4');
+  const DP2 = depoisDe(['g4d1'], DP), DQ = F('Kh7 Qe3 kd1 pd2');
   aula({ titulo: 'Dama contra peão', icone: '👸', ilustra: 'coroa',
     objetivo: 'Parar um peão perto da promoção com a dama: ocupar ou vigiar a casa da promoção e trazer o rei.',
     atividade: 'Treino em duplas: dama contra peão na 2ª fileira (do lado dele). Quem tem a dama tenta capturar o peão; o outro tenta promover.',
     abertura: 'O peão está quase virando dama. A sua dama consegue parar?',
     teoria: [
-      passo(DP, 'O peão preto quer virar dama em d1. A dama branca precisa **vigiar** essa casa.', { pose: 'apresentando', ilustra: 'coroa', destaques: cor(['d1'], 'vermelho') }),
-      passo(DP, 'Sua vez: leve a dama branca para d1 e bloqueie o peão!', { pose: 'curioso', interativo: { lance: 'g4d1', acerto: 'Bloqueado!' } }),
-      passo(ini, 'Com o peão bloqueado, o **rei branco** vem chegando, e juntos eles capturam o peão.', { pose: 'pensativo' }),
-      passo(ini, 'Se não dá para bloquear, a dama dá **xeques** até o rei preto ficar na frente do próprio peão. Aí sobra tempo para o rei branco chegar.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: dama contra peão: **vigie a casa da promoção** e traga o rei!', { pose: 'aprovando' })
+      passo(DP, 'Dama contra um peão perto da promoção. O peão preto quer virar dama em d1. A primeira tarefa da dama branca é **vigiar** essa casa.', { pose: 'apresentando', ilustra: 'coroa', destaques: cor(['d1'], 'amarelo') }),
+      passo(DP, 'Sua vez: leve a dama branca para d1 e bloqueie o peão!', { pose: 'curioso', interativo: { lance: 'g4d1', acerto: 'Peão bloqueado!' } }),
+      passo(DP2, 'Com a dama em d1, o peão não anda mais. Agora o **rei branco** vem chegando, uma casa por lance, e no fim os dois juntos capturam o peão. A dama só precisa ficar de olho em d1 e no rei preto.', { pose: 'pensativo', destaques: [...cor(['d1'], 'verde'), ...cor(['g7', 'f6', 'e5', 'd4'], 'azul')] }),
+      passo(DQ, 'Se não dá para bloquear de uma vez, a dama dá **xeques** e se aproxima, até o rei preto ser obrigado a ir para a **frente** do próprio peão, em d1. Aí o peão fica preso, e as brancas ganham um lance para trazer o rei.', { pose: 'atencao', destaques: [...cor(['d1'], 'amarelo'), ...cor(['d2'], 'vermelho')] }),
+      passo(DQ, 'A cada vez que o rei preto entra na frente do peão, o rei branco anda **uma casa**. Repete: xeque, rei preto na frente do peão, rei branco mais perto. Até capturar o peão ou dar mate.', { pose: 'pensativo', setas: [{ de: 'h7', para: 'g6', cor: 'verde' }] }),
+      passo(ini, 'Atenção: contra peão de **torre** ou de **bispo** já na 7ª fileira, com o rei branco longe, às vezes não dá para ganhar: o rei preto vai para o canto e ameaça afogamento. Com peão central, como o de d, a dama sempre vence.', { pose: 'atencao' }),
+      passo(ini, 'Resumo: dama contra peão? **Vigie a casa da promoção**; se não der, dê xeques até o rei dele ficar na frente do peão; a cada vez, traga o rei uma casa mais perto.', { pose: 'aprovando' })
     ],
     exercicios: ex('Dama contra peão', [
       lance(F('Ka8 kf3 pe2 Qb4'), 'Pare o peão preto: leve a dama branca para e1', ['b4e1']),
@@ -315,16 +320,18 @@ function mcAfoga() {
 }
 {
   const TA = F('Kg2 kg7 Pa5 Rh1 ra8');
+  const TA2 = depoisDe(['h1a1'], TA), TA3 = F('Kg2 kg7 Pa7 Ra1 ra8'), TA4 = F('Kg2 kg7 Ra8 pa4 rb2');
   aula({ titulo: 'Torre atrás do peão passado', icone: '🚂', ilustra: 'trem',
     objetivo: 'Colocar a torre atrás do peão passado: ela empurra o peão e fica cada vez mais forte.',
     atividade: 'Partidas com torre e peões de cada lado, com um peão passado. Regra da aula: a torre fica atrás do peão passado (o seu ou o do adversário).',
     abertura: 'A torre e o peão passado: lugar de torre é atrás dele!',
     teoria: [
-      passo(TA, 'O peão branco de a5 é passado. Onde a torre branca fica melhor? **Atrás dele!**', { pose: 'apresentando', ilustra: 'trem', destaques: cor(['a1'], 'verde') }),
-      passo(TA, 'Sua vez: leve a torre branca para a1, atrás do peão!', { pose: 'curioso', interativo: { lance: 'h1a1', acerto: 'A torre empurra o peão!' } }),
-      passo(ini, 'Atrás do peão, a torre ganha **mais casas** a cada passo dele. Na frente, ela perde casas.', { pose: 'pensativo' }),
-      passo(ini, 'E contra o peão passado do adversário? Também atrás dele: a torre o persegue.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: peão passado, seu ou dele? **Torre atrás!**', { pose: 'aprovando' })
+      passo(TA, 'O peão branco de a5 é **passado**: nenhum peão preto pode pará-lo. Onde a torre branca fica melhor para ajudar? **Atrás dele!**', { pose: 'apresentando', ilustra: 'trem', destaques: cor(['a5'], 'verde') }),
+      passo(TA, 'Sua vez: leve a torre branca para a1, atrás do peão!', { pose: 'curioso', interativo: { lance: 'h1a1', acerto: 'Torre atrás do peão!' } }),
+      passo(TA2, 'Atrás do peão, a torre branca o empurra e o protege. E a cada passo que o peão dá, ela ganha **mais casas** na coluna. A torre preta, na frente do peão, vai perdendo casas.', { setas: raios(TA2, 'a1', 'verde').filter(x => x.para[0] === 'a'), destaques: cor(['a8'], 'azul') }),
+      passo(TA3, 'Com o peão em a7, a torre preta fica **presa** em a8: se sair da coluna, o peão vira dama. E a torre branca continua livre, pronta para ajudar em outro lugar.', { pose: 'atencao', destaques: [...cor(['a8'], 'vermelho'), ...cor(['a1'], 'verde')] }),
+      passo(TA4, 'E contra o peão passado **do adversário**? Também atrás dele! Aqui a torre branca persegue o peão preto de a4 por trás, e quanto mais ele anda, mais casas a torre ganha para atacá-lo.', { pose: 'pensativo', setas: raios(TA4, 'a8', 'verde').filter(x => x.para[0] === 'a') }),
+      passo(ini, 'Resumo: peão passado, seu ou dele? **Torre atrás!** Atrás do seu, ela empurra e prende a torre dele. Atrás do dele, ela persegue o peão.', { pose: 'aprovando' })
     ],
     exercicios: ex('Torre atrás', [
       lance(F('Kg2 kg8 Pb5 Rh1 rb8'), 'Leve a torre branca para b1, atrás do peão branco', ['h1b1']),
@@ -368,16 +375,19 @@ function mcAfoga() {
     ] });
 }
 {
+  const RA = F('Ke4 Pa2 Pb2 Pg2 kg8 pa7 pb7 pg7'), MA = F('Ke2 Pa2 Pb2 Pc2 Pg2 Ph2 ke7 pa7 pb7 pf7 pg7 ph7');
+  const TQ = F('Kg1 Rd1 Pa2 Pb2 Pf2 Pg2 Ph2 kg8 rd8 pa7 pf7 pg7 ph7'), AFO = F('Kc6 ka8 Qb6', 'b');
   aula({ titulo: 'Pense no final: o plano', icone: '🧠', ilustra: 'mapa',
     objetivo: 'Montar um plano para o final: ativar o rei, criar um peão passado, trocar as peças certas e não afogar.',
     atividade: 'Partidas a partir de finais sorteados. Antes do primeiro lance, cada aluno escreve o seu plano em uma frase.',
     abertura: 'No final, quem tem um plano ganha. Vamos montar o nosso!',
     teoria: [
-      passo(ini, 'Todo final tem um **plano**. Quatro perguntas ajudam a achar o seu.', { pose: 'apresentando', ilustra: 'mapa' }),
-      passo(ini, '1) Meu rei está **ativo**? 2) Tenho ou posso criar um **peão passado**?', { pose: 'pensativo' }),
-      passo(ini, '3) Vale **trocar** peças? 4) Cuidado com o **afogamento**!', { pose: 'atencao' }),
+      passo(RA, 'Todo final tem um **plano**. Quatro perguntas ajudam a achar o seu. A primeira: **meu rei está ativo?** No final, o rei vira uma peça de ataque. Aqui o rei branco, no centro, chega a todo lugar; o preto, no canto, demora.', { pose: 'apresentando', ilustra: 'mapa', destaques: [...cor(['e4'], 'verde'), ...cor(['g8'], 'vermelho')] }),
+      passo(MA, 'A segunda: **tenho ou posso criar um peão passado?** Aqui as brancas têm 3 peões contra 2 no lado da dama: avançando juntos, um deles vira passado.', { pose: 'pensativo', destaques: cor(['a2', 'b2', 'c2'], 'verde') }),
+      passo(TQ, 'A terceira: **vale trocar?** Com um peão a mais, trocar as torres leva a um final de reis e peões, onde o peão a mais costuma decidir.', { pose: 'pensativo', setas: [{ de: 'd1', para: 'd8', cor: 'amarelo' }] }),
+      passo(AFO, 'A quarta: **cuidado com o afogamento!** Antes de cada lance no final, confira se o rei dele ainda tem lance. Aqui a dama branca acabou de afogar o rei preto: empate jogando a partida fora.', { pose: 'atencao', destaques: cor(['a7', 'b7', 'b8'], 'vermelho') }),
       passo(F('Ke2 ke5 Pa5'), 'Sua vez: o rei preto está longe do peão. Ache o lance que vence!', { pose: 'curioso', interativo: { lance: 'a5a6', acerto: 'Plano certo: o peão corre!' } }),
-      passo(ini, 'Resumo: rei ativo, peão passado, trocas certas e nada de afogar!', { pose: 'aprovando' })
+      passo(ini, 'Resumo: no final, ative o rei, crie um peão passado, troque peças quando estiver na frente, e confira o afogamento antes de cada lance.', { pose: 'aprovando' })
     ],
     exercicios: ex('Plano', [
       mc('Qual é a primeira pergunta do plano no final?', ['Meu rei está ativo?', 'Quantas peças eu já capturei?'], 0),

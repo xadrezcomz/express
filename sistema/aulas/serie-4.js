@@ -2221,7 +2221,7 @@ window.AULAS['4'] = {
    "teoria": [
     {
      "fen": "8/8/8/3pk3/8/3K4/8/8 w - - 0 1",
-     "texto": "Agora as brancas defendem. O rei branco precisa ficar **na frente** do peão preto.",
+     "texto": "Agora as brancas **defendem**: as pretas têm um peão a mais e querem fazer dama em d1. Para empatar, o rei branco precisa ficar **na frente** do peão preto, no caminho dele.",
      "pose": "apresentando",
      "ilustra": "muro",
      "destaques": [
@@ -2238,8 +2238,22 @@ window.AULAS['4'] = {
     },
     {
      "fen": "8/8/8/3pk3/8/3K4/8/8 w - - 0 1",
-     "texto": "E usar a **oposição**: quando o rei preto avança, o rei branco fica frente a frente com ele.",
-     "pose": "pensativo"
+     "texto": "E usar a **oposição**: o rei branco fica de frente para o rei preto, com **uma casa** entre os dois. Assim o rei preto não consegue passar para a frente do peão.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "e3"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "e4"
+       ],
+       "cor": "azul"
+      }
+     ]
     },
     {
      "fen": "8/8/8/3pk3/8/3K4/8/8 w - - 0 1",
@@ -2247,17 +2261,64 @@ window.AULAS['4'] = {
      "pose": "curioso",
      "interativo": {
       "lance": "d3e3",
-      "acerto": "Muralha!"
+      "acerto": "Oposição! O rei preto não passa."
      }
     },
     {
-     "fen": "inicial",
-     "texto": "Se o rei branco for empurrado até a última fileira, a oposição ainda salva: o rei preto não consegue passar sem afogar ou perder o peão.",
-     "pose": "atencao"
+     "fen": "8/8/8/3pk3/8/3K4/8/8 w - - 0 1",
+     "texto": "Veja a defesa inteira. A cada passo do rei preto, o rei branco volta a ficar de frente para ele ou na frente do peão. O peão avança, mas o rei branco nunca sai do caminho.",
+     "animacao": [
+      "d3e3",
+      "e5f5",
+      "e3f3",
+      "d5d4",
+      "f3e2",
+      "f5e4",
+      "e2d2",
+      "d4d3",
+      "d2d1",
+      "e4e3",
+      "d1e1",
+      "d3d2",
+      "e1d1",
+      "e3d3"
+     ]
+    },
+    {
+     "fen": "8/8/8/8/8/3k4/3p4/3K4 w - - 0 1",
+     "texto": "No fim, o rei branco foi empurrado até a última fileira, mas está na frente do peão. Agora o rei branco não tem nenhum lance e não está em xeque: é **afogamento**, empate!",
+     "pose": "surpreso",
+     "destaques": [
+      {
+       "casas": [
+        "d1"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "8/8/8/3pk3/8/2K5/8/8 b - - 0 1",
+     "texto": "O erro que perde: sair da frente do peão. Se o rei branco for para c3 (ou c2, ou e2), o rei preto avança para e4, chega à frente do peão, e o peão vira dama.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "c3"
+       ],
+       "cor": "vermelho"
+      },
+      {
+       "casas": [
+        "e4"
+       ],
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: quem defende fica **na frente** do peão e pega a **oposição** sempre que o rei dele chegar perto.",
+     "texto": "Resumo: quem defende fica **na frente** do peão e pega a **oposição** sempre que o rei dele chegar perto. Mesmo empurrado até a última fileira, o rei na frente do peão empata.",
      "pose": "aprovando"
     }
    ],
@@ -2653,7 +2714,7 @@ window.AULAS['4'] = {
    "teoria": [
     {
      "fen": "3k4/8/3K4/8/3P4/8/8/8 w - - 0 1",
-     "texto": "O rei branco está na **6ª fileira**, na frente do peão. Esta posição **vence sempre**!",
+     "texto": "O rei branco está na **6ª fileira**, na frente do peão. Esta posição **vence sempre**, jogue quem jogar (desde que o peão não seja de torre)!",
      "pose": "apresentando",
      "ilustra": "escada",
      "destaques": [
@@ -2661,41 +2722,68 @@ window.AULAS['4'] = {
        "casas": [
         "d6"
        ],
-       "cor": "amarelo"
+       "cor": "verde"
       }
      ]
     },
     {
      "fen": "3k4/8/3K4/8/3P4/8/8/8 w - - 0 1",
-     "texto": "Com as brancas jogando, o rei vai para o lado do rei preto e abre caminho para o peão.",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "3k4/8/3K4/8/3P4/8/8/8 b - - 0 1",
-     "texto": "Com as pretas jogando, elas cedem uma casa e o rei branco avança. Vence do mesmo jeito!",
-     "pose": "pensativo",
+     "texto": "Com as brancas jogando, o rei vai para o lado e o peão avança. Veja o caminho: o rei abre espaço, volta para a frente do peão e chega a c7; daí o peão passa até virar dama.",
      "animacao": [
+      "d6e6",
       "d8e8",
-      "d6c7"
+      "d4d5",
+      "e8d8",
+      "e6d6",
+      "d8e8",
+      "d6c7",
+      "e8e7",
+      "d5d6",
+      "e7e6",
+      "d6d7",
+      "e6e7",
+      "d7d8q"
      ]
     },
     {
-     "fen": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1",
+     "fen": "3k4/8/3K4/8/3P4/8/8/8 b - - 0 1",
+     "texto": "Com as pretas jogando, elas são obrigadas a ceder uma casa para um dos lados, e o rei branco avança pelo outro. Vence do mesmo jeito!",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "c7",
+        "e7"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "1k6/8/8/1PK5/8/8/8/8 w - - 0 1",
      "texto": "Sua vez: leve o rei branco para a 6ª fileira, na frente do peão!",
      "pose": "curioso",
      "interativo": {
-      "lance": "c6b6",
-      "acerto": "Posição que vence sempre!"
+      "lance": "c5b6",
+      "acerto": "Rei na 6ª: vitória garantida!"
      }
     },
     {
-     "fen": "inicial",
-     "texto": "A exceção é o **peão de torre**: aí o rei preto fica no canto e empata.",
-     "pose": "atencao"
+     "fen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
+     "texto": "A exceção é o **peão de torre** (nas colunas a ou h). Aqui o rei preto se esconde no canto a8 e não sai mais de lá: o peão não consegue passar sem afogar o rei preto. É **empate**!",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "a8"
+       ],
+       "cor": "azul"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: rei na 6ª fileira, na frente do peão (que não seja de torre)? **Vitória garantida!**",
+     "texto": "Resumo: rei na 6ª fileira, na frente do peão (que não seja de torre)? **Vitória garantida**, jogue quem jogar. Com peão de torre, o defensor corre para o canto e empata.",
      "pose": "aprovando"
     }
    ],
@@ -2820,7 +2908,7 @@ window.AULAS['4'] = {
     },
     {
      "fen": "8/8/8/3pk3/8/3K4/8/8 w - - 0 1",
-     "texto": "**Aula 11, Defendendo: o rei na frente do peão:** Agora as brancas defendem. O rei branco precisa ficar **na frente** do peão preto.",
+     "texto": "**Aula 11, Defendendo: o rei na frente do peão:** Agora as brancas **defendem**: as pretas têm um peão a mais e querem fazer dama em d1. Para empatar, o rei branco precisa ficar **na frente** do peão preto, no caminho dele.",
      "destaques": [
       {
        "casas": [
@@ -2859,13 +2947,13 @@ window.AULAS['4'] = {
     },
     {
      "fen": "3k4/8/3K4/8/3P4/8/8/8 w - - 0 1",
-     "texto": "**Aula 14, O rei na 6ª fileira:** O rei branco está na **6ª fileira**, na frente do peão. Esta posição **vence sempre**!",
+     "texto": "**Aula 14, O rei na 6ª fileira:** O rei branco está na **6ª fileira**, na frente do peão. Esta posição **vence sempre**, jogue quem jogar (desde que o peão não seja de torre)!",
      "destaques": [
       {
        "casas": [
         "d6"
        ],
-       "cor": "amarelo"
+       "cor": "verde"
       }
      ]
     },
@@ -3017,7 +3105,7 @@ window.AULAS['4'] = {
     },
     {
      "fen": "8/8/8/3pk3/8/3K4/8/8 w - - 0 1",
-     "texto": "**Aula 11, Defendendo: o rei na frente do peão:** Agora as brancas defendem. O rei branco precisa ficar **na frente** do peão preto.",
+     "texto": "**Aula 11, Defendendo: o rei na frente do peão:** Agora as brancas **defendem**: as pretas têm um peão a mais e querem fazer dama em d1. Para empatar, o rei branco precisa ficar **na frente** do peão preto, no caminho dele.",
      "destaques": [
       {
        "casas": [
@@ -3044,13 +3132,13 @@ window.AULAS['4'] = {
     },
     {
      "fen": "3k4/8/3K4/8/3P4/8/8/8 w - - 0 1",
-     "texto": "**Aula 14, O rei na 6ª fileira:** O rei branco está na **6ª fileira**, na frente do peão. Esta posição **vence sempre**!",
+     "texto": "**Aula 14, O rei na 6ª fileira:** O rei branco está na **6ª fileira**, na frente do peão. Esta posição **vence sempre**, jogue quem jogar (desde que o peão não seja de torre)!",
      "destaques": [
       {
        "casas": [
         "d6"
        ],
-       "cor": "amarelo"
+       "cor": "verde"
       }
      ]
     },
@@ -3765,7 +3853,7 @@ window.AULAS['4'] = {
    "teoria": [
     {
      "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
-     "texto": "Os dois peões correm. O peão branco precisa de **4 lances** para chegar a b8.",
+     "texto": "Os dois peões correm para a promoção, e os reis estão longe demais para ajudar. Quem chega primeiro? É só **contar**. O peão branco precisa de **4 lances** para chegar a b8.",
      "pose": "apresentando",
      "ilustra": "corrida",
      "destaques": [
@@ -3776,7 +3864,7 @@ window.AULAS['4'] = {
         "b7",
         "b8"
        ],
-       "cor": "amarelo"
+       "cor": "verde"
       }
      ]
     },
@@ -3797,17 +3885,55 @@ window.AULAS['4'] = {
     },
     {
      "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
-     "texto": "Empate na conta? Então ganha quem **joga primeiro**. Aqui as brancas jogam e promovem antes!",
-     "pose": "pensativo"
+     "texto": "Empate na conta? Então ganha quem **joga primeiro**. Aqui as brancas jogam: o peão branco chega a b8 um lance antes do preto.",
+     "pose": "atencao",
+     "animacao": [
+      "b4b5",
+      "g5g4",
+      "b5b6",
+      "g4g3",
+      "b6b7",
+      "g3g2",
+      "b7b8q"
+     ]
+    },
+    {
+     "fen": "1Q5k/8/8/8/8/8/6p1/K7 b - - 0 1",
+     "texto": "E repare: a dama nova chegou dando **xeque** no rei preto de h8! As pretas precisam sair do xeque e não têm tempo de promover. Depois, a dama branca para o peão de g2.",
+     "pose": "surpreso",
+     "setas": [
+      {
+       "de": "b8",
+       "para": "h8",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "g2"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
+     "texto": "Por isso, depois de contar, **confira**: a dama nova dá xeque? Ela ataca a casa onde o outro peão vai promover? O peão que promove primeiro às vezes ganha só por causa disso.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "b8",
+        "g1"
+       ],
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Atenção: a dama nova pode dar **xeque** ou capturar o outro peão. Conte e depois confira!",
-     "pose": "atencao"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: conte os lances de cada peão. Mesmo número? Quem joga primeiro chega primeiro.",
+     "texto": "Resumo: conte os lances de cada peão. Quem precisa de menos, ganha. Mesmo número? Quem joga primeiro chega primeiro. E confira se a dama nova dá xeque ou para o outro peão.",
      "pose": "aprovando"
     }
    ],
@@ -4105,7 +4231,7 @@ window.AULAS['4'] = {
     },
     {
      "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
-     "texto": "**Aula 21, Corrida de peões: conte os lances:** Os dois peões correm. O peão branco precisa de **4 lances** para chegar a b8.",
+     "texto": "**Aula 21, Corrida de peões: conte os lances:** Os dois peões correm para a promoção, e os reis estão longe demais para ajudar. Quem chega primeiro? É só **contar**. O peão branco precisa de **4 lances** para chegar a b8.",
      "destaques": [
       {
        "casas": [
@@ -4114,7 +4240,7 @@ window.AULAS['4'] = {
         "b7",
         "b8"
        ],
-       "cor": "amarelo"
+       "cor": "verde"
       }
      ]
     },
@@ -4309,7 +4435,7 @@ window.AULAS['4'] = {
     },
     {
      "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
-     "texto": "**Aula 21, Corrida de peões: conte os lances:** Os dois peões correm. O peão branco precisa de **4 lances** para chegar a b8.",
+     "texto": "**Aula 21, Corrida de peões: conte os lances:** Os dois peões correm para a promoção, e os reis estão longe demais para ajudar. Quem chega primeiro? É só **contar**. O peão branco precisa de **4 lances** para chegar a b8.",
      "destaques": [
       {
        "casas": [
@@ -4318,7 +4444,7 @@ window.AULAS['4'] = {
         "b7",
         "b8"
        ],
-       "cor": "amarelo"
+       "cor": "verde"
       }
      ]
     },
@@ -4446,7 +4572,7 @@ window.AULAS['4'] = {
    "teoria": [
     {
      "fen": "7K/8/8/8/6Q1/2k5/3p4/8 w - - 0 1",
-     "texto": "O peão preto quer virar dama em d1. A dama branca precisa **vigiar** essa casa.",
+     "texto": "Dama contra um peão perto da promoção. O peão preto quer virar dama em d1. A primeira tarefa da dama branca é **vigiar** essa casa.",
      "pose": "apresentando",
      "ilustra": "coroa",
      "destaques": [
@@ -4454,7 +4580,7 @@ window.AULAS['4'] = {
        "casas": [
         "d1"
        ],
-       "cor": "vermelho"
+       "cor": "amarelo"
       }
      ]
     },
@@ -4464,22 +4590,70 @@ window.AULAS['4'] = {
      "pose": "curioso",
      "interativo": {
       "lance": "g4d1",
-      "acerto": "Bloqueado!"
+      "acerto": "Peão bloqueado!"
      }
     },
     {
-     "fen": "inicial",
-     "texto": "Com o peão bloqueado, o **rei branco** vem chegando, e juntos eles capturam o peão.",
-     "pose": "pensativo"
+     "fen": "7K/8/8/8/8/2k5/3p4/3Q4 b - - 0 1",
+     "texto": "Com a dama em d1, o peão não anda mais. Agora o **rei branco** vem chegando, uma casa por lance, e no fim os dois juntos capturam o peão. A dama só precisa ficar de olho em d1 e no rei preto.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "d1"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "g7",
+        "f6",
+        "e5",
+        "d4"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "8/7K/8/8/8/4Q3/3p4/3k4 w - - 0 1",
+     "texto": "Se não dá para bloquear de uma vez, a dama dá **xeques** e se aproxima, até o rei preto ser obrigado a ir para a **frente** do próprio peão, em d1. Aí o peão fica preso, e as brancas ganham um lance para trazer o rei.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "d1"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "d2"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "8/7K/8/8/8/4Q3/3p4/3k4 w - - 0 1",
+     "texto": "A cada vez que o rei preto entra na frente do peão, o rei branco anda **uma casa**. Repete: xeque, rei preto na frente do peão, rei branco mais perto. Até capturar o peão ou dar mate.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "h7",
+       "para": "g6",
+       "cor": "verde"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Se não dá para bloquear, a dama dá **xeques** até o rei preto ficar na frente do próprio peão. Aí sobra tempo para o rei branco chegar.",
+     "texto": "Atenção: contra peão de **torre** ou de **bispo** já na 7ª fileira, com o rei branco longe, às vezes não dá para ganhar: o rei preto vai para o canto e ameaça afogamento. Com peão central, como o de d, a dama sempre vence.",
      "pose": "atencao"
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: dama contra peão: **vigie a casa da promoção** e traga o rei!",
+     "texto": "Resumo: dama contra peão? **Vigie a casa da promoção**; se não der, dê xeques até o rei dele ficar na frente do peão; a cada vez, traga o rei uma casa mais perto.",
      "pose": "aprovando"
     }
    ],
@@ -4874,13 +5048,13 @@ window.AULAS['4'] = {
    "teoria": [
     {
      "fen": "r7/6k1/8/P7/8/8/6K1/7R w - - 0 1",
-     "texto": "O peão branco de a5 é passado. Onde a torre branca fica melhor? **Atrás dele!**",
+     "texto": "O peão branco de a5 é **passado**: nenhum peão preto pode pará-lo. Onde a torre branca fica melhor para ajudar? **Atrás dele!**",
      "pose": "apresentando",
      "ilustra": "trem",
      "destaques": [
       {
        "casas": [
-        "a1"
+        "a5"
        ],
        "cor": "verde"
       }
@@ -4892,22 +5066,56 @@ window.AULAS['4'] = {
      "pose": "curioso",
      "interativo": {
       "lance": "h1a1",
-      "acerto": "A torre empurra o peão!"
+      "acerto": "Torre atrás do peão!"
      }
     },
     {
-     "fen": "inicial",
-     "texto": "Atrás do peão, a torre ganha **mais casas** a cada passo dele. Na frente, ela perde casas.",
-     "pose": "pensativo"
+     "fen": "r7/6k1/8/P7/8/8/6K1/R7 b - - 0 1",
+     "texto": "Atrás do peão, a torre branca o empurra e o protege. E a cada passo que o peão dá, ela ganha **mais casas** na coluna. A torre preta, na frente do peão, vai perdendo casas.",
+     "setas": [
+      {
+       "de": "a1",
+       "para": "a4",
+       "cor": "verde"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "a8"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "r7/P5k1/8/8/8/8/6K1/R7 w - - 0 1",
+     "texto": "Com o peão em a7, a torre preta fica **presa** em a8: se sair da coluna, o peão vira dama. E a torre branca continua livre, pronta para ajudar em outro lugar.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "a8"
+       ],
+       "cor": "vermelho"
+      },
+      {
+       "casas": [
+        "a1"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "R7/6k1/8/8/p7/8/1r4K1/8 w - - 0 1",
+     "texto": "E contra o peão passado **do adversário**? Também atrás dele! Aqui a torre branca persegue o peão preto de a4 por trás, e quanto mais ele anda, mais casas a torre ganha para atacá-lo.",
+     "pose": "pensativo",
+     "setas": []
     },
     {
      "fen": "inicial",
-     "texto": "E contra o peão passado do adversário? Também atrás dele: a torre o persegue.",
-     "pose": "atencao"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: peão passado, seu ou dele? **Torre atrás!**",
+     "texto": "Resumo: peão passado, seu ou dele? **Torre atrás!** Atrás do seu, ela empurra e prende a torre dele. Atrás do dele, ela persegue o peão.",
      "pose": "aprovando"
     }
    ],
@@ -5148,20 +5356,66 @@ window.AULAS['4'] = {
    "abertura": "No final, quem tem um plano ganha. Vamos montar o nosso!",
    "teoria": [
     {
-     "fen": "inicial",
-     "texto": "Todo final tem um **plano**. Quatro perguntas ajudam a achar o seu.",
+     "fen": "6k1/pp4p1/8/8/4K3/8/PP4P1/8 w - - 0 1",
+     "texto": "Todo final tem um **plano**. Quatro perguntas ajudam a achar o seu. A primeira: **meu rei está ativo?** No final, o rei vira uma peça de ataque. Aqui o rei branco, no centro, chega a todo lugar; o preto, no canto, demora.",
      "pose": "apresentando",
-     "ilustra": "mapa"
+     "ilustra": "mapa",
+     "destaques": [
+      {
+       "casas": [
+        "e4"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "g8"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "1) Meu rei está **ativo**? 2) Tenho ou posso criar um **peão passado**?",
-     "pose": "pensativo"
+     "fen": "8/pp2kppp/8/8/8/8/PPP1K1PP/8 w - - 0 1",
+     "texto": "A segunda: **tenho ou posso criar um peão passado?** Aqui as brancas têm 3 peões contra 2 no lado da dama: avançando juntos, um deles vira passado.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "a2",
+        "b2",
+        "c2"
+       ],
+       "cor": "verde"
+      }
+     ]
     },
     {
-     "fen": "inicial",
-     "texto": "3) Vale **trocar** peças? 4) Cuidado com o **afogamento**!",
-     "pose": "atencao"
+     "fen": "3r2k1/p4ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+     "texto": "A terceira: **vale trocar?** Com um peão a mais, trocar as torres leva a um final de reis e peões, onde o peão a mais costuma decidir.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "d1",
+       "para": "d8",
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "k7/8/1QK5/8/8/8/8/8 b - - 0 1",
+     "texto": "A quarta: **cuidado com o afogamento!** Antes de cada lance no final, confira se o rei dele ainda tem lance. Aqui a dama branca acabou de afogar o rei preto: empate jogando a partida fora.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "a7",
+        "b7",
+        "b8"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "8/8/8/P3k3/8/8/4K3/8 w - - 0 1",
@@ -5174,7 +5428,7 @@ window.AULAS['4'] = {
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: rei ativo, peão passado, trocas certas e nada de afogar!",
+     "texto": "Resumo: no final, ative o rei, crie um peão passado, troque peças quando estiver na frente, e confira o afogamento antes de cada lance.",
      "pose": "aprovando"
     }
    ],
@@ -5354,7 +5608,7 @@ window.AULAS['4'] = {
     },
     {
      "fen": "7k/8/8/6p1/1P6/8/8/K7 w - - 0 1",
-     "texto": "**Aula 21, Corrida de peões: conte os lances:** Os dois peões correm. O peão branco precisa de **4 lances** para chegar a b8.",
+     "texto": "**Aula 21, Corrida de peões: conte os lances:** Os dois peões correm para a promoção, e os reis estão longe demais para ajudar. Quem chega primeiro? É só **contar**. O peão branco precisa de **4 lances** para chegar a b8.",
      "destaques": [
       {
        "casas": [
@@ -5363,7 +5617,7 @@ window.AULAS['4'] = {
         "b7",
         "b8"
        ],
-       "cor": "amarelo"
+       "cor": "verde"
       }
      ]
     },
@@ -5577,11 +5831,11 @@ window.AULAS['4'] = {
     },
     {
      "fen": "r7/6k1/8/P7/8/8/6K1/7R w - - 0 1",
-     "texto": "**Aula 28, Torre atrás do peão passado:** O peão branco de a5 é passado. Onde a torre branca fica melhor? **Atrás dele!**",
+     "texto": "**Aula 28, Torre atrás do peão passado:** O peão branco de a5 é **passado**: nenhum peão preto pode pará-lo. Onde a torre branca fica melhor para ajudar? **Atrás dele!**",
      "destaques": [
       {
        "casas": [
-        "a1"
+        "a5"
        ],
        "cor": "verde"
       }
