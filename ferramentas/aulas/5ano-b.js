@@ -1,6 +1,6 @@
 // 5º ano, 3º e 4º bimestres (aulas 17 a 32): estrutura de peões e o plano da partida.
 'use strict';
-const { F, depoisDe, passo, cor, mc, casa, lance } = require('./base');
+const { F, depoisDe, raios, setasPara, passo, cor, mc, casa, lance } = require('./base');
 
 const A = [];
 const aula = a => A.push(a);
@@ -39,16 +39,18 @@ const M1 = 'Dê xeque-mate em 1 lance';
 }
 {
   const D = F('Kg1 Pa2 Pb2 Pc2 Pc3 Pf2 Pg2 Ph2 kg8 pa7 pb7 pd6 pf7 pg7 ph7');
+  const NI = depoisDe(['e2e4', 'e7e5', 'b1c3', 'f8b4', 'g1f3', 'd7d6', 'a2a3']), NI2 = depoisDe(['b4c3', 'b2c3'], NI), FIN = F('Kd3 Pc2 Pc3 Pg2 ke6 pb7 pg7');
   aula({ titulo: 'Peões dobrados', icone: '👥', ilustra: 'tres',
     objetivo: 'Reconhecer os peões dobrados (dois peões da mesma cor na mesma coluna) e saber por que costumam ser fracos.',
     atividade: 'Partidas em que cada jogador evita dobrar os próprios peões. Se acontecer, a dupla discute se a troca valeu a pena (abriu coluna? ganhou o par de bispos?).',
     abertura: 'Dois peões na mesma coluna: um atrapalha o outro!',
     teoria: [
-      passo(D, 'Os peões brancos de c2 e c3 estão na mesma coluna: são **peões dobrados**.', { pose: 'apresentando', ilustra: 'tres', destaques: cor(['c2', 'c3'], 'vermelho') }),
-      passo(D, 'O peão de trás fica **bloqueado** pelo da frente, e os dois não conseguem se proteger.', { pose: 'pensativo' }),
-      passo(ini, 'Peões dobrados aparecem depois de uma captura de peão: por exemplo, quando um bispo é trocado por um cavalo em c3.', { pose: 'atencao' }),
-      passo(ini, 'Às vezes vale a pena aceitar: a captura pode **abrir uma coluna** para a torre.', { pose: 'pensativo' }),
-      passo(ini, 'Resumo: peões dobrados costumam ser fracos. Evite, a não ser que ganhe algo em troca!', { pose: 'aprovando' })
+      passo(D, 'Os peões brancos de c2 e c3 estão na **mesma coluna**: são **peões dobrados**.', { pose: 'apresentando', ilustra: 'tres', destaques: cor(['c2', 'c3'], 'vermelho') }),
+      passo(D, 'Problema 1: o peão de trás fica **bloqueado** pelo da frente. O de c2 não anda enquanto o de c3 estiver ali. Problema 2: um não protege o outro, porque o peão só protege na **diagonal**.', { pose: 'pensativo', destaques: [...cor(['c2'], 'vermelho'), ...cor(['b4', 'd4'], 'azul')] }),
+      passo(NI, 'Como eles aparecem? Depois de uma **captura** feita por um peão. Aqui o bispo preto captura o cavalo em c3, e o peão branco de b2 retoma: agora as brancas têm dois peões na coluna c.', { animacao: ['b4c3', 'b2c3'] }),
+      passo(NI2, 'Mas nem sempre é ruim! Em troca, a coluna **b** ficou semiaberta para uma torre branca, e as brancas ganharam o **par de bispos**: as pretas trocaram o bispo das casas escuras.', { pose: 'atencao', destaques: [...cor(['b1', 'b2', 'b3', 'b4', 'b5', 'b6'], 'verde'), ...cor(['c1', 'f1'], 'amarelo')] }),
+      passo(FIN, 'No **final** a fraqueza aparece de verdade: aqui as brancas têm um peão a mais, mas os dois peões da coluna c andam juntos devagar e o peão preto de b7 segura os dois. Ganhar fica muito mais difícil.', { destaques: [...cor(['c2', 'c3'], 'amarelo'), ...cor(['b7'], 'azul')] }),
+      passo(ini, 'Resumo: peões dobrados ficam bloqueados e não se protegem, e no final valem quase como um só. Evite capturar de um jeito que dobre os seus peões, a não ser que ganhe algo em troca: uma coluna aberta, o par de bispos ou um ataque.', { pose: 'aprovando' })
     ],
     exercicios: ex('Dobrados', [
       casa(F('Kg1 Pa2 Pb2 Pf2 Pf3 Ph2 kg8 pa7 pb7 pf7 pg7 ph7'), 'Toque num peão branco dobrado', ['f2', 'f3']),
@@ -120,16 +122,19 @@ const M1 = 'Dê xeque-mate em 1 lance';
 }
 {
   const CD = F('Kg1 Pd4 Pe5 Pf2 Pg2 kg8 pc7 pd5 pe6 pf7 pg7');
+  const CDB = F('Kg1 Pd4 Pe5 Pf2 Pg2 kg8 pc7 pd5 pe6 pf7 pg7', 'b'), CDC = depoisDe(['c7c5'], CDB);
   aula({ titulo: 'Cadeia de peões: ataque a base', icone: '⛓️', ilustra: 'escada',
     objetivo: 'Reconhecer uma cadeia de peões (peões em diagonal que se protegem) e saber que o ponto fraco é a base.',
     atividade: 'Partidas que começam de uma posição com cadeias de peões travadas. Cada jogador tenta atacar a base da cadeia do adversário com um peão.',
     abertura: 'Peões em escadinha protegem uns aos outros. Mas toda escada tem um pé!',
     teoria: [
-      passo(CD, 'Os peões brancos d4 e e5 formam uma **cadeia**: o de trás protege o da frente.', { pose: 'apresentando', ilustra: 'escada', destaques: cor(['d4', 'e5'], 'verde') }),
-      passo(CD, 'O peão de trás, d4, é a **base** da cadeia. Nenhum peão protege a base!', { pose: 'pensativo', destaques: cor(['d4'], 'vermelho') }),
-      passo(CD, 'Por isso, a ideia das pretas é atacar a base com outro peão: c7–c5!', { pose: 'atencao' }),
-      passo(ini, 'A cadeia também diz onde atacar: as brancas atacam do lado para onde a cadeia "aponta" (aqui, o lado do rei).', { pose: 'pensativo' }),
-      passo(ini, 'Resumo: cadeia de peões? **Ataque a base**, que é o elo mais fraco.', { pose: 'aprovando' })
+      passo(CD, 'Os peões brancos de d4 e e5 formam uma **cadeia**: estão na diagonal, e o de trás protege o da frente. As pretas têm a cadeia delas também: d5 e e6.', { pose: 'apresentando', ilustra: 'escada', destaques: [...cor(['d4', 'e5'], 'verde'), ...cor(['d5', 'e6'], 'azul')] }),
+      passo(CD, 'O peão de trás, d4, é a **base** da cadeia: ele protege o de e5, mas **ninguém** protege ele. A base é o elo mais fraco.', { pose: 'pensativo', destaques: cor(['d4'], 'vermelho') }),
+      passo(CDB, 'Por isso, a ideia das pretas é atacar a base com outro peão: c7 vai a c5!', { pose: 'atencao', animacao: ['c7c5'] }),
+      passo(CDC, 'Agora o peão preto de c5 ataca d4. Se a base cair (ou tiver de capturar em c5), o peão de e5 perde quem o protegia e fica sozinho.', { setas: [verm('c5', 'd4')], destaques: cor(['e5'], 'amarelo') }),
+      passo(CD, 'As brancas fazem o mesmo com a cadeia preta: a base dela é o peão de e6. O peão de f avança, f4 e depois f5, para atacar essa base.', { setas: [{ de: 'f2', para: 'f4', cor: 'verde' }], destaques: cor(['e6'], 'vermelho') }),
+      passo(CD, 'A cadeia também diz **onde atacar**: ela "aponta" para um lado. A cadeia branca (d4, e5) aponta para o lado do rei preto: é ali que as brancas atacam, com f4 e f5 e as peças. As pretas atacam do outro lado, com c5 e b5.', { destaques: [...cor(['f6', 'g7', 'h7'], 'amarelo'), ...cor(['c5', 'b5'], 'azul')] }),
+      passo(ini, 'Resumo: numa cadeia de peões, o de trás é a **base**, e ninguém protege a base. Ataque a base com um peão, e ataque do lado para onde a sua cadeia aponta.', { pose: 'aprovando' })
     ],
     exercicios: ex('Cadeias', [
       casa(F('Kg1 Pd4 Pe5 Pg2 kg8 pd5 pe6 pg7'), 'Toque na base da cadeia de peões brancos', ['d4']),
@@ -224,16 +229,21 @@ const M1 = 'Dê xeque-mate em 1 lance';
 
 // ================================================================ 4º BIMESTRE: o plano e a partida inteira
 {
+  const PL = F('Kg1 Qd2 Rc1 Rf1 Nd4 Pa2 Pb2 Pe3 Pf2 Pg2 Ph2 kg8 qd6 rb8 rf8 nf6 bd7 pa7 pc6 pd5 pf7 pg7 ph7');
+  const PL2 = F('Kg1 Qd2 Rc1 Rc2 Nd4 Pa2 Pb3 Pe3 Pf2 Pg2 Ph2 kg8 qd6 rb8 rf8 nf6 bd7 pa7 pc6 pd5 pf7 pg7 ph7');
   aula({ titulo: 'Como fazer um plano', icone: '🗺️', ilustra: 'mapa',
     objetivo: 'Montar um plano simples quando não há tática: ver a ameaça do adversário, achar a fraqueza dele, melhorar a pior peça.',
     atividade: 'Partidas com "pausa do plano": no 10º lance, cada jogador escreve o seu plano em uma frase e confere no fim se seguiu.',
     abertura: 'Quem joga sem plano anda em círculos. Vamos aprender a montar um!',
     teoria: [
-      passo(ini, 'Um plano responde três perguntas. 1) **O que o adversário quer?** (qual é a ameaça dele)', { pose: 'apresentando', ilustra: 'mapa' }),
-      passo(ini, '2) **Onde ele é fraco?** (peões fracos, casas fracas, rei desprotegido)', { pose: 'pensativo' }),
-      passo(ini, '3) **Qual é a minha pior peça?** Como levá-la para o lugar certo?', { pose: 'pensativo' }),
-      passo(ini, 'Com as respostas, escolha um objetivo e mexa as peças **juntas** na direção dele.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: ameaça dele, fraqueza dele, minha pior peça. Depois: um objetivo de cada vez!', { pose: 'aprovando' })
+      passo(PL, 'Quando não há tática no tabuleiro, a gente faz um **plano**. Um bom plano começa com três perguntas. Vamos respondê-las nesta posição, com as brancas para jogar.', { pose: 'apresentando', ilustra: 'mapa' }),
+      passo(PL, 'Pergunta 1: **o que o adversário quer?** A torre preta de b8 ataca o peão branco de b2. Se as brancas não fizerem nada, ela captura.', { pose: 'pensativo', setas: [verm('b8', 'b2')], destaques: cor(['b2'], 'vermelho') }),
+      passo(PL, 'Pergunta 2: **onde ele é fraco?** O peão preto de c6 não tem nenhum peão vizinho para protegê-lo e fica na coluna c, onde a torre branca já está. É um **alvo**.', { pose: 'pensativo', setas: raios(PL, 'c1', 'verde').filter(x => x.para[0] === 'c'), destaques: cor(['c6'], 'vermelho') }),
+      passo(PL, 'Pergunta 3: **qual é a minha pior peça?** A torre branca de f1 não faz nada, presa atrás do peão de f2.', { pose: 'pensativo', destaques: cor(['f1'], 'vermelho') }),
+      passo(PL2, 'Com as respostas, o plano aparece: defender o b2 (com b3), levar a torre de f1 para a coluna c e **dobrar as torres** contra o c6. Aqui está o plano feito.', { pose: 'atencao', destaques: [...cor(['b3', 'c1', 'c2'], 'verde'), ...cor(['c6'], 'vermelho')] }),
+      passo(PL2, 'Repare: as peças brancas trabalham **juntas** contra o mesmo alvo. As duas torres e o cavalo miram c6. Um plano é isso: um objetivo, e as peças indo até ele, um lance por vez.', { setas: [{ de: 'd4', para: 'c6', cor: 'amarelo' }], destaques: cor(['c1', 'c2'], 'amarelo') }),
+      passo(ini, 'E a cada lance do adversário, faça de novo a primeira pergunta: **o que ele quer agora?** Se ele criar uma ameaça, o plano espera: primeiro a defesa.', { pose: 'atencao' }),
+      passo(ini, 'Resumo: as três perguntas são **o que ele quer**, **onde ele é fraco** e **qual é a minha pior peça**. Com as respostas, escolha um objetivo e leve as peças até ele, juntas.', { pose: 'aprovando' })
     ],
     exercicios: ex('Plano', [
       mc('Qual é a primeira pergunta antes de jogar?', ['O que o adversário quer?', 'Qual é a peça mais bonita?'], 0),
@@ -277,16 +287,19 @@ const M1 = 'Dê xeque-mate em 1 lance';
     ] });
 }
 {
+  const TR1 = F('Kg1 Rd1 Pa2 Pb2 Pf2 Pg2 Ph2 kg8 rd8 pa7 pf7 pg7 ph7'), TR2 = F('Kg1 Qh5 Bd3 Pf2 Pg2 Ph2 kg8 qd8 rf8 pf7 pg7 pa7');
+  const TR3 = F('Kg1 Be2 Pc4 Pd5 Pe4 Pf2 Pg2 Ph2 kg8 bc8 pc5 pd6 pe5 pf7 pg7 ph7'), TR4 = F('Kg1 Nf3 Nc3 Pc4 Pd5 Pe4 Pf2 Pg2 Ph2 kg8 nd7 nb8 pc5 pd6 pe5 pf7 pg7 ph7');
   aula({ titulo: 'Trocar ou não trocar?', icone: '🔄', ilustra: 'balanca',
     objetivo: 'Decidir as trocas: quem tem vantagem de material troca peças; quem ataca evita trocar; troque a sua peça ruim pela boa dele.',
     atividade: 'Partidas em que, antes de cada troca, o jogador diz em voz alta por que a troca é boa para ele.',
     abertura: 'Toda troca muda a partida. Vamos aprender quando trocar!',
     teoria: [
-      passo(ini, 'Regra 1: com **material a mais**, troque peças (não peões). Cada troca deixa a vantagem mais clara.', { pose: 'apresentando', ilustra: 'balanca' }),
-      passo(ini, 'Regra 2: quem está **atacando** evita trocas. Quem defende gosta de trocar os atacantes.', { pose: 'pensativo' }),
-      passo(ini, 'Regra 3: troque a sua **peça ruim** pela **peça boa** do adversário.', { pose: 'pensativo' }),
-      passo(ini, 'Regra 4: com **menos espaço**, as trocas ajudam a respirar.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: antes de trocar, pergunte: **quem fica melhor depois da troca?**', { pose: 'aprovando' })
+      passo(TR1, 'Trocar ou não trocar? Há regras que ajudam. **Regra 1**: com **material a mais**, troque **peças**. Aqui as brancas têm um peão a mais: trocando as torres, sobra um final de reis e peões em que esse peão decide.', { pose: 'apresentando', ilustra: 'balanca', setas: [{ de: 'd1', para: 'd8', cor: 'amarelo' }] }),
+      passo(TR1, 'Mas não troque os **peões**: são eles que viram dama no final. Com vantagem, troque peças; com desvantagem, tente trocar peões e procure um empate.', { pose: 'pensativo', destaques: cor(['a2', 'b2'], 'verde') }),
+      passo(TR2, '**Regra 2**: quem está **atacando** evita trocas. Aqui a dama e o bispo brancos miram h7, perto do rei preto. Trocar a dama branca acabaria com o ataque. Já quem defende gosta de trocar as peças que atacam.', { pose: 'atencao', setas: [verm('h5', 'h7'), verm('d3', 'h7')] }),
+      passo(TR3, '**Regra 3**: troque a sua **peça ruim** pela **peça boa** do adversário. O bispo branco de e2 está preso atrás dos peões em casas claras, enquanto o bispo preto de c8 está livre. Levar o bispo a g4 para trocá-lo é uma ótima ideia.', { destaques: [...cor(['e2'], 'vermelho'), ...cor(['c8'], 'verde'), ...cor(['g4'], 'amarelo')] }),
+      passo(TR4, '**Regra 4**: quem tem **menos espaço** gosta de trocar. As pretas estão apertadas, com os cavalos se atrapalhando atrás dos peões. Cada troca abre espaço para as peças que sobram respirarem.', { destaques: cor(['d7', 'b8'], 'vermelho') }),
+      passo(ini, 'Resumo: antes de trocar, pergunte **quem fica melhor depois da troca**. Com vantagem, troque peças e guarde os peões; atacando, não troque; troque a sua peça ruim pela boa dele; apertado, troque para respirar.', { pose: 'aprovando' })
     ],
     exercicios: ex('Trocas', [
       mc('Você tem uma torre a mais. Trocar as damas é…', ['Bom: a vantagem fica mais clara', 'Ruim'], 0),
@@ -303,16 +316,20 @@ const M1 = 'Dê xeque-mate em 1 lance';
     ] });
 }
 {
+  const SC = depoisDe(['e2e4', 'e7e5', 'f1c4', 'b8c6', 'd1h5', 'g8f6']);
   aula({ titulo: 'Analisando a própria partida', icone: '🧐', ilustra: 'lupa',
     objetivo: 'Rever as próprias partidas a partir da súmula: achar o momento decisivo, os erros e o que fazer diferente.',
     atividade: 'Cada aluno traz uma súmula de partida do torneio, reproduz no tabuleiro com um colega e marca os 3 momentos mais importantes.',
     abertura: 'Quem estuda as próprias partidas aprende o dobro!',
     teoria: [
-      passo(ini, 'Com a súmula, dá para **reproduzir** a partida lance por lance.', { pose: 'apresentando', ilustra: 'lupa' }),
-      passo(ini, 'Procure o **momento decisivo**: onde a partida mudou de lado?', { pose: 'pensativo' }),
-      passo(ini, 'Para cada erro, pergunte: **o que eu deixei de ver?** Uma tática? Uma ameaça? Uma peça pendurada?', { pose: 'pensativo' }),
-      passo(ini, 'Escreva uma lição da partida: "na próxima vez, eu vou…".', { pose: 'atencao' }),
-      passo(ini, 'Resumo: reproduza, ache o momento decisivo, entenda os erros e anote a lição!', { pose: 'aprovando' })
+      passo(ini, 'Toda partida ensina alguma coisa, principalmente as que a gente perde. Com a **súmula**, dá para reproduzir a partida lance por lance depois do jogo, com calma.', { pose: 'apresentando', ilustra: 'lupa' }),
+      passo(ini, 'Vamos analisar uma partida curta: 1. e4 e5 2. Bc4 Cc6 3. Dh5 Cf6. Reproduza junto, lance por lance.', { animacao: ['e2e4', 'e7e5', 'f1c4', 'b8c6', 'd1h5', 'g8f6'] }),
+      passo(SC, 'Primeiro passo: achar o **momento decisivo**, o lance em que a partida mudou de lado. Aqui foi o último lance das pretas: o cavalo foi para f6 e ninguém defende f7, atacado pela dama e pelo bispo brancos.', { pose: 'atencao', setas: [verm('h5', 'f7'), verm('c4', 'f7')], destaques: cor(['f7'], 'vermelho') }),
+      passo(SC, 'E as brancas aproveitaram: a dama captura em f7, e é xeque-mate.', { animacao: ['h5f7'] }),
+      passo(SC, 'Segundo passo: para cada erro, perguntar **o que eu deixei de ver?** As pretas não olharam a ameaça do adversário. O lance certo era defender f7, por exemplo com a dama em e7 ou com o peão em g6, que ainda ataca a dama.', { pose: 'pensativo', setas: [{ de: 'd8', para: 'e7', cor: 'azul' }, { de: 'g7', para: 'g6', cor: 'azul' }] }),
+      passo(SC, 'Terceiro passo: dar **nome** ao erro. Foi uma tática que você não viu? Uma ameaça dele que passou batido? Uma peça deixada sem defesa? Pouco tempo no relógio? Aqui foi uma **ameaça não vista**.', { pose: 'pensativo', destaques: cor(['f7'], 'vermelho') }),
+      passo(ini, 'Quarto passo: escrever **uma lição** da partida, numa frase: "Na próxima vez, antes de jogar, eu vou olhar o que o lance dele ameaça." Com o tempo, as suas lições mostram os erros que você mais repete.', { pose: 'atencao' }),
+      passo(ini, 'Resumo: reproduza a partida pela súmula, ache o momento decisivo, descubra o que deixou de ver, dê nome ao erro e anote a lição. Analise também as vitórias: o adversário pode ter errado antes de você perceber!', { pose: 'aprovando' })
     ],
     exercicios: ex('Análise', [
       mc('Para analisar uma partida, você precisa…', ['Da súmula com os lances anotados', 'Lembrar de cabeça'], 0),
@@ -329,16 +346,19 @@ const M1 = 'Dê xeque-mate em 1 lance';
     ] });
 }
 {
+  const LC = F('Kg1 Rd1 Pf2 Pg2 Ph2 kg8 nd5 pf7 pg7 ph7'), LC2 = F('Kg1 Rd1 Pf2 Pg2 Ph2 kg8 nd5 pe6 pf7 pg7 ph7'), LC3 = F('Kg1 Rd1 Pf2 Pg2 Ph2 kg8 re8 nd5 pf7 pg7 ph7');
   aula({ titulo: 'Lances candidatos: pense antes de jogar', icone: '🤔', ilustra: 'quebracabeca',
     objetivo: 'Antes de jogar, listar 2 ou 3 lances candidatos e conferir cada um: xeques, capturas e ameaças, e a resposta do adversário.',
     atividade: 'Partidas com "lista de candidatos": em cada lance importante, o aluno escreve 2 candidatos antes de escolher.',
     abertura: 'Os melhores jogadores não jogam o primeiro lance que veem. Eles comparam!',
     teoria: [
-      passo(ini, '**Lances candidatos** são os 2 ou 3 lances que parecem bons. Liste antes de jogar!', { pose: 'apresentando', ilustra: 'quebracabeca' }),
-      passo(ini, 'Comece pelos **xeques**, **capturas** e **ameaças**, os seus e os dele.', { pose: 'pensativo' }),
-      passo(F('Kg1 Rd1 Pf2 Pg2 Ph2 kg8 nd5 pf7 pg7 ph7'), 'Aqui, uma captura aparece logo: o cavalo preto está sem defesa. Sua vez: capture o cavalo preto!', { pose: 'curioso', interativo: { lance: 'd1d5', acerto: 'Peça de graça!' } }),
-      passo(ini, 'Para cada candidato, pergunte: **qual é a melhor resposta dele?** Depois escolha.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: liste candidatos, confira a resposta do adversário e só então jogue!', { pose: 'aprovando' })
+      passo(ini, '**Lances candidatos** são os 2 ou 3 lances que parecem bons numa posição. Em vez de jogar o primeiro que aparece, liste os candidatos e compare.', { pose: 'apresentando', ilustra: 'quebracabeca' }),
+      passo(LC, 'Por onde começar a lista? Pelos lances mais fortes: **xeques**, **capturas** e **ameaças**. Aqui não há xeque, mas há uma captura: o cavalo preto em d5 está sem defesa.', { pose: 'pensativo', setas: [{ de: 'd1', para: 'd5', cor: 'amarelo' }] }),
+      passo(LC, 'Sua vez: capture o cavalo preto!', { pose: 'curioso', interativo: { lance: 'd1d5', acerto: 'Peça de graça!' } }),
+      passo(LC2, 'Agora cuidado: a captura mais óbvia nem sempre é boa. Aqui o cavalo preto está **protegido** pelo peão de e6. Se a torre capturar, o peão retoma: a torre (5 pontos) sai pelo cavalo (3).', { pose: 'atencao', setas: [verm('d1', 'd5'), verm('e6', 'd5')] }),
+      passo(LC3, 'E olhe também os xeques, capturas e ameaças **dele**. Aqui, se a torre branca sair de d1 para capturar o cavalo, a torre preta dá **xeque-mate** em e1: o rei branco está preso pelos próprios peões.', { pose: 'surpreso', setas: [verm('e8', 'e1')], destaques: cor(['e1'], 'vermelho') }),
+      passo(LC3, 'Por isso, para cada candidato, pergunte: **qual é a melhor resposta dele?** Aqui o lance seguro é abrir uma saída para o rei, como o peão de h2 para h3. A captura pode esperar.', { pose: 'pensativo', setas: [{ de: 'h2', para: 'h3', cor: 'verde' }] }),
+      passo(ini, 'Resumo: liste 2 ou 3 candidatos, começando por xeques, capturas e ameaças; para cada um, procure a melhor resposta do adversário; só então escolha. Pense antes de tocar na peça!', { pose: 'aprovando' })
     ],
     exercicios: ex('Candidatos', [
       lance(F('Kg1 Qd1 Pf2 Pg2 Ph2 kg8 bd4 pf7 pg7 ph7'), 'Capture o bispo preto', ['d1d4']),
@@ -355,15 +375,19 @@ const M1 = 'Dê xeque-mate em 1 lance';
     ] });
 }
 {
+  const CRI = F('Kg1 Rd1 Pf2 Pg2 Ph2 kg8 re8 nd5 pf7 pg7 ph7');
   aula({ titulo: 'O tempo no relógio', icone: '⏳', ilustra: 'alarme',
     objetivo: 'Distribuir o tempo do relógio: rápido na abertura conhecida, mais tempo nos momentos críticos, e nunca ficar sem tempo.',
     atividade: 'Partidas de 15 minutos com relógio. Ao fim, cada um anota quanto tempo sobrou e onde gastou mais.',
     abertura: 'Uma partida bem jogada pode ser perdida no relógio. Vamos cuidar do tempo!',
     teoria: [
-      passo(ini, 'Na **abertura**, jogue os lances que você conhece sem gastar muito tempo.', { pose: 'apresentando', ilustra: 'alarme' }),
-      passo(ini, 'Gaste tempo nos **momentos críticos**: uma tática possível, uma troca importante, a decisão de atacar.', { pose: 'pensativo' }),
-      passo(ini, 'Com pouco tempo, simplifique: jogue lances **seguros** e confira só o mais importante.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: rápido no que é simples, devagar no que é importante, e nunca deixe o tempo acabar!', { pose: 'aprovando' })
+      passo(ini, 'O tempo do relógio também é uma peça do jogo: quem fica sem tempo perde, mesmo com a posição ganha. Primeira regra: na **abertura**, jogue rápido os lances que você já conhece, sem gastar muito tempo.', { pose: 'apresentando', ilustra: 'alarme', animacao: ['e2e4', 'e7e5', 'g1f3', 'b8c6'] }),
+      passo(CRI, 'Segunda regra: gaste tempo nos **momentos críticos**. Esta posição merece minutos: há uma captura tentadora, mas a torre preta ameaça mate na última fileira. Um lance apressado aqui perde a partida.', { pose: 'atencao', setas: [verm('e8', 'e1')], destaques: cor(['d5'], 'amarelo') }),
+      passo(ini, 'Outros momentos críticos: uma **troca** que muda o tipo de final, a decisão de **atacar** o rei, ou quando o adversário faz uma **ameaça**. Nos lances simples (retomar uma peça, um lance único), jogue rápido.', { pose: 'pensativo' }),
+      passo(ini, 'Com **pouco tempo**, simplifique: confira só os xeques e capturas do adversário, jogue lances seguros e, se estiver ganhando, troque peças. Uma posição simples é mais fácil de jogar rápido.', { pose: 'atencao' }),
+      passo(ini, 'Nas partidas com **incremento** (como 10+5), cada lance devolve alguns segundos. Mesmo com pouco tempo, dá para continuar com calma: um lance seguro por vez.', { pose: 'pensativo' }),
+      passo(ini, 'E use o tempo **do adversário**: enquanto ele pensa, você pode pensar no plano geral. Quando chegar a sua vez, sobra só conferir o lance.', { pose: 'pensativo' }),
+      passo(ini, 'Resumo: rápido no que é simples, devagar no que é importante, simples quando o tempo aperta, e nunca deixe o tempo acabar!', { pose: 'aprovando' })
     ],
     exercicios: ex('Tempo', [
       mc('Onde gastar mais tempo?', ['Nos momentos críticos', 'Nos primeiros lances conhecidos'], 0),

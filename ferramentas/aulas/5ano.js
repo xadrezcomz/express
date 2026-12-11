@@ -8,7 +8,7 @@
 // (com todas as respostas boas aceitas) ou de múltipla escolha. Os xeques perpétuos foram conferidos
 // por busca (as pretas não escapam dos xeques).
 'use strict';
-const { F, depoisDe, raios, passo, cor, mc, mcEstado, casa, casaPeca, lance } = require('./base');
+const { F, depoisDe, raios, setasPara, passo, cor, mc, mcEstado, casa, casaPeca, lance } = require('./base');
 const revisaoBasica = require('./revisao');
 
 const A = [];
@@ -259,16 +259,21 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
 // ================================================================ 2º BIMESTRE: as peças no lugar certo
 {
   const C = F('Kg1 Ra1 Rf1 Pa2 Pb2 Pc2 Pe4 Pf2 Pg2 Ph2 kg8 ra8 rf8 pa7 pb7 pc7 pe5 pf7 pg7 ph7');
+  const C2 = depoisDe(['a1d1'], C), DOB = F('Kg1 Rd1 Rd2 Pa2 Pb2 Pc2 Pe4 Pf2 Pg2 Ph2 kg8 ra8 rf8 pa7 pb7 pc7 pe5 pf7 pg7 ph7');
+  const DIS = F('Kg1 Rd1 Rd2 Pa2 Pb2 Pc2 Pe4 Pf2 Pg2 Ph2 kg8 rd8 rf8 pa7 pb7 pc7 pe5 pf7 pg7 ph7'), SA = F('Kg1 Rc1 Pa2 Pb2 Pd4 Pe3 Pf2 Pg2 Ph2 kg8 rf8 pa7 pb7 pc6 pd5 pf7 pg7 ph7');
   aula({ titulo: 'Colunas abertas: a estrada das torres', icone: '🛣️', ilustra: 'rua',
     objetivo: 'Reconhecer colunas abertas e semiabertas e colocar as torres nelas.',
     atividade: 'Partidas em que cada jogador ganha um ponto extra quando colocar uma torre numa coluna aberta antes do adversário.',
     abertura: 'As torres precisam de estradas livres. As estradas são as colunas abertas!',
     teoria: [
-      passo(C, 'Uma **coluna aberta** não tem nenhum peão. Aqui, a coluna d está aberta.', { pose: 'apresentando', ilustra: 'rua', destaques: cor(col('d'), 'verde') }),
-      passo(C, 'Torre numa coluna aberta fica **ativa**: pode invadir o campo do adversário.', { pose: 'pensativo' }),
+      passo(C, 'Uma **coluna aberta** é uma coluna **sem nenhum peão**, nem branco nem preto. Aqui os peões de d foram trocados: a coluna d está aberta, de d1 até d8.', { pose: 'apresentando', ilustra: 'rua', destaques: cor(col('d'), 'verde') }),
+      passo(C, 'Agora repare nas torres: as duas brancas estão em colunas **fechadas**, atrás dos próprios peões. A torre de a1 não passa do peão de a2, e a de f1 não passa do peão de f2. Torre atrás de peão fica sem trabalho.', { pose: 'pensativo', destaques: cor(['a2', 'f2'], 'vermelho') }),
       passo(C, 'Sua vez: leve a torre branca de a1 para a coluna aberta, em ==d1==!', { pose: 'curioso', interativo: { lance: 'a1d1', acerto: 'A torre pegou a estrada!' } }),
-      passo(ini, 'Coluna **semiaberta**: só tem peão do adversário. A torre ataca esse peão.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: ache as colunas abertas e chegue primeiro com as torres!', { pose: 'aprovando' })
+      passo(C2, 'Na coluna aberta a torre fica **ativa**: daqui ela enxerga a coluna inteira, até d8, e ameaça entrar no campo do adversário, em d7 ou d8.', { setas: raios(C2, 'd1', 'verde').filter(x => x.para[0] === 'd') }),
+      passo(DOB, 'Melhor ainda com as **duas** torres na mesma coluna, uma atrás da outra: são as **torres dobradas**. A de trás protege a da frente, e juntas elas mandam na coluna.', { destaques: cor(['d1', 'd2'], 'amarelo') }),
+      passo(DIS, 'E se o adversário também puser uma torre na coluna? Quem tem **mais força** nela vence a disputa: aqui as brancas têm duas torres contra uma. Por isso, a regra é **chegar primeiro** e dobrar as torres.', { pose: 'atencao', destaques: [...cor(['d1', 'd2'], 'verde'), ...cor(['d8'], 'azul')] }),
+      passo(SA, 'Existe também a coluna **semiaberta**: só tem peão **do adversário**. Para as brancas, a coluna c é semiaberta: a torre branca em c1 pressiona o peão preto de c6, que vira um alvo.', { setas: raios(SA, 'c1', 'verde').filter(x => x.para[0] === 'c'), destaques: cor(['c6'], 'vermelho') }),
+      passo(ini, 'Resumo: no meio da partida, procure as colunas **abertas** (sem peões) e **semiabertas** (só com peão dele). Chegue primeiro com as torres, dobre as torres, e use a coluna para invadir o campo do adversário.', { pose: 'aprovando' })
     ],
     exercicios: ex('Colunas abertas', [
       casa(F('Kg1 Rf1 Pa2 Pb2 Pd4 Pf2 Pg2 Ph2 kg8 rf8 pa7 pb7 pd5 pf7 pg7 ph7'), 'Toque numa casa da coluna aberta', [...col('c'), ...col('e')]),
@@ -340,16 +345,20 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
 }
 {
   const PO = F('Kg1 Nf3 Pc4 Pe4 Pf2 Pg2 Ph2 kg8 bc8 pd6 pe5 pf7 pg7 ph7');
+  const PO2 = depoisDe(['f3d2', 'c8d7', 'd2b1', 'd7c8', 'b1c3', 'c8d7', 'c3d5'], PO), PO3 = F('Kg1 Nc3 Pc4 Pe4 Pf2 Pg2 Ph2 kg8 bc8 pd6 pe5 pf7 pg7 ph7');
   aula({ titulo: 'Casas fortes: o posto avançado do cavalo', icone: '🏕️', ilustra: 'castelo',
     objetivo: 'Encontrar casas fortes (postos avançados): casas protegidas por um peão, onde nenhum peão adversário consegue atacar.',
     atividade: 'Partidas em que cada jogador tenta instalar um cavalo num posto avançado. Quem conseguir explica para a turma.',
     abertura: 'Um cavalo bem instalado no campo do adversário vale mais que uma torre!',
     teoria: [
-      passo(PO, 'A casa d5 é um **posto avançado**: o peão branco de c4 (e o de e4) a protege, e nenhum peão preto pode atacá-la.', { pose: 'apresentando', ilustra: 'castelo', destaques: cor(['d5'], 'verde') }),
-      passo(PO, 'Um cavalo em d5 não pode ser expulso por peões. Ele fica lá, forte, para sempre!', { pose: 'pensativo' }),
-      passo(PO, 'O cavalo branco chega lá passando por c3: Cd2, Cb1, Cc3 e Cd5.', { setas: [{ de: 'f3', para: 'd2', cor: 'azul' }] }),
-      passo(ini, 'Para achar uma casa forte: ela está protegida pelo seu peão? Algum peão dele pode atacá-la? Se não, é posto avançado!', { pose: 'atencao' }),
-      passo(ini, 'Resumo: cavalo em casa forte, no campo do adversário, é uma peça monstruosa!', { pose: 'aprovando' })
+      passo(PO, 'A casa d5 é uma **casa forte**, um **posto avançado**: ela está protegida pelos peões brancos de c4 e e4, e **nenhum peão preto** consegue atacá-la.', { pose: 'apresentando', ilustra: 'castelo', destaques: [...cor(['d5'], 'verde'), ...cor(['c4', 'e4'], 'amarelo')] }),
+      passo(PO, 'Por que nenhum peão preto ataca d5? Os peões atacam na diagonal para a frente: o de d6 só alcança c5 e e5, e não existe peão preto nas colunas c e e que possa subir até c6 ou e6.', { pose: 'pensativo', destaques: cor(['c5', 'e5'], 'azul') }),
+      passo(PO, 'O cavalo branco ainda está longe, em f3. Ele chega a d5 em quatro lances: d2, b1, c3 e d5. Vale a viagem!', { animacao: ['f3d2', 'c8d7', 'd2b1', 'd7c8', 'b1c3', 'c8d7', 'c3d5'] }),
+      passo(PO2, 'Instalado em d5, o cavalo branco fica no meio do campo das pretas, protegido, e não pode ser expulso por peão nenhum. Olhe quantas casas importantes ele controla!', { setas: setasPara(PO2, 'd5', 'verde') }),
+      passo(PO2, 'A única peça preta que pode desafiar o cavalo é o **bispo das casas claras**, porque d5 é uma casa clara. Por isso o posto avançado fica ainda melhor quando o adversário já trocou esse bispo.', { pose: 'atencao', destaques: [...cor(['d7'], 'azul'), ...cor(['d5'], 'verde')] }),
+      passo(PO3, 'Sua vez: leve o cavalo branco para o posto avançado, em ==d5==!', { pose: 'curioso', interativo: { lance: 'c3d5', acerto: 'Cavalo no posto avançado: ninguém tira ele de lá!' } }),
+      passo(PO, 'Como achar uma casa forte: 1) ela é protegida por um **peão seu**? 2) algum **peão dele** pode atacá-la um dia? Se a resposta for "sim" e "não", é um posto avançado. Os melhores ficam no centro ou no campo do adversário.', { pose: 'pensativo', destaques: cor(['d5'], 'verde') }),
+      passo(ini, 'Resumo: casa forte é a casa protegida pelo seu peão que nenhum peão dele ataca. Um cavalo instalado num posto avançado, no campo do adversário, vale muito mais que os seus 3 pontos!', { pose: 'aprovando' })
     ],
     exercicios: ex('Casas fortes', [
       casa(F('Kg1 Nc3 Pd4 Pe3 Pf2 Pg2 Ph2 kg8 pd5 pe6 pg7 ph7'), 'Toque numa casa forte para o cavalo branco no campo das pretas', ['e5', 'c5']),
@@ -366,15 +375,19 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
     ] });
 }
 {
+  const AB = F('Kg1 Bd3 Pa2 Pb2 Pg2 Ph2 kg8 nd7 pa7 pb7 pg7 ph7'), FE = F('Kg1 Bc1 Pc4 Pd5 Pe4 Pg2 Ph2 kg8 nd7 pc5 pd6 pe5 pg7 ph7'), LONGE = F('Kg1 Ba1 kg8 nb8');
   aula({ titulo: 'Bispo ou cavalo?', icone: '⚖️', ilustra: 'balanca',
     objetivo: 'Saber quando o bispo é melhor (posições abertas, peões dos dois lados) e quando o cavalo é melhor (posições fechadas, casas fortes).',
     atividade: 'Partidas que começam com bispo contra cavalo. No fim, a dupla diz se a posição era aberta ou fechada e qual peça foi melhor.',
     abertura: 'Os dois valem 3 pontos. Mas cada um brilha num tipo de posição!',
     teoria: [
-      passo(F('Kg1 Bd3 Pa2 Pb2 Pg2 Ph2 kg8 nd7 pa7 pb7 pg7 ph7'), 'Posição **aberta**, com peões dos dois lados: o **bispo** anda longe e é melhor.', { pose: 'apresentando', ilustra: 'balanca' }),
-      passo(F('Kg1 Bc1 Pc4 Pd5 Pe4 Pg2 Ph2 kg8 nd7 pc5 pd6 pe5 pg7 ph7'), 'Posição **fechada**, com peões travados: o **cavalo** pula por cima e é melhor.', { pose: 'pensativo' }),
-      passo(ini, 'O cavalo é lento para ir de um lado ao outro. O bispo atravessa o tabuleiro num lance só.', { pose: 'pensativo' }),
-      passo(ini, 'Resumo: aberta, com peões espalhados? **Bispo**. Fechada, com peões travados e casas fortes? **Cavalo**.', { pose: 'aprovando' })
+      passo(AB, 'O bispo e o cavalo valem os mesmos **3 pontos**, mas cada um brilha num tipo de posição. Esta é uma posição **aberta**: poucos peões no centro e diagonais livres. Olhe até onde vai o bispo branco!', { pose: 'apresentando', ilustra: 'balanca', setas: raios(AB, 'd3', 'verde') }),
+      passo(AB, 'Já o cavalo preto, na mesma posição, alcança poucas casas, todas perto dele. Em posição aberta, o **bispo** costuma ser melhor que o cavalo.', { setas: setasPara(AB, 'd7', 'verde') }),
+      passo(LONGE, 'O bispo é **rápido**: atravessa o tabuleiro num lance só, de a1 até h8. O cavalo é **lento**: para ir de um lado ao outro, ele precisa de quatro ou cinco lances.', { pose: 'pensativo', setas: raios(LONGE, 'a1', 'verde') }),
+      passo(FE, 'Agora uma posição **fechada**: os peões do centro estão travados, uns de frente para os outros. O bispo branco de c1 fica preso atrás dos próprios peões, que estão em casas da cor dele.', { pose: 'atencao', setas: raios(FE, 'c1', 'verde'), destaques: cor(['c4', 'e4'], 'vermelho') }),
+      passo(FE, 'O cavalo preto não liga para os peões travados: ele **pula** por cima deles e procura boas casas, como f6 (e depois g4) ou b6 (e depois a4). Em posição fechada, o **cavalo** costuma ser melhor que o bispo.', { setas: setasPara(FE, 'd7', 'verde') }),
+      passo(AB, 'Mais uma vantagem do bispo: com **peões nos dois lados** do tabuleiro, ele defende de um lado e ataca do outro ao mesmo tempo. O cavalo não consegue estar em dois lugares.', { destaques: cor(['a2', 'b2', 'g2', 'h2'], 'amarelo') }),
+      passo(ini, 'Resumo: posição **aberta**, com peões espalhados pelos dois lados? Prefira o **bispo**. Posição **fechada**, com peões travados e casas fortes? Prefira o **cavalo**. Antes de trocar um pelo outro, pense em qual vai ficar melhor no tabuleiro.', { pose: 'aprovando' })
     ],
     exercicios: ex('Bispo ou cavalo?', [
       mc('Qual peça é melhor nesta posição?', ['O bispo branco: a posição é aberta', 'O cavalo preto'], 0, null, { fen: F('Kg1 Bd3 Pa3 Pb2 Pg2 Ph3 kg8 nc6 pa7 pb7 pg7 ph7') }),
@@ -391,15 +404,20 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
     ] });
 }
 {
+  const PB = F('Kg1 Bd3 Bc3 Pa2 Pg2 Ph2 kg8 nd7 be7 pa7 pg7 ph7'), FE2 = F('Kg1 Bd3 Bc1 Pc4 Pd5 Pe4 Pg2 Ph2 kg8 nd7 be7 pc5 pd6 pe5 pg7 ph7');
+  const TROCA = depoisDe(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6', 'b5c6', 'd7c6']), FIM = F('Kf2 Be4 Bc3 Pa3 Pb4 Pg3 Ph4 kf7 nd6 be7 pa6 pb5 pg6 ph5');
   aula({ titulo: 'O par de bispos', icone: '👯', ilustra: 'tres',
     objetivo: 'Entender a força do par de bispos em posições abertas: juntos, eles cobrem casas das duas cores.',
     atividade: 'Partidas em que um lado começa com os dois bispos e o outro com bispo e cavalo. Depois troca.',
     abertura: 'Um bispo só vê uma cor. Dois bispos juntos veem o tabuleiro inteiro!',
     teoria: [
-      passo(F('Kg1 Bd3 Bc3 Pa2 Pg2 Ph2 kg8 nd7 be7 pa7 pg7 ph7'), 'Os dois bispos brancos juntos controlam **casas claras e escuras**. Isso é o **par de bispos**.', { pose: 'apresentando', ilustra: 'tres', destaques: cor(['d3', 'c3'], 'verde') }),
-      passo(ini, 'Em posições **abertas**, o par de bispos costuma ser mais forte que bispo e cavalo.', { pose: 'pensativo' }),
-      passo(ini, 'Por isso, muitos jogadores evitam trocar um bispo por um cavalo sem motivo.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: tem o par de bispos? **Abra a posição** e deixe os dois trabalharem juntos!', { pose: 'aprovando' })
+      passo(PB, 'Quem tem os dois bispos tem o **par de bispos**. Um anda nas casas claras e o outro nas escuras: juntos, cobrem o tabuleiro inteiro, sem buraco nenhum.', { pose: 'apresentando', ilustra: 'tres', setas: [...raios(PB, 'd3', 'verde'), ...raios(PB, 'c3', 'verde')] }),
+      passo(PB, 'As pretas têm **bispo e cavalo**. O bispo preto só vê as casas escuras, e o cavalo é lento. As casas claras do campo preto ficam sem defesa contra o bispo branco de d3.', { pose: 'pensativo', setas: raios(PB, 'e7', 'azul'), destaques: cor(['h7', 'f5', 'b5'], 'amarelo') }),
+      passo(FE2, 'Mas os bispos precisam de **diagonais livres**. Aqui, com os peões travados no centro, o par de bispos brancos quase não se mexe.', { pose: 'atencao', destaques: cor(['d3', 'c1'], 'vermelho') }),
+      passo(FE2, 'Por isso, quem tem o par de bispos quer **abrir a posição**: trocar peões, abrir colunas e diagonais. Quem tem o cavalo quer o contrário: manter tudo fechado.', { pose: 'pensativo', destaques: cor(['c5', 'd6', 'e5'], 'azul') }),
+      passo(TROCA, 'Um bispo trocado sem motivo por um cavalo **entrega** o par de bispos. Nesta abertura famosa, as brancas trocaram o bispo pelo cavalo em c6: agora são as pretas que têm os dois bispos, em c8 e f8.', { destaques: cor(['c8', 'f8'], 'verde') }),
+      passo(FIM, 'O par de bispos brilha mais ainda no **final**: aqui, com peões dos dois lados, os bispos brancos dominam as duas alas, enquanto o cavalo preto não consegue cuidar de tudo.', { setas: [...raios(FIM, 'e4', 'verde'), ...raios(FIM, 'c3', 'verde')] }),
+      passo(ini, 'Resumo: o par de bispos cobre casas claras e escuras. Tem o par? **Abra a posição** e leve a partida para o final. Não tem? Mantenha a posição fechada e não troque bispo por cavalo sem motivo.', { pose: 'aprovando' })
     ],
     exercicios: ex('Par de bispos', [
       mc('O par de bispos é forte porque…', ['Controla casas das duas cores', 'Vale 10 pontos'], 0),
@@ -416,15 +434,19 @@ const col = c => [1, 2, 3, 4, 5, 6, 7, 8].map(r => c + r);
     ] });
 }
 {
+  const PP = F('Kg1 Ra1 Nh1 Bd3 Pa2 Pb2 Pc3 Pd4 Pf2 Pg2 Ph2 kg8 rc8 nf6 be7 pa7 pb7 pd5 pf7 pg7 ph7'), PP2 = F('Kg1 Ra1 Nf5 Bd3 Pa2 Pb2 Pc3 Pd4 Pf2 Pg2 Ph2 kg8 rc8 nf6 be7 pa7 pb7 pd5 pf7 pg7 ph7');
   aula({ titulo: 'A pior peça: melhore a sua peça mais fraca', icone: '🔧', ilustra: 'lupa',
     objetivo: 'Encontrar a peça menos ativa e levá-la para uma casa melhor quando não há tática no tabuleiro.',
     atividade: 'Partidas em que, a cada 5 lances, o aluno aponta a sua pior peça e tenta melhorá-la no lance seguinte.',
     abertura: 'Sem tática à vista? Procure a sua pior peça e dê um emprego para ela!',
     teoria: [
-      passo(F('Kg1 Ra1 Nh1 Bd3 Pa2 Pb2 Pc3 Pd4 Pf2 Pg2 Ph2 kg8 rc8 nf6 be7 pa7 pb7 pd5 pf7 pg7 ph7'), 'Quando não há tática, pergunte: **qual é a minha pior peça?** Aqui é o cavalo branco de h1.', { pose: 'apresentando', ilustra: 'lupa', destaques: cor(['h1'], 'vermelho') }),
-      passo(ini, 'A pior peça é a que faz **menos coisas**: presa, sem casas, longe da ação.', { pose: 'pensativo' }),
-      passo(ini, 'Depois, pense: **onde ela estaria bem?** E leve-a para lá, passo a passo.', { pose: 'atencao' }),
-      passo(ini, 'Resumo: ache a pior peça e melhore-a. Uma peça ruim a menos é como uma peça boa a mais!', { pose: 'aprovando' })
+      passo(PP, 'Quando não há tática no tabuleiro, faça a pergunta: **qual é a minha pior peça?** Aqui é o cavalo branco de h1, no canto, longe do centro e da ação.', { pose: 'apresentando', ilustra: 'lupa', destaques: cor(['h1'], 'vermelho') }),
+      passo(PP, 'Veja quanto ele faz agora: daqui o cavalo branco só tem uma casa para ir, g3. As outras peças brancas trabalham; ele só assiste.', { setas: setasPara(PP, 'h1', 'verde') }),
+      passo(PP, 'A pior peça é a que faz **menos coisas**: está presa, tem poucas casas, está longe da ação ou não ataca nem defende nada. Pode ser um bispo atrás dos próprios peões, uma torre que não saiu do canto ou um cavalo na beira.', { pose: 'pensativo', destaques: cor(['h1'], 'vermelho') }),
+      passo(PP, 'Depois, pense: **onde ela estaria bem?** Para o cavalo branco, a casa f5 é ótima: perto do rei preto, mirando g7 e e7. O caminho é h1, g3, f5: dois lances.', { pose: 'atencao', setas: [{ de: 'h1', para: 'g3', cor: 'azul' }, { de: 'g3', para: 'f5', cor: 'azul' }], destaques: cor(['f5'], 'verde') }),
+      passo(PP2, 'Pronto: o cavalo saiu do canto e agora participa do jogo. Repare quantas casas ele alcança em f5 e compare com o h1!', { setas: setasPara(PP2, 'f5', 'verde') }),
+      passo(PP, 'Quando você melhora a pior peça, é como se ganhasse uma peça a mais: todas passam a trabalhar juntas. E faça a mesma pergunta para o adversário: **qual é a pior peça dele?** Aqui é o bispo preto de e7, que só defende. Às vezes dá para mantê-la ruim.', { pose: 'pensativo', destaques: cor(['e7'], 'azul') }),
+      passo(ini, 'Resumo: sem tática à vista, ache a sua pior peça, escolha uma casa melhor para ela e leve-a até lá, passo a passo. Uma peça ruim a menos vale como uma peça boa a mais!', { pose: 'aprovando' })
     ],
     exercicios: ex('A pior peça', [
       casa(F('Kg1 Rf1 Na3 Bd3 Pa2 Pb2 Pd4 Pf2 Pg2 Ph2 kg8 rf8 nf6 bd6 pa7 pb7 pd5 pf7 pg7 ph7'), 'Toque na pior peça branca', ['a3']),

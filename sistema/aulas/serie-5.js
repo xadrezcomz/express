@@ -2012,7 +2012,7 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1",
-     "texto": "Uma **coluna aberta** não tem nenhum peão. Aqui, a coluna d está aberta.",
+     "texto": "Uma **coluna aberta** é uma coluna **sem nenhum peão**, nem branco nem preto. Aqui os peões de d foram trocados: a coluna d está aberta, de d1 até d8.",
      "pose": "apresentando",
      "ilustra": "rua",
      "destaques": [
@@ -2033,8 +2033,17 @@ window.AULAS['5'] = {
     },
     {
      "fen": "r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1",
-     "texto": "Torre numa coluna aberta fica **ativa**: pode invadir o campo do adversário.",
-     "pose": "pensativo"
+     "texto": "Agora repare nas torres: as duas brancas estão em colunas **fechadas**, atrás dos próprios peões. A torre de a1 não passa do peão de a2, e a de f1 não passa do peão de f2. Torre atrás de peão fica sem trabalho.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "a2",
+        "f2"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1",
@@ -2046,13 +2055,71 @@ window.AULAS['5'] = {
      }
     },
     {
-     "fen": "inicial",
-     "texto": "Coluna **semiaberta**: só tem peão do adversário. A torre ataca esse peão.",
-     "pose": "atencao"
+     "fen": "r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/3R1RK1 b - - 0 1",
+     "texto": "Na coluna aberta a torre fica **ativa**: daqui ela enxerga a coluna inteira, até d8, e ameaça entrar no campo do adversário, em d7 ou d8.",
+     "setas": [
+      {
+       "de": "d1",
+       "para": "d8",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "r4rk1/ppp2ppp/8/4p3/4P3/8/PPPR1PPP/3R2K1 w - - 0 1",
+     "texto": "Melhor ainda com as **duas** torres na mesma coluna, uma atrás da outra: são as **torres dobradas**. A de trás protege a da frente, e juntas elas mandam na coluna.",
+     "destaques": [
+      {
+       "casas": [
+        "d1",
+        "d2"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "3r1rk1/ppp2ppp/8/4p3/4P3/8/PPPR1PPP/3R2K1 w - - 0 1",
+     "texto": "E se o adversário também puser uma torre na coluna? Quem tem **mais força** nela vence a disputa: aqui as brancas têm duas torres contra uma. Por isso, a regra é **chegar primeiro** e dobrar as torres.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "d1",
+        "d2"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "d8"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "5rk1/pp3ppp/2p5/3p4/3P4/4P3/PP3PPP/2R3K1 w - - 0 1",
+     "texto": "Existe também a coluna **semiaberta**: só tem peão **do adversário**. Para as brancas, a coluna c é semiaberta: a torre branca em c1 pressiona o peão preto de c6, que vira um alvo.",
+     "setas": [
+      {
+       "de": "c1",
+       "para": "c6",
+       "cor": "verde"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "c6"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: ache as colunas abertas e chegue primeiro com as torres!",
+     "texto": "Resumo: no meio da partida, procure as colunas **abertas** (sem peões) e **semiabertas** (só com peão dele). Chegue primeiro com as torres, dobre as torres, e use a coluna para invadir o campo do adversário.",
      "pose": "aprovando"
     }
    ],
@@ -2478,9 +2545,130 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/5N2/5PPP/6K1 w - - 0 1",
-     "texto": "A casa d5 é um **posto avançado**: o peão branco de c4 (e o de e4) a protege, e nenhum peão preto pode atacá-la.",
+     "texto": "A casa d5 é uma **casa forte**, um **posto avançado**: ela está protegida pelos peões brancos de c4 e e4, e **nenhum peão preto** consegue atacá-la.",
      "pose": "apresentando",
      "ilustra": "castelo",
+     "destaques": [
+      {
+       "casas": [
+        "d5"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "c4",
+        "e4"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/5N2/5PPP/6K1 w - - 0 1",
+     "texto": "Por que nenhum peão preto ataca d5? Os peões atacam na diagonal para a frente: o de d6 só alcança c5 e e5, e não existe peão preto nas colunas c e e que possa subir até c6 ou e6.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "c5",
+        "e5"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/5N2/5PPP/6K1 w - - 0 1",
+     "texto": "O cavalo branco ainda está longe, em f3. Ele chega a d5 em quatro lances: d2, b1, c3 e d5. Vale a viagem!",
+     "animacao": [
+      "f3d2",
+      "c8d7",
+      "d2b1",
+      "d7c8",
+      "b1c3",
+      "c8d7",
+      "c3d5"
+     ]
+    },
+    {
+     "fen": "6k1/3b1ppp/3p4/3Np3/2P1P3/8/5PPP/6K1 b - - 0 1",
+     "texto": "Instalado em d5, o cavalo branco fica no meio do campo das pretas, protegido, e não pode ser expulso por peão nenhum. Olhe quantas casas importantes ele controla!",
+     "setas": [
+      {
+       "de": "d5",
+       "para": "e3",
+       "cor": "verde"
+      },
+      {
+       "de": "d5",
+       "para": "f4",
+       "cor": "verde"
+      },
+      {
+       "de": "d5",
+       "para": "c3",
+       "cor": "verde"
+      },
+      {
+       "de": "d5",
+       "para": "b4",
+       "cor": "verde"
+      },
+      {
+       "de": "d5",
+       "para": "e7",
+       "cor": "verde"
+      },
+      {
+       "de": "d5",
+       "para": "f6",
+       "cor": "verde"
+      },
+      {
+       "de": "d5",
+       "para": "c7",
+       "cor": "verde"
+      },
+      {
+       "de": "d5",
+       "para": "b6",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/3b1ppp/3p4/3Np3/2P1P3/8/5PPP/6K1 b - - 0 1",
+     "texto": "A única peça preta que pode desafiar o cavalo é o **bispo das casas claras**, porque d5 é uma casa clara. Por isso o posto avançado fica ainda melhor quando o adversário já trocou esse bispo.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "d7"
+       ],
+       "cor": "azul"
+      },
+      {
+       "casas": [
+        "d5"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/2N5/5PPP/6K1 w - - 0 1",
+     "texto": "Sua vez: leve o cavalo branco para o posto avançado, em ==d5==!",
+     "pose": "curioso",
+     "interativo": {
+      "lance": "c3d5",
+      "acerto": "Cavalo no posto avançado: ninguém tira ele de lá!"
+     }
+    },
+    {
+     "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/5N2/5PPP/6K1 w - - 0 1",
+     "texto": "Como achar uma casa forte: 1) ela é protegida por um **peão seu**? 2) algum **peão dele** pode atacá-la um dia? Se a resposta for \"sim\" e \"não\", é um posto avançado. Os melhores ficam no centro ou no campo do adversário.",
+     "pose": "pensativo",
      "destaques": [
       {
        "casas": [
@@ -2491,29 +2679,8 @@ window.AULAS['5'] = {
      ]
     },
     {
-     "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/5N2/5PPP/6K1 w - - 0 1",
-     "texto": "Um cavalo em d5 não pode ser expulso por peões. Ele fica lá, forte, para sempre!",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/5N2/5PPP/6K1 w - - 0 1",
-     "texto": "O cavalo branco chega lá passando por c3: Cd2, Cb1, Cc3 e Cd5.",
-     "setas": [
-      {
-       "de": "f3",
-       "para": "d2",
-       "cor": "azul"
-      }
-     ]
-    },
-    {
      "fen": "inicial",
-     "texto": "Para achar uma casa forte: ela está protegida pelo seu peão? Algum peão dele pode atacá-la? Se não, é posto avançado!",
-     "pose": "atencao"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: cavalo em casa forte, no campo do adversário, é uma peça monstruosa!",
+     "texto": "Resumo: casa forte é a casa protegida pelo seu peão que nenhum peão dele ataca. Um cavalo instalado num posto avançado, no campo do adversário, vale muito mais que os seus 3 pontos!",
      "pose": "aprovando"
     }
    ],
@@ -2618,23 +2785,150 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "6k1/pp1n2pp/8/8/8/3B4/PP4PP/6K1 w - - 0 1",
-     "texto": "Posição **aberta**, com peões dos dois lados: o **bispo** anda longe e é melhor.",
+     "texto": "O bispo e o cavalo valem os mesmos **3 pontos**, mas cada um brilha num tipo de posição. Esta é uma posição **aberta**: poucos peões no centro e diagonais livres. Olhe até onde vai o bispo branco!",
      "pose": "apresentando",
-     "ilustra": "balanca"
+     "ilustra": "balanca",
+     "setas": [
+      {
+       "de": "d3",
+       "para": "a6",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "h7",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "b1",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "f1",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/pp1n2pp/8/8/8/3B4/PP4PP/6K1 w - - 0 1",
+     "texto": "Já o cavalo preto, na mesma posição, alcança poucas casas, todas perto dele. Em posição aberta, o **bispo** costuma ser melhor que o cavalo.",
+     "setas": [
+      {
+       "de": "d7",
+       "para": "e5",
+       "cor": "verde"
+      },
+      {
+       "de": "d7",
+       "para": "f6",
+       "cor": "verde"
+      },
+      {
+       "de": "d7",
+       "para": "c5",
+       "cor": "verde"
+      },
+      {
+       "de": "d7",
+       "para": "b6",
+       "cor": "verde"
+      },
+      {
+       "de": "d7",
+       "para": "f8",
+       "cor": "verde"
+      },
+      {
+       "de": "d7",
+       "para": "b8",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "1n4k1/8/8/8/8/8/8/B5K1 w - - 0 1",
+     "texto": "O bispo é **rápido**: atravessa o tabuleiro num lance só, de a1 até h8. O cavalo é **lento**: para ir de um lado ao outro, ele precisa de quatro ou cinco lances.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "a1",
+       "para": "h8",
+       "cor": "verde"
+      }
+     ]
     },
     {
      "fen": "6k1/3n2pp/3p4/2pPp3/2P1P3/8/6PP/2B3K1 w - - 0 1",
-     "texto": "Posição **fechada**, com peões travados: o **cavalo** pula por cima e é melhor.",
-     "pose": "pensativo"
+     "texto": "Agora uma posição **fechada**: os peões do centro estão travados, uns de frente para os outros. O bispo branco de c1 fica preso atrás dos próprios peões, que estão em casas da cor dele.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "c1",
+       "para": "a3",
+       "cor": "verde"
+      },
+      {
+       "de": "c1",
+       "para": "h6",
+       "cor": "verde"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "c4",
+        "e4"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/3n2pp/3p4/2pPp3/2P1P3/8/6PP/2B3K1 w - - 0 1",
+     "texto": "O cavalo preto não liga para os peões travados: ele **pula** por cima deles e procura boas casas, como f6 (e depois g4) ou b6 (e depois a4). Em posição fechada, o **cavalo** costuma ser melhor que o bispo.",
+     "setas": [
+      {
+       "de": "d7",
+       "para": "f6",
+       "cor": "verde"
+      },
+      {
+       "de": "d7",
+       "para": "b6",
+       "cor": "verde"
+      },
+      {
+       "de": "d7",
+       "para": "f8",
+       "cor": "verde"
+      },
+      {
+       "de": "d7",
+       "para": "b8",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/pp1n2pp/8/8/8/3B4/PP4PP/6K1 w - - 0 1",
+     "texto": "Mais uma vantagem do bispo: com **peões nos dois lados** do tabuleiro, ele defende de um lado e ataca do outro ao mesmo tempo. O cavalo não consegue estar em dois lugares.",
+     "destaques": [
+      {
+       "casas": [
+        "a2",
+        "b2",
+        "g2",
+        "h2"
+       ],
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "O cavalo é lento para ir de um lado ao outro. O bispo atravessa o tabuleiro num lance só.",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: aberta, com peões espalhados? **Bispo**. Fechada, com peões travados e casas fortes? **Cavalo**.",
+     "texto": "Resumo: posição **aberta**, com peões espalhados pelos dois lados? Prefira o **bispo**. Posição **fechada**, com peões travados e casas fortes? Prefira o **cavalo**. Antes de trocar um pelo outro, pense em qual vai ficar melhor no tabuleiro.",
      "pose": "aprovando"
     }
    ],
@@ -2743,32 +3037,175 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "6k1/p2nb1pp/8/8/8/2BB4/P5PP/6K1 w - - 0 1",
-     "texto": "Os dois bispos brancos juntos controlam **casas claras e escuras**. Isso é o **par de bispos**.",
+     "texto": "Quem tem os dois bispos tem o **par de bispos**. Um anda nas casas claras e o outro nas escuras: juntos, cobrem o tabuleiro inteiro, sem buraco nenhum.",
      "pose": "apresentando",
      "ilustra": "tres",
+     "setas": [
+      {
+       "de": "d3",
+       "para": "a6",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "h7",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "b1",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "f1",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "a5",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "g7",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "a1",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "e1",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/p2nb1pp/8/8/8/2BB4/P5PP/6K1 w - - 0 1",
+     "texto": "As pretas têm **bispo e cavalo**. O bispo preto só vê as casas escuras, e o cavalo é lento. As casas claras do campo preto ficam sem defesa contra o bispo branco de d3.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "e7",
+       "para": "d8",
+       "cor": "azul"
+      },
+      {
+       "de": "e7",
+       "para": "f8",
+       "cor": "azul"
+      },
+      {
+       "de": "e7",
+       "para": "a3",
+       "cor": "azul"
+      },
+      {
+       "de": "e7",
+       "para": "h4",
+       "cor": "azul"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "h7",
+        "f5",
+        "b5"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/3nb1pp/3p4/2pPp3/2P1P3/3B4/6PP/2B3K1 w - - 0 1",
+     "texto": "Mas os bispos precisam de **diagonais livres**. Aqui, com os peões travados no centro, o par de bispos brancos quase não se mexe.",
+     "pose": "atencao",
      "destaques": [
       {
        "casas": [
         "d3",
-        "c3"
+        "c1"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/3nb1pp/3p4/2pPp3/2P1P3/3B4/6PP/2B3K1 w - - 0 1",
+     "texto": "Por isso, quem tem o par de bispos quer **abrir a posição**: trocar peões, abrir colunas e diagonais. Quem tem o cavalo quer o contrário: manter tudo fechado.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "c5",
+        "d6",
+        "e5"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+     "texto": "Um bispo trocado sem motivo por um cavalo **entrega** o par de bispos. Nesta abertura famosa, as brancas trocaram o bispo pelo cavalo em c6: agora são as pretas que têm os dois bispos, em c8 e f8.",
+     "destaques": [
+      {
+       "casas": [
+        "c8",
+        "f8"
        ],
        "cor": "verde"
       }
      ]
     },
     {
-     "fen": "inicial",
-     "texto": "Em posições **abertas**, o par de bispos costuma ser mais forte que bispo e cavalo.",
-     "pose": "pensativo"
+     "fen": "8/4bk2/p2n2p1/1p5p/1P2B2P/P1B3P1/5K2/8 w - - 0 1",
+     "texto": "O par de bispos brilha mais ainda no **final**: aqui, com peões dos dois lados, os bispos brancos dominam as duas alas, enquanto o cavalo preto não consegue cuidar de tudo.",
+     "setas": [
+      {
+       "de": "e4",
+       "para": "a8",
+       "cor": "verde"
+      },
+      {
+       "de": "e4",
+       "para": "g6",
+       "cor": "verde"
+      },
+      {
+       "de": "e4",
+       "para": "b1",
+       "cor": "verde"
+      },
+      {
+       "de": "e4",
+       "para": "h1",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "h8",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "a1",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "e1",
+       "cor": "verde"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Por isso, muitos jogadores evitam trocar um bispo por um cavalo sem motivo.",
-     "pose": "atencao"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: tem o par de bispos? **Abra a posição** e deixe os dois trabalharem juntos!",
+     "texto": "Resumo: o par de bispos cobre casas claras e escuras. Tem o par? **Abra a posição** e leve a partida para o final. Não tem? Mantenha a posição fechada e não troque bispo por cavalo sem motivo.",
      "pose": "aprovando"
     }
    ],
@@ -2876,7 +3313,7 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "2r3k1/pp2bppp/5n2/3p4/3P4/2PB4/PP3PPP/R5KN w - - 0 1",
-     "texto": "Quando não há tática, pergunte: **qual é a minha pior peça?** Aqui é o cavalo branco de h1.",
+     "texto": "Quando não há tática no tabuleiro, faça a pergunta: **qual é a minha pior peça?** Aqui é o cavalo branco de h1, no canto, longe do centro e da ação.",
      "pose": "apresentando",
      "ilustra": "lupa",
      "destaques": [
@@ -2889,18 +3326,111 @@ window.AULAS['5'] = {
      ]
     },
     {
-     "fen": "inicial",
-     "texto": "A pior peça é a que faz **menos coisas**: presa, sem casas, longe da ação.",
-     "pose": "pensativo"
+     "fen": "2r3k1/pp2bppp/5n2/3p4/3P4/2PB4/PP3PPP/R5KN w - - 0 1",
+     "texto": "Veja quanto ele faz agora: daqui o cavalo branco só tem uma casa para ir, g3. As outras peças brancas trabalham; ele só assiste.",
+     "setas": [
+      {
+       "de": "h1",
+       "para": "g3",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "2r3k1/pp2bppp/5n2/3p4/3P4/2PB4/PP3PPP/R5KN w - - 0 1",
+     "texto": "A pior peça é a que faz **menos coisas**: está presa, tem poucas casas, está longe da ação ou não ataca nem defende nada. Pode ser um bispo atrás dos próprios peões, uma torre que não saiu do canto ou um cavalo na beira.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "h1"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "2r3k1/pp2bppp/5n2/3p4/3P4/2PB4/PP3PPP/R5KN w - - 0 1",
+     "texto": "Depois, pense: **onde ela estaria bem?** Para o cavalo branco, a casa f5 é ótima: perto do rei preto, mirando g7 e e7. O caminho é h1, g3, f5: dois lances.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "h1",
+       "para": "g3",
+       "cor": "azul"
+      },
+      {
+       "de": "g3",
+       "para": "f5",
+       "cor": "azul"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "f5"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "2r3k1/pp2bppp/5n2/3p1N2/3P4/2PB4/PP3PPP/R5K1 w - - 0 1",
+     "texto": "Pronto: o cavalo saiu do canto e agora participa do jogo. Repare quantas casas ele alcança em f5 e compare com o h1!",
+     "setas": [
+      {
+       "de": "f5",
+       "para": "g3",
+       "cor": "verde"
+      },
+      {
+       "de": "f5",
+       "para": "h4",
+       "cor": "verde"
+      },
+      {
+       "de": "f5",
+       "para": "e3",
+       "cor": "verde"
+      },
+      {
+       "de": "f5",
+       "para": "g7",
+       "cor": "verde"
+      },
+      {
+       "de": "f5",
+       "para": "h6",
+       "cor": "verde"
+      },
+      {
+       "de": "f5",
+       "para": "e7",
+       "cor": "verde"
+      },
+      {
+       "de": "f5",
+       "para": "d6",
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "2r3k1/pp2bppp/5n2/3p4/3P4/2PB4/PP3PPP/R5KN w - - 0 1",
+     "texto": "Quando você melhora a pior peça, é como se ganhasse uma peça a mais: todas passam a trabalhar juntas. E faça a mesma pergunta para o adversário: **qual é a pior peça dele?** Aqui é o bispo preto de e7, que só defende. Às vezes dá para mantê-la ruim.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "e7"
+       ],
+       "cor": "azul"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Depois, pense: **onde ela estaria bem?** E leve-a para lá, passo a passo.",
-     "pose": "atencao"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: ache a pior peça e melhore-a. Uma peça ruim a menos é como uma peça boa a mais!",
+     "texto": "Resumo: sem tática à vista, ache a sua pior peça, escolha uma casa melhor para ela e leve-a até lá, passo a passo. Uma peça ruim a menos vale como uma peça boa a mais!",
      "pose": "aprovando"
     }
    ],
@@ -3009,7 +3539,7 @@ window.AULAS['5'] = {
     },
     {
      "fen": "r4rk1/ppp2ppp/8/4p3/4P3/8/PPP2PPP/R4RK1 w - - 0 1",
-     "texto": "**Aula 9, Colunas abertas: a estrada das torres:** Uma **coluna aberta** não tem nenhum peão. Aqui, a coluna d está aberta.",
+     "texto": "**Aula 9, Colunas abertas: a estrada das torres:** Uma **coluna aberta** é uma coluna **sem nenhum peão**, nem branco nem preto. Aqui os peões de d foram trocados: a coluna d está aberta, de d1 até d8.",
      "destaques": [
       {
        "casas": [
@@ -3056,32 +3586,98 @@ window.AULAS['5'] = {
     },
     {
      "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/5N2/5PPP/6K1 w - - 0 1",
-     "texto": "**Aula 12, Casas fortes: o posto avançado do cavalo:** A casa d5 é um **posto avançado**: o peão branco de c4 (e o de e4) a protege, e nenhum peão preto pode atacá-la.",
+     "texto": "**Aula 12, Casas fortes: o posto avançado do cavalo:** A casa d5 é uma **casa forte**, um **posto avançado**: ela está protegida pelos peões brancos de c4 e e4, e **nenhum peão preto** consegue atacá-la.",
      "destaques": [
       {
        "casas": [
         "d5"
        ],
        "cor": "verde"
+      },
+      {
+       "casas": [
+        "c4",
+        "e4"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/pp1n2pp/8/8/8/3B4/PP4PP/6K1 w - - 0 1",
+     "texto": "**Aula 13, Bispo ou cavalo?:** O bispo e o cavalo valem os mesmos **3 pontos**, mas cada um brilha num tipo de posição. Esta é uma posição **aberta**: poucos peões no centro e diagonais livres. Olhe até onde vai o bispo branco!",
+     "setas": [
+      {
+       "de": "d3",
+       "para": "a6",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "h7",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "b1",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "f1",
+       "cor": "verde"
       }
      ]
     },
     {
      "fen": "6k1/p2nb1pp/8/8/8/2BB4/P5PP/6K1 w - - 0 1",
-     "texto": "**Aula 14, O par de bispos:** Os dois bispos brancos juntos controlam **casas claras e escuras**. Isso é o **par de bispos**.",
-     "destaques": [
+     "texto": "**Aula 14, O par de bispos:** Quem tem os dois bispos tem o **par de bispos**. Um anda nas casas claras e o outro nas escuras: juntos, cobrem o tabuleiro inteiro, sem buraco nenhum.",
+     "setas": [
       {
-       "casas": [
-        "d3",
-        "c3"
-       ],
+       "de": "d3",
+       "para": "a6",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "h7",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "b1",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "f1",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "a5",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "g7",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "a1",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "e1",
        "cor": "verde"
       }
      ]
     },
     {
      "fen": "2r3k1/pp2bppp/5n2/3p4/3P4/2PB4/PP3PPP/R5KN w - - 0 1",
-     "texto": "**Aula 15, A pior peça: melhore a sua peça mais fraca:** Quando não há tática, pergunte: **qual é a minha pior peça?** Aqui é o cavalo branco de h1.",
+     "texto": "**Aula 15, A pior peça: melhore a sua peça mais fraca:** Quando não há tática no tabuleiro, faça a pergunta: **qual é a minha pior peça?** Aqui é o cavalo branco de h1, no canto, longe do centro e da ação.",
      "destaques": [
       {
        "casas": [
@@ -3387,7 +3983,7 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "6k1/pp3ppp/3p4/8/8/2P5/PPP2PPP/6K1 w - - 0 1",
-     "texto": "Os peões brancos de c2 e c3 estão na mesma coluna: são **peões dobrados**.",
+     "texto": "Os peões brancos de c2 e c3 estão na **mesma coluna**: são **peões dobrados**.",
      "pose": "apresentando",
      "ilustra": "tres",
      "destaques": [
@@ -3402,22 +3998,79 @@ window.AULAS['5'] = {
     },
     {
      "fen": "6k1/pp3ppp/3p4/8/8/2P5/PPP2PPP/6K1 w - - 0 1",
-     "texto": "O peão de trás fica **bloqueado** pelo da frente, e os dois não conseguem se proteger.",
-     "pose": "pensativo"
+     "texto": "Problema 1: o peão de trás fica **bloqueado** pelo da frente. O de c2 não anda enquanto o de c3 estiver ali. Problema 2: um não protege o outro, porque o peão só protege na **diagonal**.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "c2"
+       ],
+       "cor": "vermelho"
+      },
+      {
+       "casas": [
+        "b4",
+        "d4"
+       ],
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "rnbqk1nr/ppp2ppp/3p4/4p3/1b2P3/P1N2N2/1PPP1PPP/R1BQKB1R b KQkq - 0 1",
+     "texto": "Como eles aparecem? Depois de uma **captura** feita por um peão. Aqui o bispo preto captura o cavalo em c3, e o peão branco de b2 retoma: agora as brancas têm dois peões na coluna c.",
+     "animacao": [
+      "b4c3",
+      "b2c3"
+     ]
+    },
+    {
+     "fen": "rnbqk1nr/ppp2ppp/3p4/4p3/4P3/P1P2N2/2PP1PPP/R1BQKB1R b KQkq - 0 1",
+     "texto": "Mas nem sempre é ruim! Em troca, a coluna **b** ficou semiaberta para uma torre branca, e as brancas ganharam o **par de bispos**: as pretas trocaram o bispo das casas escuras.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "c1",
+        "f1"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "8/1p4p1/4k3/8/8/2PK4/2P3P1/8 w - - 0 1",
+     "texto": "No **final** a fraqueza aparece de verdade: aqui as brancas têm um peão a mais, mas os dois peões da coluna c andam juntos devagar e o peão preto de b7 segura os dois. Ganhar fica muito mais difícil.",
+     "destaques": [
+      {
+       "casas": [
+        "c2",
+        "c3"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "b7"
+       ],
+       "cor": "azul"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Peões dobrados aparecem depois de uma captura de peão: por exemplo, quando um bispo é trocado por um cavalo em c3.",
-     "pose": "atencao"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Às vezes vale a pena aceitar: a captura pode **abrir uma coluna** para a torre.",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: peões dobrados costumam ser fracos. Evite, a não ser que ganhe algo em troca!",
+     "texto": "Resumo: peões dobrados ficam bloqueados e não se protegem, e no final valem quase como um só. Evite capturar de um jeito que dobre os seus peões, a não ser que ganhe algo em troca: uma coluna aberta, o par de bispos ou um ataque.",
      "pose": "aprovando"
     }
    ],
@@ -3818,7 +4471,7 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "6k1/2p2pp1/4p3/3pP3/3P4/8/5PP1/6K1 w - - 0 1",
-     "texto": "Os peões brancos d4 e e5 formam uma **cadeia**: o de trás protege o da frente.",
+     "texto": "Os peões brancos de d4 e e5 formam uma **cadeia**: estão na diagonal, e o de trás protege o da frente. As pretas têm a cadeia delas também: d5 e e6.",
      "pose": "apresentando",
      "ilustra": "escada",
      "destaques": [
@@ -3828,12 +4481,19 @@ window.AULAS['5'] = {
         "e5"
        ],
        "cor": "verde"
+      },
+      {
+       "casas": [
+        "d5",
+        "e6"
+       ],
+       "cor": "azul"
       }
      ]
     },
     {
      "fen": "6k1/2p2pp1/4p3/3pP3/3P4/8/5PP1/6K1 w - - 0 1",
-     "texto": "O peão de trás, d4, é a **base** da cadeia. Nenhum peão protege a base!",
+     "texto": "O peão de trás, d4, é a **base** da cadeia: ele protege o de e5, mas **ninguém** protege ele. A base é o elo mais fraco.",
      "pose": "pensativo",
      "destaques": [
       {
@@ -3845,18 +4505,75 @@ window.AULAS['5'] = {
      ]
     },
     {
+     "fen": "6k1/2p2pp1/4p3/3pP3/3P4/8/5PP1/6K1 b - - 0 1",
+     "texto": "Por isso, a ideia das pretas é atacar a base com outro peão: c7 vai a c5!",
+     "pose": "atencao",
+     "animacao": [
+      "c7c5"
+     ]
+    },
+    {
+     "fen": "6k1/5pp1/4p3/2ppP3/3P4/8/5PP1/6K1 w - c6 0 1",
+     "texto": "Agora o peão preto de c5 ataca d4. Se a base cair (ou tiver de capturar em c5), o peão de e5 perde quem o protegia e fica sozinho.",
+     "setas": [
+      {
+       "de": "c5",
+       "para": "d4",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "e5"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
      "fen": "6k1/2p2pp1/4p3/3pP3/3P4/8/5PP1/6K1 w - - 0 1",
-     "texto": "Por isso, a ideia das pretas é atacar a base com outro peão: c7–c5!",
-     "pose": "atencao"
+     "texto": "As brancas fazem o mesmo com a cadeia preta: a base dela é o peão de e6. O peão de f avança, f4 e depois f5, para atacar essa base.",
+     "setas": [
+      {
+       "de": "f2",
+       "para": "f4",
+       "cor": "verde"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "e6"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/2p2pp1/4p3/3pP3/3P4/8/5PP1/6K1 w - - 0 1",
+     "texto": "A cadeia também diz **onde atacar**: ela \"aponta\" para um lado. A cadeia branca (d4, e5) aponta para o lado do rei preto: é ali que as brancas atacam, com f4 e f5 e as peças. As pretas atacam do outro lado, com c5 e b5.",
+     "destaques": [
+      {
+       "casas": [
+        "f6",
+        "g7",
+        "h7"
+       ],
+       "cor": "amarelo"
+      },
+      {
+       "casas": [
+        "c5",
+        "b5"
+       ],
+       "cor": "azul"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "A cadeia também diz onde atacar: as brancas atacam do lado para onde a cadeia \"aponta\" (aqui, o lado do rei).",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: cadeia de peões? **Ataque a base**, que é o elo mais fraco.",
+     "texto": "Resumo: numa cadeia de peões, o de trás é a **base**, e ninguém protege a base. Ataque a base com um peão, e ataque do lado para onde a sua cadeia aponta.",
      "pose": "aprovando"
     }
    ],
@@ -4111,7 +4828,7 @@ window.AULAS['5'] = {
     },
     {
      "fen": "6k1/pp3ppp/3p4/8/8/2P5/PPP2PPP/6K1 w - - 0 1",
-     "texto": "**Aula 18, Peões dobrados:** Os peões brancos de c2 e c3 estão na mesma coluna: são **peões dobrados**.",
+     "texto": "**Aula 18, Peões dobrados:** Os peões brancos de c2 e c3 estão na **mesma coluna**: são **peões dobrados**.",
      "destaques": [
       {
        "casas": [
@@ -4149,7 +4866,7 @@ window.AULAS['5'] = {
     },
     {
      "fen": "6k1/2p2pp1/4p3/3pP3/3P4/8/5PP1/6K1 w - - 0 1",
-     "texto": "**Aula 21, Cadeia de peões: ataque a base:** Os peões brancos d4 e e5 formam uma **cadeia**: o de trás protege o da frente.",
+     "texto": "**Aula 21, Cadeia de peões: ataque a base:** Os peões brancos de d4 e e5 formam uma **cadeia**: estão na diagonal, e o de trás protege o da frente. As pretas têm a cadeia delas também: d5 e e6.",
      "destaques": [
       {
        "casas": [
@@ -4157,6 +4874,13 @@ window.AULAS['5'] = {
         "e5"
        ],
        "cor": "verde"
+      },
+      {
+       "casas": [
+        "d5",
+        "e6"
+       ],
+       "cor": "azul"
       }
      ]
     },
@@ -4317,7 +5041,7 @@ window.AULAS['5'] = {
     },
     {
      "fen": "6k1/pp3ppp/3p4/8/8/2P5/PPP2PPP/6K1 w - - 0 1",
-     "texto": "**Aula 18, Peões dobrados:** Os peões brancos de c2 e c3 estão na mesma coluna: são **peões dobrados**.",
+     "texto": "**Aula 18, Peões dobrados:** Os peões brancos de c2 e c3 estão na **mesma coluna**: são **peões dobrados**.",
      "destaques": [
       {
        "casas": [
@@ -4354,7 +5078,7 @@ window.AULAS['5'] = {
     },
     {
      "fen": "6k1/2p2pp1/4p3/3pP3/3P4/8/5PP1/6K1 w - - 0 1",
-     "texto": "**Aula 21, Cadeia de peões: ataque a base:** Os peões brancos d4 e e5 formam uma **cadeia**: o de trás protege o da frente.",
+     "texto": "**Aula 21, Cadeia de peões: ataque a base:** Os peões brancos de d4 e e5 formam uma **cadeia**: estão na diagonal, e o de trás protege o da frente. As pretas têm a cadeia delas também: d5 e e6.",
      "destaques": [
       {
        "casas": [
@@ -4362,6 +5086,13 @@ window.AULAS['5'] = {
         "e5"
        ],
        "cor": "verde"
+      },
+      {
+       "casas": [
+        "d5",
+        "e6"
+       ],
+       "cor": "azul"
       }
      ]
     },
@@ -4489,29 +5220,113 @@ window.AULAS['5'] = {
    "abertura": "Quem joga sem plano anda em círculos. Vamos aprender a montar um!",
    "teoria": [
     {
-     "fen": "inicial",
-     "texto": "Um plano responde três perguntas. 1) **O que o adversário quer?** (qual é a ameaça dele)",
+     "fen": "1r3rk1/p2b1ppp/2pq1n2/3p4/3N4/4P3/PP1Q1PPP/2R2RK1 w - - 0 1",
+     "texto": "Quando não há tática no tabuleiro, a gente faz um **plano**. Um bom plano começa com três perguntas. Vamos respondê-las nesta posição, com as brancas para jogar.",
      "pose": "apresentando",
      "ilustra": "mapa"
     },
     {
-     "fen": "inicial",
-     "texto": "2) **Onde ele é fraco?** (peões fracos, casas fracas, rei desprotegido)",
-     "pose": "pensativo"
+     "fen": "1r3rk1/p2b1ppp/2pq1n2/3p4/3N4/4P3/PP1Q1PPP/2R2RK1 w - - 0 1",
+     "texto": "Pergunta 1: **o que o adversário quer?** A torre preta de b8 ataca o peão branco de b2. Se as brancas não fizerem nada, ela captura.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "b8",
+       "para": "b2",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "b2"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "1r3rk1/p2b1ppp/2pq1n2/3p4/3N4/4P3/PP1Q1PPP/2R2RK1 w - - 0 1",
+     "texto": "Pergunta 2: **onde ele é fraco?** O peão preto de c6 não tem nenhum peão vizinho para protegê-lo e fica na coluna c, onde a torre branca já está. É um **alvo**.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "c1",
+       "para": "c6",
+       "cor": "verde"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "c6"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "1r3rk1/p2b1ppp/2pq1n2/3p4/3N4/4P3/PP1Q1PPP/2R2RK1 w - - 0 1",
+     "texto": "Pergunta 3: **qual é a minha pior peça?** A torre branca de f1 não faz nada, presa atrás do peão de f2.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "f1"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "1r3rk1/p2b1ppp/2pq1n2/3p4/3N4/1P2P3/P1RQ1PPP/2R3K1 w - - 0 1",
+     "texto": "Com as respostas, o plano aparece: defender o b2 (com b3), levar a torre de f1 para a coluna c e **dobrar as torres** contra o c6. Aqui está o plano feito.",
+     "pose": "atencao",
+     "destaques": [
+      {
+       "casas": [
+        "b3",
+        "c1",
+        "c2"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "c6"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "1r3rk1/p2b1ppp/2pq1n2/3p4/3N4/1P2P3/P1RQ1PPP/2R3K1 w - - 0 1",
+     "texto": "Repare: as peças brancas trabalham **juntas** contra o mesmo alvo. As duas torres e o cavalo miram c6. Um plano é isso: um objetivo, e as peças indo até ele, um lance por vez.",
+     "setas": [
+      {
+       "de": "d4",
+       "para": "c6",
+       "cor": "amarelo"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "c1",
+        "c2"
+       ],
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "3) **Qual é a minha pior peça?** Como levá-la para o lugar certo?",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Com as respostas, escolha um objetivo e mexa as peças **juntas** na direção dele.",
+     "texto": "E a cada lance do adversário, faça de novo a primeira pergunta: **o que ele quer agora?** Se ele criar uma ameaça, o plano espera: primeiro a defesa.",
      "pose": "atencao"
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: ameaça dele, fraqueza dele, minha pior peça. Depois: um objetivo de cada vez!",
+     "texto": "Resumo: as três perguntas são **o que ele quer**, **onde ele é fraco** e **qual é a minha pior peça**. Com as respostas, escolha um objetivo e leve as peças até ele, juntas.",
      "pose": "aprovando"
     }
    ],
@@ -4757,29 +5572,89 @@ window.AULAS['5'] = {
    "abertura": "Toda troca muda a partida. Vamos aprender quando trocar!",
    "teoria": [
     {
-     "fen": "inicial",
-     "texto": "Regra 1: com **material a mais**, troque peças (não peões). Cada troca deixa a vantagem mais clara.",
+     "fen": "3r2k1/p4ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+     "texto": "Trocar ou não trocar? Há regras que ajudam. **Regra 1**: com **material a mais**, troque **peças**. Aqui as brancas têm um peão a mais: trocando as torres, sobra um final de reis e peões em que esse peão decide.",
      "pose": "apresentando",
-     "ilustra": "balanca"
+     "ilustra": "balanca",
+     "setas": [
+      {
+       "de": "d1",
+       "para": "d8",
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "3r2k1/p4ppp/8/8/8/8/PP3PPP/3R2K1 w - - 0 1",
+     "texto": "Mas não troque os **peões**: são eles que viram dama no final. Com vantagem, troque peças; com desvantagem, tente trocar peões e procure um empate.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "a2",
+        "b2"
+       ],
+       "cor": "verde"
+      }
+     ]
+    },
+    {
+     "fen": "3q1rk1/p4pp1/8/7Q/8/3B4/5PPP/6K1 w - - 0 1",
+     "texto": "**Regra 2**: quem está **atacando** evita trocas. Aqui a dama e o bispo brancos miram h7, perto do rei preto. Trocar a dama branca acabaria com o ataque. Já quem defende gosta de trocar as peças que atacam.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "h5",
+       "para": "h7",
+       "cor": "vermelho"
+      },
+      {
+       "de": "d3",
+       "para": "h7",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "2b3k1/5ppp/3p4/2pPp3/2P1P3/8/4BPPP/6K1 w - - 0 1",
+     "texto": "**Regra 3**: troque a sua **peça ruim** pela **peça boa** do adversário. O bispo branco de e2 está preso atrás dos peões em casas claras, enquanto o bispo preto de c8 está livre. Levar o bispo a g4 para trocá-lo é uma ótima ideia.",
+     "destaques": [
+      {
+       "casas": [
+        "e2"
+       ],
+       "cor": "vermelho"
+      },
+      {
+       "casas": [
+        "c8"
+       ],
+       "cor": "verde"
+      },
+      {
+       "casas": [
+        "g4"
+       ],
+       "cor": "amarelo"
+      }
+     ]
+    },
+    {
+     "fen": "1n4k1/3n1ppp/3p4/2pPp3/2P1P3/2N2N2/5PPP/6K1 w - - 0 1",
+     "texto": "**Regra 4**: quem tem **menos espaço** gosta de trocar. As pretas estão apertadas, com os cavalos se atrapalhando atrás dos peões. Cada troca abre espaço para as peças que sobram respirarem.",
+     "destaques": [
+      {
+       "casas": [
+        "d7",
+        "b8"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Regra 2: quem está **atacando** evita trocas. Quem defende gosta de trocar os atacantes.",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Regra 3: troque a sua **peça ruim** pela **peça boa** do adversário.",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Regra 4: com **menos espaço**, as trocas ajudam a respirar.",
-     "pose": "atencao"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Resumo: antes de trocar, pergunte: **quem fica melhor depois da troca?**",
+     "texto": "Resumo: antes de trocar, pergunte **quem fica melhor depois da troca**. Com vantagem, troque peças e guarde os peões; atacando, não troque; troque a sua peça ruim pela boa dele; apertado, troque para respirar.",
      "pose": "aprovando"
     }
    ],
@@ -4885,28 +5760,92 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "inicial",
-     "texto": "Com a súmula, dá para **reproduzir** a partida lance por lance.",
+     "texto": "Toda partida ensina alguma coisa, principalmente as que a gente perde. Com a **súmula**, dá para reproduzir a partida lance por lance depois do jogo, com calma.",
      "pose": "apresentando",
      "ilustra": "lupa"
     },
     {
      "fen": "inicial",
-     "texto": "Procure o **momento decisivo**: onde a partida mudou de lado?",
-     "pose": "pensativo"
+     "texto": "Vamos analisar uma partida curta: 1. e4 e5 2. Bc4 Cc6 3. Dh5 Cf6. Reproduza junto, lance por lance.",
+     "animacao": [
+      "e2e4",
+      "e7e5",
+      "f1c4",
+      "b8c6",
+      "d1h5",
+      "g8f6"
+     ]
+    },
+    {
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+     "texto": "Primeiro passo: achar o **momento decisivo**, o lance em que a partida mudou de lado. Aqui foi o último lance das pretas: o cavalo foi para f6 e ninguém defende f7, atacado pela dama e pelo bispo brancos.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "h5",
+       "para": "f7",
+       "cor": "vermelho"
+      },
+      {
+       "de": "c4",
+       "para": "f7",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "f7"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+     "texto": "E as brancas aproveitaram: a dama captura em f7, e é xeque-mate.",
+     "animacao": [
+      "h5f7"
+     ]
+    },
+    {
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+     "texto": "Segundo passo: para cada erro, perguntar **o que eu deixei de ver?** As pretas não olharam a ameaça do adversário. O lance certo era defender f7, por exemplo com a dama em e7 ou com o peão em g6, que ainda ataca a dama.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "d8",
+       "para": "e7",
+       "cor": "azul"
+      },
+      {
+       "de": "g7",
+       "para": "g6",
+       "cor": "azul"
+      }
+     ]
+    },
+    {
+     "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1",
+     "texto": "Terceiro passo: dar **nome** ao erro. Foi uma tática que você não viu? Uma ameaça dele que passou batido? Uma peça deixada sem defesa? Pouco tempo no relógio? Aqui foi uma **ameaça não vista**.",
+     "pose": "pensativo",
+     "destaques": [
+      {
+       "casas": [
+        "f7"
+       ],
+       "cor": "vermelho"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Para cada erro, pergunte: **o que eu deixei de ver?** Uma tática? Uma ameaça? Uma peça pendurada?",
-     "pose": "pensativo"
-    },
-    {
-     "fen": "inicial",
-     "texto": "Escreva uma lição da partida: \"na próxima vez, eu vou…\".",
+     "texto": "Quarto passo: escrever **uma lição** da partida, numa frase: \"Na próxima vez, antes de jogar, eu vou olhar o que o lance dele ameaça.\" Com o tempo, as suas lições mostram os erros que você mais repete.",
      "pose": "atencao"
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: reproduza, ache o momento decisivo, entenda os erros e anote a lição!",
+     "texto": "Resumo: reproduza a partida pela súmula, ache o momento decisivo, descubra o que deixou de ver, dê nome ao erro e anote a lição. Analise também as vitórias: o adversário pode ter errado antes de você perceber!",
      "pose": "aprovando"
     }
    ],
@@ -5012,18 +5951,25 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "inicial",
-     "texto": "**Lances candidatos** são os 2 ou 3 lances que parecem bons. Liste antes de jogar!",
+     "texto": "**Lances candidatos** são os 2 ou 3 lances que parecem bons numa posição. Em vez de jogar o primeiro que aparece, liste os candidatos e compare.",
      "pose": "apresentando",
      "ilustra": "quebracabeca"
     },
     {
-     "fen": "inicial",
-     "texto": "Comece pelos **xeques**, **capturas** e **ameaças**, os seus e os dele.",
-     "pose": "pensativo"
+     "fen": "6k1/5ppp/8/3n4/8/8/5PPP/3R2K1 w - - 0 1",
+     "texto": "Por onde começar a lista? Pelos lances mais fortes: **xeques**, **capturas** e **ameaças**. Aqui não há xeque, mas há uma captura: o cavalo preto em d5 está sem defesa.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "d1",
+       "para": "d5",
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "6k1/5ppp/8/3n4/8/8/5PPP/3R2K1 w - - 0 1",
-     "texto": "Aqui, uma captura aparece logo: o cavalo preto está sem defesa. Sua vez: capture o cavalo preto!",
+     "texto": "Sua vez: capture o cavalo preto!",
      "pose": "curioso",
      "interativo": {
       "lance": "d1d5",
@@ -5031,13 +5977,57 @@ window.AULAS['5'] = {
      }
     },
     {
-     "fen": "inicial",
-     "texto": "Para cada candidato, pergunte: **qual é a melhor resposta dele?** Depois escolha.",
-     "pose": "atencao"
+     "fen": "6k1/5ppp/4p3/3n4/8/8/5PPP/3R2K1 w - - 0 1",
+     "texto": "Agora cuidado: a captura mais óbvia nem sempre é boa. Aqui o cavalo preto está **protegido** pelo peão de e6. Se a torre capturar, o peão retoma: a torre (5 pontos) sai pelo cavalo (3).",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "d1",
+       "para": "d5",
+       "cor": "vermelho"
+      },
+      {
+       "de": "e6",
+       "para": "d5",
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "4r1k1/5ppp/8/3n4/8/8/5PPP/3R2K1 w - - 0 1",
+     "texto": "E olhe também os xeques, capturas e ameaças **dele**. Aqui, se a torre branca sair de d1 para capturar o cavalo, a torre preta dá **xeque-mate** em e1: o rei branco está preso pelos próprios peões.",
+     "pose": "surpreso",
+     "setas": [
+      {
+       "de": "e8",
+       "para": "e1",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "e1"
+       ],
+       "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "4r1k1/5ppp/8/3n4/8/8/5PPP/3R2K1 w - - 0 1",
+     "texto": "Por isso, para cada candidato, pergunte: **qual é a melhor resposta dele?** Aqui o lance seguro é abrir uma saída para o rei, como o peão de h2 para h3. A captura pode esperar.",
+     "pose": "pensativo",
+     "setas": [
+      {
+       "de": "h2",
+       "para": "h3",
+       "cor": "verde"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: liste candidatos, confira a resposta do adversário e só então jogue!",
+     "texto": "Resumo: liste 2 ou 3 candidatos, começando por xeques, capturas e ameaças; para cada um, procure a melhor resposta do adversário; só então escolha. Pense antes de tocar na peça!",
      "pose": "aprovando"
     }
    ],
@@ -5140,23 +6130,59 @@ window.AULAS['5'] = {
    "teoria": [
     {
      "fen": "inicial",
-     "texto": "Na **abertura**, jogue os lances que você conhece sem gastar muito tempo.",
+     "texto": "O tempo do relógio também é uma peça do jogo: quem fica sem tempo perde, mesmo com a posição ganha. Primeira regra: na **abertura**, jogue rápido os lances que você já conhece, sem gastar muito tempo.",
      "pose": "apresentando",
-     "ilustra": "alarme"
+     "ilustra": "alarme",
+     "animacao": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "b8c6"
+     ]
+    },
+    {
+     "fen": "4r1k1/5ppp/8/3n4/8/8/5PPP/3R2K1 w - - 0 1",
+     "texto": "Segunda regra: gaste tempo nos **momentos críticos**. Esta posição merece minutos: há uma captura tentadora, mas a torre preta ameaça mate na última fileira. Um lance apressado aqui perde a partida.",
+     "pose": "atencao",
+     "setas": [
+      {
+       "de": "e8",
+       "para": "e1",
+       "cor": "vermelho"
+      }
+     ],
+     "destaques": [
+      {
+       "casas": [
+        "d5"
+       ],
+       "cor": "amarelo"
+      }
+     ]
     },
     {
      "fen": "inicial",
-     "texto": "Gaste tempo nos **momentos críticos**: uma tática possível, uma troca importante, a decisão de atacar.",
+     "texto": "Outros momentos críticos: uma **troca** que muda o tipo de final, a decisão de **atacar** o rei, ou quando o adversário faz uma **ameaça**. Nos lances simples (retomar uma peça, um lance único), jogue rápido.",
      "pose": "pensativo"
     },
     {
      "fen": "inicial",
-     "texto": "Com pouco tempo, simplifique: jogue lances **seguros** e confira só o mais importante.",
+     "texto": "Com **pouco tempo**, simplifique: confira só os xeques e capturas do adversário, jogue lances seguros e, se estiver ganhando, troque peças. Uma posição simples é mais fácil de jogar rápido.",
      "pose": "atencao"
     },
     {
      "fen": "inicial",
-     "texto": "Resumo: rápido no que é simples, devagar no que é importante, e nunca deixe o tempo acabar!",
+     "texto": "Nas partidas com **incremento** (como 10+5), cada lance devolve alguns segundos. Mesmo com pouco tempo, dá para continuar com calma: um lance seguro por vez.",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "E use o tempo **do adversário**: enquanto ele pensa, você pode pensar no plano geral. Quando chegar a sua vez, sobra só conferir o lance.",
+     "pose": "pensativo"
+    },
+    {
+     "fen": "inicial",
+     "texto": "Resumo: rápido no que é simples, devagar no que é importante, simples quando o tempo aperta, e nunca deixe o tempo acabar!",
      "pose": "aprovando"
     }
    ],
@@ -5330,20 +6356,53 @@ window.AULAS['5'] = {
     },
     {
      "fen": "6k1/p2nb1pp/8/8/8/2BB4/P5PP/6K1 w - - 0 1",
-     "texto": "**Aula 14, O par de bispos:** Os dois bispos brancos juntos controlam **casas claras e escuras**. Isso é o **par de bispos**.",
-     "destaques": [
+     "texto": "**Aula 14, O par de bispos:** Quem tem os dois bispos tem o **par de bispos**. Um anda nas casas claras e o outro nas escuras: juntos, cobrem o tabuleiro inteiro, sem buraco nenhum.",
+     "setas": [
       {
-       "casas": [
-        "d3",
-        "c3"
-       ],
+       "de": "d3",
+       "para": "a6",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "h7",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "b1",
+       "cor": "verde"
+      },
+      {
+       "de": "d3",
+       "para": "f1",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "a5",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "g7",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "a1",
+       "cor": "verde"
+      },
+      {
+       "de": "c3",
+       "para": "e1",
        "cor": "verde"
       }
      ]
     },
     {
      "fen": "6k1/pp3ppp/3p4/8/8/2P5/PPP2PPP/6K1 w - - 0 1",
-     "texto": "**Aula 18, Peões dobrados:** Os peões brancos de c2 e c3 estão na mesma coluna: são **peões dobrados**.",
+     "texto": "**Aula 18, Peões dobrados:** Os peões brancos de c2 e c3 estão na **mesma coluna**: são **peões dobrados**.",
      "destaques": [
       {
        "casas": [
@@ -5356,7 +6415,7 @@ window.AULAS['5'] = {
     },
     {
      "fen": "6k1/2p2pp1/4p3/3pP3/3P4/8/5PP1/6K1 w - - 0 1",
-     "texto": "**Aula 21, Cadeia de peões: ataque a base:** Os peões brancos d4 e e5 formam uma **cadeia**: o de trás protege o da frente.",
+     "texto": "**Aula 21, Cadeia de peões: ataque a base:** Os peões brancos de d4 e e5 formam uma **cadeia**: estão na diagonal, e o de trás protege o da frente. As pretas têm a cadeia delas também: d5 e e6.",
      "destaques": [
       {
        "casas": [
@@ -5364,6 +6423,13 @@ window.AULAS['5'] = {
         "e5"
        ],
        "cor": "verde"
+      },
+      {
+       "casas": [
+        "d5",
+        "e6"
+       ],
+       "cor": "azul"
       }
      ]
     },
@@ -5380,6 +6446,17 @@ window.AULAS['5'] = {
        "de": "d3",
        "para": "h7",
        "cor": "vermelho"
+      }
+     ]
+    },
+    {
+     "fen": "6k1/5ppp/8/3n4/8/8/5PPP/3R2K1 w - - 0 1",
+     "texto": "**Aula 29, Lances candidatos: pense antes de jogar:** Por onde começar a lista? Pelos lances mais fortes: **xeques**, **capturas** e **ameaças**. Aqui não há xeque, mas há uma captura: o cavalo preto em d5 está sem defesa.",
+     "setas": [
+      {
+       "de": "d1",
+       "para": "d5",
+       "cor": "amarelo"
       }
      ]
     },
@@ -5525,13 +6602,20 @@ window.AULAS['5'] = {
     },
     {
      "fen": "2b3k1/5ppp/3p4/4p3/2P1P3/5N2/5PPP/6K1 w - - 0 1",
-     "texto": "**Aula 12, Casas fortes: o posto avançado do cavalo:** A casa d5 é um **posto avançado**: o peão branco de c4 (e o de e4) a protege, e nenhum peão preto pode atacá-la.",
+     "texto": "**Aula 12, Casas fortes: o posto avançado do cavalo:** A casa d5 é uma **casa forte**, um **posto avançado**: ela está protegida pelos peões brancos de c4 e e4, e **nenhum peão preto** consegue atacá-la.",
      "destaques": [
       {
        "casas": [
         "d5"
        ],
        "cor": "verde"
+      },
+      {
+       "casas": [
+        "c4",
+        "e4"
+       ],
+       "cor": "amarelo"
       }
      ]
     },
