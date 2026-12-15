@@ -176,39 +176,60 @@
     nums.forEach(function (n) { n.textContent = '0'; o.observe(n); });
   })();
 
-  // ------------------------------------------------------------ a régua das ligas
+  // ------------------------------------------------------------ a liga da temporada (troféus por quinzena)
+  // Como no sistema: vitória 30, empate 15, derrota 5, presença 5; cada liga tem uma meta de troféus e quem bate a meta
+  // sobe no fim da quinzena (aqui, logo depois, para o visitante ver). Sozinha, a liga vai jogando até alguém tocar.
   (function ligas() {
-    var LIGAS = [['Bronze', 0, '#b8743a', '#e0a374'], ['Prata', 900, '#8f9bb3', '#d3dae6'], ['Ouro', 1100, '#d49a0f', '#ffd45c'],
-      ['Platina', 1300, '#17927a', '#5fe0c2'], ['Diamante', 1500, '#4f6ef0', '#a9bcff'], ['Mestre', 1700, '#7a3bc8', '#c79bff'], ['Lenda', 1900, '#d02a44', '#ff8a9b']];
-    var range = document.getElementById('liga-range'), painel = document.getElementById('liga');
-    if (!range || !painel) return;
-    var nome = document.getElementById('liga-nome'), num = document.getElementById('liga-rating'), letra = document.getElementById('liga-letra'),
-      prog = document.getElementById('liga-prog'), falta = document.getElementById('liga-falta'), esc = document.getElementById('liga-escudo');
-    var atual = -1;
-    function mostra(r) {
-      var i = 0; for (var k = 0; k < LIGAS.length; k++) if (r >= LIGAS[k][1]) i = k;
-      var L = LIGAS[i], prox = LIGAS[i + 1], ini = i ? L[1] : 700, fim = prox ? prox[1] : 2050;
-      num.textContent = r; nome.textContent = L[0]; letra.textContent = L[0][0];
+    var LIGAS = [['Bronze', 60, '#a8693a', '#e0a374'], ['Prata', 80, '#7d8a9c', '#d3dae6'], ['Ouro', 100, '#c99a06', '#ffd45c'],
+      ['Platina', 120, '#13998c', '#5fe0c2'], ['Diamante', 140, '#2f74e0', '#a9bcff'], ['Mestre', 160, '#8a3fc2', '#c79bff'], ['Lenda', 0, '#d9345f', '#ff8a9b']];
+    var painel = document.getElementById('liga');
+    if (!painel) return;
+    var $ = function (id) { return document.getElementById(id); };
+    var nome = $('liga-nome'), tro = $('liga-trofeus'), letra = $('liga-letra'), prog = $('liga-prog'), falta = $('liga-falta'),
+      esc = $('liga-escudo'), temp = $('liga-temporada'), ganho = $('liga-ganho'), botoes = $('liga-botoes');
+    var liga = 0, t = 0, quinzena = 1, subindo = false, mexeu = false;
+    function mostra() {
+      var L = LIGAS[liga], prox = LIGAS[liga + 1];
+      nome.textContent = L[0]; letra.textContent = L[0][0]; tro.textContent = t;
+      temp.textContent = 'Temporada · ' + quinzena + 'ª quinzena';
       painel.style.setProperty('--liga', L[2]); painel.style.setProperty('--liga2', L[3]);
-      prog.style.width = Math.max(4, Math.min(100, (r - ini) / (fim - ini) * 100)) + '%';
-      falta.textContent = prox ? 'faltam ' + (prox[1] - r) + ' pontos para ' + prox[0] : 'a liga mais alta: Lenda!';
-      painel.querySelectorAll('.liga-trilha span').forEach(function (s, k) { s.classList.toggle('on', k === i); });
-      if (i !== atual) { if (atual >= 0 && !CALMO) { esc.classList.remove('sobe'); void esc.offsetWidth; esc.classList.add('sobe'); } atual = i; }
+      prog.style.width = (prox ? Math.max(t ? 4 : 0, Math.min(100, t / L[1] * 100)) : 100) + '%';
+      falta.textContent = !prox ? 'Liga Lenda, a mais alta! ' + t + ' 🏆 nesta quinzena'
+        : t >= L[1] ? 'Meta batida! Sobe para ' + prox[0] + ' no fim da quinzena 🎉' : 'faltam ' + (L[1] - t) + ' 🏆 para subir para ' + prox[0];
+      painel.querySelectorAll('.liga-trilha span').forEach(function (s, k) { s.classList.toggle('on', k === liga); });
     }
-    var mexeu = false;
-    range.addEventListener('input', function () { mexeu = true; mostra(+range.value); });
-    mostra(+range.value);
+    function soma(n, rotulo) {
+      if (subindo) return;
+      t += n; mostra();
+      if (!CALMO) {
+        var b = document.createElement('span'); b.textContent = '+' + n + ' 🏆 ' + rotulo; ganho.appendChild(b);
+        setTimeout(function () { b.remove(); }, 1400);
+      }
+      var L = LIGAS[liga];
+      if (L[1] && t >= L[1]) {
+        subindo = true;
+        setTimeout(function () {
+          liga++; t = 0; quinzena++; mostra(); subindo = false;
+          if (!CALMO) { esc.classList.remove('sobe'); void esc.offsetWidth; esc.classList.add('sobe'); }
+          if (liga === LIGAS.length - 1) setTimeout(function () { liga = 0; t = 0; quinzena = 1; mostra(); }, 4000);
+        }, 1500);
+      }
+    }
+    botoes.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      mexeu = true; soma(+b.dataset.t, b.dataset.r);
+    });
+    mostra();
     if (CALMO || !('IntersectionObserver' in window)) return;
-    // sozinha, a régua sobe devagar enquanto ninguém mexe nela
-    var rodando = false;
+    var rodando = false, seq = [30, 15, 30, 5, 30, 30, 5, 15];
     new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting || rodando) return; rodando = true;
-      var v = 760, dir = 1;
-      (function anda() {
+      var k = 0;
+      (function joga() {
         if (mexeu) return;
-        v += dir * 9; if (v >= 2000) dir = -1; if (v <= 760) dir = 1;
-        range.value = v; mostra(Math.round(v / 5) * 5);
-        setTimeout(anda, 60);
+        var n = seq[k++ % seq.length];
+        soma(n, n === 30 ? 'Vitória' : n === 15 ? 'Empate' : 'Presença');
+        setTimeout(joga, 1100);
       })();
     }, { threshold: .4 }).observe(painel);
   })();

@@ -11,8 +11,8 @@ https://xadrez-com-z.xadrez.workers.dev/entrar.html.
 ## Efeitos e partes animadas
 
 - `js/efeitos.js`: o voo das peças no topo (canvas com rastro e fagulhas; a peça mais perto segue o mouse, o clique
-  dá impulso), a frase do topo que troca, a tela que inclina, os números que contam, as entradas ao rolar, a régua
-  das ligas, a criptografia que embaralha o dado e o brilho dos cartões.
+  dá impulso), a frase do topo que troca, a tela que inclina, os números que contam, as entradas ao rolar, a liga
+  da temporada (troféus por quinzena, com os botões de resultado; mesmas metas do sistema), a criptografia que embaralha o dado e o brilho dos cartões.
 - `js/aula-demo.js`: a aula de demonstração (Mate com a torre), escrita só para esta página: passos com setas e
   casas marcadas e, no fim, o visitante dá o xeque-mate (tocando ou arrastando a torre). Não use aulas do sistema aqui.
 - As peças ficam em `img/pecas/` (cópia do conjunto do Xadrez Express; `img/pecas-express/` é dos vídeos).

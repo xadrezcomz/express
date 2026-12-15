@@ -74,13 +74,13 @@
       </figure>
       <div class="chip chip-1" aria-hidden="true"><span>✓</span> Aula 7 registrada · 4º A</div>
       <div class="chip chip-2" aria-hidden="true"><span>🏆</span> Rodada 3 emparceirada</div>
-      <div class="chip chip-3" aria-hidden="true"><span>▲</span> +73 pontos · subiu para Ouro</div>
+      <div class="chip chip-3" aria-hidden="true"><span>🏆</span> +30 troféus · meta batida: sobe para Ouro</div>
     </div>
   </div>
   <div class="caixa numeros">
     <div><b data-conta="324">324</b><span>aulas prontas</span></div>
     <div><b data-conta="10">10</b><span>séries, do 1º ano ao Ensino Médio</span></div>
-    <div><b data-conta="7">7</b><span>ligas de rating, do Bronze ao Lenda</span></div>
+    <div><b data-conta="7">7</b><span>ligas por troféus, do Bronze ao Lenda</span></div>
     <div><b data-conta="1">1</b><span>lugar só para tudo</span></div>
   </div>
 </section>
@@ -207,23 +207,23 @@
       <div class="recurso-txt">
         <span class="etiqueta">Competição</span>
         <h3>Torneio suíço completo e ranking com ligas</h3>
-        <p>Crie o torneio, marque os alunos e o sistema faz o <b>emparceiramento</b> de cada rodada, a classificação ao vivo e o desempate. Cada partida mexe no rating.</p>
+        <p>Crie o torneio, marque os alunos e o sistema faz o <b>emparceiramento</b> de cada rodada, a classificação ao vivo e o desempate. Cada partida vale troféus na liga e mexe no rating.</p>
         <ul class="lista">
-          <li>Ligas que motivam a turma: <b>Bronze, Prata, Ouro, Platina, Diamante, Mestre e Lenda</b>.</li>
-          <li>Ranking por escola, série e turma, pronto para imprimir.</li>
+          <li><b>Liga da temporada</b>: a cada quinzena, troféus por partida e presença, e quem bate a meta sobe do Bronze ao Lenda.</li>
+          <li>Ranking da liga e do rating por escola, série e turma, pronto para imprimir.</li>
           <li>Partidas avulsas do dia a dia também contam.</li>
         </ul>
       </div>
       <div class="recurso-img duas">
         <figure class="janela">
           <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
-          <img src="img/sistema/ranking.webp" width="1600" height="1000" loading="lazy" alt="Ranking com as sete ligas e o pódio dos três primeiros">
+          <img src="img/sistema/ranking.webp" width="1600" height="1000" loading="lazy" alt="Ranking da liga da temporada: as sete ligas com a meta de troféus e os alunos com os troféus da quinzena">
         </figure>
         <figure class="janela janela-atras">
           <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="img/sistema/torneio.webp" width="1600" height="1000" loading="lazy" alt="Um torneio suíço em andamento, com o próximo passo e a lista de jogadores">
         </figure>
-        <div class="chip chip-flutua" aria-hidden="true">♛ Alice subiu para a liga Lenda</div>
+        <div class="chip chip-flutua" aria-hidden="true">🏆 Quem subiu: 3 alunos nesta quinzena</div>
       </div>
     </article>
 
@@ -273,7 +273,7 @@
       </div>
       <div class="fones">
         <figure class="fone"><img src="img/sistema/celular-inicio.webp" width="600" height="1298" loading="lazy" alt="Início no celular"></figure>
-        <figure class="fone"><img src="img/sistema/celular-ranking.webp" width="600" height="1298" loading="lazy" alt="Ranking com ligas no celular"></figure>
+        <figure class="fone"><img src="img/sistema/celular-ranking.webp" width="600" height="1298" loading="lazy" alt="Liga da temporada no celular"></figure>
       </div>
     </div>
   </div>
@@ -283,28 +283,34 @@
 <section class="secao ligas" id="ligas">
   <div class="caixa ligas-in">
     <div class="ligas-txt">
-      <p class="sobre">Ligas e rating</p>
-      <h2 class="titulo">Cada partida conta. <span>Cada aluno quer subir.</span></h2>
-      <p>Toda partida de torneio ou do dia a dia mexe no rating, e o rating coloca o aluno numa liga. A turma acompanha quem subiu na semana, a maior sequência e quem joga mais.</p>
-      <p class="ligas-dica">Arraste a régua e veja a liga mudar.</p>
+      <p class="sobre">Liga da temporada</p>
+      <h2 class="titulo">Cada partida vale troféus. <span>Cada aluno quer subir.</span></h2>
+      <p>A cada quinzena começa uma temporada nova, como nos jogos que os alunos conhecem. Cada partida registrada vale troféus: <b>vitória 30, empate 15, derrota 5</b>, e a presença na aula vale mais 5. Vencer alguém de rating maior dá <b>+10</b> e três vitórias seguidas dão <b>+20</b>.</p>
+      <p>Todos começam no Bronze. Quem bate a meta da liga sobe no fim da quinzena, até chegar ao Lenda. O rating continua à parte, no seu próprio ranking.</p>
+      <p class="ligas-dica">Toque nos resultados e veja o aluno subir de liga.</p>
     </div>
     <div class="liga-painel" id="liga">
       <div class="liga-topo">
         <div class="liga-escudo" id="liga-escudo" aria-hidden="true">
-          <svg viewBox="0 0 64 72"><path class="esc-fundo" d="M32 3 59 13v22c0 17-11 28-27 34C16 63 5 52 5 35V13z"/><path class="esc-brilho" d="M32 9 53 17v18c0 13-8 22-21 27z"/><text x="32" y="45" text-anchor="middle" id="liga-letra">O</text></svg>
+          <svg viewBox="0 0 64 72"><path class="esc-fundo" d="M32 3 59 13v22c0 17-11 28-27 34C16 63 5 52 5 35V13z"/><path class="esc-brilho" d="M32 9 53 17v18c0 13-8 22-21 27z"/><text x="32" y="45" text-anchor="middle" id="liga-letra">B</text></svg>
         </div>
         <div class="liga-info">
-          <small>Liga do aluno</small>
-          <b id="liga-nome">Ouro</b>
-          <span class="liga-rating"><span id="liga-rating">1150</span> pontos</span>
+          <small id="liga-temporada">Temporada · 1ª quinzena</small>
+          <b id="liga-nome">Bronze</b>
+          <span class="liga-rating"><span id="liga-trofeus">0</span> 🏆 nesta quinzena</span>
+          <span class="liga-ganho" id="liga-ganho" aria-hidden="true"></span>
         </div>
       </div>
       <div class="liga-barra"><i id="liga-prog"></i></div>
-      <p class="liga-falta" id="liga-falta">faltam 150 pontos para Platina</p>
-      <label class="so-leitor" for="liga-range">Rating do aluno</label>
-      <input type="range" id="liga-range" min="700" max="2050" step="5" value="1150">
+      <p class="liga-falta" id="liga-falta" aria-live="polite">faltam 60 🏆 para subir para Prata</p>
+      <div class="liga-botoes" id="liga-botoes">
+        <button type="button" data-t="30" data-r="Vitória">Vitória <b>+30</b></button>
+        <button type="button" data-t="15" data-r="Empate">Empate <b>+15</b></button>
+        <button type="button" data-t="5" data-r="Derrota">Derrota <b>+5</b></button>
+        <button type="button" data-t="5" data-r="Presença na aula">Presença <b>+5</b></button>
+      </div>
       <div class="liga-trilha" aria-hidden="true">
-        <span style="--c:#b8743a">Bronze</span><span style="--c:#8f9bb3">Prata</span><span style="--c:#e0a91a">Ouro</span><span style="--c:#1fa58a">Platina</span><span style="--c:#5b7cff">Diamante</span><span style="--c:#8b46d6">Mestre</span><span style="--c:#e5364f">Lenda</span>
+        <span style="--c:#a8693a">Bronze<small>60 🏆</small></span><span style="--c:#7d8a9c">Prata<small>80 🏆</small></span><span style="--c:#c99a06">Ouro<small>100 🏆</small></span><span style="--c:#13998c">Platina<small>120 🏆</small></span><span style="--c:#2f74e0">Diamante<small>140 🏆</small></span><span style="--c:#8a3fc2">Mestre<small>160 🏆</small></span><span style="--c:#d9345f">Lenda<small>topo</small></span>
       </div>
     </div>
   </div>
