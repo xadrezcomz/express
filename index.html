@@ -27,6 +27,7 @@
 <body>
 
 <header class="topo" id="topo">
+  <div class="progresso" aria-hidden="true"><i></i></div>
   <div class="caixa topo-in">
     <a class="marca" href="#inicio" aria-label="Xadrez com Z, gestão de xadrez escolar: início">
       <span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.4" width="2" height="6" rx=".6"/><rect x="8.9" y="3.3" width="6.2" height="2" rx=".6"/><path d="M6.6 9.4c3.4-1.9 7.4-1.9 10.8 0l-1.6 6.3H8.2z"/><rect x="7.4" y="16.3" width="9.2" height="1.7" rx=".6"/><rect x="5.6" y="18.6" width="12.8" height="3" rx="1.1"/></svg></span>
@@ -34,6 +35,7 @@
     </a>
     <nav class="menu" aria-label="Seções">
       <a href="#recursos">Recursos</a>
+      <a href="#experimente">Experimente</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#seguranca">Segurança</a>
       <a href="#planos">Planos</a>
@@ -49,11 +51,12 @@
 <main id="inicio">
 
 <!-- 1. herói -->
-<section class="heroi">
+<section class="heroi" id="heroi">
+  <canvas class="voo" id="voo" aria-hidden="true"></canvas>
   <div class="caixa heroi-in">
     <div class="heroi-txt">
       <p class="selo">Para professores de xadrez</p>
-      <h1>A aula de xadrez pronta. <span>A turma organizada.</span></h1>
+      <h1>A aula de xadrez pronta. <span class="troca" aria-hidden="true" data-frases="A turma organizada.|O torneio emparceirado.|O ranking atualizado.|O boletim pronto em PDF.|A chamada feita.">A turma organizada.</span><span class="so-leitor">A turma organizada.</span></h1>
       <p class="heroi-sub">O Xadrez com Z é o sistema completo do professor: <b>324 aulas</b> do 1º ano ao Ensino Médio com tabuleiro animado, turmas e presença, torneios, ranking com ligas e relatórios. No computador, no tablet e no celular.</p>
       <div class="heroi-btns">
         <a class="btn btn-ouro btn-g" href="#planos">Ver planos e preços</a>
@@ -61,7 +64,7 @@
       </div>
       <p class="heroi-nota">A partir de <b>R$ 35 por mês</b> · acesso em até 24 horas · sem renovação automática</p>
     </div>
-    <div class="heroi-tela">
+    <div class="heroi-tela" id="heroi-tela">
       <figure class="janela">
         <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="img/sistema/inicio.webp" width="1600" height="1000" alt="Tela de início do sistema: aulas de hoje, desafio do dia, ranking e torneios em andamento">
@@ -69,15 +72,25 @@
       <figure class="fone fone-heroi">
         <img src="img/sistema/celular-inicio.webp" width="600" height="1298" alt="O sistema aberto no celular">
       </figure>
+      <div class="chip chip-1" aria-hidden="true"><span>✓</span> Aula 7 registrada · 4º A</div>
+      <div class="chip chip-2" aria-hidden="true"><span>🏆</span> Rodada 3 emparceirada</div>
+      <div class="chip chip-3" aria-hidden="true"><span>▲</span> +73 pontos · subiu para Ouro</div>
     </div>
   </div>
   <div class="caixa numeros">
-    <div><b>324</b><span>aulas prontas</span></div>
-    <div><b>10</b><span>séries, do 1º ano ao Ensino Médio</span></div>
-    <div><b>7</b><span>ligas de rating, do Bronze ao Lenda</span></div>
-    <div><b>1</b><span>lugar só para tudo</span></div>
+    <div><b data-conta="324">324</b><span>aulas prontas</span></div>
+    <div><b data-conta="10">10</b><span>séries, do 1º ano ao Ensino Médio</span></div>
+    <div><b data-conta="7">7</b><span>ligas de rating, do Bronze ao Lenda</span></div>
+    <div><b data-conta="1">1</b><span>lugar só para tudo</span></div>
   </div>
 </section>
+
+<div class="rolante" aria-hidden="true">
+  <div class="trilho">
+    <span>♔ Aulas prontas</span><span>♕ Tabuleiro animado</span><span>♖ Torneio suíço</span><span>♗ Ranking com ligas</span><span>♘ Chamada e presença</span><span>♙ Boletim em PDF</span><span>♔ Corrida de problemas</span><span>♕ Tabuleiro livre com motor</span><span>♖ Funciona sem internet</span><span>♗ Criptografia de ponta a ponta</span>
+    <span>♔ Aulas prontas</span><span>♕ Tabuleiro animado</span><span>♖ Torneio suíço</span><span>♗ Ranking com ligas</span><span>♘ Chamada e presença</span><span>♙ Boletim em PDF</span><span>♔ Corrida de problemas</span><span>♕ Tabuleiro livre com motor</span><span>♖ Funciona sem internet</span><span>♗ Criptografia de ponta a ponta</span>
+  </div>
+</div>
 
 <!-- 2. o problema -->
 <section class="secao problema">
@@ -109,6 +122,41 @@
   </div>
 </section>
 
+<!-- 2b. experimente uma aula -->
+<section class="secao demo" id="experimente">
+  <div class="caixa demo-in">
+    <div class="demo-txt">
+      <p class="sobre">Experimente agora</p>
+      <h2 class="titulo">Uma aula com tabuleiro, <span>aqui mesmo.</span></h2>
+      <p>É assim que a turma vê a aula no projetor: o tabuleiro grande, a explicação passo a passo, setas e casas marcadas. No fim, a vez é da turma.</p>
+      <p class="demo-convite"><b>Tente você:</b> avance os passos e dê o xeque-mate com a torre branca.</p>
+      <ul class="lista">
+        <li>Cada passo com explicação curta, feita para a turma ler junto.</li>
+        <li>Exercícios e desafio no fim, com a resposta conferida na hora.</li>
+      </ul>
+      <p class="demo-nota">Aula de demonstração. No sistema, as aulas têm exercícios, desafio e a instrução do professor.</p>
+    </div>
+    <div class="demo-palco" id="demo">
+      <div class="demo-topo">
+        <span class="demo-ic" aria-hidden="true">♜</span>
+        <div><small>Demonstração · Aula 1</small><b>Mate com a torre</b></div>
+        <div class="demo-etapas" aria-hidden="true"><i class="on">Teoria</i><i>Sua vez</i></div>
+      </div>
+      <div class="demo-corpo">
+        <div class="demo-tab" id="demo-tab" role="grid" aria-label="Tabuleiro da aula"></div>
+        <div class="demo-lado">
+          <div class="demo-passo"><span id="demo-num">Passo 1 de 4</span><div class="demo-barra"><i id="demo-prog"></i></div></div>
+          <div class="demo-balao" id="demo-balao" aria-live="polite">…</div>
+          <div class="demo-botoes">
+            <button class="btn btn-claro btn-m" type="button" id="demo-volta" aria-label="Passo anterior">‹</button>
+            <button class="btn btn-ouro btn-m" type="button" id="demo-segue">Próximo ›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 3. o que o sistema faz -->
 <section class="secao recursos" id="recursos">
   <div class="caixa">
@@ -131,6 +179,7 @@
           <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="img/sistema/aula.webp" width="1600" height="1000" loading="lazy" alt="Uma aula aberta: tabuleiro grande, a explicação do passo e o botão Próximo">
         </figure>
+        <div class="chip chip-flutua" aria-hidden="true">▶ Passo 3 de 6 · Mate com torre</div>
       </div>
     </article>
 
@@ -150,6 +199,7 @@
           <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="img/sistema/turmas.webp" width="1600" height="1000" loading="lazy" alt="Tela de turmas, com a aula de hoje de cada uma">
         </figure>
+        <div class="chip chip-flutua" aria-hidden="true">✓ Presença registrada · 18 alunos</div>
       </div>
     </article>
 
@@ -173,6 +223,7 @@
           <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="img/sistema/torneio.webp" width="1600" height="1000" loading="lazy" alt="Um torneio suíço em andamento, com o próximo passo e a lista de jogadores">
         </figure>
+        <div class="chip chip-flutua" aria-hidden="true">♛ Alice subiu para a liga Lenda</div>
       </div>
     </article>
 
@@ -191,6 +242,7 @@
           <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="img/sistema/treino.webp" width="1600" height="1000" loading="lazy" alt="Tela de treinamento: problemas, corrida, problemas personalizados e tabuleiro livre">
         </figure>
+        <div class="chip chip-flutua" aria-hidden="true">⚡ Novo recorde: 18 problemas em 3 min</div>
       </div>
     </article>
 
@@ -209,6 +261,7 @@
           <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
           <img src="img/sistema/horarios.webp" width="1600" height="1000" loading="lazy" alt="Grade de horários da semana do professor">
         </figure>
+        <div class="chip chip-flutua" aria-hidden="true">📄 Boletim do 2º bimestre em PDF</div>
       </div>
     </article>
 
@@ -221,6 +274,37 @@
       <div class="fones">
         <figure class="fone"><img src="img/sistema/celular-inicio.webp" width="600" height="1298" loading="lazy" alt="Início no celular"></figure>
         <figure class="fone"><img src="img/sistema/celular-ranking.webp" width="600" height="1298" loading="lazy" alt="Ranking com ligas no celular"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3b. ligas -->
+<section class="secao ligas" id="ligas">
+  <div class="caixa ligas-in">
+    <div class="ligas-txt">
+      <p class="sobre">Ligas e rating</p>
+      <h2 class="titulo">Cada partida conta. <span>Cada aluno quer subir.</span></h2>
+      <p>Toda partida de torneio ou do dia a dia mexe no rating, e o rating coloca o aluno numa liga. A turma acompanha quem subiu na semana, a maior sequência e quem joga mais.</p>
+      <p class="ligas-dica">Arraste a régua e veja a liga mudar.</p>
+    </div>
+    <div class="liga-painel" id="liga">
+      <div class="liga-topo">
+        <div class="liga-escudo" id="liga-escudo" aria-hidden="true">
+          <svg viewBox="0 0 64 72"><path class="esc-fundo" d="M32 3 59 13v22c0 17-11 28-27 34C16 63 5 52 5 35V13z"/><path class="esc-brilho" d="M32 9 53 17v18c0 13-8 22-21 27z"/><text x="32" y="45" text-anchor="middle" id="liga-letra">O</text></svg>
+        </div>
+        <div class="liga-info">
+          <small>Liga do aluno</small>
+          <b id="liga-nome">Ouro</b>
+          <span class="liga-rating"><span id="liga-rating">1150</span> pontos</span>
+        </div>
+      </div>
+      <div class="liga-barra"><i id="liga-prog"></i></div>
+      <p class="liga-falta" id="liga-falta">faltam 150 pontos para Platina</p>
+      <label class="so-leitor" for="liga-range">Rating do aluno</label>
+      <input type="range" id="liga-range" min="700" max="2050" step="5" value="1150">
+      <div class="liga-trilha" aria-hidden="true">
+        <span style="--c:#b8743a">Bronze</span><span style="--c:#8f9bb3">Prata</span><span style="--c:#e0a91a">Ouro</span><span style="--c:#1fa58a">Platina</span><span style="--c:#5b7cff">Diamante</span><span style="--c:#8b46d6">Mestre</span><span style="--c:#e5364f">Lenda</span>
       </div>
     </div>
   </div>
@@ -259,6 +343,10 @@
       <p class="sobre">Segurança e LGPD</p>
       <h2 class="titulo">Os dados dos seus alunos <span>só você lê.</span></h2>
       <p>Você cuida de dados de crianças e adolescentes. Por isso o sistema cifra tudo no seu aparelho <b>antes</b> de mandar para a nuvem: é a <b>criptografia de ponta a ponta</b>. Nem a nossa equipe consegue abrir.</p>
+      <div class="cifra" id="cifra" aria-hidden="true">
+        <div class="cifra-rotulo"><span class="cadeado" id="cadeado">🔓</span><span id="cifra-onde">No seu aparelho</span></div>
+        <code id="cifra-txt">Alice Moreira · 4º A · rating 1947</code>
+      </div>
     </div>
     <ul class="seg-lista">
       <li><span aria-hidden="true">🔒</span><div><b>Criptografia de ponta a ponta</b><p>A chave fica protegida pela sua senha e por um código de recuperação só seu.</p></div></li>
@@ -446,5 +534,7 @@
 </dialog>
 
 <script src="js/site.js" defer></script>
+<script src="js/efeitos.js" defer></script>
+<script src="js/aula-demo.js" defer></script>
 </body>
 </html>

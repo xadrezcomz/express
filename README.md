@@ -8,6 +8,16 @@ https://xadrezcomz.github.io/express. É uma página única e estática, sem eta
 O sistema em si fica no repositório privado `xadrezcomz/xadrez-com-z`. O botão **Entrar** leva a
 https://xadrez-com-z.xadrez.workers.dev/entrar.html.
 
+## Efeitos e partes animadas
+
+- `js/efeitos.js`: o voo das peças no topo (canvas com rastro e fagulhas; a peça mais perto segue o mouse, o clique
+  dá impulso), a frase do topo que troca, a tela que inclina, os números que contam, as entradas ao rolar, a régua
+  das ligas, a criptografia que embaralha o dado e o brilho dos cartões.
+- `js/aula-demo.js`: a aula de demonstração (Mate com a torre), escrita só para esta página: passos com setas e
+  casas marcadas e, no fim, o visitante dá o xeque-mate (tocando ou arrastando a torre). Não use aulas do sistema aqui.
+- As peças ficam em `img/pecas/` (cópia do conjunto do Xadrez Express; `img/pecas-express/` é dos vídeos).
+- Quem pede menos movimento no aparelho (`prefers-reduced-motion`) vê tudo parado.
+
 ## Como a compra funciona
 
 Por enquanto a venda é manual: o botão de cada plano abre uma janela com o valor, a **chave Pix**
