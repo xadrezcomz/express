@@ -163,6 +163,9 @@
       el.classList.add('rv'); el.style.setProperty('--atraso', Math.min(irmaos, 6) * 90 + 'ms'); obs.observe(el);
     });
   }
+  // a linha do tempo dos passos se enche quando aparece
+  var passos = document.querySelector('.passos');
+  if (passos) { if (ver) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { passos.classList.add('anda'); o.disconnect(); } }, { threshold: .4 }).observe(passos); else passos.classList.add('anda'); }
   (function contadores() {
     var nums = document.querySelectorAll('[data-conta]');
     if (!ver) return;
