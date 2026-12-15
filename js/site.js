@@ -11,18 +11,18 @@
   var barra = document.querySelector('.barra-cel');
   var planos = document.getElementById('planos');
   var contato = document.getElementById('contato');
+  // sem medir a página a cada rolagem: a seção de planos e o contato avisam quando aparecem
+  var naTela = {}, pedido = false;
   function aoRolar() {
+    pedido = false;
     topo.classList.toggle('rolou', window.scrollY > 8);
-    if (!barra) return;
-    var h = window.innerHeight, esconde = window.scrollY < 300;
-    [planos, contato].forEach(function (s) {
-      if (!s) return;
-      var r = s.getBoundingClientRect();
-      if (r.top < h && r.bottom > 0) esconde = true;
-    });
-    barra.classList.toggle('some', esconde);
+    if (barra) barra.classList.toggle('some', window.scrollY < 300 || naTela.planos || naTela.contato);
   }
-  window.addEventListener('scroll', aoRolar, { passive: true });
+  if (barra && 'IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (es) { es.forEach(function (e) { naTela[e.target.id] = e.isIntersecting; }); aoRolar(); });
+    [planos, contato].forEach(function (s) { if (s) obs.observe(s); });
+  }
+  window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(aoRolar); } }, { passive: true });
   aoRolar();
 
   // janela de compra

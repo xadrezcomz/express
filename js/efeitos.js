@@ -7,42 +7,58 @@
   var TOQUE = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   var TAU = Math.PI * 2;
 
-  // ------------------------------------------------------------ barra de leitura
-  var barra = document.querySelector('.progresso i');
-  function leitura() {
-    var h = document.documentElement.scrollHeight - innerHeight;
-    if (barra) barra.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
-  }
-  addEventListener('scroll', leitura, { passive: true }); leitura();
+  // ------------------------------------------------------------ barra de leitura (uma conta por quadro, no máximo)
+  var barra = document.querySelector('.progresso i'), alturaTotal = 1, pedido = false;
+  function mede() { alturaTotal = Math.max(1, document.documentElement.scrollHeight - innerHeight); }
+  function leitura() { pedido = false; if (barra) barra.style.transform = 'scaleX(' + Math.min(1, scrollY / alturaTotal) + ')'; }
+  addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(leitura); } }, { passive: true });
+  addEventListener('resize', mede); addEventListener('load', function () { mede(); leitura(); });
+  if ('ResizeObserver' in window) new ResizeObserver(mede).observe(document.body);
+  mede(); leitura();
 
   // ------------------------------------------------------------ o voo das peças
-  // Seis peças brancas voando pelo topo com rastro dourado e fagulhas. No computador, a peça mais
-  // perto do mouse vai atrás dele e um clique dá impulso em todas; no celular, o toque chama a mais perto.
+  // Peças brancas voando pelo topo com rastro dourado e fagulhas. No computador, a peça mais perto do mouse vai atrás
+  // dele e um clique dá impulso em todas; no celular, o toque chama a mais perto. Feito para ser leve: o brilho de cada
+  // peça é desenhado uma vez só, as fagulhas têm limite e o desenho para quando o topo sai da tela.
   (function voo() {
     var heroi = document.getElementById('heroi'), tela = document.getElementById('voo');
     if (!heroi || !tela || !tela.getContext) return;
-    var ctx = tela.getContext('2d'), W = 0, H = 0, dpr = 1;
+    var ctx = tela.getContext('2d'), W = 0, H = 0, dpr = 1, larguraAntes = 0;
     var nomes = TOQUE ? ['wn', 'wq', 'wr', 'wb'] : ['wk', 'wq', 'wr', 'wb', 'wn', 'wp'];
     var cores = [[255, 187, 51], [255, 214, 120], [240, 165, 0], [255, 140, 60], [190, 160, 255], [120, 220, 255]];
+    var MAX_FAG = TOQUE ? 70 : 220, RASTRO = TOQUE ? 16 : 26;
     var pecas = [], fagulhas = [], estrelas = [], mouse = null, visivel = true, ultimo = 0;
 
-    function medida() {
-      dpr = Math.min(2, devicePixelRatio || 1);
-      W = heroi.clientWidth; H = heroi.clientHeight;
-      tela.width = W * dpr; tela.height = H * dpr; tela.style.width = W + 'px'; tela.style.height = H + 'px';
+    function medida(forca) {
+      var w = heroi.clientWidth, h = heroi.clientHeight;
+      // no celular a barra do navegador some e volta mudando só a altura: aí não refaz nada
+      if (!forca && w === larguraAntes && Math.abs(h - H) < 120) return;
+      larguraAntes = w; W = w; H = h;
+      dpr = Math.min(TOQUE ? 1.5 : 2, devicePixelRatio || 1);
+      tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr); tela.style.width = W + 'px'; tela.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       estrelas = [];
-      for (var i = 0; i < Math.round(W * H / 9000); i++) estrelas.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .3, f: Math.random() * TAU });
+      for (var i = 0; i < Math.min(TOQUE ? 28 : 90, Math.round(W * H / 9000)); i++) estrelas.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .3, f: Math.random() * TAU });
+    }
+    // cada peça vira um desenho pronto, já com o brilho, para não calcular sombra a cada quadro
+    function sprite(img, tam, cor) {
+      var m = 16, c = document.createElement('canvas'), k = dpr;
+      c.width = (tam + m * 2) * k; c.height = (tam + m * 2) * k;
+      var g = c.getContext('2d'); g.scale(k, k);
+      g.shadowColor = 'rgba(' + cor.join(',') + ',.8)'; g.shadowBlur = 16;
+      g.drawImage(img, m, m, tam, tam);
+      return { c: c, m: m };
     }
     nomes.forEach(function (n, i) {
-      var img = new Image(); img.src = 'img/pecas/' + n + '.svg';
-      pecas.push({ img: img, x: 0, y: 0, vx: 0, vy: 0, a: 0, alvo: null, rastro: [], cor: cores[i % cores.length],
-        tam: (TOQUE ? 34 : 46) * (n === 'wp' ? .85 : 1), ritmo: .6 + Math.random() * .6, fase: Math.random() * TAU });
+      var p = { x: 0, y: 0, vx: 0, vy: 0, a: 0, alvo: null, rastro: [], cor: cores[i % cores.length], sp: null,
+        tam: (TOQUE ? 32 : 44) * (n === 'wp' ? .85 : 1), ritmo: .6 + Math.random() * .6, fase: Math.random() * TAU };
+      var img = new Image(); img.onload = function () { p.sp = sprite(img, p.tam, p.cor); }; img.src = 'img/pecas/' + n + '.svg';
+      pecas.push(p);
     });
     function sorteiaAlvo(p) { p.alvo = { x: W * (.05 + Math.random() * .9), y: H * (.08 + Math.random() * .84) }; }
-    medida();
+    medida(true);
     pecas.forEach(function (p) { p.x = Math.random() * W; p.y = Math.random() * H; sorteiaAlvo(p); });
-    addEventListener('resize', function () { medida(); });
+    var espera; addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(function () { medida(false); }, 150); });
 
     function maisPerto(x, y) {
       var m = null, d = 1e9;
@@ -50,28 +66,32 @@
       return m;
     }
     function ponto(e) { var r = tela.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-    heroi.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mouse = ponto(e); });
-    heroi.addEventListener('pointerleave', function () { mouse = null; });
+    if (!TOQUE) {
+      heroi.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') mouse = ponto(e); });
+      heroi.addEventListener('pointerleave', function () { mouse = null; });
+    }
     heroi.addEventListener('pointerdown', function (e) {
       if (e.target.closest('a,button')) return;
       var q = ponto(e);
       if (e.pointerType === 'mouse') pecas.forEach(function (p) { p.vx *= 2.6; p.vy *= 2.6; });
       else { var p = maisPerto(q.x, q.y); p.alvo = q; p.vx *= 1.8; p.vy *= 1.8; }
-      for (var i = 0; i < 26; i++) solta(q.x, q.y, [255, 200, 90], 3.2);
-    });
+      for (var i = 0; i < (TOQUE ? 12 : 26); i++) solta(q.x, q.y, [255, 200, 90], 3.2);
+    }, { passive: true });
 
     function solta(x, y, cor, forca) {
-      if (fagulhas.length > 320) return;
+      if (fagulhas.length >= MAX_FAG) return;
       var a = Math.random() * TAU, v = Math.random() * (forca || 1);
-      fagulhas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, cor: cor, r: Math.random() * 2 + .8 });
+      fagulhas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 1, cor: 'rgb(' + cor.join(',') + ')', r: Math.random() * 2 + .8 });
     }
 
     function passo(t) {
       var dt = Math.min(48, t - (ultimo || t)) / 16.7; ultimo = t;
       ctx.clearRect(0, 0, W, H);
-      // estrelas piscando
       ctx.fillStyle = '#fff';
-      estrelas.forEach(function (s) { ctx.globalAlpha = .15 + .35 * (.5 + .5 * Math.sin(t / 900 + s.f)); ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill(); });
+      for (var i = 0; i < estrelas.length; i++) {
+        var s = estrelas[i]; ctx.globalAlpha = .15 + .35 * (.5 + .5 * Math.sin(t / 900 + s.f));
+        ctx.fillRect(s.x, s.y, s.r * 1.6, s.r * 1.6);
+      }
       ctx.globalAlpha = 1;
       var segue = mouse && maisPerto(mouse.x, mouse.y);
       pecas.forEach(function (p) {
@@ -86,57 +106,42 @@
         p.vx *= .985; p.vy *= .985;
         p.x += p.vx * dt; p.y += p.vy * dt;
         p.a += ((Math.atan2(p.vy, p.vx) + Math.PI / 2) * .18 - p.a) * .06;
-        p.rastro.unshift({ x: p.x, y: p.y + p.tam * .28 }); if (p.rastro.length > 34) p.rastro.pop();
-        if (Math.random() < .5 + v / 8) solta(p.x - p.vx * 3, p.y + p.tam * .3 - p.vy * 3, p.cor, .6 + v * .2);
+        p.rastro.unshift({ x: p.x, y: p.y + p.tam * .28 }); if (p.rastro.length > RASTRO) p.rastro.pop();
+        if (Math.random() < .35 + v / 10) solta(p.x - p.vx * 3, p.y + p.tam * .3 - p.vy * 3, p.cor, .6 + v * .2);
       });
-      // rastros: fita que afina, somando luz
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
       pecas.forEach(function (p) {
-        for (var i = 1; i < p.rastro.length; i++) {
-          var a = p.rastro[i - 1], b = p.rastro[i], k = 1 - i / p.rastro.length;
-          ctx.strokeStyle = 'rgba(' + p.cor[0] + ',' + p.cor[1] + ',' + p.cor[2] + ',' + (k * .55) + ')';
-          ctx.lineWidth = p.tam * .32 * k + 1; ctx.lineCap = 'round';
+        var n = p.rastro.length, c = p.cor[0] + ',' + p.cor[1] + ',' + p.cor[2];
+        for (var i = 1; i < n; i += (TOQUE ? 1 : 1)) {
+          var a = p.rastro[i - 1], b = p.rastro[i], k = 1 - i / n;
+          ctx.strokeStyle = 'rgba(' + c + ',' + (k * .5).toFixed(2) + ')';
+          ctx.lineWidth = p.tam * .3 * k + 1;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       });
-      fagulhas = fagulhas.filter(function (f) {
-        f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .96; f.vy *= .96; f.vida -= .022 * dt;
-        if (f.vida <= 0) return false;
-        ctx.fillStyle = 'rgba(' + f.cor[0] + ',' + f.cor[1] + ',' + f.cor[2] + ',' + f.vida + ')';
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r * f.vida + .3, 0, TAU); ctx.fill();
-        return true;
-      });
-      ctx.globalCompositeOperation = 'source-over';
-      // as peças, com um halo
+      for (var j = fagulhas.length - 1; j >= 0; j--) {
+        var f = fagulhas[j];
+        f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .96; f.vy *= .96; f.vida -= .024 * dt;
+        if (f.vida <= 0) { fagulhas.splice(j, 1); continue; }
+        ctx.globalAlpha = f.vida; ctx.fillStyle = f.cor;
+        var r = f.r * f.vida + .4; ctx.fillRect(f.x - r, f.y - r, r * 2, r * 2);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       pecas.forEach(function (p) {
-        if (!p.img.complete) return;
+        if (!p.sp) return;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
-        ctx.shadowColor = 'rgba(' + p.cor.join(',') + ',.75)'; ctx.shadowBlur = 22;
-        ctx.drawImage(p.img, -p.tam / 2, -p.tam / 2, p.tam, p.tam);
+        var lado = p.tam + p.sp.m * 2; ctx.drawImage(p.sp.c, -lado / 2, -lado / 2, lado, lado);
         ctx.restore();
       });
       if (visivel) requestAnimationFrame(passo);
     }
-    if (CALMO) { ultimo = 0; passo(0); return; }
-    // para de desenhar quando o topo sai da tela
+    if (CALMO) { setTimeout(function () { ultimo = 0; passo(0); visivel = false; }, 300); return; }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
       var antes = visivel; visivel = es[0].isIntersecting;
       if (visivel && !antes) { ultimo = 0; requestAnimationFrame(passo); }
     }).observe(heroi);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && visivel) { ultimo = 0; requestAnimationFrame(passo); } });
     requestAnimationFrame(passo);
-  })();
-
-  // ------------------------------------------------------------ a frase do topo que troca
-  (function troca() {
-    var el = document.querySelector('.troca');
-    if (!el || CALMO) return;
-    var frases = el.dataset.frases.split('|'), i = 0;
-    function escreve(txt, k, fim) { el.textContent = txt.slice(0, k); if (k < txt.length) setTimeout(function () { escreve(txt, k + 1, fim); }, 45); else fim(); }
-    function apaga(fim) { var t = el.textContent; if (t.length) { el.textContent = t.slice(0, -1); setTimeout(function () { apaga(fim); }, 22); } else fim(); }
-    function proxima() {
-      setTimeout(function () { apaga(function () { i = (i + 1) % frases.length; escreve(frases[i], 0, proxima); }); }, 2400);
-    }
-    el.classList.add('digitando'); proxima();
   })();
 
   // ------------------------------------------------------------ a tela do topo inclina com o mouse
@@ -197,8 +202,8 @@
       temp.textContent = 'Temporada · ' + quinzena + 'ª quinzena';
       painel.style.setProperty('--liga', L[2]); painel.style.setProperty('--liga2', L[3]);
       prog.style.width = (prox ? Math.max(t ? 4 : 0, Math.min(100, t / L[1] * 100)) : 100) + '%';
-      falta.textContent = !prox ? 'Liga Lenda, a mais alta! ' + t + ' 🏆 nesta quinzena'
-        : t >= L[1] ? 'Meta batida! Sobe para ' + prox[0] + ' no fim da quinzena 🎉' : 'faltam ' + (L[1] - t) + ' 🏆 para subir para ' + prox[0];
+      falta.textContent = !prox ? 'Lenda, a liga mais alta! 🔥'
+        : t >= L[1] ? 'Meta batida! Sobe para ' + prox[0] + ' no fim da quinzena 🎉' : 'faltam ' + (L[1] - t) + ' 🏆 para a ' + prox[0];
       painel.querySelectorAll('.liga-trilha span').forEach(function (s, k) { s.classList.toggle('on', k === liga); });
     }
     function soma(n, rotulo) {
