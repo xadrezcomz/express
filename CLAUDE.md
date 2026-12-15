@@ -1,6 +1,6 @@
-# Xadrez com Z Play — página de vendas (repositório público)
+# Xadrez com Z — página de vendas (repositório público)
 
-Este repositório publica a página de vendas do sistema Xadrez com Z Play em
+Este repositório publica a página de vendas do sistema Xadrez com Z em
 https://xadrezcomz.github.io/express (`index.html`, `css/site.css`, `js/site.js`, `img/`). Detalhes em `README.md`.
 
 ## Regras

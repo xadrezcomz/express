@@ -1,6 +1,6 @@
-# Xadrez com Z Play — página de vendas
+# Xadrez com Z — página de vendas
 
-Página de vendas do **Xadrez com Z Play**, o sistema do professor de xadrez escolar, publicada em
+Página de vendas do **Xadrez com Z**, o sistema do professor de xadrez escolar, publicada em
 https://xadrezcomz.github.io/express. É uma página única e estática, sem etapa de build e sem nada de fora:
 `index.html`, `css/site.css`, `js/site.js` e as imagens em `img/`. Para ver no computador:
 `python3 -m http.server` nesta pasta e abra http://localhost:8000.

@@ -1,4 +1,4 @@
-// Xadrez com Z Play — página de vendas: a janela de compra (Pix + e-mail), a sombra do topo e a barra do celular.
+// Xadrez com Z — página de vendas: a janela de compra (Pix + e-mail), a sombra do topo e a barra do celular.
 (function () {
   var EMAIL = 'prollipe@hotmail.com';
   var CHAVE_PIX = 'prollipe@hotmail.com';
@@ -31,7 +31,7 @@
   function abreCompra(plano, valor) {
     dlg.querySelectorAll('[data-c=plano]').forEach(function (el) { el.textContent = plano; });
     dlg.querySelectorAll('[data-c=valor]').forEach(function (el) { el.textContent = valor; });
-    var assunto = 'Assinatura ' + plano + ' - Xadrez com Z Play';
+    var assunto = 'Assinatura ' + plano + ' - Xadrez com Z';
     var corpo = 'Olá! Fiz o Pix da assinatura ' + plano + ' (R$ ' + valor + ') e o comprovante está em anexo.\n\n' +
       'Nome completo: \nE-mail para entrar no sistema: \nCidade / estado: \nEscola(s) onde dou aula (opcional): \n';
     linkEmail.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
