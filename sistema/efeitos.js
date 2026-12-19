@@ -52,7 +52,7 @@
     nomes.forEach(function (n, i) {
       var p = { x: 0, y: 0, vx: 0, vy: 0, a: 0, alvo: null, rastro: [], cor: cores[i % cores.length], sp: null,
         tam: (TOQUE ? 32 : 44) * (n === 'wp' ? .85 : 1), ritmo: .6 + Math.random() * .6, fase: Math.random() * TAU };
-      var img = new Image(); img.onload = function () { p.sp = sprite(img, p.tam, p.cor); }; img.src = 'img/pecas/' + n + '.svg';
+      var img = new Image(); img.onload = function () { p.sp = sprite(img, p.tam, p.cor); }; img.src = '../img/pecas-express/' + n + '.svg';
       pecas.push(p);
     });
     function sorteiaAlvo(p) { p.alvo = { x: W * (.05 + Math.random() * .9), y: H * (.08 + Math.random() * .84) }; }

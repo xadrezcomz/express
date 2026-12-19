@@ -1,0 +1,191 @@
+{
+  "id": "licao-02",
+  "titulo": "A Torre",
+  "avatar": "peca-torre",
+  "abertura": "Agora as peças entram em cena. A primeira é a torre: forte, direta e sem curvas.",
+  "teoria": [
+    {
+      "fen": "1k6/8/8/8/3R4/8/7K/8 w - - 0 1",
+      "texto": "Hora de conhecer as peças! Começamos pela **torre**: forte, direta e sem curvas.",
+      "pose": "apresentando"
+    },
+    {
+      "fen": "1k6/8/8/8/3R4/8/7K/8 w - - 0 1",
+      "texto": "A torre anda em **linha reta**: pelas colunas e pelas fileiras, quantas casas quiser.",
+      "destaques": [
+        {
+          "casas": ["e4", "f4", "g4", "h4", "c4", "b4", "a4", "d3", "d2", "d1", "d5", "d6", "d7", "d8"],
+          "cor": "verde"
+        }
+      ]
+    },
+    {
+      "fen": "1k6/8/8/8/3R4/8/7K/8 w - - 0 1",
+      "texto": "Para cima, para baixo e para os lados. Daqui de d4 ela alcança **14 casas**.",
+      "setas": [
+        {
+          "de": "d4",
+          "para": "d8",
+          "cor": "azul"
+        },
+        {
+          "de": "d4",
+          "para": "d1",
+          "cor": "azul"
+        },
+        {
+          "de": "d4",
+          "para": "a4",
+          "cor": "azul"
+        },
+        {
+          "de": "d4",
+          "para": "h4",
+          "cor": "azul"
+        }
+      ]
+    },
+    {
+      "fen": "1k6/8/8/8/3R4/8/7K/8 w - - 0 1",
+      "texto": "Sua vez, com as brancas: leve a torre branca até a casa ==d8==.",
+      "pose": "curioso",
+      "interativo": {
+        "lance": "d4d8",
+        "acerto": "Isso! Reta para cima, sem parar no caminho."
+      }
+    },
+    {
+      "fen": "7k/8/3p4/8/3R1P2/8/8/7K w - - 0 1",
+      "texto": "A torre **não pula** peças. O peão branco em f4 trava o caminho para a direita, e o peão preto em d6 pode ser **capturado**.",
+      "pose": "atencao",
+      "destaques": [
+        {
+          "casas": ["e4", "c4", "b4", "a4", "d3", "d2", "d1", "d5", "d6"],
+          "cor": "verde"
+        }
+      ]
+    },
+    {
+      "fen": "7k/8/3p4/8/3R1P2/8/8/7K w - - 0 1",
+      "texto": "Agora, com a torre branca, capture o peão preto em ==d6==.",
+      "pose": "curioso",
+      "interativo": {
+        "lance": "d4d6",
+        "acerto": "Capturou! A torre ocupa a casa e o peão sai do tabuleiro."
+      }
+    },
+    {
+      "fen": "inicial",
+      "texto": "No começo da partida, as torres ficam nos **cantos**: a1 e h1 para as brancas, a8 e h8 para as pretas.",
+      "destaques": [
+        {
+          "casas": ["a1", "h1", "a8", "h8"],
+          "cor": "amarelo"
+        }
+      ]
+    },
+    {
+      "fen": "7k/8/8/8/8/8/7K/R7 w - - 0 1",
+      "texto": "Curiosidade: num tabuleiro vazio, a torre alcança sempre **14 casas**, esteja no canto ou no centro.",
+      "pose": "surpreso",
+      "destaques": [
+        {
+          "casas": ["b1", "c1", "d1", "e1", "f1", "g1", "h1", "a2", "a3", "a4", "a5", "a6", "a7", "a8"],
+          "cor": "verde"
+        }
+      ]
+    },
+    {
+      "fen": "1k6/8/8/8/3R4/8/7K/8 w - - 0 1",
+      "texto": "Resumo: linha reta, quantas casas quiser, sem pular ninguém. Bora praticar?",
+      "pose": "aprovando"
+    }
+  ],
+  "exercicios": {
+    "instrucao": "Movimento da torre",
+    "itens": [
+      {
+        "tipo": "casa",
+        "fen": "7k/8/8/8/2R5/8/8/7K w - - 0 1",
+        "pergunta": "Toque numa casa onde a torre branca pode ir",
+        "resposta": ["d4", "e4", "f4", "g4", "h4", "b4", "a4", "c3", "c2", "c1", "c5", "c6", "c7", "c8"],
+        "dica": "Olhe a coluna c e a fileira 4.",
+        "origem": "c4"
+      },
+      {
+        "tipo": "autoral",
+        "fen": "7k/8/8/1r6/8/8/8/1R5K w - - 0 1",
+        "pergunta": "Capture a torre preta",
+        "solucao": ["b1b5"],
+        "dica": "As duas torres estão na mesma coluna."
+      },
+      {
+        "tipo": "casa",
+        "fen": "7k/8/8/2p5/8/2R1P3/8/7K w - - 0 1",
+        "pergunta": "Toque numa casa onde a torre branca pode ir",
+        "resposta": ["d3", "b3", "a3", "c2", "c1", "c4", "c5"],
+        "dica": "O peão branco trava a fileira; o preto pode ser capturado.",
+        "origem": "c3"
+      },
+      {
+        "tipo": "autoral",
+        "fen": "6k1/8/8/3n4/8/8/8/R6K w - - 0 1",
+        "pergunta": "Leve a torre branca até a8 num lance só",
+        "solucao": ["a1a8"],
+        "dica": "Coluna a, de baixo até em cima."
+      },
+      {
+        "tipo": "autoral",
+        "fen": "7k/8/8/8/1n2R3/8/8/7K w - - 0 1",
+        "pergunta": "Capture o cavalo preto",
+        "solucao": ["e4b4"],
+        "dica": "O cavalo está na mesma fileira da torre."
+      }
+    ]
+  },
+  "avaliacao": [
+    {
+      "tipo": "multipla",
+      "pergunta": "Como a torre se move?",
+      "opcoes": ["Em diagonal", "Em linha reta, pelas colunas e fileiras", "Em L", "Uma casa por vez"],
+      "correta": 1,
+      "explicacao": "Linha reta, quantas casas quiser."
+    },
+    {
+      "tipo": "casa",
+      "fen": "7k/8/8/4R3/8/8/8/7K w - - 0 1",
+      "pergunta": "Toque numa casa onde a torre branca pode ir",
+      "resposta": ["f5", "g5", "h5", "d5", "c5", "b5", "a5", "e4", "e3", "e2", "e1", "e6", "e7", "e8"],
+      "dica": "Qualquer casa da coluna e ou da fileira 5.",
+      "origem": "e5"
+    },
+    {
+      "tipo": "multipla",
+      "pergunta": "A torre pode pular outras peças?",
+      "opcoes": ["Sim, sempre", "Não", "Só as peças amigas", "Só no primeiro lance"],
+      "correta": 1,
+      "explicacao": "Quem pula é só o cavalo."
+    },
+    {
+      "tipo": "autoral",
+      "fen": "7k/8/8/6q1/8/8/8/6RK w - - 0 1",
+      "pergunta": "Capture a dama preta",
+      "solucao": ["g1g5"],
+      "explicacao": "A torre sobe pela coluna g e captura."
+    },
+    {
+      "tipo": "multipla",
+      "pergunta": "Onde ficam as torres no começo da partida?",
+      "opcoes": ["No centro", "Nos cantos", "Ao lado do rei", "Na frente dos peões"],
+      "correta": 1,
+      "explicacao": "Nos quatro cantos: a1, h1, a8 e h8."
+    },
+    {
+      "tipo": "multipla",
+      "pergunta": "Num tabuleiro vazio, quantas casas a torre alcança?",
+      "opcoes": ["8", "12", "14", "16"],
+      "correta": 2,
+      "explicacao": "Sempre 14: 7 na coluna e 7 na fileira."
+    }
+  ]
+}

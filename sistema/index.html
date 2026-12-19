@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xadrez com Z — o sistema do professor de xadrez</title>
+<meta name="description" content="324 aulas prontas do 1º ano ao Ensino Médio, turmas e presença, torneios suíços, ranking com ligas, treinos, listas de exercícios para imprimir e relatórios. Tudo que o professor de xadrez precisa, em um só lugar.">
+<meta name="application-name" content="Xadrez com Z">
+<meta name="theme-color" content="#15132b">
+<link rel="canonical" href="https://xadrezcomz.github.io/express/sistema/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Xadrez com Z">
+<meta property="og:title" content="Xadrez com Z — o sistema do professor de xadrez">
+<meta property="og:description" content="324 aulas prontas com tabuleiro animado, turmas, torneios, ranking com ligas e relatórios. A partir de R$ 35 por mês.">
+<meta property="og:url" content="https://xadrezcomz.github.io/express/sistema/">
+<meta property="og:image" content="https://xadrezcomz.github.io/express/sistema/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xadrez com Z: tudo que o professor de xadrez precisa, em um só lugar.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../img/icone.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/icone-64.png">
+<link rel="apple-touch-icon" href="../img/icone-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="progresso" aria-hidden="true"><i></i></div>
+  <div class="caixa topo-in">
+    <a class="marca" href="#inicio" aria-label="Xadrez com Z, gestão de xadrez escolar: início">
+      <span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.4" width="2" height="6" rx=".6"/><rect x="8.9" y="3.3" width="6.2" height="2" rx=".6"/><path d="M6.6 9.4c3.4-1.9 7.4-1.9 10.8 0l-1.6 6.3H8.2z"/><rect x="7.4" y="16.3" width="9.2" height="1.7" rx=".6"/><rect x="5.6" y="18.6" width="12.8" height="3" rx="1.1"/></svg></span>
+      <span class="marca-txt"><b>Xadrez com Z</b><small>Gestão de xadrez escolar</small></span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="../">Início</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#experimente">Experimente</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#planos">Planos</a>
+      <a href="#perguntas">Dúvidas</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="btn btn-fantasma btn-p" href="https://xadrez-com-z.xadrez.workers.dev/entrar.html">Entrar</a>
+      <a class="btn btn-ouro btn-p" href="#planos">Assinar</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- 1. herói -->
+<section class="heroi" id="heroi">
+  <canvas class="voo" id="voo" aria-hidden="true"></canvas>
+  <div class="caixa heroi-in">
+    <div class="heroi-txt">
+      <p class="selo">Para professores de xadrez</p>
+      <h1>Menos planilha. <span class="h1-ouro">Mais xadrez.<svg class="risco" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C60 3 140 2 297 7"/></svg></span></h1>
+      <p class="heroi-sub">Aulas prontas, turmas, torneios, ranking e listas de exercícios. Tudo num só sistema.</p>
+      <ul class="heroi-icones">
+        <li><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5c3-1.3 6.3-1.1 9.5.9 3.2-2 6.5-2.2 9.5-.9v13c-3-1.3-6.3-1.1-9.5.9-3.2-2-6.5-2.2-9.5-.9z"/><path d="M12 6.4v13.4"/></svg></span><em><b>324 aulas</b> prontas</em></li>
+        <li><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a3 3 0 0 0 3 4.2M16 6h2.5a3 3 0 0 1-3 4.2"/><path d="M12 13v4M8.5 20h7"/></svg></span><em><b>Torneios</b> e ligas</em></li>
+        <li><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 13.5h10V21H7z"/><path d="M17.5 11h.01"/></svg></span><em><b>Listas</b> para imprimir</em></li>
+        <li><span><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-4M12.5 16V8M16.5 16v-6"/></svg></span><em><b>Boletim</b> em PDF</em></li>
+      </ul>
+      <div class="heroi-btns">
+        <a class="btn btn-ouro btn-g" href="#planos">Ver planos e preços</a>
+        <a class="btn btn-claro btn-g" href="#recursos">Conhecer o sistema</a>
+      </div>
+      <p class="heroi-nota">A partir de <b>R$ 35 por mês</b> · computador, tablet e celular</p>
+    </div>
+    <div class="heroi-tela" id="heroi-tela">
+      <figure class="janela">
+        <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="../img/sistema/inicio.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="Tela de início do sistema: aulas de hoje, desafio do dia, ranking e torneios em andamento">
+      </figure>
+      <figure class="fone fone-heroi">
+        <img src="../img/sistema/celular-inicio.webp" width="600" height="1298" alt="O sistema aberto no celular">
+      </figure>
+      <div class="chip chip-1" aria-hidden="true"><span>✓</span> Aula 7 registrada · 4º A</div>
+      <div class="chip chip-2" aria-hidden="true"><span>🏆</span> Rodada 3 emparceirada</div>
+      <div class="chip chip-3" aria-hidden="true"><span>🏆</span> +30 troféus · meta batida: sobe para Ouro</div>
+    </div>
+  </div>
+  <div class="caixa numeros">
+    <div><b data-conta="324">324</b><span>aulas prontas</span></div>
+    <div><b data-conta="10">10</b><span>séries, do 1º ano ao Ensino Médio</span></div>
+    <div><b data-conta="7">7</b><span>ligas por troféus, do Bronze ao Lenda</span></div>
+    <div><b data-conta="1">1</b><span>lugar só para tudo</span></div>
+  </div>
+</section>
+
+<div class="rolante-caixa">
+<div class="rolante" aria-hidden="true">
+  <div class="trilho">
+    <span>♔ Aulas prontas</span><span>♕ Tabuleiro animado</span><span>♖ Torneio suíço</span><span>♗ Ranking com ligas</span><span>♘ Chamada e presença</span><span>♙ Boletim em PDF</span><span>♘ Listas de exercícios</span><span>♔ Corrida de problemas</span><span>♕ Tabuleiro livre com motor</span><span>♖ Funciona sem internet</span><span>♗ Criptografia de ponta a ponta</span>
+    <span>♔ Aulas prontas</span><span>♕ Tabuleiro animado</span><span>♖ Torneio suíço</span><span>♗ Ranking com ligas</span><span>♘ Chamada e presença</span><span>♙ Boletim em PDF</span><span>♘ Listas de exercícios</span><span>♔ Corrida de problemas</span><span>♕ Tabuleiro livre com motor</span><span>♖ Funciona sem internet</span><span>♗ Criptografia de ponta a ponta</span>
+  </div>
+</div>
+</div>
+
+<!-- 2. o problema -->
+<section class="secao problema">
+  <div class="caixa">
+    <h2 class="titulo">Ensinar xadrez é a parte boa. <span>O resto toma o seu tempo.</span></h2>
+    <div class="dores">
+      <article class="dor">
+        <div class="dor-cab"><span class="dor-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3"/></svg></span><span class="dor-tag">Sem o sistema</span></div>
+        <h3>Planejar toda semana</h3>
+        <p>Montar aula para cada série, pensar posições, exercícios e prova, toda semana.</p>
+        <div class="dor-sol"><span class="sol-ic" aria-hidden="true">✓</span><div><small>Com o Xadrez com Z</small>324 aulas prontas, com exercícios, desafio e prova do bimestre.</div></div>
+      </article>
+      <article class="dor">
+        <div class="dor-cab"><span class="dor-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h4"/><path d="M4 7v12.5"/></svg></span><span class="dor-tag">Sem o sistema</span></div>
+        <h3>Papel e planilha espalhados</h3>
+        <p>Chamada num caderno, resultados numa planilha e o ranking feito à mão.</p>
+        <div class="dor-sol"><span class="sol-ic" aria-hidden="true">✓</span><div><small>Com o Xadrez com Z</small>Chamada, partidas e ranking num lugar só, que se atualiza sozinho.</div></div>
+      </article>
+      <article class="dor">
+        <div class="dor-cab"><span class="dor-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2.5h5"/></svg></span><span class="dor-tag">Sem o sistema</span></div>
+        <h3>Torneio que vira dor de cabeça</h3>
+        <p>Emparceirar rodada por rodada e calcular o desempate com a turma esperando.</p>
+        <div class="dor-sol"><span class="sol-ic" aria-hidden="true">✓</span><div><small>Com o Xadrez com Z</small>Emparceiramento, desempate e classificação na hora.</div></div>
+      </article>
+      <article class="dor">
+        <div class="dor-cab"><span class="dor-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-4M12.5 16V8M16.5 16v-6"/></svg></span><span class="dor-tag">Sem o sistema</span></div>
+        <h3>Prestar contas à escola</h3>
+        <p>Relatórios, boletins e o registro de cada turma, sempre na última hora.</p>
+        <div class="dor-sol"><span class="sol-ic" aria-hidden="true">✓</span><div><small>Com o Xadrez com Z</small>Relatório e boletim em PDF com um toque.</div></div>
+      </article>
+    </div>
+    <p class="deslize" aria-hidden="true">Deslize para o lado <span>→</span></p>
+    <p class="ponte">O Xadrez com Z junta tudo isso num lugar só e deixa a aula pronta para você <b>chegar e ensinar</b>.</p>
+  </div>
+</section>
+
+<!-- 2b. experimente uma aula -->
+<section class="secao demo" id="experimente">
+  <div class="caixa demo-in">
+    <div class="demo-txt">
+      <p class="sobre">Experimente agora</p>
+      <h2 class="titulo">Uma aula com tabuleiro, <span>aqui mesmo.</span></h2>
+      <p>É assim que a turma vê a aula no projetor: o tabuleiro grande, a explicação passo a passo, setas e casas marcadas. No fim, a vez é da turma.</p>
+      <p class="demo-convite"><b>Tente você:</b> avance os passos e dê o xeque-mate com a torre branca.</p>
+      <ul class="lista">
+        <li>Cada passo com explicação curta, feita para a turma ler junto.</li>
+        <li>Exercícios e desafio no fim, com a resposta conferida na hora.</li>
+      </ul>
+      <p class="demo-nota">Aula de demonstração. No sistema, as aulas têm exercícios, desafio e a instrução do professor.</p>
+    </div>
+    <div class="demo-palco" id="demo">
+      <div class="demo-topo">
+        <span class="demo-ic" aria-hidden="true">♜</span>
+        <div><small>Demonstração · Aula 1</small><b>Mate com a torre</b></div>
+        <div class="demo-etapas" aria-hidden="true"><i class="on">Teoria</i><i>Sua vez</i></div>
+      </div>
+      <div class="demo-corpo">
+        <div class="demo-tab" id="demo-tab" role="grid" aria-label="Tabuleiro da aula"></div>
+        <div class="demo-lado">
+          <div class="demo-passo"><span id="demo-num">Passo 1 de 4</span><div class="demo-barra"><i id="demo-prog"></i></div></div>
+          <div class="demo-balao" id="demo-balao" aria-live="polite">…</div>
+          <div class="demo-botoes">
+            <button class="btn btn-claro btn-m" type="button" id="demo-volta" aria-label="Passo anterior">‹</button>
+            <button class="btn btn-ouro btn-m" type="button" id="demo-segue">Próximo ›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. o que o sistema faz -->
+<section class="secao recursos" id="recursos">
+  <div class="caixa">
+    <p class="sobre">O que o sistema faz</p>
+    <h2 class="titulo">Tudo que o professor de xadrez precisa, <span>em um só lugar.</span></h2>
+
+    <article class="recurso">
+      <div class="recurso-txt">
+        <span class="etiqueta">Aulas prontas</span>
+        <h3>324 aulas com tabuleiro animado, do 1º ano ao Ensino Médio</h3>
+        <p>Cada série tem 32 aulas em 4 bimestres, com explicação passo a passo no tabuleiro, exercícios, desafio e <b>prova do bimestre</b>. É só projetar na sala ou abrir no tablet.</p>
+        <ul class="lista">
+          <li><b>Instrução do professor</b> em cada aula: o que pedir à turma nos tabuleiros de verdade, com a posição para montar e a resposta.</li>
+          <li>Setas e casas coloridas para marcar o tabuleiro na hora, até com o dedo na lousa digital.</li>
+          <li>Análise com motor de xadrez, que funciona até sem internet.</li>
+        </ul>
+      </div>
+      <div class="recurso-img">
+        <figure class="janela janela-escura">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../img/sistema/aula.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Uma aula aberta: tabuleiro grande, a explicação do passo e o botão Próximo">
+        </figure>
+        <div class="chip chip-flutua" aria-hidden="true">▶ Passo 3 de 6 · Mate com torre</div>
+      </div>
+    </article>
+
+    <article class="recurso inverso">
+      <div class="recurso-txt">
+        <span class="etiqueta">Turmas e alunos</span>
+        <h3>Cada turma sabe em que aula está</h3>
+        <p>Cadastre alunos e turmas de quantas escolas quiser. O sistema mostra a aula de hoje de cada turma, as que já foram dadas e o que vem depois.</p>
+        <ul class="lista">
+          <li>Registro de aula e <b>presença</b> em poucos toques.</li>
+          <li>Aula extra e <b>conteúdo próprio</b>, para quando você quiser ensinar do seu jeito.</li>
+          <li>Ficha de cada aluno, com rating, partidas, medalhas e conquistas.</li>
+        </ul>
+      </div>
+      <div class="recurso-img">
+        <figure class="janela">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../img/sistema/turmas.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tela de turmas, com a aula de hoje de cada uma">
+        </figure>
+        <div class="chip chip-flutua" aria-hidden="true">✓ Presença registrada · 18 alunos</div>
+      </div>
+    </article>
+
+    <article class="recurso">
+      <div class="recurso-txt">
+        <span class="etiqueta">Competição</span>
+        <h3>Torneio suíço completo e ranking com ligas</h3>
+        <p>Crie o torneio, marque os alunos e o sistema faz o <b>emparceiramento</b> de cada rodada, a classificação ao vivo e o desempate. Cada partida vale troféus na liga e mexe no rating.</p>
+        <ul class="lista">
+          <li><b>Liga da temporada</b>: a cada quinzena, troféus por partida e presença, e quem bate a meta sobe do Bronze ao Lenda.</li>
+          <li>Ranking da liga e do rating por escola, série e turma, pronto para imprimir.</li>
+          <li>Partidas avulsas do dia a dia também contam.</li>
+        </ul>
+      </div>
+      <div class="recurso-img duas">
+        <figure class="janela">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../img/sistema/ranking.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Ranking da liga da temporada: as sete ligas com a meta de troféus e os alunos com os troféus da quinzena">
+        </figure>
+        <figure class="janela janela-atras">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../img/sistema/torneio.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Um torneio suíço em andamento, com o próximo passo e a lista de jogadores">
+        </figure>
+        <div class="chip chip-flutua" aria-hidden="true">🏆 Quem subiu: 3 alunos nesta quinzena</div>
+      </div>
+    </article>
+
+    <article class="recurso inverso">
+      <div class="recurso-txt">
+        <span class="etiqueta">Treinamento</span>
+        <h3>Problemas, corrida contra o relógio e tabuleiro livre</h3>
+        <p>Para os minutos que sobram ou para a turma que quer mais: problemas no nível de cada um, corrida de problemas para desafiar a sala e treinos por tema.</p>
+        <ul class="lista">
+          <li><b>Treinos personalizados</b>: garfo, cravada, mate em 2, finais e mais.</li>
+          <li><b>Tabuleiro livre</b> com editor de posição e análise com motor.</li>
+        </ul>
+      </div>
+      <div class="recurso-img">
+        <figure class="janela">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../img/sistema/treino.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tela de treinamento: problemas, corrida, problemas personalizados e tabuleiro livre">
+        </figure>
+        <div class="chip chip-flutua" aria-hidden="true">⚡ Novo recorde: 18 problemas em 3 min</div>
+      </div>
+    </article>
+
+    <article class="recurso recurso-novo">
+      <div class="recurso-txt">
+        <span class="etiqueta">Novo · Listas de exercícios</span>
+        <h3>Listas de exercícios com cara de livro, prontas para imprimir</h3>
+        <p>Escolha os temas, o nível e a quantidade. O sistema sorteia os exercícios do banco de problemas e monta as <b>folhas A4 com os diagramas</b>, do mais fácil para o mais difícil.</p>
+        <ul class="lista">
+          <li>Temas de <b>mate, tática e fases do jogo</b>: mate em 1, garfo, cravada, xeque duplo, finais e muito mais.</li>
+          <li>Em <b>PDF ou Word</b>, colorida ou econômica, com 6 ou 9 exercícios por folha.</li>
+          <li><b>Gabarito do professor</b> à parte. Não gostou de um exercício? Troque só ele.</li>
+          <li>Direto do plano de aulas: a lista com os temas da aula de hoje.</li>
+        </ul>
+      </div>
+      <div class="recurso-img listas-img">
+        <figure class="janela">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../img/sistema/listas.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Gerador de listas: os temas escolhidos à esquerda e a folha de exercícios montada à direita">
+        </figure>
+        <figure class="folha-solta" aria-hidden="true"><img src="../img/sistema/listas-folha.webp" width="1000" height="643" loading="lazy" decoding="async" alt=""></figure>
+        <div class="chip chip-flutua" aria-hidden="true">🖨️ 9 exercícios · gabarito à parte</div>
+      </div>
+    </article>
+
+    <article class="recurso inverso">
+      <div class="recurso-txt">
+        <span class="etiqueta">Organização do professor</span>
+        <h3>Seu dia de aula, do horário ao boletim</h3>
+        <p>Coloque a sua grade da semana e o Início mostra as <b>aulas de hoje</b>, na ordem, com o botão de dar a aula da turma certa.</p>
+        <ul class="lista">
+          <li><b>Relatórios e boletim em PDF</b> para a escola e para as famílias.</li>
+          <li><b>Desafio do dia</b> para a turma resolver ao chegar, cronômetro e conquistas.</li>
+        </ul>
+      </div>
+      <div class="recurso-img">
+        <figure class="janela">
+          <div class="janela-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="../img/sistema/horarios.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Grade de horários da semana do professor">
+        </figure>
+        <div class="chip chip-flutua" aria-hidden="true">📄 Boletim do 2º bimestre em PDF</div>
+      </div>
+    </article>
+
+    <div class="em-todo-lugar">
+      <div class="etl-txt">
+        <span class="etiqueta">Computador, tablet e celular</span>
+        <h3>Funciona onde você estiver</h3>
+        <p>Entre pelo site, com login, em qualquer aparelho. E para a escola sem internet, o sistema também vem como <b>arquivo para tablet</b>, que funciona desligado da rede.</p>
+      </div>
+      <div class="fones">
+        <figure class="fone"><img src="../img/sistema/celular-inicio.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Início no celular"></figure>
+        <figure class="fone"><img src="../img/sistema/celular-ranking.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Liga da temporada no celular"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3b. ligas -->
+<section class="secao ligas" id="ligas">
+  <div class="caixa ligas-in">
+    <div class="ligas-txt">
+      <p class="sobre">Liga da temporada</p>
+      <h2 class="titulo">Cada partida vale troféus. <span>Cada aluno quer subir.</span></h2>
+      <p>A cada quinzena começa uma temporada nova, como nos jogos que os alunos conhecem. Cada partida registrada vale troféus: <b>vitória 30, empate 15, derrota 5</b>, e a presença na aula vale mais 5. Vencer alguém de rating maior dá <b>+10</b> e três vitórias seguidas dão <b>+20</b>.</p>
+      <p>Todos começam no Bronze. Quem bate a meta da liga sobe no fim da quinzena, até chegar ao Lenda. O rating continua à parte, no seu próprio ranking.</p>
+      <p class="ligas-dica">Toque nos resultados e veja o aluno subir de liga.</p>
+    </div>
+    <div class="liga-painel" id="liga">
+      <div class="liga-topo">
+        <div class="liga-escudo" id="liga-escudo" aria-hidden="true">
+          <svg viewBox="0 0 64 72"><path class="esc-fundo" d="M32 3 59 13v22c0 17-11 28-27 34C16 63 5 52 5 35V13z"/><path class="esc-brilho" d="M32 9 53 17v18c0 13-8 22-21 27z"/><text x="32" y="45" text-anchor="middle" id="liga-letra">B</text></svg>
+        </div>
+        <div class="liga-info">
+          <small id="liga-temporada">Temporada · 1ª quinzena</small>
+          <b id="liga-nome">Bronze</b>
+          <span class="liga-rating"><span id="liga-trofeus">0</span> 🏆 nesta quinzena</span>
+          <span class="liga-ganho" id="liga-ganho" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="liga-barra"><i id="liga-prog"></i></div>
+      <p class="liga-falta" id="liga-falta" aria-live="polite">faltam 60 🏆 para subir para Prata</p>
+      <div class="liga-botoes" id="liga-botoes">
+        <button type="button" data-t="30" data-r="Vitória">Vitória <b>+30</b></button>
+        <button type="button" data-t="15" data-r="Empate">Empate <b>+15</b></button>
+        <button type="button" data-t="5" data-r="Derrota">Derrota <b>+5</b></button>
+        <button type="button" data-t="5" data-r="Presença na aula">Presença <b>+5</b></button>
+      </div>
+      <div class="liga-trilha" aria-hidden="true">
+        <span style="--c:#a8693a">Bronze<small>60 🏆</small></span><span style="--c:#7d8a9c">Prata<small>80 🏆</small></span><span style="--c:#c99a06">Ouro<small>100 🏆</small></span><span style="--c:#13998c">Platina<small>120 🏆</small></span><span style="--c:#2f74e0">Diamante<small>140 🏆</small></span><span style="--c:#8a3fc2">Mestre<small>160 🏆</small></span><span style="--c:#d9345f">Lenda<small>topo</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. como funciona -->
+<section class="secao como" id="como-funciona">
+  <div class="caixa">
+    <p class="sobre">Como funciona</p>
+    <h2 class="titulo">Da assinatura à primeira aula <span>em 4 passos.</span></h2>
+    <ol class="passos">
+      <li>
+        <div class="passo-topo"><span class="passo-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13.5h4M7 16.5h7"/><path d="m15.5 14 1.3 1.3 2.4-2.6"/></svg><em>1</em></span></div>
+        <b>Escolha o plano</b>
+        <p>3, 6, 9 ou 12 meses. Quanto mais tempo, menor o valor por mês.</p>
+        <div class="passo-mini mini-planos"><i>3</i><i>6</i><i class="on">9</i><i>12</i><small>meses</small></div>
+      </li>
+      <li>
+        <div class="passo-topo"><span class="passo-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/><path d="M8.2 12 12 8.2 15.8 12 12 15.8z"/></svg><em>2</em></span></div>
+        <b>Pague no Pix</b>
+        <p>Mande o comprovante por e-mail, com seu nome e o e-mail que vai usar para entrar.</p>
+        <div class="passo-mini mini-pix"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/><path d="M8.2 12 12 8.2 15.8 12 12 15.8z"/></svg>Pix · <b>R$ 351</b></div>
+      </li>
+      <li>
+        <div class="passo-topo"><span class="passo-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><em>3</em></span></div>
+        <b>Receba o acesso</b>
+        <p>Em até 24 horas chegam por e-mail o login e a senha provisória.</p>
+        <div class="passo-mini mini-ok"><span>✓</span> Acesso liberado</div>
+      </li>
+      <li>
+        <div class="passo-topo"><span class="passo-ic"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 12h17M12 3.5v17"/><path d="M3.5 7.75h17M3.5 16.25h17M7.75 3.5v17M16.25 3.5v17" opacity=".35"/></svg><em>4</em></span></div>
+        <b>Dê a primeira aula</b>
+        <p>Cadastre a turma, escolha a série e abra a aula de hoje. O tutorial mostra cada tela.</p>
+        <div class="passo-mini mini-aula">▶ Dar aula de hoje</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. segurança e LGPD -->
+<section class="secao seguranca" id="seguranca">
+  <div class="caixa seg-in">
+    <div class="seg-txt">
+      <p class="sobre">Segurança e LGPD</p>
+      <h2 class="titulo">Os dados dos seus alunos <span>só você lê.</span></h2>
+      <p>Você cuida de dados de crianças e adolescentes. Por isso o sistema cifra tudo no seu aparelho <b>antes</b> de mandar para a nuvem: é a <b>criptografia de ponta a ponta</b>. Nem a nossa equipe consegue abrir.</p>
+      <div class="cifra" id="cifra" aria-hidden="true">
+        <div class="cifra-rotulo"><span class="cadeado" id="cadeado">🔓</span><span id="cifra-onde">No seu aparelho</span></div>
+        <code id="cifra-txt">Alice Moreira · 4º A · rating 1947</code>
+      </div>
+    </div>
+    <ul class="seg-lista">
+      <li><span aria-hidden="true">🔒</span><div><b>Criptografia de ponta a ponta</b><p>A chave fica protegida pela sua senha e por um código de recuperação só seu.</p></div></li>
+      <li><span aria-hidden="true">☁️</span><div><b>Cópias de segurança automáticas</b><p>Os dados ficam guardados na nuvem e você pode trocar de aparelho sem perder nada.</p></div></li>
+      <li><span aria-hidden="true">💾</span><div><b>Backup para baixar</b><p>Exporte uma cópia completa quando quiser, num arquivo que é seu.</p></div></li>
+      <li><span aria-hidden="true">⚖️</span><div><b>De acordo com a LGPD</b><p>Política de privacidade e termos claros, com o mínimo de dados necessário.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. planos e preços -->
+<section class="secao planos" id="planos">
+  <div class="caixa">
+    <p class="sobre">Planos e preços</p>
+    <h2 class="titulo">Um plano para cada <span>calendário.</span></h2>
+    <p class="intro">Todos os planos têm o sistema completo: as 324 aulas, turmas, torneios, ranking, treinos, listas de exercícios, relatórios e o arquivo para tablet. Pagamento único no Pix, <b>sem renovação automática</b>.</p>
+
+    <div class="precos">
+      <article class="preco">
+        <h3>3 meses</h3>
+        <p class="preco-mes"><small>R$</small> 49<span>/mês</span></p>
+        <p class="preco-total">R$ 147 à vista no Pix</p>
+        <p class="preco-desc">Para conhecer o sistema num bimestre.</p>
+        <button class="btn btn-contorno btn-m" type="button" data-plano="3 meses" data-valor="147">Assinar 3 meses</button>
+      </article>
+      <article class="preco">
+        <h3>6 meses</h3>
+        <p class="preco-mes"><small>R$</small> 44<span>/mês</span></p>
+        <p class="preco-total">R$ 264 à vista no Pix</p>
+        <p class="preco-desc">Um semestre inteiro de aulas.</p>
+        <button class="btn btn-contorno btn-m" type="button" data-plano="6 meses" data-valor="264">Assinar 6 meses</button>
+      </article>
+      <article class="preco destaque">
+        <p class="faixa">Recomendado</p>
+        <h3>Plano Ano Letivo <small>9 meses</small></h3>
+        <p class="preco-mes"><small>R$</small> 39<span>/mês</span></p>
+        <p class="preco-total">R$ 351 à vista no Pix</p>
+        <p class="preco-desc">De fevereiro a novembro: o ano escolar inteiro, sem pagar as férias.</p>
+        <button class="btn btn-ouro btn-m" type="button" data-plano="Plano Ano Letivo (9 meses)" data-valor="351">Assinar o Ano Letivo</button>
+      </article>
+      <article class="preco">
+        <h3>12 meses</h3>
+        <p class="preco-mes"><small>R$</small> 35<span>/mês</span></p>
+        <p class="preco-total">R$ 420 à vista no Pix</p>
+        <p class="preco-desc">O menor valor por mês, o ano todo.</p>
+        <button class="btn btn-contorno btn-m" type="button" data-plano="12 meses" data-valor="420">Assinar 12 meses</button>
+      </article>
+    </div>
+    <p class="preco-rodape">Você recebe o acesso por e-mail em até 24 horas depois de mandar o comprovante.</p>
+  </div>
+</section>
+
+<!-- 7. escolas -->
+<section class="secao escolas" id="escolas">
+  <div class="caixa escolas-in">
+    <div>
+      <p class="sobre">Escolas e redes de ensino</p>
+      <h2 class="titulo">Vários professores na mesma escola? <span>Vamos conversar.</span></h2>
+      <p>Estamos preparando um plano para escolas e redes, com vários professores usando o sistema juntos. Conte para a gente quantos professores e turmas vocês têm e avisamos assim que ele estiver pronto.</p>
+    </div>
+    <a class="btn btn-ouro btn-g" href="mailto:prollipe@hotmail.com?subject=Xadrez%20com%20Z%20para%20a%20minha%20escola&amp;body=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20para%20escolas.%0A%0AEscola%20ou%20rede%3A%20%0ACidade%3A%20%0AQuantos%20professores%3A%20%0AQuantas%20turmas%3A%20%0ATelefone%20(opcional)%3A%20">Quero saber do plano para escolas</a>
+  </div>
+</section>
+
+<!-- 8. meu avatar -->
+<section class="secao avatar" id="avatar">
+  <div class="caixa avatar-in">
+    <div class="avatar-img">
+      <img src="../img/sistema/avatar-aula.webp" width="960" height="540" loading="lazy" decoding="async" alt="Uma aula com o avatar do professor ao lado do tabuleiro, explicando o lance">
+      <div class="poses" aria-hidden="true">
+        <img src="../img/sistema/avatar-apresentando.webp" width="220" height="220" loading="lazy" decoding="async" alt="">
+        <img src="../img/sistema/avatar-curioso.webp" width="220" height="220" loading="lazy" decoding="async" alt="">
+        <img src="../img/sistema/avatar-aprovando.webp" width="220" height="220" loading="lazy" decoding="async" alt="">
+        <img src="../img/sistema/avatar-comemorando.webp" width="220" height="220" loading="lazy" decoding="async" alt="">
+      </div>
+    </div>
+    <div class="avatar-txt">
+      <p class="sobre">Meu Avatar · serviço à parte</p>
+      <h2 class="titulo">Você vira o personagem <span>das suas aulas.</span></h2>
+      <p>Nas aulas, as falas aparecem num balão, e tudo funciona sem avatar. Se quiser, as aulas podem ter <b>você</b> ao lado do tabuleiro, com as suas expressões: apresentando a ideia, perguntando, aprovando a resposta certa e comemorando o xeque-mate.</p>
+      <p>Pode ser foto ou ilustração. A equipe confere cada imagem e instala na sua conta.</p>
+      <p class="avatar-preco">Pagamento único, <b>de R$ 150 a R$ 300</b>, conforme o pedido.</p>
+      <a class="btn btn-contorno btn-m" href="mailto:prollipe@hotmail.com?subject=Meu%20Avatar%20no%20Xadrez%20com%20Z&amp;body=Ol%C3%A1!%20Quero%20saber%20como%20ter%20o%20meu%20avatar%20nas%20aulas.%0A%0ANome%3A%20%0AE-mail%20da%20conta%20(se%20j%C3%A1%20tiver)%3A%20">Quero o meu avatar</a>
+    </div>
+  </div>
+</section>
+
+<!-- 9. perguntas frequentes -->
+<section class="secao perguntas" id="perguntas">
+  <div class="caixa caixa-estreita">
+    <p class="sobre">Perguntas frequentes</p>
+    <h2 class="titulo">Dúvidas <span>comuns.</span></h2>
+    <div class="faq">
+      <details>
+        <summary>Preciso instalar alguma coisa?</summary>
+        <p>Não. O sistema abre no navegador (Chrome, Edge ou Safari), no computador, no tablet ou no celular. Basta entrar com o seu e-mail e senha.</p>
+      </details>
+      <details>
+        <summary>E se a escola não tiver internet?</summary>
+        <p>Junto com a assinatura vem o <b>arquivo para tablet</b>: o sistema inteiro num arquivo que funciona sem internet, com as aulas e o motor de análise.</p>
+      </details>
+      <details>
+        <summary>Para quais séries são as aulas?</summary>
+        <p>São 324 aulas do 1º ano do Ensino Fundamental ao Ensino Médio: 32 por série, em 4 bimestres, mais algumas aulas extras. Cada aula tem explicação, exercícios, desafio e a instrução do professor. Você também pode criar o seu próprio conteúdo.</p>
+      </details>
+      <details>
+        <summary>Dá para imprimir exercícios para a turma?</summary>
+        <p>Dá. Em Treinamento, o gerador de listas monta folhas A4 de exercícios pelos temas e pelo nível que você escolher, em PDF ou Word, com o gabarito do professor à parte. No plano de aulas, um botão já traz a lista com os temas da aula.</p>
+      </details>
+      <details>
+        <summary>Posso usar com turmas de escolas diferentes?</summary>
+        <p>Pode. Cada aluno e cada turma têm a sua escola, e o ranking pode ser visto por escola, série e turma.</p>
+      </details>
+      <details>
+        <summary>Como faço o pagamento?</summary>
+        <p>Por enquanto, à vista no Pix. Escolha o plano, pague o valor e mande o comprovante por e-mail para <a href="mailto:prollipe@hotmail.com">prollipe@hotmail.com</a>, com o seu nome e o e-mail que vai usar para entrar.</p>
+      </details>
+      <details>
+        <summary>Em quanto tempo recebo o acesso?</summary>
+        <p>Em até 24 horas depois de mandar o comprovante, você recebe por e-mail o login e a senha provisória.</p>
+      </details>
+      <details>
+        <summary>A assinatura renova sozinha?</summary>
+        <p>Não. Você paga uma vez pelo período escolhido e, no fim, decide se quer continuar. Nada é cobrado sem você pedir.</p>
+      </details>
+      <details>
+        <summary>E quando o plano acabar, perco os dados?</summary>
+        <p>Não. Você pode baixar o backup completo a qualquer momento, e ao renovar tudo continua de onde parou.</p>
+      </details>
+      <details>
+        <summary>Os dados dos alunos ficam seguros?</summary>
+        <p>Sim. Os dados são cifrados no seu aparelho antes de irem para a nuvem (criptografia de ponta a ponta) e ninguém além de você consegue ler. Há cópias de segurança automáticas e backup para baixar.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 10. contato -->
+<section class="secao contato" id="contato">
+  <div class="caixa contato-in">
+    <img src="../img/icone-180.png" width="88" height="88" alt="">
+    <h2>Pronto para chegar e ensinar?</h2>
+    <p>Escolha o seu plano ou escreva para tirar qualquer dúvida. A gente responde por e-mail.</p>
+    <div class="contato-btns">
+      <a class="btn btn-ouro btn-g" href="#planos">Ver planos</a>
+      <a class="btn btn-claro btn-g" href="mailto:prollipe@hotmail.com?subject=D%C3%BAvida%20sobre%20o%20Xadrez%20com%20Z">prollipe@hotmail.com</a>
+    </div>
+    <p class="contato-cliente">Já é cliente? <a href="https://xadrez-com-z.xadrez.workers.dev/entrar.html">Entre no sistema</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="caixa rodape-in">
+    <span class="marca"><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="11" y="1.4" width="2" height="6" rx=".6"/><rect x="8.9" y="3.3" width="6.2" height="2" rx=".6"/><path d="M6.6 9.4c3.4-1.9 7.4-1.9 10.8 0l-1.6 6.3H8.2z"/><rect x="7.4" y="16.3" width="9.2" height="1.7" rx=".6"/><rect x="5.6" y="18.6" width="12.8" height="3" rx="1.1"/></svg></span><span class="marca-txt"><b>Xadrez com Z</b><small>Gestão de xadrez escolar</small></span></span>
+    <nav aria-label="Rodapé">
+      <a href="#planos">Planos</a>
+      <a href="#perguntas">Dúvidas</a>
+      <a href="https://xadrez-com-z.xadrez.workers.dev/privacidade.html">Privacidade</a>
+      <a href="https://xadrez-com-z.xadrez.workers.dev/entrar.html">Entrar</a>
+    </nav>
+    <small>© <span id="ano">2026</span> Xadrez com Z · @xadrezcomz</small>
+  </div>
+</footer>
+
+<a class="barra-cel btn btn-ouro" href="#planos">Ver planos · a partir de R$ 35/mês</a>
+
+<dialog class="compra" id="compra" aria-labelledby="compra-titulo">
+  <form method="dialog" class="compra-fecha"><button class="x" aria-label="Fechar">×</button></form>
+  <p class="sobre">Assinar</p>
+  <h2 id="compra-titulo"><span data-c="plano">Plano</span></h2>
+  <p class="compra-valor">R$ <b data-c="valor">0</b> <small>à vista no Pix</small></p>
+  <ol class="compra-passos">
+    <li>
+      <b>Pague no Pix</b> o valor de <b>R$ <span data-c="valor">0</span></b> para a chave (e-mail):
+      <div class="pix">
+        <code id="chave-pix">prollipe@hotmail.com</code>
+        <button type="button" class="btn btn-contorno btn-p" id="copia-pix">Copiar chave</button>
+      </div>
+    </li>
+    <li>
+      <b>Mande o comprovante por e-mail</b> com o seu nome, o e-mail que vai usar para entrar e a cidade. O botão abaixo já abre o e-mail pronto, é só anexar o comprovante.
+    </li>
+    <li><b>Receba o acesso</b> por e-mail em até 24 horas.</li>
+  </ol>
+  <a class="btn btn-ouro btn-g compra-email" id="compra-email" href="mailto:prollipe@hotmail.com">Abrir o e-mail com o pedido</a>
+  <p class="compra-nota">Não abriu? Escreva para <b>prollipe@hotmail.com</b> com o assunto “Assinatura <span data-c="plano">Plano</span>”.</p>
+</dialog>
+
+<script src="site.js" defer></script>
+<script src="efeitos.js" defer></script>
+<script src="aula-demo.js" defer></script>
+</body>
+</html>

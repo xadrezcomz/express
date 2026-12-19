@@ -1,0 +1,787 @@
+/* ==========================================================================
+   Xadrez Express — visual do site.
+   Pensado primeiro para o celular em pé: texto grande e claro sobre fundo
+   escuro, botões com pelo menos 48px de altura.
+   ========================================================================== */
+:root{
+  --fundo:#0a0620; --fundo2:#120b33; --painel:#171042;
+  --linha:rgba(170,150,255,.22); --linha2:rgba(170,150,255,.4);
+  --texto:#f4f1ff; --suave:#cdc6ee;
+  --ouro:#ffd36b; --laranja:#ff9a3d; --ciano:#2ee6ff; --roxo:#a06bff; --rosa:#ff4fd8; --verde:#7cff5a;
+  --titulo:"Chakra Petch","Exo 2",system-ui,sans-serif;
+  --corpo:"Exo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --topo:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topo) + 8px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--fundo);color:var(--texto);
+  font-family:var(--corpo);font-size:1.0625rem;line-height:1.55;font-weight:500;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--ciano)}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:3px;border-radius:6px}
+
+.miolo{width:min(72rem,100% - 2*clamp(18px,4vw,48px));margin-inline:auto}
+
+/* ------------------------------------------------------------- botões */
+.botao{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  min-height:52px;padding:.7em 1.4em;border-radius:14px;border:1px solid transparent;
+  font-family:var(--titulo);font-weight:700;font-size:1.0625rem;line-height:1.15;letter-spacing:.01em;
+  text-decoration:none;text-align:center;cursor:pointer;
+  transition:transform .15s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.botao:active{transform:scale(.97)}
+.botao-ouro{
+  background:linear-gradient(180deg,#ffe08a,#ffb53d);color:#241300;
+  box-shadow:0 8px 26px -8px rgba(255,170,50,.7),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.botao-ouro:hover{box-shadow:0 10px 34px -6px rgba(255,180,60,.95),inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(-2px)}
+.botao-vidro{
+  background:rgba(120,100,230,.2);color:var(--texto);border-color:var(--linha2);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.botao-vidro:hover{background:rgba(120,100,230,.36);border-color:rgba(200,185,255,.7)}
+.botao-p{min-height:44px;padding:.5em 1.05em;font-size:1rem;border-radius:12px}
+.botao-g{min-height:60px;font-size:1.1875rem;width:100%}
+.botao[disabled]{opacity:.45;cursor:default}
+
+/* ------------------------------------------------------------- topo */
+.topo{
+  position:fixed;inset:0 0 auto 0;z-index:50;height:var(--topo);
+  display:flex;align-items:center;gap:14px;
+  padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));
+  background:rgba(10,6,32,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--linha);
+}
+.marca{display:inline-flex;align-items:center;gap:10px;color:var(--texto);text-decoration:none;
+  font-family:var(--titulo);font-weight:700;font-size:1.1875rem;letter-spacing:.02em;white-space:nowrap}
+.marca b{color:var(--ouro)}
+.marca img{width:36px;height:36px}
+.menu{display:none;margin-left:auto;gap:6px}
+.menu a{color:var(--texto);text-decoration:none;font-weight:600;padding:.55em .85em;border-radius:10px;white-space:nowrap}
+.menu a:hover{background:rgba(160,107,255,.22)}
+.topo .botao{margin-left:auto}
+.topo .botao-p{background:linear-gradient(180deg,#ffe08a,#ffb53d);color:#241300}
+.menu a.menu-aprender{color:var(--ciano)}
+/* no celular o menu mora atrás do botão de três linhas e abre como uma lista embaixo do topo */
+.menu-abre{flex:none;width:44px;height:44px;margin-right:-6px;display:grid;place-items:center;
+  background:none;border:0;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu-abre span,.menu-abre span::before,.menu-abre span::after{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff;
+  transition:transform .2s ease,background .2s ease}
+.menu-abre span{position:relative}
+.menu-abre span::before,.menu-abre span::after{content:'';position:absolute;left:0}
+.menu-abre span::before{top:-7px}
+.menu-abre span::after{top:7px}
+.topo.menu-aberto .menu-abre span{background:transparent}
+.topo.menu-aberto .menu-abre span::before{transform:translateY(7px) rotate(45deg)}
+.topo.menu-aberto .menu-abre span::after{transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:1059px){
+  .topo.menu-aberto .menu{
+    display:flex;flex-direction:column;gap:2px;position:absolute;top:100%;left:0;right:0;margin:0;
+    padding:8px max(14px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));
+    background:#0a0620;border-bottom:1px solid var(--linha2);box-shadow:0 20px 40px -20px #000;
+  }
+  .topo.menu-aberto .menu a{min-height:50px;display:flex;align-items:center;font-size:1.125rem;padding:.5em .6em}
+}
+@media (min-width:800px){
+  :root{--topo:68px}
+}
+/* o menu inteiro só aparece quando cabe numa linha; antes disso fica atrás do botão de três linhas */
+@media (min-width:1060px){
+  .menu{display:flex}
+  .topo .botao{margin-left:6px}
+  .menu-abre{display:none}
+}
+@media (min-width:1060px) and (max-width:1259px){
+  .menu{gap:2px}
+  .menu a{padding:.55em .6em}
+}
+
+/* ------------------------------------------------------------- início (hero) */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:calc(var(--topo) + clamp(28px,7vh,84px)) 20px 0;
+  background:
+    radial-gradient(90% 60% at 80% 12%,rgba(160,107,255,.3),transparent 65%),
+    radial-gradient(80% 55% at 8% 88%,rgba(46,230,255,.17),transparent 65%),
+    radial-gradient(60% 45% at 60% 100%,rgba(255,79,216,.14),transparent 70%),
+    linear-gradient(180deg,#07041a 0%,#0d0730 55%,#0a0620 100%);
+  -webkit-user-select:none;user-select:none;
+}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-estrelas{z-index:-2}
+.hero-voo{z-index:-1}
+.hero-texto{
+  position:relative;text-align:center;max-width:44rem;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,20px);
+}
+/* um escurecido suave atrás do texto: os rastros passam por trás sem atrapalhar a leitura */
+.hero-texto::before{
+  content:'';position:absolute;inset:-12% -18%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(7,4,26,.7),rgba(7,4,26,.42) 55%,transparent);
+}
+.hero-texto a{pointer-events:auto}
+.selo{
+  font-size:1rem;font-weight:600;color:var(--texto);
+  padding:.4em 1em;border-radius:99px;border:1px solid var(--linha2);background:rgba(23,16,66,.7);
+}
+.selo b{color:var(--ciano)}
+.hero h1{
+  font-size:clamp(3.2rem,15.5vw,7rem);letter-spacing:-.01em;text-transform:uppercase;line-height:.95;
+  color:#fff;text-shadow:0 0 34px rgba(160,107,255,.75),0 3px 0 rgba(0,0,0,.35);
+}
+.hero h1 span{
+  display:block;
+  background:linear-gradient(92deg,#fff2c4 5%,#ffc43d 40%,#ff7a2e 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,170,60,.55));
+  font-style:italic;padding-right:.08em;
+  text-shadow:none;
+}
+/* o título do topo diz o resultado; o nome do curso fica no selo e no cabeçalho */
+.hero h1.titulo-beneficio{font-size:clamp(2.5rem,10.5vw,5.75rem);line-height:.98}
+.hero h1.titulo-beneficio span{font-size:1.08em}
+.chamada{font-size:clamp(1.1875rem,4.9vw,1.5rem);line-height:1.4;color:#fff;max-width:30em;text-shadow:0 2px 12px rgba(7,4,26,.9)}
+.chamada b{color:var(--ouro)}
+.acoes{display:flex;flex-direction:column;gap:12px;width:100%;max-width:23rem;margin-top:6px}
+/* a setinha no pé do topo, chamando para rolar a página */
+.hero-desce{
+  position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:56px;height:56px;margin-left:-28px;
+  display:grid;place-items:center;-webkit-tap-highlight-color:transparent;
+}
+.hero-desce span,.desce span{
+  width:18px;height:18px;border-right:3px solid #fff;border-bottom:3px solid #fff;border-radius:2px;
+  transform:rotate(45deg);animation:desce 1.8s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(160,107,255,.9));
+}
+@keyframes desce{0%,100%{translate:0 -6px;opacity:.55}50%{translate:0 4px;opacity:1}}
+@keyframes pisca{0%,100%{opacity:.6}50%{opacity:1}}
+/* no celular o texto fica no meio da tela, com o voo passando em volta */
+.hero{justify-content:center;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (min-width:800px){
+  .hero{padding-bottom:90px}
+  .acoes{flex-direction:row;max-width:none;width:auto}
+}
+@media (max-height:640px) and (max-width:799px){
+  .hero{padding-top:calc(var(--topo) + 16px)}
+}
+
+/* ------------------------------------------------------------- seções */
+.secao{padding:clamp(32px,6vw,60px) 0;position:relative}
+.secao h2{font-size:clamp(1.875rem,7vw,3rem);margin-bottom:.35em}
+.olho{
+  font-family:var(--titulo);font-weight:700;font-size:1rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ciano);margin-bottom:.6em;
+}
+.sub{color:var(--suave);font-size:1.125rem;max-width:36em}
+.cartao{
+  background:linear-gradient(160deg,rgba(40,28,110,.72),rgba(23,16,66,.72));
+  border:1px solid var(--linha);border-radius:20px;padding:24px;
+}
+.etiqueta{
+  display:inline-flex;align-items:center;gap:.4em;min-height:34px;padding:.2em .9em;border-radius:99px;
+  font-size:.9375rem;font-weight:600;color:var(--texto);
+  background:rgba(120,100,230,.22);border:1px solid var(--linha);
+}
+.etiqueta-fogo{background:rgba(255,154,61,.2);border-color:rgba(255,154,61,.55);color:#ffe2bd}
+.credito{font-size:.9375rem;color:var(--suave)}
+.credito a{color:var(--suave)}
+
+/* entram suavemente quando chegam na tela */
+.revela{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.revela.visto{opacity:1;transform:none}
+
+/* ------------------------------------------------------------- como funciona */
+.como{background:linear-gradient(180deg,var(--fundo),var(--fundo2))}
+.passos{display:grid;gap:18px;margin-top:28px}
+/* Cada cartão tem a sua cor (--c) e um desenho animado em cima: o tempo do vídeo,
+   o peão do começo e o gráfico com o foguete subindo. */
+.passo{
+  --c:var(--ciano);
+  position:relative;overflow:hidden;padding:0 22px 24px;border-radius:24px;
+  background:
+    radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--c) 34%,transparent),transparent 62%),
+    linear-gradient(165deg,#241a6e,#120b33 70%);
+  border:1px solid color-mix(in srgb,var(--c) 55%,transparent);
+  box-shadow:0 26px 60px -34px #000,0 0 50px -22px var(--c),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .25s ease,box-shadow .25s ease,opacity .6s ease;
+}
+.passo:nth-child(2){--c:var(--ouro);transition-delay:.1s}
+.passo:nth-child(3){--c:var(--rosa);transition-delay:.2s}
+@media (hover:hover){.passo:hover{transform:translateY(-6px);box-shadow:0 34px 70px -34px #000,0 0 70px -16px var(--c),inset 0 1px 0 rgba(255,255,255,.2)}}
+.passo h3{position:relative;font-size:1.5rem;margin:0 0 .4em;color:#fff}
+.passo p{position:relative;color:var(--suave)}
+.passo-num{
+  position:absolute;left:16px;top:12px;z-index:1;font-family:var(--titulo);font-weight:700;font-size:2.75rem;line-height:1;
+  color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--c) 38%,transparent);pointer-events:none;
+}
+.passo-arte{position:relative;height:160px;margin:0 -22px 18px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,transparent),transparent)}
+
+/* 1: o tamanho da lição, com a linha do vídeo andando */
+.arte-tempo{flex-direction:column;gap:6px}
+.arte-tempo b{font-family:var(--titulo);font-weight:700;font-size:5rem;line-height:.9;font-style:italic;
+  background:linear-gradient(92deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c) 70%,transparent));
+  padding:0 .16em 0 .04em}   /* folga para a letra inclinada não ser cortada */
+.arte-tempo small{font-size:.5em}
+.arte-video{display:flex;align-items:center;gap:10px;width:min(78%,260px);font-style:normal}
+.arte-play{flex:none;width:0;height:0;border:8px solid transparent;border-left:13px solid #fff;border-right:0}
+.arte-linha{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.arte-linha i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c),#fff);transform-origin:left;animation:arte-anda 3.2s linear infinite}
+@keyframes arte-anda{from{transform:scaleX(0)}85%,100%{transform:scaleX(1)}}
+.arte-video em{font-family:var(--titulo);font-weight:700;font-size:1rem;font-style:normal;color:#fff;font-variant-numeric:tabular-nums}
+
+/* 2: o peão do começo, com ondas saindo dele */
+.arte-zero img{position:relative;width:118px;height:118px;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--c) 80%,transparent));animation:arte-flutua 3.4s ease-in-out infinite}
+@keyframes arte-flutua{50%{transform:translateY(-8px)}}
+.arte-anel{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:arte-onda 2.8s ease-out infinite}
+.arte-anel + .arte-anel{animation-delay:1.4s}
+@keyframes arte-onda{from{transform:scale(.6);opacity:.8}to{transform:scale(2.3);opacity:0}}
+
+/* 3: o gráfico subindo, com o foguete na ponta e o rastro se desenhando atrás dele */
+.arte-subida svg{width:100%;height:100%;overflow:visible}
+.subida-linha{stroke-dasharray:1;stroke-dashoffset:1;animation:subida-risca 3.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,79,216,.8))}
+@keyframes subida-risca{0%{stroke-dashoffset:1}72%,100%{stroke-dashoffset:0}}
+@media (min-width:800px){.passos{grid-template-columns:repeat(3,1fr);gap:22px}}
+
+/* ------------------------------------------------------------- puzzle do dia */
+.puzzle{background:
+  radial-gradient(70% 50% at 100% 0%,rgba(46,230,255,.1),transparent 70%),var(--fundo2)}
+/* O desafio: uma coluna só, com quem joga em cima e o tabuleiro logo abaixo. */
+.desafio{width:min(100%,620px);margin:14px auto 0;display:flex;flex-direction:column;gap:12px}
+/* pouco espaço entre o desafio e a seção de baixo: a setinha faz a ligação */
+.puzzle{padding-bottom:6px}
+.partida{padding-top:clamp(20px,4vw,40px)}
+/* O tabuleiro: casas em ladrilhos arredondados nas cores do site, sobre um fundo escuro. */
+.tab-moldura{
+  width:min(100%,calc(100svh - var(--topo) - 110px),620px);margin-inline:auto;
+  padding:clamp(6px,1.6vw,12px);border-radius:22px;
+  background:linear-gradient(145deg,#3a2c9c,#171042 60%,#0d0730);
+  box-shadow:0 0 0 1px var(--linha2),inset 0 1px 0 rgba(255,255,255,.14),
+    0 24px 60px -24px rgba(0,0,0,.9),0 0 60px -12px rgba(160,107,255,.7);
+  transition:box-shadow .4s ease;
+}
+.tabuleiro{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#0d0730;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.casas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+/* o respiro entre os ladrilhos vem do padding: o fundo só pinta a parte de dentro */
+.casa{position:relative;padding:1.5px;border-radius:16%;background:linear-gradient(145deg,#7f6cf0,#5a45c9) content-box}
+.casa.clara{background:linear-gradient(145deg,#ece7ff,#c5baff) content-box}
+.casa::after{content:'';position:absolute;inset:1.5px;border-radius:14%;pointer-events:none;transition:background .15s linear,box-shadow .15s linear}
+.casa.veio::after{background:rgba(255,211,107,.42)}
+.casa.foi::after{background:rgba(255,211,107,.6);box-shadow:inset 0 0 0 2px rgba(255,236,170,.9)}
+.casa.escolhida::after{background:rgba(46,230,255,.42);box-shadow:inset 0 0 0 3px var(--ciano),0 0 16px rgba(46,230,255,.8)}
+.casa.dica::after{background:rgba(255,211,107,.6);box-shadow:inset 0 0 0 4px #ffb53d,0 0 18px rgba(255,190,80,.9);animation:dica 1s ease-in-out infinite}
+.casa.errou::after{background:rgba(255,79,120,.7);box-shadow:inset 0 0 0 3px #ff4f78}
+.casa.xeque::after{background:radial-gradient(circle,rgba(255,60,90,.95) 0%,rgba(255,60,90,.5) 45%,transparent 74%)}
+@keyframes dica{50%{background:rgba(255,211,107,.25)}}
+.casa.pode{cursor:pointer}
+.casa.pode::before{content:'';position:absolute;left:50%;top:50%;width:30%;height:30%;z-index:1;
+  transform:translate(-50%,-50%);border-radius:50%;background:var(--ciano);pointer-events:none;
+  box-shadow:0 0 0 3px rgba(13,7,48,.55),0 0 12px rgba(46,230,255,.9)}
+.casa.pode.ocupada::before{width:84%;height:84%;background:none;box-shadow:inset 0 0 0 4px var(--ciano),0 0 12px rgba(46,230,255,.8)}
+.casa .coord{position:absolute;font-family:var(--titulo);font-weight:700;line-height:1;pointer-events:none;
+  font-size:clamp(10px,2.6vw,14px);color:#efeaff}
+.casa.clara .coord{color:#5a45c9}
+.coord.fila{top:5px;left:6px}
+.coord.coluna{bottom:5px;right:6px}
+
+/* o rastro das peças (o mesmo escolhido no topo do site), entre as casas e as peças */
+/* a sombra escura em volta faz o rastro aparecer também nas casas claras */
+.tab-rastro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 3px rgba(13,7,48,.95)) drop-shadow(0 0 1px rgba(13,7,48,.9))}
+.pecas{position:absolute;inset:0;pointer-events:none}
+.peca{
+  position:absolute;left:0;top:0;width:12.5%;height:12.5%;
+  background:center/88% no-repeat;will-change:transform;
+  transition:transform .42s cubic-bezier(.3,.8,.3,1);
+  filter:drop-shadow(0 3px 3px rgba(13,7,48,.5));
+}
+/* as pretas ganham um fio de luz para não sumirem nas casas roxas */
+.peca.preta{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 3px 3px rgba(13,7,48,.5))}
+.peca.minha{pointer-events:auto;cursor:grab;touch-action:none}
+.peca.arrastando{transition:none;z-index:5;cursor:grabbing;filter:drop-shadow(0 10px 10px rgba(13,7,48,.6))}
+.peca.some{opacity:0;transition:opacity .25s ease,transform .42s}
+/* lance errado: a peça que foi até a casa fica avermelhada, e a que ela "capturaria" some até ela voltar */
+.peca.errada{z-index:4;filter:drop-shadow(0 0 6px #ff4f78) drop-shadow(0 0 2px #ff4f78)}
+.peca.coberta{opacity:0;transition:opacity .2s ease}
+.tabuleiro.venceu{animation:venceu .7s ease}
+@keyframes venceu{30%{transform:scale(1.025)}100%{transform:none}}
+.tab-moldura.venceu{box-shadow:0 0 0 2px var(--ouro),0 24px 60px -24px rgba(0,0,0,.9),0 0 70px -8px rgba(255,200,80,.85)}
+
+/* quem joga e o que se pede: fica acima do tabuleiro, para ser lido antes */
+.puzzle-vez{display:flex;align-items:center;gap:12px;font-family:var(--titulo);font-weight:700;font-size:1.375rem;color:#fff}
+.bolinha{flex:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #cfd3e6;box-shadow:0 0 12px rgba(255,255,255,.5)}
+.bolinha.pretas{background:#1b1b24;border-color:#8f95b8;box-shadow:none}
+/* a ajuda fica presa na borda de baixo do tabuleiro, sem ocupar espaço na página */
+.desafio-ajuda{
+  position:absolute;left:50%;bottom:-20px;z-index:6;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);
+  min-height:44px;padding:.4em 1.2em;border-radius:99px;cursor:pointer;
+  font-size:1.0625rem;font-weight:600;color:var(--suave);
+  background:#171042;border:2px solid var(--ciano);box-shadow:0 10px 26px -10px #000,0 0 18px -4px rgba(46,230,255,.7);
+  animation:sobe .35s ease;-webkit-tap-highlight-color:transparent;
+}
+.desafio-ajuda b{color:var(--ciano)}
+.resultado-links button{
+  background:none;border:0;padding:.5em .2em;min-height:44px;cursor:pointer;
+  font-weight:700;color:var(--ciano);text-decoration:underline;text-underline-offset:3px;
+}
+/* a setinha que chama para a seção seguinte (a mesma do topo do site) */
+.desce{align-self:center;width:56px;height:56px;margin-top:10px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.tab-moldura{position:relative}
+/* o recado do momento ("Não é esse", "Boa!") flutua sobre o topo do tabuleiro */
+.desafio-recado{
+  position:absolute;left:50%;top:14px;z-index:6;max-width:calc(100% - 28px);width:max-content;
+  padding:.5em 1.1em;border-radius:99px;text-align:center;pointer-events:none;
+  font-family:var(--titulo);font-weight:700;font-size:1.125rem;color:#fff;
+  background:rgba(13,7,48,.92);border:2px solid var(--linha2);box-shadow:0 10px 30px -10px #000;
+  opacity:0;transform:translate(-50%,-10px);transition:opacity .25s ease,transform .25s ease;
+}
+.desafio-recado.aparece{opacity:1;transform:translate(-50%,0)}
+.desafio-recado.bom{border-color:#7cff5a;color:#d6ffcc}
+.desafio-recado.ruim{border-color:#ff4f78;color:#ffd3dc}
+
+/* o resultado: toma o lugar do tabuleiro, do mesmo tamanho ou maior */
+.tab-moldura.fim .tabuleiro{position:absolute;inset:clamp(6px,1.6vw,12px);width:auto;opacity:.12;pointer-events:none}
+.resultado{
+  position:relative;min-height:calc(min(100vw - 2*clamp(18px,4vw,48px),620px) - 2*clamp(6px,1.6vw,12px));
+  display:flex;flex-direction:column;justify-content:center;gap:14px;
+  padding:clamp(20px,6vw,36px) clamp(16px,5vw,32px);text-align:center;animation:sobe .5s ease;
+}
+@keyframes sobe{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.resultado-titulo{font-family:var(--titulo);font-weight:700;font-size:clamp(1.625rem,7vw,2.25rem);line-height:1.15;color:var(--ouro);text-wrap:balance;
+  text-shadow:0 0 24px rgba(255,190,80,.45)}
+.resultado-golpe{align-self:center;padding:.35em 1em;border-radius:99px;font-weight:700;font-size:1.0625rem;color:#fff;
+  background:rgba(46,230,255,.16);border:1px solid rgba(46,230,255,.55)}
+.resultado-texto{font-size:1.125rem;line-height:1.5;color:#fff;text-wrap:pretty}
+.resultado-pe{display:flex;flex-direction:column;gap:4px;font-size:1rem;color:var(--suave)}
+.resultado-pe b{color:#fff;font-variant-numeric:tabular-nums}
+.resultado-pe #pzSequencia{color:#ffe2bd;font-weight:700}
+.resultado-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:-6px}
+
+/* a festa de confete, por cima de tudo */
+.festa{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80;display:none}
+.festa.ligada{display:block}
+
+/* ------------------------------------------------------------- partida do dia */
+/* Um palco com o tabuleiro inclinado em 3D e as peças em pé, nas cores do site:
+   casas roxas, lance em ouro, peças pretas com contorno ciano. */
+.partida{background:linear-gradient(180deg,var(--fundo2),var(--fundo) 30%,var(--fundo) 75%,var(--fundo2))}
+.p3-area{display:grid;gap:20px;margin-top:26px;align-items:center}
+.p3-palco{
+  --inclina:54deg; --gira:-7deg;
+  position:relative;width:min(100%,640px,calc(100svh - var(--topo) - 60px));margin-inline:auto;border-radius:22px;overflow:hidden;
+  padding:18px 10px 14px;
+  background:
+    radial-gradient(70% 50% at 85% 0%,rgba(160,107,255,.3),transparent 70%),
+    radial-gradient(60% 45% at 0% 100%,rgba(46,230,255,.14),transparent 70%),
+    linear-gradient(180deg,#0d0730,#07041a);
+  border:1px solid var(--linha2);box-shadow:0 30px 70px -36px #000,0 0 60px -20px rgba(160,107,255,.5);
+}
+/* o nome da partida e a curiosidade dela ficam acima do palco */
+.p3-nome{min-height:1.15em}
+.p3-curiosidade{min-height:3.1em}
+.p3-cena{perspective:1100px;perspective-origin:50% 0%;padding:9% 4% 7%}
+.p3-plano{
+  position:relative;width:78%;margin:0 auto;aspect-ratio:1;left:2%;
+  transform:rotateX(var(--inclina)) rotateZ(var(--gira));transform-style:preserve-3d;
+  animation:p3-camera 14s ease-in-out infinite alternate;
+}
+@keyframes p3-camera{
+  from{transform:rotateX(var(--inclina)) rotateZ(calc(var(--gira) - 2.5deg))}
+  to{transform:rotateX(calc(var(--inclina) - 3deg)) rotateZ(calc(var(--gira) + 2.5deg))}
+}
+.p3-casas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);
+  outline:2px solid rgba(200,185,255,.7);box-shadow:0 0 60px rgba(0,0,0,.8),0 0 40px rgba(160,107,255,.45)}
+.p3-casa{background:#1d1458;transition:background .35s ease,box-shadow .35s ease}
+.p3-casa.clara{background:#6f5fd6}
+.p3-casa.de{background:#8a6a2a;box-shadow:inset 0 0 0 2px rgba(255,211,107,.7)}
+.p3-casa.para{background:#d9a53a;box-shadow:inset 0 0 18px rgba(255,240,190,.85)}
+.p3-casa.xeque{background:radial-gradient(circle,#ff4fd8 0%,#7a1466 75%)}
+.p3-setas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.p3-setas line{stroke:#ffd36b;stroke-width:1.1;stroke-linecap:round;opacity:0;stroke-dasharray:1;stroke-dashoffset:0;
+  filter:drop-shadow(0 0 1.2px #ffb53d)}
+.p3-setas line.risca{animation:p3-risca .45s ease-out}
+@keyframes p3-risca{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.p3-pecas{position:absolute;inset:0;transform-style:preserve-3d}
+/* cada peça ocupa a sua casa; o desenho fica em pé, de frente para a câmera */
+.p3-peca{position:absolute;left:0;top:0;width:12.5%;height:12.5%;transform-style:preserve-3d;
+  transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .35s ease}
+.p3-peca span{
+  position:absolute;left:-6%;right:-6%;bottom:42%;height:112%;
+  background:center bottom/contain no-repeat;
+  transform-origin:50% 100%;
+  transform:rotateZ(calc(-1 * var(--gira))) rotateX(calc(-1 * var(--inclina)));
+}
+.p3-peca.branca span{filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}
+.p3-peca.preta span{filter:drop-shadow(0 0 1.5px #2ee6ff) drop-shadow(0 0 4px rgba(46,230,255,.8))}
+.p3-peca.pula span{animation:p3-pula .45s ease-out}
+@keyframes p3-pula{40%{bottom:95%}}
+.p3-peca.capturada{opacity:0}
+.p3-peca.capturada span{animation:p3-some .4s ease-in forwards}
+@keyframes p3-some{to{bottom:140%;filter:brightness(3) blur(3px)}}
+.p3-peca.rei-xeque::before{
+  content:'';position:absolute;inset:6%;border-radius:50%;border:2px solid #ff4fd8;
+  box-shadow:0 0 12px #ff4fd8;animation:p3-anel 1s ease-in-out infinite;
+}
+@keyframes p3-anel{50%{transform:scale(1.18);opacity:.5}}
+.p3-peca .selo{
+  position:absolute;right:-8%;bottom:130%;width:46%;height:46%;border-radius:50%;z-index:3;
+  display:grid;place-items:center;font-family:var(--titulo);font-weight:700;font-size:clamp(11px,2.6vw,16px);line-height:1;
+  background:#fff;color:#111;box-shadow:0 0 0 2px #111,0 0 10px rgba(255,255,255,.7);
+  transform:rotateZ(calc(-1 * var(--gira))) rotateX(calc(-1 * var(--inclina)));
+}
+.p3-peca .selo.mate{background:var(--ouro);color:#241300}
+.p3-coord{position:absolute;display:flex;justify-content:space-around;align-items:center;pointer-events:none;
+  font-family:var(--titulo);font-weight:600;font-size:clamp(12px,2.8vw,15px);color:var(--suave)}
+.p3-coord i{font-style:normal;flex:1;text-align:center}
+.p3-letras{left:0;right:0;top:101%;height:7%}
+.p3-numeros{top:0;bottom:0;right:101%;width:7%;flex-direction:column}
+.p3-numeros i{display:grid;place-items:center}
+/* a barra de avaliação: a parte branca sobe quando as brancas estão melhor */
+.p3-material{position:absolute;left:6px;top:30%;bottom:12%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;width:40px}
+.p3-material b{font-family:var(--titulo);font-size:.875rem;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.p3-material span{flex:1;width:9px;border-radius:99px;background:#120b33;border:1px solid var(--linha2);position:relative;overflow:hidden}
+.p3-material i{position:absolute;left:0;right:0;bottom:0;height:50%;background:#fff;transition:height .6s cubic-bezier(.3,.8,.3,1)}
+.p3-fim{
+  position:relative;z-index:2;margin:6px auto 0;width:fit-content;max-width:92%;text-align:center;
+  padding:.5em 1.1em;border-radius:16px;font-weight:700;font-size:1.0625rem;color:#241300;
+  background:linear-gradient(180deg,#ffe08a,#ffb53d);animation:sobe .5s ease;
+}
+.p3-lado{display:flex;flex-direction:column;gap:14px;width:min(100%,640px);margin-inline:auto}
+.p3-jogadores{display:grid;gap:8px}
+.p3-jogadores p{display:flex;align-items:center;gap:12px;font-family:var(--titulo);font-weight:700;font-size:1.25rem;color:#fff}
+.p3-jogadores .p3-onde{font-family:var(--corpo);font-weight:500;font-size:1.0625rem;color:var(--suave)}
+.p3-lance{font-family:var(--titulo);font-weight:700;font-size:1.75rem;color:var(--ouro);font-variant-numeric:tabular-nums;min-height:1.3em}
+.p3-barra{
+  --feito:0%;-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer;touch-action:pan-y;
+}
+.p3-barra::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ouro) var(--feito),rgba(255,255,255,.2) var(--feito))}
+.p3-barra::-moz-range-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--ouro) var(--feito),rgba(255,255,255,.2) var(--feito))}
+.p3-barra::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--ouro)}
+.p3-barra::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ouro)}
+.p3-controles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.p3-controles .botao{min-height:54px;padding:0;font-size:1.25rem}
+.p3-controles #p3Toca{font-size:1.5rem}
+@media (min-width:900px){
+  .p3-area{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+  .p3-palco{margin:0}
+}
+@media (prefers-reduced-motion:reduce){.p3-plano,.arte-linha i,.arte-zero img,.arte-anel,.subida-linha{animation:none}.arte-linha i{width:60%}.subida-linha{stroke-dashoffset:0}}
+
+/* ------------------------------------------------------------- frase do dia */
+.frase{background:linear-gradient(180deg,var(--fundo2),var(--fundo))}
+.frase .miolo{max-width:52rem}
+.frase-cartao{
+  position:relative;margin:18px 0 0;padding:clamp(26px,6vw,52px);border-radius:24px;overflow:hidden;
+  background:
+    radial-gradient(90% 70% at 0% 0%,rgba(160,107,255,.36),transparent 70%),
+    radial-gradient(80% 60% at 100% 100%,rgba(46,230,255,.17),transparent 70%),
+    var(--painel);
+  border:1px solid var(--linha2);box-shadow:0 30px 70px -40px rgba(0,0,0,.9);
+}
+.frase-aspas{position:absolute;top:-.18em;left:.12em;font-family:Georgia,serif;font-size:9rem;line-height:1;color:rgba(255,211,107,.26)}
+.frase-cartao blockquote{
+  position:relative;margin:0;font-family:var(--titulo);font-weight:600;color:#fff;
+  font-size:clamp(1.5rem,6vw,2.375rem);line-height:1.25;text-wrap:balance;
+}
+.frase-cartao figcaption{margin-top:1.2em;display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:4px solid var(--ouro)}
+.frase-cartao figcaption b{font-size:1.25rem;color:var(--ouro)}
+.frase-cartao figcaption span{color:var(--suave);font-size:1.0625rem}
+.frase-rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:1.6em}
+.frase-volte{margin-top:16px}
+
+/* ------------------------------------------------------------- o curso */
+.curso{
+  background:
+    radial-gradient(70% 45% at 50% 0%,rgba(255,170,60,.16),transparent 70%),
+    radial-gradient(60% 50% at 0% 100%,rgba(160,107,255,.24),transparent 70%),
+    var(--fundo);
+  text-align:center;padding-bottom:clamp(36px,5vw,56px);
+}
+.curso .sub{margin-inline:auto}
+.curso-palco{perspective:1200px;margin-top:30px}
+.curso-cartao{
+  --rx:0deg; --ry:0deg; --bx:50%; --by:0%;
+  position:relative;display:grid;gap:22px;text-align:left;
+  width:min(100%,60rem);margin-inline:auto;padding:clamp(18px,4.5vw,36px);border-radius:28px;overflow:hidden;
+  background:linear-gradient(150deg,#2a1d7c 0%,#191048 55%,#120b33 100%);
+  border:1px solid rgba(255,211,107,.5);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.95),0 0 80px -20px rgba(255,170,60,.45);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;
+  transition:transform .25s ease-out;
+}
+.curso-brilho{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(42rem circle at var(--bx) var(--by),rgba(255,255,255,.15),transparent 45%)}
+.curso-tela{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  min-height:250px;padding:20px;border-radius:20px;
+  background:
+    radial-gradient(70% 60% at 50% 40%,rgba(46,230,255,.2),transparent 70%),
+    #07041a;
+  border:1px solid var(--linha2);
+}
+/* no celular a telinha tem altura fixa: a troca de cena não empurra o botão de compra que vem embaixo */
+@media (max-width:799px){.curso-tela{height:350px}.tela-cena{min-height:0;overflow:hidden}}
+.curso-tela{cursor:pointer;-webkit-tap-highlight-color:transparent;justify-content:space-between;gap:14px;padding:16px 18px 18px}
+/* a trilha de cenas, como nos stories */
+.tela-trilha{display:flex;gap:4px;width:100%}
+.tela-trilha i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.tela-trilha b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ciano),var(--ouro))}
+.tela-marca{display:flex;align-items:center;gap:8px;font-family:var(--titulo);font-weight:700;font-size:1rem;color:#fff;opacity:.85}
+.tela-marca b{color:var(--ouro)}
+.tela-marca img{width:22px;height:22px}
+.tela-cena{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:250px}
+.tela-cena > *{opacity:0}
+.tela-cena.entra > *{animation:cena-entra .55s cubic-bezier(.2,.8,.3,1) forwards}
+.tela-cena.entra > :nth-child(2){animation-delay:.08s}
+.tela-cena.entra > :nth-child(3){animation-delay:.16s}
+.tela-cena.entra > :nth-child(4){animation-delay:.24s}
+@keyframes cena-entra{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.cena-logo{width:108px;height:108px;filter:drop-shadow(0 0 28px rgba(255,190,80,.7));margin-bottom:6px}
+.cena-peca{width:96px;height:96px;filter:drop-shadow(0 0 24px rgba(46,230,255,.8));margin-bottom:4px}
+.cena-presente,.cena-raio{font-size:3.5rem;line-height:1;filter:drop-shadow(0 0 20px rgba(255,190,80,.8))}
+.cena-sobre{font-family:var(--titulo);font-weight:700;font-size:.9375rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ciano)}
+.cena-numero{font-family:var(--titulo);font-weight:700;font-size:clamp(4.5rem,22vw,6.5rem);line-height:.9;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff2c4,#ffc43d 55%,#ff7a2e);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 24px rgba(255,170,60,.5))}
+.cena-titulo{font-family:var(--titulo);font-weight:700;font-size:clamp(1.5rem,6vw,1.875rem);line-height:1.1;color:#fff;text-wrap:balance}
+.cena-texto{font-size:1.0625rem;line-height:1.4;color:var(--suave);max-width:20em;text-wrap:balance}
+.tela-cena.abre .cena-titulo{font-size:clamp(1.875rem,8vw,2.375rem);text-transform:uppercase}
+.tela-cena.preco .cena-titulo{font-size:clamp(3rem,14vw,4rem);color:var(--ouro)}
+.tela-cena.preco .cena-texto{color:#fff}
+.tela-cena.fim .cena-titulo{color:var(--ouro)}
+.cena-lista{display:grid;gap:5px;margin:0 0 6px;padding:0;list-style:none;text-align:left;width:min(100%,19rem)}
+.cena-lista li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9375rem;color:#fff;
+  opacity:0;animation:cena-entra .4s ease forwards;animation-delay:calc(var(--i) * .12s + .1s)}
+.cena-lista b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font-family:var(--titulo);font-size:.875rem;color:#241300;background:linear-gradient(180deg,#ffe08a,#ffb53d)}
+.curso-corpo{position:relative;display:flex;flex-direction:column;gap:14px}
+.curso-selo{
+  align-self:flex-start;padding:.3em 1em;border-radius:99px;font-family:var(--titulo);font-weight:700;font-size:1rem;
+  letter-spacing:.08em;text-transform:uppercase;color:#241300;background:linear-gradient(180deg,#ffe08a,#ffb53d);
+}
+.curso-corpo h3{font-size:clamp(1.875rem,7vw,2.5rem);color:#fff}
+.curso-lista{display:grid;gap:10px}
+.curso-lista li{position:relative;padding-left:2em;font-size:1.125rem;color:#fff}
+.curso-lista li::before{content:'✓';position:absolute;left:0;top:.05em;width:1.4em;height:1.4em;display:grid;place-items:center;
+  border-radius:50%;background:rgba(124,255,90,.2);color:var(--verde);font-weight:800;font-size:.9em}
+/* números do curso, módulos e bônus */
+.curso-numeros{display:flex;flex-wrap:wrap;gap:8px}
+.curso-numeros span{display:inline-flex;align-items:center;gap:6px;padding:.35em .85em;border-radius:99px;
+  font-family:var(--titulo);font-weight:700;font-size:1rem;color:#fff;background:rgba(46,230,255,.14);border:1px solid rgba(46,230,255,.45)}
+.curso-numeros i{font-style:normal}
+.curso-sub{font-family:var(--titulo);font-weight:700;font-size:.9375rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ciano);margin-bottom:8px}
+.curso-modulos{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.curso-modulos li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(13,7,48,.55);border:1px solid var(--linha)}
+.curso-modulos li > b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;font-family:var(--titulo);
+  color:#241300;background:linear-gradient(180deg,#ffe08a,#ffb53d)}
+.curso-modulos span{display:flex;flex-direction:column;font-weight:700;color:#fff;line-height:1.3}
+.curso-modulos small{font-weight:500;font-size:.9375rem;color:var(--suave)}
+.curso-bonus ul{display:grid;gap:8px}
+.curso-bonus li{display:flex;flex-direction:column;padding:9px 14px;border-radius:14px;
+  background:linear-gradient(120deg,rgba(255,211,107,.18),rgba(255,154,61,.06));border:1px dashed rgba(255,211,107,.7)}
+.curso-bonus li b{font-family:var(--titulo);color:var(--ouro)}
+.curso-bonus li b small{display:block;font-family:var(--corpo);font-weight:600;font-size:.875rem;color:var(--suave)}
+.curso-bonus li span{font-size:1rem;color:#fff}
+/* no celular, só os quatro primeiros bônus até a pessoa pedir para ver todos */
+@media (max-width:799px){.curso-bonus:not(.aberto) li.extra{display:none}}
+.curso-bonus-ver{margin-top:8px;width:100%;min-height:46px;border-radius:12px;cursor:pointer;font-family:var(--titulo);font-weight:700;font-size:1rem;
+  color:var(--ouro);background:none;border:1px solid rgba(255,211,107,.6)}
+@media (min-width:800px){
+  .curso-bonus-ver{display:none}
+}
+.curso-conteudo{margin-top:8px;padding-top:18px;border-top:1px solid var(--linha)}
+/* computador: telinha e compra lado a lado no topo; módulos e bônus em faixa larga embaixo */
+@media (min-width:800px){
+  .curso-cartao{grid-template-areas:'tela corpo' 'mais mais';align-items:start}
+  .curso-tela{grid-area:tela}
+  .curso-corpo{grid-area:corpo}
+  .curso-mais{grid-area:mais;display:flex;flex-direction:column;gap:14px;position:relative}
+  #cursoBotao2{align-self:center;width:min(100%,32rem)}
+  .curso-modulos{grid-template-columns:repeat(3,1fr)}
+  .curso-bonus ul{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:799px){.curso-mais{display:contents}}
+.curso-por-aula{margin-top:-6px;font-size:1.0625rem;color:#fff}
+.curso-por-aula b{color:var(--verde)}
+.curso-preco{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.curso-preco s{color:var(--suave);font-size:1.125rem}
+/* sem preço riscado ou parcelas, esses espaços somem para o preço não ficar deslocado */
+.curso-preco s:empty,.curso-preco small:empty{display:none}
+.curso-preco b{font-family:var(--titulo);font-size:2.5rem;color:var(--ouro);line-height:1}
+.curso-preco small{flex-basis:100%;font-size:1rem;color:var(--suave)}
+/* as garantias da compra, logo abaixo do botão */
+.curso-selos{display:grid;gap:10px;margin-top:2px}
+.curso-selos li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;
+  background:rgba(124,255,90,.08);border:1px solid rgba(124,255,90,.32)}
+.curso-selos i{flex:none;font-style:normal;font-size:1.625rem;line-height:1}
+.curso-selos span{display:flex;flex-direction:column;font-size:1rem;line-height:1.35;color:var(--suave)}
+.curso-selos b{font-family:var(--titulo);font-size:1.0625rem;color:#fff}
+/* a linha curta de garantias, usada no topo e no resultado do desafio */
+.garantias{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:1rem;font-weight:600;color:#fff}
+.garantias span::before{content:'✓ ';color:var(--verde);font-weight:800}
+.curso-lista li b{color:var(--ouro)}
+.curso-nota{font-size:1rem;color:var(--suave)}
+.curso-nota b{color:#fff}
+@media (min-width:800px){
+  .curso-cartao{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch;gap:36px}
+  .curso-tela{min-height:380px;align-self:stretch}
+}
+
+/* ------------------------------------------------------------- assista a uma aula */
+.aulas{background:linear-gradient(180deg,var(--fundo),var(--fundo2));padding:clamp(32px,6vw,56px) 0}
+.aulas-lista{display:grid;grid-template-columns:repeat(2,minmax(0,180px));justify-content:center;gap:14px;margin-top:18px}
+.aula{display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:#fff;-webkit-tap-highlight-color:transparent}
+.aula-capa{position:relative;display:block;aspect-ratio:9/14;border-radius:16px;overflow:hidden;background:#0d0730;
+  border:1px solid var(--linha2);box-shadow:0 18px 36px -24px #000,0 0 30px -14px rgba(160,107,255,.6);transition:transform .2s ease}
+.aula-capa img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.aula:hover .aula-capa{transform:translateY(-3px)}
+/* o play bem no meio da capa */
+.aula-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+  background:linear-gradient(180deg,#ffe08a,#ffb53d);box-shadow:0 8px 24px -6px rgba(255,170,50,.9),0 0 0 6px rgba(255,211,107,.25)}
+.aula-play::before{content:'';position:absolute;left:23px;top:18px;border:11px solid transparent;border-left:17px solid #241300;border-right:0}
+.aula-capa em{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:99px;font-style:normal;font-weight:700;font-size:.875rem;background:rgba(7,4,26,.8)}
+.aula > b{font-family:var(--titulo);font-size:1rem;line-height:1.2}
+/* o vídeo aberto, por cima da página */
+.aula-tela{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(5,3,18,.92)}
+.aula-tela[hidden]{display:none}
+.aula-tela video{max-width:100%;max-height:100%;height:min(88svh,calc(100vw * 16 / 9));aspect-ratio:9/16;border-radius:16px;background:#000}
+.aula-fecha{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+  font-size:2rem;line-height:1;color:#fff;background:rgba(255,255,255,.14);z-index:1}
+body.sem-rolar{overflow:hidden}
+
+/* ------------------------------------------------------------- quem ensina */
+.professor{background:linear-gradient(180deg,var(--fundo2),var(--fundo));padding-top:clamp(12px,2vw,24px)}
+.prof-miolo{display:grid;gap:20px;justify-items:center;text-align:center}
+.prof-foto{width:min(62vw,260px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5)) drop-shadow(0 0 40px rgba(160,107,255,.35))}
+.prof-texto{display:flex;flex-direction:column;align-items:center;gap:10px}
+.prof-texto .sub b{color:var(--ciano)}
+.prof-numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:34rem;margin:6px 0}
+.prof-numeros li{display:flex;flex-direction:column;gap:2px;padding:12px 8px;border-radius:16px;background:rgba(23,16,66,.8);border:1px solid var(--linha2)}
+.prof-numeros b{font-family:var(--titulo);font-size:clamp(1.375rem,6vw,1.875rem);color:var(--ouro);line-height:1}
+.prof-numeros span{font-size:.9375rem;color:var(--suave);line-height:1.25}
+.prof-formacao{font-size:1.0625rem;color:#fff;max-width:34rem}
+.prof-formacao b{color:var(--ouro)}
+@media (min-width:800px){
+  .prof-miolo{grid-template-columns:auto 1fr;justify-items:start;text-align:left;align-items:center;gap:44px}
+  .prof-texto{align-items:flex-start}
+  .prof-foto{width:280px}
+}
+/* oferta por tempo limitado e prova social no topo */
+.oferta-topo{font-size:1rem;font-weight:600;color:#fff;padding:.45em 1em;border-radius:14px;background:rgba(10,6,32,.7);border:1px solid rgba(255,211,107,.6)}
+.oferta-topo b{color:var(--ouro)}
+.oferta-topo s{color:var(--suave)}
+.prova-social{font-size:.9375rem;color:var(--suave)}
+.prova-social b{color:#fff}
+.oferta-tempo{color:#ffe2bd;font-weight:600}
+.oferta-tempo b{color:var(--ouro)}
+.curso-preco .oferta-tempo{flex-basis:100%;font-size:1rem}
+.curso-preco .oferta-tempo b{font-family:var(--corpo);font-size:1rem;line-height:1.3}
+.barra-compra small s{color:var(--suave);font-weight:500;margin-right:4px}
+.fecho-preco s{color:var(--suave)}
+
+/* ------------------------------------------------------------- dúvidas e chamada final */
+.duvidas{background:linear-gradient(180deg,var(--fundo),var(--fundo2))}
+.duvidas .miolo{max-width:48rem}
+.faq{display:grid;gap:10px;margin-top:20px}
+.faq details{border-radius:16px;background:rgba(23,16,66,.8);border:1px solid var(--linha);overflow:hidden}
+.faq details[open]{border-color:var(--linha2)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;cursor:pointer;
+  font-family:var(--titulo);font-weight:700;font-size:1.125rem;color:#fff;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';flex:none;font-size:1.5rem;color:var(--ouro);transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 18px 16px;color:var(--suave);font-size:1.0625rem}
+.fecho{margin-top:34px;padding:26px 22px;border-radius:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:radial-gradient(80% 70% at 50% 0%,rgba(255,170,60,.22),transparent 70%),linear-gradient(160deg,#2a1d7c,#120b33);
+  border:1px solid rgba(255,211,107,.55);box-shadow:0 0 60px -20px rgba(255,170,60,.5)}
+.fecho-titulo{font-family:var(--titulo);font-weight:700;font-size:clamp(1.5rem,6vw,2rem);line-height:1.15;color:#fff;text-wrap:balance}
+.fecho-preco{color:var(--suave);font-size:1.0625rem}
+.fecho-preco b{color:var(--ouro);font-family:var(--titulo);font-size:1.25rem}
+.fecho .botao{max-width:26rem}
+
+/* ------------------------------------------------------------- rodapé */
+.rodape{padding:40px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);background:#07041a;text-align:center}
+.rodape .miolo{display:flex;flex-direction:column;align-items:center;gap:14px}
+.rodape-insta{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:1.125rem;color:var(--ciano)}
+body.tem-barra .rodape{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+
+/* barra fixa de compra (celular) */
+.barra-compra{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(10,6,32,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,211,107,.5);
+  transform:translateY(110%);transition:transform .35s ease;
+}
+.barra-compra.aparece{transform:none}
+.barra-compra span{display:flex;flex-direction:column;line-height:1.2;font-family:var(--titulo)}
+.barra-compra small{color:var(--ouro);font-size:1rem;font-weight:700}
+.barra-compra .botao{min-height:48px}
+@media (min-width:800px){.barra-compra{display:none !important}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .revela{opacity:1;transform:none;transition:none}
+  .hero-desce span,.desce span,.casa.dica::after{animation:none}
+  .tela-cena > *,.cena-lista li{opacity:1;animation:none !important}
+  .curso-cartao{transform:none !important}
+}
+
+/* aulas no computador: texto à esquerda, cartões maiores à direita, sem vão grande entre as seções */
+@media (min-width:900px){
+  .professor{padding-bottom:40px}
+  .aulas{padding:40px 0 48px}
+  .aulas .miolo{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:56px}
+  .aulas .miolo > :not(.aulas-lista){grid-column:1}
+  .aulas .olho{grid-row:2}
+  .aulas h2{grid-row:3}
+  .aulas .sub{grid-row:4}
+  .aulas-lista{grid-column:2;grid-row:1 / -1;grid-template-columns:repeat(2,250px);gap:24px;margin-top:0}
+  .aula-play{width:72px;height:72px;margin:-36px 0 0 -36px}
+  .aula-play::before{left:28px;top:22px;border-width:14px;border-left-width:21px}
+  .aula > b{font-size:1.125rem}
+}
+
+/* a câmera do tabuleiro só se mexe enquanto ele está na tela */
+.partida:not(.na-tela) .p3-plano{animation-play-state:paused}
+/* no celular: tabuleiro parado e brilho mais leve; cartão do curso sem inclinar com o dedo */
+@media (max-width:799px),(hover:none){
+  .p3-plano{animation:none}
+  .p3-peca.branca span{filter:drop-shadow(0 0 3px rgba(255,255,255,.55))}
+  .p3-peca.preta span{filter:drop-shadow(0 0 2px #2ee6ff)}
+  .p3-casas{box-shadow:0 0 30px rgba(0,0,0,.7)}
+  .curso-palco{perspective:none}
+  .curso-cartao{transform:none;transform-style:flat;transition:none}
+  .curso-brilho{display:none}
+}
+/* animação de enfeite só roda na seção que está na tela */
+.fora *,.fora *::before,.fora *::after{animation-play-state:paused !important}
+
+/* ------------------------------------------------------------- do peão ao rei (peça 3D em ASCII) */
+.do-peao{background:radial-gradient(60% 55% at 50% 45%,rgba(160,107,255,.16),transparent 70%),#04020c;padding:clamp(16px,4vw,40px) 0 clamp(28px,5vw,48px)}
+.do-peao-miolo{display:grid;gap:22px;justify-items:center;text-align:center}
+.peca-ascii{position:relative;width:min(100%,360px);aspect-ratio:3/4;margin-inline:auto}
+@media (min-width:900px){.peca-ascii{width:min(100%,460px)}}
+.peca-ascii img,.peca-ascii canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.peca-ascii img{object-fit:contain;transition:opacity .4s ease}
+.peca-ascii.viva img{opacity:0}
+.peca-ascii-nome{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font:700 .875rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro);opacity:.85}
+.do-peao-texto{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:34rem}
+.do-peao-texto .sub{margin:0}
+.do-peao-texto .botao{margin-top:8px}
+@media (min-width:900px){
+  .do-peao-miolo{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:56px;align-items:center;justify-items:start;text-align:left}
+  .do-peao-texto{align-items:flex-start}
+}

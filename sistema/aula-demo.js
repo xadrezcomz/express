@@ -44,7 +44,7 @@
     Object.keys(pos).forEach(function (n) {
       var id = pos[n] + '@' + n;
       if (!imgs[id]) {
-        var im = document.createElement('img'); im.src = 'img/pecas/' + pos[n] + '.svg'; im.alt = ''; im.className = 'peca';
+        var im = document.createElement('img'); im.src = '../img/pecas-express/' + pos[n] + '.svg'; im.alt = ''; im.className = 'peca';
         im.dataset.casa = n; im.dataset.peca = pos[n]; imgs[id] = im; camadaPecas.appendChild(im);
       }
       var p = xy(n); imgs[id].style.transform = 'translate(' + p.x * 100 + '%,' + p.y * 100 + '%)';

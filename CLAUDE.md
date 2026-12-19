@@ -25,3 +25,11 @@ https://xadrezcomz.github.io/express (`index.html`, `css/site.css`, `js/site.js`
 antes de publicar) e depende de `js/xadrez.js`, `img/logo.svg`, `img/pecas-express/`, `fontes/` e
 `ferramentas/gera-pecas-express.py`: mantenha esses arquivos. As lições (textos e áudios) ficam no repositório
 privado, nunca aqui.
+
+## Estrutura atual (dez/2026)
+
+- `/` (index.html): site pessoal do @xadrezcomz: desafio, partida e frase do dia, com o menu "Meus produtos".
+  As seções do curso continuam no HTML, escondidas pela classe `pessoal` no `<body>`.
+- `/curso/`: página de vendas do curso Xadrez Express (cópia da página antiga, com `<base href="../">`).
+- `/sistema/`: página de vendas do sistema Xadrez com Z (arquivos próprios em `sistema/`).
+- Seção Aprender e o verificador `valida-aprender.js` voltaram e rodam na publicação.
