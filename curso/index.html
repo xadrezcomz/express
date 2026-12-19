@@ -26,6 +26,7 @@
 <!-- a configuração e o tema de data entram aqui em cima para o tema não piscar ao abrir -->
 <script src="js/config.js"></script>
 <script src="js/temas.js"></script>
+<style>#puzzle,#partida,#frase{display:none!important}@media(max-width:700px){.topo>.botao-p{font-size:13px;padding:8px 12px}}</style>
 </head>
 <body>
 
@@ -37,9 +38,9 @@
   <nav class="menu" id="menu" aria-label="Seções">
     <a class="menu-aprender" href="aprender/">Aprender</a>
     <a href="curso/#curso">O curso</a>
-    <a href="curso/#puzzle">Desafio do dia</a>
-    <a href="curso/#partida">Partida do dia</a>
-    <a href="curso/#frase">Frase do dia</a>
+    <a href="#puzzle">Desafio do dia</a>
+    <a href="#partida">Partida do dia</a>
+    <a href="#frase">Frase do dia</a>
     <a href="curso/#duvidas">Dúvidas</a>
   </nav>
   <a class="botao botao-p" href="curso/#curso" data-cta-topo data-origem="topo">O curso</a>
@@ -59,7 +60,7 @@
     <p class="chamada">Do zero ao xeque-mate em lições de <b>30 segundos a 1 minuto</b>. Um passo por vez, sem enrolação.</p>
     <div class="acoes">
       <a class="botao botao-ouro" href="curso/#curso">Conhecer o curso</a>
-      <a class="botao botao-vidro" href="curso/#puzzle">Aceitar o desafio de hoje</a>
+      <a class="botao botao-vidro" href="#puzzle">Aceitar o desafio de hoje</a>
     </div>
     <p class="garantias" data-so-venda hidden><span>Acesso vitalício</span><span>7 dias de garantia</span></p>
     <p class="oferta-topo" data-oferta hidden><b data-oferta-nome></b>: de <s data-oferta-de></s> por <b data-oferta-por></b> · termina em <span data-oferta-tempo></span></p>
@@ -297,7 +298,7 @@
           </p>
         </div>
       </div>
-      <a class="desce" href="curso/#partida" aria-label="Ver a partida do dia"><span></span></a>
+      <a class="desce" href="#partida" aria-label="Ver a partida do dia"><span></span></a>
     </div>
   </div>
 </section>
