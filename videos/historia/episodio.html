@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Episódio de história do Xadrez Express</title>
+<!-- O palco dos episódios de história (1080x1920): a cena 3D do episódio (cenas/NOME.js),
+     a legenda palavra por palavra e as cartelas por cima. Quem fotografa é o videos/historia.js. -->
+<link rel="stylesheet" href="../../fontes/fontes.css">
+<link rel="stylesheet" href="episodio.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="palco" id="palco">
+  <canvas id="cena3d" width="1080" height="1920"></canvas>
+  <i class="vinheta"></i>
+  <div class="selo" id="selo"><img src="../../img/logo.svg" alt=""><span>Xadrez <b>Express</b></span><em id="seloEp"></em></div>
+  <div id="cartelas"></div>
+  <p class="legenda" id="legenda"></p>
+  <i class="cortina" id="cortina"></i>
+</div>
+<script type="module" src="episodio.js"></script>
+</body>
+</html>

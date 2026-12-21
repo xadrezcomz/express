@@ -144,3 +144,30 @@ Precisa de `node`, `ffmpeg`, `playwright` (Chromium) e, para áudio gravado,
 O visual (cores, tamanho do título, legenda) fica em `palco.css`. Como o vídeo é refeito a
 partir do texto e do áudio, mudar o visual e rodar `todas --refaz` atualiza o curso inteiro.
 
+
+## Episódios de história (desenho animado)
+
+Além das lições com tabuleiro, o gerador faz **episódios de história**: curiosidades do xadrez
+contadas como um desenho animado, com o Zap (o cavalinho da série), personagens e cenários 3D.
+
+    node videos/historia.js 001-partida-no-espaco --voz      grava a fala e faz o vídeo
+    node videos/historia.js 001-partida-no-espaco            refaz com o áudio guardado
+    node videos/historia.js 001-partida-no-espaco --previa   sem voz, com tempos estimados
+    node videos/historia.js 001-partida-no-espaco --previa --foto 3,12,20   fotos para conferir
+
+O texto fica em `historias/NNN-nome.txt` na pasta das lições (privada). As palavras são do dono;
+as `[marcas]` só dizem em que palavra começa cada tomada:
+
+    episodio: 1
+    titulo: A primeira partida no espaço
+    cena: partida-no-espaco
+    ---
+    [abertura] Junho de 1970. [nave] A bordo da nave Soyuz 9...
+
+A cena de cada episódio é um arquivo em `videos/historia/cenas/` que usa as marcas para cortar a
+câmera e animar tudo. Os personagens e cenários reaproveitáveis ficam em
+`videos/historia/biblioteca.js`: céu, estrelas, Terra, nave, pessoas (cosmonautas, operadores),
+o Zap (com olhos que piscam e se espantam), peças e tabuleiro, painéis de nave, telão de controle.
+Episódios novos reaproveitam a biblioteca e só acrescentam o que a história pede.
+
+Diferente das lições, quase todo quadro muda: um episódio de 40 s leva alguns minutos para sair.
