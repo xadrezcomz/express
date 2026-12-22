@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Gera um episódio de HISTÓRIA (curiosidades do xadrez contadas como um desenho animado).
 //
+//   node videos/historia.js 001-partida-no-espaco --audio gravacao.m4a   usa a voz gravada pelo dono (limpa e encaixa)
 //   node videos/historia.js 001-partida-no-espaco --voz      grava a fala na ElevenLabs e faz o vídeo
 //   node videos/historia.js 001-partida-no-espaco            refaz o vídeo com o áudio já gravado
 //   node videos/historia.js 001-partida-no-espaco --foto 12  só uma foto do segundo 12 (para conferir)
@@ -20,11 +21,12 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const voz = require('./voz.js');
+const L = require('./licao.js');
 
 const AQUI = __dirname, RAIZ = path.join(AQUI, '..');
 const VIZINHA = path.join(AQUI, '..', '..', 'express-licoes');
 const BASE = process.env.XE_LICOES ? path.resolve(process.env.XE_LICOES) : (fs.existsSync(VIZINHA) ? VIZINHA : AQUI);
-const PASTA = { historias: path.join(BASE, 'historias'), audios: path.join(BASE, 'audios'), prontos: path.join(AQUI, 'prontos') };
+const PASTA = { historias: path.join(BASE, 'historias'), audios: path.join(BASE, 'audios'), prontos: path.join(AQUI, 'prontos'), cache: path.join(AQUI, '.cache') };
 const QPS = 30, LARGURA = 1080, ALTURA = 1920, SOBRA = 1.6;
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
 
@@ -65,6 +67,41 @@ async function abre() {
   return pagina;
 }
 
+// A gravação do dono (celular, WhatsApp...): audios/NOME.gravado.EXT
+const EXT = ['m4a', 'mp3', 'ogg', 'opus', 'wav', 'aac', 'flac', 'webm', 'mp4'];
+function achaGravacao(nome) {
+  for (const e of EXT) { const f = path.join(PASTA.audios, nome + '.gravado.' + e); if (fs.existsSync(f)) return f; }
+  return null;
+}
+// Limpa a voz gravada: tira o ronco e o chiado de fundo, equaliza (menos "caixa", mais
+// presença), suaviza o "s", comprime e põe no volume padrão. Fica guardada em videos/.cache.
+function limpaVoz(orig, nome) {
+  fs.mkdirSync(PASTA.cache, { recursive: true });
+  const st = fs.statSync(orig), saida = path.join(PASTA.cache, nome + '.voz.' + st.size + '.' + Math.round(st.mtimeMs) + '.wav');
+  if (fs.existsSync(saida)) return saida;
+  // o filtro de ruído de fala (RNNoise) usa um modelo pequeno, baixado na primeira vez
+  const modelo = path.join(PASTA.cache, 'sh.rnnn');
+  if (!fs.existsSync(modelo)) spawnSync('curl', ['-sSfL', '-o', modelo, 'https://raw.githubusercontent.com/richardpl/arnndn-models/master/sh.rnnn']);
+  const rnn = fs.existsSync(modelo) ? 'arnndn=m=' + modelo.replace(/([:\\])/g, '\\$1') + ':mix=0.85,' : '';
+  roda('ffmpeg', ['-y', '-v', 'error', '-i', orig, '-af',
+    'pan=mono|c0=0.5*c0+0.5*c1,highpass=f=75,' + rnn + 'afftdn=nf=-55:nr=8,equalizer=f=250:t=q:w=1.2:g=-2,' +
+    'equalizer=f=3500:t=q:w=1.5:g=2.5,treble=g=1.5:f=9000,deesser=i=0.3,' +
+    'acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=7',
+    '-ar', '48000', saida]);
+  return saida;
+}
+// As palavras ditas na gravação, com o segundo de cada uma (reconhecimento de fala, guardado)
+function ouve(audio) {
+  const guardado = audio.replace(/\.wav$/, '.palavras.json');
+  if (!fs.existsSync(guardado)) {
+    process.stdout.write('  ouvindo a gravação... ');
+    const t0 = Date.now();
+    roda('python3', [path.join(AQUI, 'alinha.py'), audio, guardado]);
+    console.log(((Date.now() - t0) / 1000).toFixed(0) + 's');
+  }
+  return JSON.parse(fs.readFileSync(guardado, 'utf8'));
+}
+
 async function gera(nome, op) {
   const arquivo = fs.existsSync(nome) ? nome : path.join(PASTA.historias, nome.replace(/\.txt$/, '') + '.txt');
   if (!fs.existsSync(arquivo)) throw new Error('Não achei ' + arquivo);
@@ -72,22 +109,36 @@ async function gera(nome, op) {
   const ep = le(fs.readFileSync(arquivo, 'utf8'));
   const audio = path.join(PASTA.audios, nome + '.mp3'), tempos = audio.replace(/\.mp3$/, '.palavras.json');
 
+  if (op.audio) {                                   // uma gravação nova do dono
+    fs.mkdirSync(PASTA.audios, { recursive: true });
+    const ext = path.extname(op.audio).slice(1).toLowerCase() || 'm4a';
+    EXT.forEach(e => { const f = path.join(PASTA.audios, nome + '.gravado.' + e); if (fs.existsSync(f)) fs.unlinkSync(f); });
+    fs.copyFileSync(op.audio, path.join(PASTA.audios, nome + '.gravado.' + ext));
+  }
   if (op.voz && !op.previa) {
     console.log('  gravando a fala na ElevenLabs...');
     fs.mkdirSync(PASTA.audios, { recursive: true });
     const g = await voz.grava(ep.fala, audio, voz.config(BASE));
     fs.writeFileSync(tempos, JSON.stringify(g));
   }
-  const temAudio = !op.previa && fs.existsSync(audio) && fs.existsSync(tempos);
-  if (!temAudio && !op.previa && op.foto == null) throw new Error('Ainda não há áudio para "' + nome + '": use --voz (ou --previa)');
-
-  // o segundo de cada palavra: o da ElevenLabs, ou estimado (0,33 s por palavra)
-  let ditas, durFala;
-  if (temAudio) {
+  // a voz do vídeo: a gravação do dono (limpa) ou a da ElevenLabs
+  const gravacao = op.previa ? null : achaGravacao(nome);
+  let vozFinal = null, ditas, durFala;
+  if (gravacao) {
+    vozFinal = limpaVoz(gravacao, nome);
+    durFala = duracaoDoAudio(vozFinal);
+    const ouvido = ouve(vozFinal);
+    const r = L.temposOuvidos(ep.palavras.map(p => ({ texto: p })), ouvido.palavras, durFala);
+    ditas = r.tempos;
+    console.log('  voz: gravação do dono (' + Math.round(r.casadas * 100) + '% das palavras reconhecidas)');
+    if (r.casadas < 0.75) console.log('  ⚠ o texto do episódio não bate bem com a gravação: confira as palavras');
+  } else if (!op.previa && fs.existsSync(audio) && fs.existsSync(tempos)) {
+    vozFinal = audio;
     ditas = JSON.parse(fs.readFileSync(tempos, 'utf8')).palavras;
     if (ditas.length !== ep.palavras.length) console.log('  ⚠ o texto mudou desde a gravação: grave de novo com --voz');
     durFala = duracaoDoAudio(audio);
   } else {
+    if (!op.previa && op.foto == null) throw new Error('Ainda não há voz para "' + nome + '": mande a gravação (--audio ARQUIVO), use --voz, ou --previa');
     let t = 0.4; ditas = ep.palavras.map(p => { const d = { p, ini: t, fim: t + 0.3 }; t += /[.!?…]$/.test(p) ? 0.75 : 0.33; return d; });
     durFala = t;
   }
@@ -118,18 +169,34 @@ async function gera(nome, op) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'xe-historia-'));
   const total = Math.ceil(duracao * QPS), cdp = await pagina.context().newCDPSession(pagina);
   const inicio = Date.now();
-  for (let q = 0; q < total; q++) {
+  // XE_QUADROS=pasta: guarda (ou reaproveita) as fotos, para refazer só o som
+  const qd = process.env.XE_QUADROS;
+  if (qd && fs.existsSync(path.join(qd, 'q' + String(total - 1).padStart(5, '0') + '.jpg'))) {
+    fs.readdirSync(qd).forEach(f => fs.copyFileSync(path.join(qd, f), path.join(tmp, f)));
+  } else for (let q = 0; q < total; q++) {
     await pagina.evaluate(t => window.XEH.quadro(t), q / QPS);
     const foto = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, optimizeForSpeed: true });
     fs.writeFileSync(path.join(tmp, 'q' + String(q).padStart(5, '0') + '.jpg'), Buffer.from(foto.data, 'base64'));
     if (q % 150 === 149) console.log('  ' + (q + 1) + '/' + total + ' quadros (' + Math.round((Date.now() - inicio) / 1000) + 's)');
   }
+  if (qd) { fs.mkdirSync(qd, { recursive: true }); fs.readdirSync(tmp).forEach(f => { if (!fs.existsSync(path.join(qd, f))) fs.copyFileSync(path.join(tmp, f), path.join(qd, f)); }); }
+  const sons = await pagina.evaluate(() => window.XEH.sons());
   await pagina.close();
 
+  // a trilha e os efeitos sonoros, sintetizados para este episódio
+  fs.writeFileSync(path.join(tmp, 'sons.json'), JSON.stringify(Object.assign({ dur: duracao }, sons)));
+  roda('python3', [path.join(AQUI, 'historia', 'som.py'), path.join(tmp, 'sons.json'), path.join(tmp, 'musica.wav'), path.join(tmp, 'efeitos.wav')]);
+
+  // a mistura: a voz na frente; a música abaixa sozinha quando há fala (sidechain)
   const saida = path.join(PASTA.prontos, nome + '.mp4'), d = duracao.toFixed(3);
   const args = ['-y', '-v', 'error', '-framerate', String(QPS), '-i', path.join(tmp, 'q%05d.jpg')];
-  if (temAudio) args.push('-i', audio); else args.push('-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo');
-  args.push('-filter_complex', '[1:a]' + (temAudio ? 'loudnorm=I=-16:TP=-1.5:LRA=11,' : '') + 'apad[a]',
+  if (vozFinal) args.push('-i', vozFinal); else args.push('-f', 'lavfi', '-t', d, '-i', 'anullsrc=r=48000:cl=mono');
+  args.push('-i', path.join(tmp, 'musica.wav'), '-i', path.join(tmp, 'efeitos.wav'));
+  args.push('-filter_complex',
+    '[1:a]aresample=48000,aformat=channel_layouts=stereo,apad,asplit=2[v][vsc];' +
+    '[2:a]volume=' + (process.env.XE_MUSICA || '0.5') + '[m];[m][vsc]sidechaincompress=threshold=0.015:ratio=10:attack=40:release=600[md];' +
+    '[3:a]volume=' + (process.env.XE_EFEITOS || '0.6') + '[fx];' +
+    '[v][md][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-15:TP=-1.5:LRA=11[a]',
     '-map', '0:v', '-map', '[a]', '-t', d, '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', saida);
   roda('ffmpeg', args);
@@ -143,6 +210,7 @@ async function principal() {
     const a = args[i];
     if (a === '--voz') op.voz = true;
     else if (a === '--previa') op.previa = true;
+    else if (a === '--audio') op.audio = args[++i];
     else if (a === '--foto') op.foto = String(args[++i]).split(',').map(Number);
     else if (a[0] === '-') throw new Error('Opção desconhecida: ' + a);
     else nomes.push(a);

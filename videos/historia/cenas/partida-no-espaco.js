@@ -361,5 +361,36 @@ export async function monta({ camera, hud, R, usaCena }) {
     hud.cartela('controle', 'CONTROLE DA MISSÃO<small>TERRA · 1970</small>', 'rotulo', o, { x: 70, y: 560, dy: (1 - saida(entre(u, 0.3, 0.7))) * 30 });
   }
 
-  return { cenas: [fora, dentro, sala], quadro };
+  // ---------------------------------------------------------------- a trilha e os efeitos (videos/historia/som.py)
+  function sons() {
+    const e = [], f = (t, tipo, extra = {}) => e.push(Object.assign({ t, tipo }, extra));
+    const dd = n => fimDe(n) - M[n];
+    f(0, 'whoosh_grave', { vol: 0.9 }); f(M.abertura + 0.15, 'brilho', { vol: 0.5 });
+    f(M.nave - 0.2, 'ronco', { d: 3.2, vol: 0.8 }); f(M.nave + 0.1, 'whoosh', { d: 1.6, vol: 0.6 }); f(M.nave + 0.9, 'blips', { vol: 0.4 });
+    f(M.janela + 0.2, 'riser', { d: dd('janela') - 0.2, vol: 0.55 });
+    f(M.tabuleiro, 'corte', { vol: 0.8 }); f(M.tabuleiro + 0.3, 'clunk', { vol: 0.7 });
+    for (let k = 0; k < 16; k++) f(M.tabuleiro + 1.0 + k * 0.035, 'clac', { vol: 0.35 });
+    f(M.noespaco + 0.35, 'pop', { vol: 0.5 }); f(M.noespaco + 0.65, 'brilho', { d: 1.0, vol: 0.35 });
+    f(M.presas + 0.3, 'sino', { f: 1760, vol: 0.5 }); f(M.presas + 0.45, 'sino', { f: 2349, vol: 0.35 });
+    for (let k = 0; k < 6; k++) f(M.presas + 0.7 + k * 0.45, 'clac', { vol: 0.25 });
+    f(M.flutuando + 0.05, 'apito', { d: 1.8, vol: 0.45 });
+    f(M.adversario + 0.2, 'whoosh', { d: 1.4, vol: 0.4 });
+    f(M.terra, 'corte', { vol: 0.8 }); f(M.terra + 0.05, 'boom', { vol: 0.4 });
+    f(M.radio, 'bipes', { d: dd('radio'), vol: 0.5 });
+    f(M.controle, 'corte', { vol: 0.6 }); f(M.controle, 'telemetria', { d: dd('controle'), vol: 0.35 }); f(M.controle + 0.3, 'blips', { vol: 0.4 });
+    f(M.lance, 'corte', { vol: 0.5 }); f(M.lance + 0.15, 'cometa', { d: 1.4, vol: 0.6 }); f(M.lance + 1.5, 'sino', { f: 1568, vol: 0.4 });
+    f(M.resposta + 0.15, 'cometa', { d: 1.4, vol: 0.6 }); f(M.resposta + 1.5, 'sino', { f: 1175, vol: 0.4 });
+    f(M.fim, 'corte', { vol: 0.6 }); f(M.fim + 0.2, 'coracao', { d: dd('fim') - 0.1, vol: 0.7 });
+    f(M.empate + 0.22, 'impacto', { vol: 1.0 }); f(M.empate + 0.85, 'boing', { vol: 0.35 });
+    f(M.primeira, 'corte', { vol: 0.6 }); f(M.primeira + 0.1, 'ronco', { d: 4, vol: 0.4 });
+    f(M.provou, 'brilho', { vol: 0.35 });
+    f(M.humano, 'whoosh', { d: 2.2, vol: 0.5 });
+    f(M.junto + 0.95, 'sino', { f: 2093, vol: 0.4 });
+    f(fimDaFala + 0.3, 'brilho', { d: 1.6, vol: 0.6 });
+    const musica = [{ t: 0, parte: 'intro' }, { t: M.tabuleiro, parte: 'dentro' }, { t: M.terra, parte: 'pulso' },
+      { t: M.fim, parte: 'tensao' }, { t: M.empate + 0.22, parte: 'silencio' }, { t: M.primeira, parte: 'final' }];
+    return { musica, efeitos: e };
+  }
+
+  return { cenas: [fora, dentro, sala], quadro, sons };
 }

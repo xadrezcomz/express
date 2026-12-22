@@ -101,6 +101,7 @@ window.XEH = {
     await document.fonts.ready;
     (episodio.cenas || []).forEach(s => render.compile(s, camera));
   },
+  sons() { return episodio.sons ? episodio.sons() : { musica: [], efeitos: [] }; },
   quadro(t) {
     pedido = { cartelas: {}, cortina: null, legenda: true, selo: 1, bloom: 0.85 };
     episodio.quadro(t);
